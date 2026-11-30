@@ -16,7 +16,9 @@
             }
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="robots" content="noindex, follow">
+        @if (app()->isLocal() || config('portfolio.preview'))
+            <meta name="robots" content="noindex, follow">
+        @endif
         <meta name="description" content="{{ $description }}">
         <link rel="canonical" href="{{ $canonical }}">
         <meta property="og:type" content="website">

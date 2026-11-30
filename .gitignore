@@ -21,9 +21,16 @@
 /public/tall-build/
 /public/hot
 /public/storage
-# Local files from older catalogue checkouts
-/bootstrap/cache/
-/storage/
+/bootstrap/cache/*
+!/bootstrap/cache/.gitignore
+/storage/**
+!/storage/framework/
+!/storage/framework/cache/
+!/storage/framework/cache/data/
+!/storage/framework/sessions/
+!/storage/framework/views/
+!/storage/logs/
+!/storage/**/.gitignore
 /vendor
 /test-results
 /playwright-report

@@ -1,29 +1,13 @@
-export const selectedWork = {
-    tracking: {
-        title: 'Project, donor and funding tracking',
-        summary:
-            'Built the Laravel backend, tabbed workflows and automated tests for Hope Center’s first shared system for projects, donors, indicators and funding. Nearly 20 people across five teams used it.',
-        href: '/systems/03-portfolio-kpi-engine/',
-        demoHref: '/systems/03-portfolio-kpi-engine/#kpi-cockpit',
-    },
-    hr: {
-        title: 'HR lifecycle and leave approvals',
-        summary:
-            'Co-built the core and interface for Hope Center’s first digital HR workflows. Five HR colleagues and about 50 staff used it for contracts, employee records and leave.',
-        href: '/systems/02-hr-lifecycle-crm/',
-        demoHref: '/systems/02-hr-lifecycle-crm/#leave-engine',
-    },
-};
+import home from './portfolio-home.json';
 
-const remote = 'Open to remote work from February 2027';
-const relocation = 'Targeting Germany relocation in late 2027 or early 2028';
+export const { selectedWork } = home;
+const { remote, relocation } = home;
 
 export const profile = {
-    fullName: 'Youssef Kharbout',
+    fullName: home.fullName,
     monogram: 'YK',
-    headline: 'TALL Stack Developer',
-    subheadline:
-        'I build workflow software with Tailwind CSS, Alpine.js, Laravel and Livewire. At Hope Center, I helped move project tracking and HR into shared web applications.',
+    headline: home.headline,
+    subheadline: home.subheadline,
     pillars: [
         {
             title: 'Rules that hold across interfaces',
@@ -49,14 +33,14 @@ export const profile = {
         mobility: `${remote}. ${relocation}.`,
         careerFocus:
             'I build and maintain Laravel and Livewire applications for operational teams.',
-        location: 'Aleppo, Syria',
+        location: home.location,
     },
     contact: {
-        email: 'youssefkharbout3@gmail.com',
+        email: home.email,
         github: 'https://github.com/youss8',
         githubHandle: 'youss8',
         linkedin: 'https://www.linkedin.com/in/youssef-kharbout',
-        repoUrl: 'https://github.com/youss8/kharbout-works',
+        repoUrl: home.repoUrl,
         portfolioUrl: 'https://kharbout-works.vercel.app/',
         englishCertificateUrl: 'https://cert.efset.org/en/sdshxV',
     },

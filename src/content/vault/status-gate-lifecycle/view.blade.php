@@ -9,7 +9,7 @@
 @endforeach
 </ol>
 <label><input type="checkbox" wire:model.live="held">On hold</label><button wire:click="begin" @disabled(!$legal)>Change status</button>
-@if($editing)<dialog aria-label="Transition requirements" x-init="$el.showModal()" @cancel="$wire.editing=false"><label>Next status<select wire:model.live="target">@foreach($legal as $s)<option>{{ $s }}</option>@endforeach</select></label>
+@if($editing)<dialog aria-label="Transition requirements" wire:ignore.self x-init="$el.showModal()" x-on:cancel.prevent="$wire.$set('editing', false)"><label>Next status<select wire:model.live="target">@foreach($legal as $s)<option>{{ $s }}</option>@endforeach</select></label>
 @if($target==='Approved')<label><input type="checkbox" wire:model.live="signed">Signed funding agreement</label><label><input type="checkbox" wire:model.live="budget">Budget and dates confirmed</label>@endif
 <label>Reason<textarea wire:model.live.debounce.150ms="reason"></textarea></label><button wire:click="concurrentEdit">Simulate concurrent edit</button>@if($version!==$expected)<button wire:click="reloadVersion">Reload latest version</button>@endif
 <ul>@foreach($requirements as $message)<li>{{ $message }}</li>@endforeach</ul><button wire:click="$set('editing',false)" autofocus>Cancel</button><button wire:click="changeStatus" @disabled($requirements)>Apply transition</button></dialog>@endif<p role="status">{{ $notice }}</p></section>
