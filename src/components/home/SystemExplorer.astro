@@ -13,9 +13,10 @@ import SystemArtifact from './SystemArtifact.astro';
 const exhibits = [
     {
         code: 'SYS-03',
-        tab: 'Portfolio',
-        title: 'Portfolio analytics',
+        tab: 'Tracking',
+        title: 'Project and funding tracking',
         icon: ChartNoAxesCombined,
+        context: 'Laravel · Livewire',
         explanation:
             'Pool site numerators and denominators to find the retention rate across participants.',
         links: [
@@ -28,6 +29,7 @@ const exhibits = [
         tab: 'HR lifecycle',
         title: 'HR lifecycle',
         icon: CalendarDays,
+        context: 'Laravel · Livewire',
         explanation:
             'A leave quote checks site hours, weekends and holidays before manager and HR approval.',
         links: [
@@ -40,6 +42,7 @@ const exhibits = [
         tab: 'IT operations',
         title: 'IT operations',
         icon: Cpu,
+        context: 'Solo prototype · held from fleet rollout',
         explanation:
             'Inspect endpoint readings, sweep for stale check-ins or trace a service ticket to its SLA.',
         links: [
@@ -55,8 +58,6 @@ const systems = exhibits.map((exhibit) => {
     return {
         ...exhibit,
         href: `/systems/${study.id}/`,
-        ...study.data,
-        displayTitle: exhibit.title,
     };
 });
 ---
@@ -106,14 +107,11 @@ const systems = exhibits.map((exhibit) => {
                             class="case-transition-title"
                             style={`--case-title: case-${system.code.toLowerCase()}`}
                         >
-                            {system.displayTitle}
+                            {system.title}
                             <span>.</span>
                         </h3>
                         <p>{system.explanation}</p>
-                        <p class="ha-credit">
-                            {system.ownershipPercent} · {system.teamSize}
-                            {system.code === 'SYS-01' && ' · Held from fleet rollout'}
-                        </p>
+                        <p class="ha-credit">{system.context}</p>
                         <div class="ha-demo-links">
                             {system.links.map(([id, name], index) => (
                                 <a
@@ -127,22 +125,10 @@ const systems = exhibits.map((exhibit) => {
                                     {index > 0 && <ArrowUpRight size={14} aria-hidden="true" />}
                                 </a>
                             ))}
+                            <a href={system.href}>
+                                Case study <ArrowUpRight size={14} aria-hidden="true" />
+                            </a>
                         </div>
-                    </div>
-                    <div class="ha-evidence">
-                        <a href={system.href}>
-                            Case study <ArrowUpRight size={14} aria-hidden="true" />
-                        </a>
-                        <dl aria-label="System codebase audit">
-                            {system.keyMetrics.slice(0, 4).map((metric) => (
-                                <div>
-                                    <dt>{metric.label.split(' (')[0]}</dt>
-                                    <dd>
-                                        <bdi>{metric.value}</bdi>
-                                    </dd>
-                                </div>
-                            ))}
-                        </dl>
                     </div>
                 </section>
             ))}

@@ -105,8 +105,7 @@
     gap: 1rem;
 }
 .cv-kicker,
-.cv-period,
-.cv-focus .cv-available {
+.cv-period {
     font: 500 0.72rem/1.5 var(--font-mono);
     letter-spacing: 0.06em;
     color: var(--accent-primary);
@@ -123,6 +122,10 @@
 .cv-headline {
     font-size: clamp(1.05rem, 2.3vw, 1.45rem);
     font-weight: 500;
+}
+.cv-mobility {
+    margin-block-start: 0.55rem;
+    font-weight: 600;
 }
 .cv-contacts {
     display: flex;
@@ -157,10 +160,6 @@
     height: 100%;
     object-fit: cover;
 }
-.cv-sheet .cv-relocation {
-    margin-top: 0.75rem;
-    font-weight: 600;
-}
 .cv-section {
     display: grid;
     grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.75fr);
@@ -168,10 +167,6 @@
     border-top: 1px solid var(--border-hairline);
     padding-top: 1.4rem;
     margin-top: 1.4rem;
-}
-.cv-focus {
-    border-top-color: var(--ink-primary);
-    margin-top: 2rem;
 }
 .cv-sheet h2 {
     font-size: 0.96rem;
@@ -211,12 +206,10 @@
 }
 .cv-job-location,
 .cv-stack dd,
-.cv-languages dd,
-.cv-credentials span {
+.cv-languages dd {
     color: var(--ink-secondary);
 }
-.cv-sheet .cv-projects,
-.cv-sheet .cv-credentials {
+.cv-sheet .cv-projects {
     padding-inline-start: 1.2rem;
     list-style: disc;
     margin-top: 0.5rem;
@@ -229,7 +222,20 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.65rem 1.25rem;
 }
-.cv-credentials li::marker,
+.cv-sheet .cv-project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    list-style: none;
+    padding: 0;
+    margin-block-start: 0.55rem;
+}
+.cv-project-links a,
+.cv-languages a {
+    color: var(--accent-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
 .cv-projects li::marker {
     color: var(--accent-primary);
 }
@@ -275,7 +281,7 @@
 
 @page {
     size: A4;
-    margin: 12mm;
+    margin: 15mm;
 }
 @media print {
     html:has(.cv-page),
@@ -319,22 +325,16 @@
         border: 0;
         background: #fff !important;
         color: #000 !important;
-        font-size: 9.5pt;
-        line-height: 1.25;
+        font-size: 11pt;
+        line-height: 1.38;
     }
     .cv-sheet * {
         color: #000 !important;
         box-shadow: none !important;
     }
-    .cv-sheet .status-badge {
-        background: #fff;
-        border-color: #d4d4d4;
-        font-size: 9.5pt;
-    }
     .cv-sheet .cv-kicker,
-    .cv-sheet .cv-period,
-    .cv-sheet .cv-available {
-        font-size: 9.5pt;
+    .cv-sheet .cv-period {
+        font: 500 10pt/1.4 var(--font-sans);
         letter-spacing: 0;
     }
     .cv-sheet h1 {
@@ -349,22 +349,22 @@
         font-size: 9.5pt;
         column-gap: 3mm;
     }
-    .cv-sheet .cv-relocation {
-        margin-top: 1mm;
+    .cv-mobility {
+        margin-block-start: 2mm;
     }
     .cv-section {
         break-inside: avoid;
         display: block;
-        margin-top: 1.5mm;
-        padding-top: 1.25mm;
+        margin-top: 4mm;
+        padding-top: 2.5mm;
         border-top: 1px solid #d4d4d4;
     }
     .cv-sheet h2 {
-        font-size: 11pt;
-        margin-bottom: 0.75mm;
+        font-size: 12pt;
+        margin-bottom: 1.25mm;
     }
     .cv-sheet h3 {
-        font-size: 10pt;
+        font-size: 11pt;
         margin: 0;
     }
     .cv-sheet .cv-section p + p {
@@ -382,18 +382,15 @@
     .cv-stack dt {
         margin-inline-end: 2mm;
     }
-    .cv-sheet .cv-credentials,
     .cv-sheet .cv-projects {
         padding-inline-start: 4.2mm;
         margin-top: 1mm;
     }
     .cv-projects li + li {
-        margin-top: 0.6mm;
+        margin-top: 1.25mm;
     }
     .cv-languages {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0.4mm 3mm;
+        display: block;
     }
     .cv-languages dt,
     .cv-languages dd {

@@ -60,6 +60,7 @@ test('command index covers each public collection and resolves internal anchors'
     const count = (kind) => entries.filter((entry) => entry.kind === kind).length;
     const builderEnabled = entries.some(entry => entry.href === '/ai-kit/prompt-builder/');
     const additions = [
+        '/workbench/',
         '/scenarios/sponsor-report/',
         '/scenarios/close-timesheet/',
         '/templates/workflow-tester/',

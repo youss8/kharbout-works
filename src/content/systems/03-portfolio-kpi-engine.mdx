@@ -4,11 +4,11 @@
   "code": "SYS-03",
   "title": "Multi-Entity Funding, Portfolio & KPI Analytics",
   "subtitle": "Funding, delivery and performance in one results framework",
-  "ownershipBadge": "3-Dev Team · ~80% Primary Architect & Full-Stack Builder",
-  "ownershipPercent": "~80% primary architect & builder",
+  "ownershipBadge": "3 developers · Lead full-stack developer",
+  "ownershipPercent": "~80% of core features and UX (estimated)",
   "teamSize": "3 developers",
-  "scopeNote": "Youssef designed and built approximately 80% of workflows, interface patterns and KPI and funding architecture. The scale audit covers the three-developer team's repository.",
-  "realWorldScale": "Organization-wide portfolio history from 2018 to present, across ~150 staff and 50–60 weekly active platform users.",
+  "scopeNote": "On a team of three developers, Youssef led work on the Laravel backend, Livewire tabs, routing and automated tests.",
+  "realWorldScale": "Nearly 20 people across management, finance, MEAL, PR and project teams used the platform to track progress in one place.",
   "stack": [
     "PHP 8.5",
     "Laravel 13",
@@ -23,24 +23,33 @@
   "toughestProblemSummary": "A pooled ratio calculated identically in PHP and SQL reconciles site reports with sponsor exports.",
   "presentation": {
     "headline": "Portfolio Tracking & Funding Analytics",
-    "introduction": "Compare KPI results reported by sites of different sizes, then follow funding from sponsor to project and see how a received tranche changes agreement health.",
+    "introduction": "Hope Center tracked projects, donors, indicators and funding through spreadsheets, email and verbal updates. Tracking brought that work together online.",
     "workflows": [
       { "id": "kpi-cockpit", "title": "KPI reporting", "task": "Compare a pooled result with the average of site percentages." },
       { "id": "funding-flow", "title": "Funding flow", "task": "Trace commitments by currency and record a tranche." }
     ],
     "designed": [
       "Designed a shared results framework connecting project delivery and site returns to sponsor reporting.",
-      "Designed interface patterns for the objective tree, monthly reporting matrix, and funding views that show the path from sponsor to project."
+      "Designed the tabbed interface and interaction patterns for the objective tree, monthly reporting matrix and funding views."
     ],
     "built": [
       "Built core reporting workflows and rollup rules shared by PHP and SQL, with approved and pending figures visible in separate bands.",
-      "Built core proposal and agreement workflows with explicit transition rules, currency-specific totals, and agreement health."
+      "Built core proposal and agreement workflows with explicit transition rules, currency-specific totals, and agreement health.",
+      "Implemented backend routes and automated tests for application workflows."
     ],
     "decisions": [
       { "title": "Pool people across sites", "rationale": "Sites have different denominators. Adding the reported numerators and denominators gives each participant equal weight. The inspector identifies sites that lack a denominator, so reviewers can see the coverage behind the result.", "workflow": "kpi-cockpit", "action": "Compare the two rollups" },
       { "title": "Give every reporting path one measurement model", "rationale": "Site returns, annual plans, ad hoc entries and shared targets feed the same reporting layer. Writing the canonical measurement in the same transaction as its source keeps the matrix and sponsor reporting aligned.", "workflow": "kpi-cockpit", "action": "Inspect the reporting matrix" },
       { "title": "Keep currency attached to every funding step", "rationale": "A portfolio can contain commitments in several currencies. Tracing amounts with their currency makes every flow and balance readable, including after recording a receipt and recalculating agreement health.", "workflow": "funding-flow", "action": "Trace the funding flow" }
-    ]
+    ],
+    "maintenance": {
+      "title": "Fixing a report template tab crash",
+      "problem": "One developer flagged the issue in a handoff. Another reproduced the HTTP 500 in a browser while checking the reporting calendar. The template had targets that were not linked to indicators and no indicator rows.",
+      "fix": "The team switched to a plain Laravel collection before merging the target IDs. The original Eloquent collection expected model objects and failed when it received integer IDs.",
+      "verification": "The team checked the tab in a local browser and all 26 automated report-template page tests passed. The fix merged into main on November 17, 2026. Production follow-up is unverified.",
+      "changeUrl": "https://github.com/HopeITs/hc_tracking/commit/fbe7b7d244a42eca6fe71cdf4f94bc516e5b2b94",
+      "mergeUrl": "https://github.com/HopeITs/hc_tracking/pull/14"
+    }
   },
   "ecosystem": "PHP 8.5 / Laravel 13 / MySQL",
   "keyMetrics": [
