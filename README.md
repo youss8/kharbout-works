@@ -69,6 +69,21 @@ Ctrl+K searches the generated index in English and Arabic. The matcher normalize
 
 The case-study diagrams ship as light and dark SVG assets. After changing a Mermaid source, run `npx playwright install chromium` and `node scripts/render-system-diagrams.mjs` to refresh the assets.
 
+### TALL migration preview
+
+The Laravel preview serves the homepage, CV and HR case study with Blade. Livewire calculates leave quotes and processes reviewer decisions for the fictional leave desk. The attendance inspector and command search keep their Alpine interactions. The preview serves the existing CVs and approval API download and sends visitors to the public portfolio for sections awaiting migration. [Migration decision](docs/adr/0008-preview-the-tall-portfolio.md)
+
+Use PHP 8.4, Composer 2 and Node.js 24 in the preview worktree. If `.env` is absent, copy `.env.example` to `.env` and run `php artisan key:generate` after installing Composer dependencies.
+
+```sh
+composer install
+npm ci
+npm run build:tall
+npm run dev:tall
+```
+
+Open the [Laravel preview](http://127.0.0.1:8019/) or go directly to the [Livewire leave desk](http://127.0.0.1:8019/systems/02-hr-lifecycle-crm/#leave-engine). The build produces the preview assets and reuses Astro's generated command index and approval archives during the migration. In another terminal, run `composer test:tall` and point Playwright at the preview with `PLAYWRIGHT_WORKBENCH_URL=http://127.0.0.1:8019 npm run test:workbench -- tests/workbench/sys02.spec.mjs`. In PowerShell, set `$env:PLAYWRIGHT_WORKBENCH_URL = 'http://127.0.0.1:8019'` before running the npm command.
+
 ## Vault catalogue
 
 The three extraction lists contain 97 original entries: 44 Project Tracking, 28 IT Helpdesk and 25 pre-RMS HR. The master blueprint curates these into 20 kits and explicitly cites 53 source IDs. Filter by tier, category, source system, keyword or original ID (for example, PT-25). Each kit displays its cited IDs. The provenance badge follows the system evidence in the upgrade blueprint. Each mixed-provenance entry identifies its clean-room addition. Existing preview URLs still open the earlier examples. [Vault source](src/content/vault/) · [Upgrade blueprint](VAULT_MASTER_BLUEPRINT.md)

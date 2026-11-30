@@ -18,6 +18,7 @@
 /kit/components/search-dialog/node_modules
 /kit/components/search-dialog/dist
 /public/build
+/public/tall-build/
 /public/hot
 /public/storage
 # Local files from older catalogue checkouts
