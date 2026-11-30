@@ -237,8 +237,9 @@ test('Codex filter shows original skills and restores the selection from the URL
 
 test.describe('static guides', () => {
     test.use({ javaScriptEnabled: false });
-    test('homepage and category links work without JavaScript', async ({ page }) => {
+    test('the Workbench and guide category links work without JavaScript', async ({ page }) => {
         await page.goto('/');
+        await page.getByRole('link', { name: 'Explore the workbench' }).click();
         await page.locator('#directory-claude-code-skills').click();
         await page.getByRole('link', { name: 'Design 18' }).click();
         await page.getByRole('link', { name: /Design Critique/ }).click();

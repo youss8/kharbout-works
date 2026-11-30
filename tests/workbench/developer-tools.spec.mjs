@@ -4,23 +4,34 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 
-test('the homepage replays the approval race and opens the recorded PHP evidence', async ({
+test('the homepage links directly to the Laravel replay, source, tests and runnable sample', async ({
     page,
     request,
 }) => {
     await page.goto('/');
-    await page.getByRole('link', { name: 'Replay the approval race' }).click();
+    const sample = page.getByRole('region', { name: 'Laravel approval workflow and tests' });
+    await expect(sample).toContainText('one approval and one audit event');
+    await expect(sample.getByRole('link', { name: 'Read PHP source' })).toHaveAttribute(
+        'href',
+        /\/kit\/modules\/approval-api\/app\/ApproveRequest\.php$/,
+    );
+    await expect(sample.getByRole('link', { name: 'Read acceptance tests' })).toHaveAttribute(
+        'href',
+        /\/kit\/modules\/approval-api\/tests\/ApprovalTest\.php$/,
+    );
+    await expect(sample.getByRole('link', { name: 'Download Laravel app and tests' })).toHaveAttribute(
+        'href',
+        '/developer/kharbout-approval-api.zip',
+    );
+    await sample.getByRole('link', { name: 'Replay the recorded test' }).click();
+
+    await expect(page.getByRole('heading', { name: 'Request Debugger' })).toBeVisible();
     const start = page.getByRole('button', { name: 'Approve at the same time' });
     await expect(start).toBeEnabled();
     await start.press('Enter');
-    const preview = page.getByRole('region', { name: 'Developer request debugger' });
-    await expect(preview.getByRole('status')).toContainText('200 OK');
-    await expect(preview.getByRole('status')).toContainText('409 Conflict');
-    await expect(preview.getByRole('status')).toContainText('1 audit entry');
-    await preview.getByRole('link', { name: 'Inspect the request trace' }).click();
-
-    await expect(page.getByRole('heading', { name: 'Request Debugger' })).toBeVisible();
-    await start.click();
+    const responses = page.getByLabel('Recorded HTTP responses');
+    await expect(responses).toContainText('200 OK');
+    await expect(responses).toContainText('409 Conflict');
     const observation = page.getByRole('region', { name: 'Selected trace step' });
     await observation.getByText('Inspect source', { exact: true }).click();
     await expect(observation.getByLabel('Relevant PHP source')).toContainText(

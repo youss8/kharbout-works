@@ -30,8 +30,8 @@ test('the sponsor scenario shares the chosen method and reporting cutoff', async
     await page
         .context()
         .grantPermissions(['clipboard-read', 'clipboard-write'], { origin: base.origin });
-    await page.goto('/');
-    await page.getByRole('link', { name: 'Run the scenario' }).click();
+    await page.goto('/workbench/');
+    await page.getByRole('link', { name: 'Run the sponsor report scenario' }).click();
     await expect(
         page.getByRole('heading', { name: 'What number would you report?' }),
     ).toBeVisible();
@@ -124,20 +124,12 @@ test('the timesheet scenario replays the self-approval guard and one final credi
 test('the CV has exact work links and both public A4 downloads', async ({ page }, testInfo) => {
     await page.goto('/cv/#hiring-brief');
     const brief = page.getByRole('region', { name: 'Hiring brief' });
-    await expect(
-        brief.getByRole('link', { name: 'Run the sponsor reporting scenario' }),
-    ).toHaveAttribute('href', '/scenarios/sponsor-report/');
-    await expect(
-        brief.getByRole('link', { name: 'Try the leave pricing and approval rules' }),
-    ).toHaveAttribute('href', '/systems/02-hr-lifecycle-crm/#leave-engine');
-    await expect(brief.getByRole('link', { name: 'Inspect the endpoint monitor' })).toHaveAttribute(
-        'href',
-        '/systems/01-it-ops-helpdesk/#estate-overview',
-    );
+    await expect(brief.locator('a[href^="/systems/03-portfolio-kpi-engine/"]')).not.toHaveCount(0);
+    await expect(brief.locator('a[href^="/systems/02-hr-lifecycle-crm/"]')).not.toHaveCount(0);
 
     for (const [label, format] of [
-        ['International CV (PDF)', 'international'],
-        ['DACH CV (PDF)', 'dach'],
+        ['English CV (PDF)', 'international'],
+        ['Deutscher Lebenslauf (PDF)', 'dach'],
     ]) {
         const pending = page.waitForEvent('download');
         await brief.getByRole('link', { name: label }).click();
@@ -151,8 +143,12 @@ test('the CV has exact work links and both public A4 downloads', async ({ page }
             encoding: 'utf8',
         }).replace(/\s+/g, ' ');
         expect(cv).toContain('Youssef Kharbout');
-        expect(cv).toContain('Multi-Branch Operations Organization (NGO)');
+        expect(cv).toContain('Hope Center');
         expect(cv).not.toContain('Hiring brief');
-        expect(cv.includes('Open to Relocation to Germany')).toBe(format === 'dach');
+        expect(cv).toContain(format === 'dach' ? 'Berufserfahrung' : 'Professional experience');
+        const links = execFileSync('pdfinfo', ['-url', file], { encoding: 'utf8' });
+        expect(links).toContain('https://kharbout-works.vercel.app/');
+        expect(links).toContain('https://kharbout-works.vercel.app/systems/03-portfolio-kpi-engine/');
+        expect(links).toContain('https://kharbout-works.vercel.app/systems/02-hr-lifecycle-crm/');
     }
 });

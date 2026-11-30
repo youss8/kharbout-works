@@ -15,6 +15,7 @@ mkdirSync(staticFiles, { recursive: true });
 for (const name of [
     'favicon.svg',
     'robots.txt',
+    'portfolio-share.png',
     'photo.jpg',
     'cv-international.pdf',
     'cv-dach.pdf',

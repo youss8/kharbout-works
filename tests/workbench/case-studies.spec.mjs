@@ -85,7 +85,11 @@ test('expanded demo retains the edited leave quote and returns to its launch con
     await expect(page.getByRole('navigation', { name: 'Case study contents' })).toBeVisible();
 });
 
-for (const slug of cases) {
+for (const [slug, chapterCount] of [
+    [cases[0], 7],
+    [cases[1], 4],
+    [cases[2], 5],
+]) {
     test(slug + ' displays both static ER diagram themes and zooms without loading Mermaid', async ({ page }) => {
         const errors = [];
         page.on('pageerror', error => errors.push(error.message));
@@ -108,31 +112,40 @@ for (const slug of cases) {
         await expect(light).toBeHidden();
         expect(requests.some(path => /mermaid.*\.js/i.test(path))).toBe(false);
         const contents = page.getByRole('navigation', { name: 'Case study contents' });
-        await expect(contents.getByRole('link')).toHaveCount(slug === cases[0] ? 7 : 4);
+        await expect(contents.getByRole('link')).toHaveCount(chapterCount);
+        if (slug === cases[0]) {
+            await expect(page.locator('.side-case-heading')).toContainText('Prototype for service requests');
+            await expect(page.locator('.side-case-heading')).toContainText('fleet rollout stayed on hold');
+        }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
         expect(errors).toEqual([]);
     });
 }
 
-for (const [slug, first, second] of [
-    [cases[1], 'leave-engine', 'attendance-amend'],
-    [cases[2], 'kpi-cockpit', 'funding-flow'],
+for (const [slug, first, second, adoption] of [
+    [cases[1], 'leave-engine', 'attendance-amend', 'Five HR staff and about 50 team members'],
+    [cases[2], 'kpi-cockpit', 'funding-flow', 'Nearly 20 people'],
 ]) {
-    test(slug + ' leads with working demos followed by contribution and design decisions on mobile', async ({ page }) => {
+    test(slug + ' introduces contribution and adoption before the sample workflows on mobile', async ({ page }) => {
         await page.setViewportSize({ width: 320, height: 740 });
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/systems/' + slug + '/');
         await page.locator('html').evaluate(html => { html.dir = 'rtl'; });
         await page.evaluate(() => document.fonts.ready);
 
-        const picker = page.getByRole('navigation', { name: 'Open a workflow' });
+        const opening = page.locator('.case-hero');
+        await expect(opening.locator('.case-facts')).toContainText('Laravel');
+        await expect(opening.locator('.case-facts')).toContainText('Livewire');
+        await expect(opening.getByText(new RegExp(adoption))).toBeInViewport();
+        await expect(opening).not.toContainText('80%');
+        const picker = opening.getByRole('navigation', { name: 'Open a workflow' });
+        await expect(picker).toContainText('Try with sample data');
         const links = picker.getByRole('link');
         await expect(links).toHaveCount(2);
         await expect(links.nth(0)).toHaveAttribute('href', '#' + first);
         await expect(links.nth(1)).toHaveAttribute('href', '#' + second);
         const tapTarget = await links.nth(1).boundingBox();
         expect(tapTarget.height).toBeGreaterThanOrEqual(44);
-        expect(tapTarget.y + tapTarget.height).toBeLessThanOrEqual(740);
         await links.nth(1).press('Enter');
         await expect(page).toHaveURL(new RegExp('#' + second + '$'));
         await expect(page.locator('#' + second)).toBeInViewport();
@@ -151,3 +164,23 @@ for (const [slug, first, second] of [
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     });
 }
+
+test('Tracking links to the verified team maintenance example', async ({ page }) => {
+    await page.goto('/systems/' + cases[2] + '/');
+    const contents = page.getByRole('navigation', { name: 'Case study contents' });
+    await contents.getByRole('link', { name: 'Team maintenance' }).press('Enter');
+    await expect(page).toHaveURL(/#maintenance$/);
+
+    const maintenance = page.getByRole('region', { name: 'Fixing a report template tab crash' });
+    await expect(maintenance).toContainText('HTTP 500');
+    await expect(maintenance).toContainText('26 automated report-template page tests passed');
+    await expect(maintenance).toContainText('Production follow-up is unverified');
+    await expect(maintenance.getByRole('link', { name: 'Read the team’s fix' })).toHaveAttribute(
+        'href',
+        'https://github.com/HopeITs/hc_tracking/commit/fbe7b7d244a42eca6fe71cdf4f94bc516e5b2b94',
+    );
+    await expect(maintenance.getByRole('link', { name: 'Open the merged pull request' })).toHaveAttribute(
+        'href',
+        'https://github.com/HopeITs/hc_tracking/pull/14',
+    );
+});

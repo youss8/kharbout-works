@@ -64,24 +64,23 @@ test('theme is established in the head and the user choice survives reload', asy
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the architecture tabs switch ownership, metrics, and modeling challenges', async ({ page }) => {
+test('the architecture tabs switch demos and link to the matching case studies', async ({ page }) => {
     await page.goto('/');
     const tabs = page.getByRole('tablist', { name: 'System architecture' });
     const panels = page.getByRole('tabpanel');
     const cases = [
-        { code: 'SYS-03', scope: /80%/i, scale: '~98', challenge: /numerators and denominators/i },
-        { code: 'SYS-02', scope: /pre.rms/i, scale: '136', challenge: /leave quote/i },
+        { code: 'SYS-03', caseStudy: '/systems/03-portfolio-kpi-engine/', challenge: /numerators and denominators/i },
+        { code: 'SYS-02', caseStudy: '/systems/02-hr-lifecycle-crm/', challenge: /leave quote/i },
     ];
     await expect(tabs.getByRole('tab', { selected: true })).toHaveAccessibleName(/SYS-03/);
     await expect(tabs.getByRole('tab')).toHaveCount(3);
-    for (const { code, scope, scale, challenge } of cases) {
+    for (const { code, caseStudy, challenge } of cases) {
         const tab = tabs.getByRole('tab', { name: new RegExp(code) });
         await tab.click();
         await expect(tab).toHaveAttribute('aria-selected', 'true');
         await expect(panels).toHaveCount(1);
-        await expect(panels).toContainText(scope);
-        await expect(panels.locator('dd')).toHaveCount(4);
-        await expect(panels.getByText(scale, { exact: true })).toBeVisible();
+        await expect(panels).toContainText('Laravel · Livewire');
+        await expect(panels.getByRole('link', { name: 'Case study' })).toHaveAttribute('href', caseStudy);
         await expect(panels).toContainText(challenge);
     }
     await tabs.getByRole('tab', { name: /SYS-02/ }).press('ArrowLeft');
@@ -108,8 +107,25 @@ test('mobile navigation works with scripts turned off', async ({ browser }, info
         await page.goto('/templates/');
         await page.locator('noscript summary').filter({ hasText: 'Navigation' }).click();
         const links = page.getByRole('navigation', { name: 'Mobile navigation' });
-        await expect(links.getByRole('link')).toHaveCount(8);
+        await expect(links.getByRole('link', { name: 'Case studies' })).toHaveAttribute(
+            'href',
+            '/systems/',
+        );
         await expect(links.getByRole('link', { name: 'Developer tools' })).toBeVisible();
+        await expect(links.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+            'href',
+            /^mailto:/,
+        );
+        await expect(links.getByRole('link', { name: 'Vault' })).toBeHidden();
+        await links.locator('summary').filter({ hasText: 'Workbench' }).click();
+        await expect(links.getByRole('link', { name: 'Workbench overview' })).toHaveAttribute(
+            'href',
+            '/workbench/',
+        );
+        await expect(links.getByRole('link', { name: 'Templates' })).toHaveAttribute(
+            'aria-current',
+            'page',
+        );
         await links.getByRole('link', { name: 'Vault' }).click();
         await expect(page).toHaveURL(/\/vault\/$/);
     } finally {
@@ -126,6 +142,13 @@ test('mobile navigation can be used and dismissed at 375px', async ({ page }) =>
     const menu = page.getByRole('dialog', { name: 'Navigation' });
     await expect(menu).toBeVisible();
     await expect(open).toHaveAttribute('aria-expanded', 'true');
+    await expect(menu.getByRole('link', { name: /Case studies/ })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Get in touch' })).toBeVisible();
+    await expect(menu.getByRole('link', { name: /^Lab/ })).toBeHidden();
+    const workbench = menu.locator('summary').filter({ hasText: 'Workbench' });
+    await workbench.press('Enter');
+    await expect(menu.getByRole('link', { name: /^Workbench overview/ })).toBeVisible();
+    await expect(menu.getByRole('link', { name: /^Lab/ })).toHaveAttribute('href', '/lab/');
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
     await expect(open).toBeFocused();
@@ -139,24 +162,24 @@ test('mobile navigation can be used and dismissed at 375px', async ({ page }) =>
 
 test('CV modes and private employer override update the printable document', async ({ page }) => {
     await page.goto('/cv/');
-    const standard = page.getByRole('button', { name: /International \/ Remote Tech/ });
-    const dach = page.getByRole('button', { name: /DACH \/ Germany/ });
-    const portrait = page.locator('.cv-portrait');
+    const standard = page.getByRole('button', { name: 'English / International' });
+    const dach = page.getByRole('button', { name: 'Deutsch / DACH' });
     const employer = page.getByRole('textbox', { name: /Employer/ });
     const sheet = page.getByRole('article');
-    const defaultEmployer = 'Multi-Branch Operations Organization (NGO)';
+    const defaultEmployer = 'Hope Center';
     await expect(standard).toHaveAttribute('aria-pressed', 'true');
-    await expect(portrait).toBeHidden();
+    await expect(sheet).toHaveAttribute('lang', 'en');
     await expect(employer).toHaveValue(defaultEmployer);
     await dach.focus();
     await page.keyboard.press('Enter');
     await expect(dach).toHaveAttribute('aria-pressed', 'true');
-    await expect(portrait).toBeVisible();
-    const box = await portrait.boundingBox();
-    expect(box).toMatchObject({ width: 96, height: 116 });
-    await expect(sheet.getByText(/Open to Relocation to Germany.*German A1\.2/)).toBeVisible();
+    await expect(sheet).toHaveAttribute('lang', 'de');
+    await expect(sheet.getByRole('heading', { name: 'Berufserfahrung' })).toBeVisible();
+    await expect(sheet.getByText(/Remote-Arbeit aus Aleppo ab Februar 2027/)).toBeVisible();
+    await expect(sheet.getByText(/Umzug nach Deutschland für Ende 2027 oder Anfang 2028 geplant/)).toBeVisible();
     await standard.click();
-    await expect(portrait).toBeHidden();
+    await expect(sheet).toHaveAttribute('lang', 'en');
+    await expect(sheet.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
     await employer.fill('Fictional Works <b>Group</b>');
     await expect(sheet).toContainText('Fictional Works <b>Group</b>');
     await employer.fill('');
@@ -181,18 +204,30 @@ for (const format of ['international', 'dach']) {
         await expect(page.getByRole('textbox', { name: /Employer/ })).toBeHidden();
         const filename = testInfo.outputPath(`cv-${format}.pdf`);
         // Prefer the document's own @page size so a missing A4 declaration fails this check.
-        await page.pdf({ path: filename, preferCSSPageSize: true, printBackground: true });
+        await page.pdf({ path: filename, preferCSSPageSize: true, printBackground: true, tagged: true });
         const metadata = execFileSync('pdfinfo', [filename], { encoding: 'utf8' });
         const pages = Number(metadata.match(/^Pages:\s+(\d+)/m)?.[1]);
         expect(pages).toBe(1);
         expect(metadata).toMatch(/^Page size:.*\(A4\)/m);
+        expect(metadata).toMatch(/^Tagged:\s+yes/m);
         const pdfText = execFileSync('pdftotext', ['-enc', 'UTF-8', filename, '-'], { encoding: 'utf8' });
         const text = pdfText.replace(/\s+/g, ' ');
-        for (const term of ['Youssef Kharbout', 'Fictional Works Group', 'SaaS', 'University of Aleppo', 'Germany', 'mindfulness', 'community impact', 'leading by example']) {
-            expect(text).toContain(term);
+        const terms = format === 'dach'
+            ? ['Lebenslauf', 'Berufserfahrung', 'Universität Aleppo', 'Deutschland', 'Februar 2027', 'Fallstudie zur Personalverwaltung']
+            : ['Curriculum vitae', 'Professional experience', 'University of Aleppo', 'Germany', 'February 2027', 'HR case study'];
+        for (const term of ['Youssef Kharbout', 'TALL Stack Developer', 'Fictional Works Group', 'Computer Science Engineer', 'September 2025', 'C1 (EF SET)', 'A1.2', ...terms]) {
+            expect(text.toLowerCase()).toContain(term.toLowerCase());
         }
         expect(text).not.toMatch(/(?:GPA|72\s*%|Employer for private PDF|Print \/ Save PDF)/i);
-        expect(/Open to Relocation to Germany.*?German A1\.2/i.test(text)).toBe(format === 'dach');
+        const urls = execFileSync('pdfinfo', ['-url', filename], { encoding: 'utf8' });
+        for (const url of [
+            'https://kharbout-works.vercel.app/',
+            'https://kharbout-works.vercel.app/systems/03-portfolio-kpi-engine/',
+            'https://kharbout-works.vercel.app/systems/02-hr-lifecycle-crm/',
+            'https://cert.efset.org/en/sdshxV',
+        ]) {
+            expect(urls).toContain(url);
+        }
         const textPages = pdfText.split('\f');
         for (let pageIndex = 0; pageIndex < pages; pageIndex++) {
             expect(textPages[pageIndex]?.trim().length, `Text on PDF page ${pageIndex + 1}`).toBeGreaterThan(100);

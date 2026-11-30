@@ -1,10 +1,10 @@
 # Kharbout Works
 
-Youssef Kharbout’s engineering workbench brings six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and an International/DACH CV into a static site.
+Youssef Kharbout’s TALL stack portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
 [Logo concept and palette](docs/design/kharbout-works-logo-concept.png)
 
-The homepage opens with three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. [Watch the system explorer](docs/design/workbench-explorer.webp).
+The homepage opens with the CV, selected work and a runnable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://localhost:4321/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
 
 ## Developer tools
 
@@ -85,7 +85,7 @@ To reuse a kit, open its stack tab and copy each labelled file into the correspo
 | AI Gems, skills and workflows | [AI kit entries](src/content/ai-kit/) | Keep the frontmatter schema and match each variable key to its Markdown token. Update the starter flag when replacing a blueprint. |
 | Architecture and operations templates | [Template entries](src/content/templates/) | Edit the Markdown body, supported formats and optional JSON schema. |
 | Lab projects | [Lab metadata](src/data/lab.ts) | Update the summary or supply a screenshot, repository URL or live URL. Each current prototype also has a working demonstration. |
-| DACH headshot | `public/photo.jpg` | Drop in a portrait and rebuild. A 96 × 116 monogram appears when a portrait is absent. |
+| Optional German CV portrait | `public/photo.jpg` | Add a portrait and rebuild to include it in the German CV. |
 | Career and contact information | [Profile](src/data/profile.ts) | Update the shared availability date, career focus, project highlights, leadership, and contact information. |
 
 ## Verify and deploy

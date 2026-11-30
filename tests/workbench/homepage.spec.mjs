@@ -24,8 +24,8 @@ const demos = [
     ],
 ];
 
-test('the two homepage previews match their full workflow results', async ({ page }) => {
-    await page.goto('/');
+test('the two Workbench previews match their full workflow results', async ({ page }) => {
+    await page.goto('/workbench/');
     const preview = page.locator('#featured-workflows');
     const choices = preview.getByRole('group', { name: 'Choose a workflow' });
     const result = preview.getByRole('status');
@@ -53,7 +53,7 @@ test('the two homepage previews match their full workflow results', async ({ pag
     await inspector.getByRole('combobox', { name: 'Rollup method' }).selectOption('naive');
     await expect(inspector.locator('.result-value')).toHaveText('59.6%');
 
-    await page.goto('/');
+    await page.goto('/workbench/');
     await choices.getByRole('button', { name: 'HR workflows' }).click();
     await preview.getByRole('link', { name: 'Open leave approval desk' }).click();
     const leave = page.locator('#leave-engine');
@@ -72,9 +72,22 @@ test('at 320px the previews and evidence remain usable in dark RTL', async ({ pa
     });
     await page.evaluate(() => document.fonts.ready);
 
-    const launch = page.getByRole('link', { name: 'Run KPI cockpit' });
-    const launchBox = await launch.boundingBox();
-    expect(launchBox.y + launchBox.height).toBeLessThanOrEqual(740);
+    await expect(page.getByRole('heading', { name: 'TALL Stack Developer' })).toBeInViewport();
+    const cv = page.getByRole('link', { name: 'Read my CV' });
+    await expect(cv).toBeInViewport();
+    await expect(cv).toHaveAttribute('href', '/cv/#hiring-brief');
+    const email = page.getByRole('link', { name: 'Email me', exact: true });
+    await expect(email).toBeInViewport();
+    await expect(email).toHaveAttribute('href', /^mailto:/);
+    const availability = page.getByRole('list', { name: 'Location and availability' });
+    await expect(availability).toContainText('Open to remote work from February 2027');
+    await expect(availability).toContainText('Germany relocation in late 2027 or early 2028');
+    await page.getByRole('link', { name: 'See selected work' }).click();
+    await expect(page).toHaveURL(/#selected-work$/);
+    await expect(
+        page.getByRole('region', { name: 'Selected work' }).getByRole('link').first(),
+    ).toHaveAttribute('href', tracking);
+
     const tabs = page.getByRole('tablist', { name: 'System architecture' });
     await tabs.getByRole('tab', { name: /SYS-03/ }).press('ArrowLeft');
     await expect(tabs.getByRole('tab', { name: /SYS-02/ })).toBeFocused();
@@ -88,9 +101,15 @@ test('at 320px the previews and evidence remain usable in dark RTL', async ({ pa
     await expect(panel.locator('output')).toContainText('8h');
     await panel.locator('summary').click();
 
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.getByRole('link', { name: 'Explore the workbench' }).click();
+    await expect(page).toHaveURL('/workbench/');
+    await page.locator('html').evaluate((html) => {
+        html.dir = 'rtl';
+    });
     const preview = page.locator('#featured-workflows');
-    await page.getByRole('link', { name: 'Try a workflow', exact: true }).click();
     const compare = preview.getByRole('button', { name: 'Site average' });
+    await compare.scrollIntoViewIfNeeded();
     const button = await compare.boundingBox();
     expect(Math.round(button.height)).toBeGreaterThanOrEqual(44);
     await compare.click();
@@ -144,7 +163,7 @@ test.describe('static sandbox navigation', () => {
         page,
     }) => {
         for (const [name, href, heading, reference] of demos) {
-            await page.goto('/');
+            await page.goto('/workbench/');
             await expect(page.getByRole('group', { name: 'Choose a workflow' })).toBeHidden();
             const links = page.getByRole('navigation', { name: 'Try a system demo' });
             await expect(links.getByRole('link')).toHaveCount(4);

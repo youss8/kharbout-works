@@ -9,6 +9,7 @@ import {
     FileText,
     FlaskConical,
     FolderOpen,
+    LayoutGrid,
     Layers3,
     Mail,
     Menu,
@@ -20,12 +21,27 @@ import {
 import { siteName } from '../../data/brand';
 import { profile } from '../../data/profile';
 
-const sections = [
+const primarySections = [
     {
-        label: 'Systems',
+        label: 'Case studies',
         slug: 'systems',
-        description: 'Case studies and working demos',
+        description: 'Tracking, HR and IT projects',
         icon: Layers3,
+    },
+    {
+        label: 'Developer tools',
+        slug: 'developer',
+        description: 'Debug requests, write tests and install code',
+        icon: Code2,
+    },
+    { label: 'CV', slug: 'cv', description: 'Experience and printable profiles', icon: FileText },
+];
+const workbenchSections = [
+    {
+        label: 'Workbench overview',
+        slug: 'workbench',
+        description: 'Browse demos, code and resources',
+        icon: LayoutGrid,
     },
     {
         label: 'Vault',
@@ -46,20 +62,11 @@ const sections = [
         description: 'Architecture and operations documents',
         icon: FolderOpen,
     },
-    {
-        label: 'Developer tools',
-        slug: 'developer',
-        description: 'Debug requests, write tests and install code',
-        icon: Code2,
-    },
     { label: 'Lab', slug: 'lab', description: 'Try the personal prototypes', icon: FlaskConical },
-    { label: 'CV', slug: 'cv', description: 'Experience and printable profiles', icon: FileText },
 ];
-const [systems, ...remaining] = sections;
-const resources = remaining.slice(0, 4);
-const personal = remaining.slice(4);
 const current = Astro.url.pathname.split('/')[1];
-const isResource = resources.some((section) => section.slug === current);
+const isResource = workbenchSections.some((section) => section.slug === current);
+const contactHref = 'mailto:' + profile.contact.email;
 const href = (slug: string) => '/' + slug + '/';
 ---
 
@@ -70,19 +77,21 @@ const href = (slug: string) => '/' + slug + '/';
             <bdi dir="ltr">{siteName}</bdi>
         </a>
         <nav class="desktop-links" aria-label="Primary navigation">
-            <a
-                class="nav-link"
-                href={href(systems.slug)}
-                aria-current={current === systems.slug ? 'page' : undefined}
-            >
-                Systems
-            </a>
+            {primarySections.map(({ label, slug }) => (
+                <a
+                    class="nav-link"
+                    href={href(slug)}
+                    aria-current={current === slug ? 'page' : undefined}
+                >
+                    {label}
+                </a>
+            ))}
             <details class="resource-menu" data-resource-menu>
                 <summary class:list={['nav-link', { 'resource-current': isResource }]}>
-                    Resources <ChevronDown size={14} aria-hidden="true" />
+                    Workbench <ChevronDown size={14} aria-hidden="true" />
                 </summary>
                 <div class="resource-pane">
-                    {resources.map(({ label, slug, description, icon: Icon }) => (
+                    {workbenchSections.map(({ label, slug, description, icon: Icon }) => (
                         <a href={href(slug)} aria-current={current === slug ? 'page' : undefined}>
                             <Icon size={20} aria-hidden="true" />
                             <span>
@@ -93,15 +102,6 @@ const href = (slug: string) => '/' + slug + '/';
                     ))}
                 </div>
             </details>
-            {personal.map(({ label, slug }) => (
-                <a
-                    class="nav-link"
-                    href={href(slug)}
-                    aria-current={current === slug ? 'page' : undefined}
-                >
-                    {label}
-                </a>
-            ))}
         </nav>
         <div class="utilities">
             <button
@@ -130,7 +130,7 @@ const href = (slug: string) => '/' + slug + '/';
                 <Moon className="moon-icon" size={18} aria-hidden="true" />
                 <Sun className="sun-icon" size={18} aria-hidden="true" />
             </button>
-            <a class="contact" href={'mailto:' + profile.contact.email}>
+            <a class="contact" href={contactHref}>
                 Get in touch <ArrowUpRight size={15} aria-hidden="true" />
             </a>
             <button
@@ -154,7 +154,7 @@ const href = (slug: string) => '/' + slug + '/';
             </button>
         </div>
         <nav aria-label="Mobile navigation">
-            {sections.map(({ label, slug, description, icon: Icon }) => (
+            {primarySections.map(({ label, slug, description, icon: Icon }) => (
                 <a href={href(slug)} aria-current={current === slug ? 'page' : undefined}>
                     <Icon size={21} aria-hidden="true" />
                     <span>
@@ -164,11 +164,28 @@ const href = (slug: string) => '/' + slug + '/';
                     <ArrowUpRight className="directional-icon" size={16} aria-hidden="true" />
                 </a>
             ))}
+            <a class="drawer-contact" href={contactHref}>
+                <Mail size={21} aria-hidden="true" />
+                <span>
+                    <strong>Get in touch</strong>
+                </span>
+            </a>
+            <details class="drawer-workbench">
+                <summary class:list={{ 'resource-current': isResource }}>
+                    Workbench <ChevronDown size={16} aria-hidden="true" />
+                </summary>
+                {workbenchSections.map(({ label, slug, description, icon: Icon }) => (
+                    <a href={href(slug)} aria-current={current === slug ? 'page' : undefined}>
+                        <Icon size={21} aria-hidden="true" />
+                        <span>
+                            <strong>{label}</strong>
+                            <small>{description}</small>
+                        </span>
+                        <ArrowUpRight className="directional-icon" size={16} aria-hidden="true" />
+                    </a>
+                ))}
+            </details>
         </nav>
-        <a class="drawer-contact" href={'mailto:' + profile.contact.email}>
-            <Mail size={16} aria-hidden="true" />
-            Get in touch
-        </a>
     </dialog>
     <noscript>
         <style is:inline>
@@ -179,11 +196,27 @@ const href = (slug: string) => '/' + slug + '/';
         <details class="mobile-fallback">
             <summary>Navigation</summary>
             <nav aria-label="Mobile navigation">
-                {sections.map(({ label, slug }) => (
+                {primarySections.map(({ label, slug }) => (
                     <a href={href(slug)} aria-current={current === slug ? 'page' : undefined}>
                         {label}
                     </a>
                 ))}
+                <a href={contactHref}>Get in touch</a>
+                <details>
+                    <summary class:list={{ 'resource-current': isResource }}>
+                        Workbench <ChevronDown size={14} aria-hidden="true" />
+                    </summary>
+                    <div class="fallback-resources">
+                        {workbenchSections.map(({ label, slug }) => (
+                            <a
+                                href={href(slug)}
+                                aria-current={current === slug ? 'page' : undefined}
+                            >
+                                {label}
+                            </a>
+                        ))}
+                    </div>
+                </details>
             </nav>
         </details>
     </noscript>
@@ -276,15 +309,13 @@ const href = (slug: string) => '/' + slug + '/';
     .utilities,
     .search-button,
     .icon-button,
-    .contact,
-    .drawer-contact {
+    .contact {
         display: inline-flex;
         align-items: center;
     }
     .brand,
     .nav-link,
     .contact,
-    .drawer-contact,
     .resource-pane a,
     dialog nav a {
         text-decoration: none;
@@ -340,7 +371,7 @@ const href = (slug: string) => '/' + slug + '/';
     summary :global(svg) {
         transition: transform 0.2s ease;
     }
-    details[open] summary :global(svg) {
+    details[open] > summary :global(svg) {
         transform: rotate(180deg);
     }
     .resource-pane {
@@ -351,7 +382,7 @@ const href = (slug: string) => '/' + slug + '/';
         position: absolute;
         z-index: 2;
         inset-block-start: calc(100% + 0.7rem);
-        inset-inline-start: -1rem;
+        inset-inline-end: -1rem;
         border: 1px solid var(--border-strong);
         background: var(--border-hairline);
         box-shadow: 0 14px 34px #07132724;
@@ -476,32 +507,57 @@ const href = (slug: string) => '/' + slug + '/';
     }
     dialog nav a {
         border-block-end: 1px solid var(--border-hairline);
+        min-block-size: 48px;
         padding: 0.68rem 1.1rem;
     }
     dialog nav a :global(svg:last-child) {
         margin-inline-start: auto;
     }
-    .drawer-contact {
-        gap: 0.5rem;
+    dialog nav .drawer-contact {
         color: var(--accent-primary);
-        min-height: 48px;
-        padding-inline: 1.1rem;
-        font-weight: 600;
+    }
+    .drawer-workbench > summary,
+    .mobile-fallback summary {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-block-size: 44px;
+        cursor: pointer;
+    }
+    .drawer-workbench > summary {
+        justify-content: space-between;
+        padding: 0.68rem 1.1rem;
+        font: 650 1rem/1.3 var(--font-display);
+    }
+    .drawer-workbench[open] > summary {
+        border-block-end: 1px solid var(--border-hairline);
+    }
+    .drawer-workbench > summary:hover,
+    .drawer-workbench > summary.resource-current {
+        background: var(--accent-tint);
+    }
+    .drawer-workbench a {
+        padding-inline-start: 1.55rem;
     }
     .mobile-fallback {
         padding: 0 var(--page-gutter) 0.6rem;
     }
-    .mobile-fallback summary {
-        cursor: pointer;
-    }
-    .mobile-fallback nav {
+    .mobile-fallback nav,
+    .fallback-resources {
         display: flex;
         flex-wrap: wrap;
         gap: 0.25rem 1rem;
     }
+    .mobile-fallback nav details {
+        flex-basis: 100%;
+    }
+    .fallback-resources {
+        padding-inline-start: 0.75rem;
+    }
     .mobile-fallback a {
         display: inline-flex;
         align-items: center;
+        min-block-size: 44px;
         color: var(--accent-primary);
     }
     @keyframes panel-appear {

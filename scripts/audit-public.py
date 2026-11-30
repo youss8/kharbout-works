@@ -2,6 +2,7 @@
 
 from collections import Counter
 from html.parser import HTMLParser
+from os import environ
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import json
@@ -13,8 +14,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 SITE = "https://workbench.invalid"
+PUBLIC_SITE = environ.get("SITE_URL") or "https://kharbout-works.vercel.app/"
 OWNER_EMAIL = "youssefkharbout3@gmail.com"
-REPO = "/youss8/youssef-operations-kit"
+REPO = "/youss8/kharbout-works"
 
 # Only print paths. A matching value may itself be a credential.
 SECRET = "|".join([
@@ -86,17 +88,42 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.refs = []
+        self.canonicals = []
+        self.social = {}
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
         if values.get("id"):
             self.ids.add(values["id"])
+        if tag == "link" and values.get("rel") == "canonical":
+            self.canonicals.append(values.get("href"))
+            return
+        if tag == "meta":
+            key = values.get("property") or values.get("name") or ""
+            if key.startswith(("og:", "twitter:")):
+                self.social[key] = values.get("content")
         for attr in ("href", "src", "action", "poster", "component-url", "renderer-url", "before-hydration-url"):
             if values.get(attr):
                 self.refs.append((tag, values[attr]))
         srcset = values.get("srcset", "")
         if srcset and not srcset.startswith("data:"):
             self.refs.extend((tag, item.strip().split()[0]) for item in srcset.split(",") if item.strip())
+
+
+def audit_share_metadata(page, origin, failures):
+    # Vault preview documents use their own isolated layout.
+    if not page.canonicals and origin not in ("index.html", "systems/03-portfolio-kpi-engine/index.html"):
+        return
+    canonical = urljoin(PUBLIC_SITE, "/" + origin.removesuffix("index.html"))
+    if page.canonicals != [canonical] or page.social.get("og:url") != canonical:
+        failures.add(f"{origin} (missing or invalid canonical URL)")
+    required = ("og:title", "og:description", "og:image:alt")
+    if any(not page.social.get(key) for key in required) or page.social.get("twitter:card") != "summary_large_image":
+        failures.add(f"{origin} (incomplete social preview metadata)")
+    image = urljoin(PUBLIC_SITE, "/portfolio-share.png")
+    if page.social.get("og:image") != image or not (DIST / "portfolio-share.png").is_file():
+        failures.add(f"{origin} (missing or invalid social preview image)")
+
 
 def approved_contact(url):
     if url.scheme == "mailto":
@@ -106,11 +133,19 @@ def approved_contact(url):
     path = url.path.rstrip("/")
     if url.netloc in ("linkedin.com", "www.linkedin.com"):
         return path == "/in/youssef-kharbout"
+    if url.netloc == "cert.efset.org":
+        return path == "/en/sdshxV" and not url.fragment
+    if url.netloc == "kharbout-works.vercel.app":
+        return path in ("", "/systems/03-portfolio-kpi-engine", "/systems/02-hr-lifecycle-crm")
     if url.netloc != "github.com":
         return False
     if path in ("/youss8", REPO, REPO + "/blob/main/LICENSE"):
         return True
-    match = re.fullmatch(re.escape(REPO) + r"/blob/[^/]+/(src/content/(?:templates|ai-kit)/[\w.-]+\.md)", path)
+    match = re.fullmatch(
+        re.escape(REPO) + r"/blob/[^/]+/(src/content/(?:templates|ai-kit)/[\w.-]+\.md|"
+        r"kit/modules/approval-api/(?:app/ApproveRequest\.php|tests/ApprovalTest\.php))",
+        path,
+    )
     return bool(match and (ROOT / unquote(match[1])).is_file())
 
 
@@ -118,9 +153,15 @@ def audit_references(files, failures):
     pages = {}
     links = []
     # Each guide can link to the external sources named in its own catalogue record.
-    declared_sources = {"claude-code-skills/index.html": {
-        "https://code.claude.com/docs/en/skills", "https://developers.openai.com/codex/skills",
-    }}
+    declared_sources = {
+        "claude-code-skills/index.html": {
+            "https://code.claude.com/docs/en/skills", "https://developers.openai.com/codex/skills",
+        },
+        "systems/03-portfolio-kpi-engine/index.html": {
+            "https://github.com/HopeITs/hc_tracking/commit/fbe7b7d244a42eca6fe71cdf4f94bc516e5b2b94",
+            "https://github.com/HopeITs/hc_tracking/pull/14",
+        },
+    }
     profile_sources = ROOT / "src/lib/prompt-builder/profile-sources.json"
     declared_sources["ai-kit/prompt-builder/index.html"] = set(json.loads(profile_sources.read_text(encoding="utf-8")).values())
     delivery = json.loads((ROOT / "src/data/claude-skill-delivery.json").read_text(encoding="utf-8"))
@@ -139,6 +180,7 @@ def audit_references(files, failures):
         if kind == ".html":
             page = Page()
             page.feed(file.read_text(encoding="utf-8"))
+            audit_share_metadata(page, file.relative_to(DIST).as_posix(), failures)
             pages[file.resolve()] = page
             links.extend((file, tag, value) for tag, value in page.refs)
         elif kind in (".css", ".js", ".mjs"):

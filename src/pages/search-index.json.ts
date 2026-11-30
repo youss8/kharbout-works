@@ -14,8 +14,13 @@ import { builderPath, presets as promptPresets } from '../lib/prompt-builder/wor
 const pages = [
     [
         '/',
-        'Engineering workbench',
+        'Youssef Kharbout · TALL stack portfolio',
         'Youssef Kharbout’s profile, availability and systems overview.',
+    ],
+    [
+        '/workbench/',
+        'Workbench',
+        'Try workflow demos and browse reusable components, guides and templates.',
     ],
     [
         '/systems/',
@@ -46,7 +51,7 @@ const pages = [
     [
         '/cv/',
         'Interactive CV',
-        'Hiring brief, project evidence, International and DACH downloads, and private PDF printing.',
+        'Hiring brief, project evidence, English and German downloads, and private PDF printing.',
     ],
     [
         '/scenarios/sponsor-report/',
@@ -87,6 +92,7 @@ const pages = [
 ];
 const pageAliases: Record<string, string[]> = {
     '/': [siteName, 'الصفحة الرئيسية', 'نبذة عن يوسف'],
+    '/workbench/': ['tools and resources', 'workflow previews', 'مساحة العمل', 'الأدوات والموارد'],
     '/systems/': ['الأنظمة', 'دراسات الحالة', 'مقارنة الأنظمة'],
     '/vault/': ['مكتبة المكونات', 'خزنة المكونات', 'أمثلة تفاعلية'],
     '/ai-kit/': ['الذكاء الاصطناعي', 'أدوات هندسية', 'قوالب الأوامر'],
@@ -185,7 +191,7 @@ export const GET: APIRoute = async () => {
         title,
         summary,
         href,
-        keywords: pageAliases[href],
+        keywords: pageAliases[href] ?? [],
     }));
     if (promptBuilderEnabled()) {
         entries.push({
@@ -351,7 +357,7 @@ export const GET: APIRoute = async () => {
                     'التوفر للعمل',
                 ],
                 title: 'Germany relocation and availability',
-                summary: `${profile.availability.mobility} · Available ${profile.availability.month}.`,
+                summary: profile.availability.mobility,
                 href: '/cv/',
             },
             {

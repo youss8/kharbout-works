@@ -160,73 +160,11 @@
     font-weight: 650;
 }
 
-.request-debugger--compact {
-    margin-block: 1.5rem clamp(2rem, 5vw, 4rem);
-    background: var(--assembly-ink);
-    color: #f3f6fa;
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    align-items: center;
-}
-
-.request-debugger--compact .request-debugger-head {
-    align-items: start;
-    flex-direction: column;
-}
-
-.request-debugger--compact .request-debugger-head p {
-    color: #b7c5d3;
-}
-
-.request-debugger--compact .dev-button--primary {
-    background: var(--assembly-lime);
-    border-color: var(--assembly-lime);
-    color: var(--assembly-ink);
-}
-
-.request-debugger--compact .dev-button--primary:hover {
-    background: #e6ffa3;
-}
-
-.request-home-readout {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: center;
-    gap: 0.55rem 0.8rem;
-    min-block-size: 5rem;
-    margin: 0 clamp(0.9rem, 3vw, 1.65rem);
-    padding: 0.7rem;
-    border-block: 1px solid #687585;
-    color: #b7c5d3;
-    font: 500 0.85rem/1.6 var(--font-mono);
-}
-
-.request-home-readout :is(span, strong) {
-    color: var(--assembly-lime);
-}
-
-.request-open {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    min-block-size: 48px;
-    padding-inline: clamp(1rem, 3vw, 1.65rem);
-    border-block-start: 1px solid #687585;
-    color: #f3f6fa;
-    text-decoration: none;
-    font-weight: 650;
-}
-
 @media (max-width: 700px) {
-    .request-debugger-body,
-    .request-debugger--compact {
+    .request-debugger-body {
         grid-template-columns: minmax(0, 1fr);
     }
     .request-observation {
         border-inline-start: 0;
-    }
-    .request-home-readout {
-        margin-block-end: 0.8rem;
     }
 }

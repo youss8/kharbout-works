@@ -13,9 +13,9 @@ const browser = await chromium.launch({
 });
 
 try {
-    for (const [format, button] of [
-        ['international', 'International / Remote Tech'],
-        ['dach', 'DACH / Germany'],
+    for (const [format, language, button] of [
+        ['international', 'en', 'English / International'],
+        ['dach', 'de', 'Deutsch / DACH'],
     ]) {
         const page = await browser.newPage();
         await page.route('**/*', async (route) => {
@@ -39,20 +39,14 @@ try {
         const response = await page.goto(origin + '/cv/');
         if (!response?.ok())
             throw new Error(`CV page returned HTTP ${response?.status() ?? 'unknown'}.`);
-        await page.locator('.cv-portrait:not([x-cloak])').waitFor({ state: 'attached' });
-        const control = page.getByRole('button', { name: button, exact: true });
-        await control.click();
-        await page.waitForFunction(
-            (name) =>
-                [...document.querySelectorAll('.cv-formats button')].some(
-                    (item) =>
-                        item.textContent.trim() === name &&
-                        item.getAttribute('aria-pressed') === 'true',
-                ),
-            button,
-        );
+        await page.getByRole('button', { name: button, exact: true }).click();
+        await page.locator(`.cv-sheet[lang="${language}"]`).waitFor();
         await page.emulateMedia({ media: 'print' });
-        await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(async (locale) => {
+            document.documentElement.lang = locale;
+            if (locale === 'de') document.title = document.title.replace(/^CV\b/, 'Lebenslauf');
+            await document.fonts.ready;
+        }, language);
         const path = fileURLToPath(new URL(`../public/cv-${format}.pdf`, import.meta.url));
         await page.pdf({ path, preferCSSPageSize: true, printBackground: true, tagged: true });
         await page.close();
