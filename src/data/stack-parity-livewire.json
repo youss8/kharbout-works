@@ -1,11 +1,11 @@
 {
-    "recordedOn": "2026-11-27",
+    "recordedOn": "2026-11-30",
     "phpVersion": "8.4.12",
     "laravelVersion": "v13.44.1",
     "livewireVersion": "v4.4.10",
     "fixtureSha256": "2c3f6e1482e67d7fd16f091d82abac3c7ac6b50867fea99875f6cb550e416dd9",
     "componentSha256": "2831168d37450a6107f924fc6865bfa410a54c36682cceead3d7bc1325edce54",
-    "viewSha256": "caf14c0ec04591b7d5027ba7f4bb4228ee1bcf914c000f041135cfac08e3a710",
+    "viewSha256": "1010acb64f89d4771289280f14444c8850b9e733f31343e208ae2573d457e967",
     "trace": {
         "initial": {
             "stage": "Review",

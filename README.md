@@ -1,37 +1,45 @@
 # Kharbout Works
 
+**The primary application uses the TALL stack.** Tailwind CSS 4.3.5, Alpine.js 3.17.5, Laravel 13.44.1, and Livewire 4.4.10. Laravel and Blade serve the homepage, Workbench, CV, HR case study, and Vault lifecycle preview. Livewire runs the system explorer, the leave approval desk, and the Vault approval workflow. Astro and React support the secondary collection of browser demos, case studies, and downloadable resources.
+
 Youssef Kharbout’s engineering portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
 [Logo concept and palette](docs/design/kharbout-works-logo-concept.png)
 
-The homepage opens with the CV, selected work and a downloadable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://localhost:4321/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
+The homepage opens with the CV, selected work and a downloadable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://127.0.0.1:8000/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
 
 ## Developer tools
 
-- [Replay an approval race](http://localhost:4321/developer/request-trace/) or a retry after a lost response. Inspect recorded Laravel requests, database outcomes and the source lines behind them. Download the standalone app and run `composer install` and `composer test` from the extracted directory with PHP 8.4 and PDO SQLite.
-- [Compare workflow changes](http://localhost:4321/developer/workflow-regression/) against the same acceptance cases. Download the runner and reproduce the result with Node.js 24.
-- [Build a CSV test pack](http://localhost:4321/developer/csv-test-packs/) with repeatable input, expected row outcomes and a test adapter for your importer.
-- [Install a Vault kit](http://localhost:4321/developer/vault-install/) or [compare one workflow test in React and Livewire](http://localhost:4321/developer/stack-parity/). The comparison labels the recorded PHP run and links to the implementation.
-- [Compare SQL results](http://localhost:4321/developer/sql/) against a local SQLite fixture and download the worksheet and its expected-result test.
+- [Replay an approval race](http://127.0.0.1:8000/developer/request-trace/) or a retry after a lost response. Inspect recorded Laravel requests, database outcomes and the source lines behind them. Download the standalone app and run `composer install` and `composer test` from the extracted directory with PHP 8.4 and PDO SQLite.
+- [Compare workflow changes](http://127.0.0.1:8000/developer/workflow-regression/) against the same acceptance cases. Download the runner and reproduce the result with Node.js 24.
+- [Build a CSV test pack](http://127.0.0.1:8000/developer/csv-test-packs/) with repeatable input, expected row outcomes and a test adapter for your importer.
+- [Install a Vault kit](http://127.0.0.1:8000/developer/vault-install/) or [compare one workflow test in React and Livewire](http://127.0.0.1:8000/developer/stack-parity/). The comparison labels the recorded PHP run and links to the implementation.
+- [Compare SQL results](http://127.0.0.1:8000/developer/sql/) against a local SQLite fixture and download the worksheet and its expected-result test.
 
 ## Run a scenario or use an operations tool
 
-- [Decide what to report](http://localhost:4321/scenarios/sponsor-report/) or [close a timesheet](http://localhost:4321/scenarios/close-timesheet/). Both scenarios use fictional data. Their versioned links reopen the same decisions on another device.
-- [Test workflow permissions](http://localhost:4321/templates/workflow-tester/) against a sample approval flow or an imported contract. Export the contract, diagram and acceptance cases.
-- [Check a KPI report](http://localhost:4321/templates/kpi-report-check/) by mapping CSV columns and reviewing the rows behind each period's pooled and site-average rates. The browser processes the file locally.
-- [Build an approval workflow](http://localhost:4321/vault/recipes/approval-workflow/) with the downloadable React recipe. [Compare recorded prompt runs](http://localhost:4321/ai-kit/prompt-evidence/) in English and Arabic.
-- Open the [hiring brief](http://localhost:4321/cv/#hiring-brief) for direct project evidence and both public CV PDFs. After changing the CV or profile, run `npm run build` and `npm run export:cv` with Playwright Chromium installed. Rebuild to include the regenerated PDFs.
+- [Decide what to report](http://127.0.0.1:8000/scenarios/sponsor-report/) or [close a timesheet](http://127.0.0.1:8000/scenarios/close-timesheet/). Both scenarios use fictional data. Their versioned links reopen the same decisions on another device.
+- [Test workflow permissions](http://127.0.0.1:8000/templates/workflow-tester/) against a sample approval flow or an imported contract. Export the contract, diagram and acceptance cases.
+- [Check a KPI report](http://127.0.0.1:8000/templates/kpi-report-check/) by mapping CSV columns and reviewing the rows behind each period's pooled and site-average rates. The browser processes the file locally.
+- [Build an approval workflow](http://127.0.0.1:8000/vault/recipes/approval-workflow/) with the downloadable React recipe. [Compare recorded prompt runs](http://127.0.0.1:8000/ai-kit/prompt-evidence/) in English and Arabic.
+- Open the [hiring brief](http://127.0.0.1:8000/cv/#hiring-brief) for direct project evidence and both public CV PDFs. After changing the CV or profile, run `npm run build:resources` and `npm run export:cv` with Playwright Chromium installed. Rebuild the resources to include the regenerated PDFs.
 
 ## Run the workbench
 
-Use Node.js 24 and npm. From the repository root, run:
+Use PHP 8.4, Composer, Node.js 24 and npm. From a fresh checkout, run:
 
 ```sh
-npm install
+composer install
+cp .env.example .env
+php artisan key:generate
+npm ci
+npm run build
 npm run dev
 ```
 
-Open the [local workbench](http://localhost:4321). Browse the [systems](http://localhost:4321/systems/), [vault](http://localhost:4321/vault/), [AI toolkit](http://localhost:4321/ai-kit/), [templates](http://localhost:4321/templates/), [lab](http://localhost:4321/lab/) and [CV](http://localhost:4321/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
+Use `npm run dev:resources` to develop the Astro resources on port 4321 and `npm run build:resources` to refresh the resources Laravel serves. The main application uses file-backed sessions and synthetic fixtures and starts without a database.
+
+Open the [local workbench](http://127.0.0.1:8000). Browse the [systems](http://127.0.0.1:8000/systems/), [vault](http://127.0.0.1:8000/vault/), [AI toolkit](http://127.0.0.1:8000/ai-kit/), [templates](http://127.0.0.1:8000/templates/), [lab](http://127.0.0.1:8000/lab/) and [CV](http://127.0.0.1:8000/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
 
 | Case study | Youssef’s direct ownership | Live demonstrations |
 | --- | --- | --- |
@@ -41,9 +49,9 @@ Open the [local workbench](http://localhost:4321). Browse the [systems](http://l
 
 ## Claude Code skills
 
-The [Claude Code skills directory](http://localhost:4321/claude-code-skills/) groups guides by task. Search a skill name or alias, open its page and adapt the example prompt. Each guide lists its inputs, usage steps, source and a check for the result. Cowork features and standalone tools identify the environment they require. Prompts carry a **Planned** label until run in their intended assistant. Where a tool was exercised independently on a fixture, **Tool verification** gives the date and observed result. The [guide records](src/data/claude-skills/) also supply the workbench command search.
+The [Claude Code skills directory](http://127.0.0.1:8000/claude-code-skills/) groups guides by task. Search a skill name or alias, open its page and adapt the example prompt. Each guide lists its inputs, usage steps, source and a check for the result. Cowork features and standalone tools identify the environment they require. Prompts carry a **Planned** label until run in their intended assistant. Where a tool was exercised independently on a fixture, **Tool verification** gives the date and observed result. The [guide records](src/data/claude-skills/) also supply the workbench command search.
 
-Filter by agent to see recorded example runs, publisher support, directory listings and reviewed standard-format files. Select **Tested examples only** to see prompts completed in the selected agent. The [UX Copy example](http://localhost:4321/claude-code-skills/design-ux-copy/#example-status) includes the three messages returned by Codex and the kiosk checks they passed. **Guide only** means the agent can load the workbench instructions and the original tool has separate requirements.
+Filter by agent to see recorded example runs, publisher support, directory listings and reviewed standard-format files. Select **Tested examples only** to see prompts completed in the selected agent. The [UX Copy example](http://127.0.0.1:8000/claude-code-skills/design-ux-copy/#example-status) includes the three messages returned by Codex and the kiosk checks they passed. **Guide only** means the agent can load the workbench instructions and the original tool has separate requirements.
 
 Each page offers a Markdown skill file, JSON record and ZIP containing both. Extract the guide folder into the project's `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. The directory also offers a ZIP of every guide. Publisher links lead to the original files, repositories or native setup instructions, including any required tools and companion assets.
 
@@ -51,38 +59,25 @@ The download panel records which agent versions discovered the extracted guide i
 
 ## Prompt Builder
 
-Open the [local Prompt Builder](http://localhost:4321/ai-kit/prompt-builder/) to build a prompt from scratch or start from an everyday or engineering workflow. Edit and export either variant, or save a draft on this device. The [setup and release guide](docs/prompt-builder.md) covers optional sign-in, sharing, AI runs, and staging verification.
+Open the [local Prompt Builder](http://127.0.0.1:8000/ai-kit/prompt-builder/) to build a prompt from scratch or start from an everyday or engineering workflow. Edit and export either variant, or save a draft on this device. The [setup and release guide](docs/prompt-builder.md) covers optional sign-in, sharing, AI runs, and staging verification.
 
 ## Architecture
 
-Astro runs on Node.js to build pages and downloads as static files in `dist/`, with four Zod-validated content collections. React 19 components written in TypeScript power the browser-based service desk, estate monitor and interactive developer tools. Alpine 3 handles the HR, funding, toolkit and lab interactions. Tailwind 4 compiles the styles. The six case-study fixtures and three Mermaid diagrams come directly from the master handoff.
+Laravel routes requests through `public/index.php` and serves Blade layouts. The HR case study uses a Livewire leave desk for leave quotes and reviewer decisions and Alpine for the attendance inspector. Livewire owns the homepage and Workbench system readings, including the retention rollup, leave quote and endpoint telemetry. The PHP components read the same fictional fixtures used by the secondary demos. Alpine is bundled with Livewire and handles the command palette, theme and local disclosures. Vite compiles the Tailwind styles for Blade.
 
-The Vault opens with a gallery of rendered kit previews. Filter the gallery, open a kit to try it, or copy the filtered URL. Each kit runs inside an isolated preview with viewport, theme, writing direction, grayscale and implementation controls. The Alpine and React previews use the same source files shown in their code tabs. The Livewire 4 tab publishes PHP and Blade source for use in a separate Laravel project. Shiki highlights the files at build time, and the browser fetches a source tab when it opens. The workbench bundles Archivo for display type, Space Grotesk for interface text and JetBrains Mono for readings and code.
+Astro builds the secondary resources into `dist/`. Laravel serves published files there under the existing resource URLs. Astro validates four Zod content collections. React 19 and TypeScript power some of the independent demos, including the service desk and developer tools. The diagram assets were rendered from Mermaid sources.
+
+The Vault opens with a gallery of rendered kit previews. Filter the gallery, open a kit to try it, or copy the filtered URL. Each kit runs inside an isolated preview with viewport, theme, writing direction, grayscale and implementation controls. The Alpine and React previews use the same source files shown in their code tabs. The Livewire 4 tab publishes reusable PHP and Blade source. [Try the lifecycle example on Livewire](http://127.0.0.1:8000/vault/livewire/status-gate-lifecycle/) to run its published implementation in the main application. Shiki highlights the files at build time, and the browser fetches a source tab when it opens. The workbench bundles Archivo for display type, Space Grotesk for interface text and JetBrains Mono for readings and code.
 
 The Request Trace player replays recorded results from the standalone Laravel 13.44.1 approval API. The downloadable project uses PDO SQLite and runs locally after extraction. PHP and Composer run and verify the standalone API and Vault Livewire examples in separate environments. The SQL lab runs queries against an in-memory SQLite fixture in a browser worker using sql.js 1.17.0 and WebAssembly.
 
 The Prompt Builder can store drafts on the device. When configured, its optional cloud features use Supabase Auth, PostgreSQL and Edge Functions for accounts, sharing and AI runs. [Prompt Builder setup](docs/prompt-builder.md)
 
-Vault previews on Vercel run in a sandbox. Use the embedded Vault preview to persist demo layout and saved-view preferences.
+The React and Alpine Vault previews run in sandboxed frames. Use the embedded Vault preview to persist demo layout and saved-view preferences.
 
 Ctrl+K searches the generated index in English and Arabic. The matcher normalizes Arabic spelling, tries the other keyboard layout, tolerates small typos and gives recently or frequently selected destinations a higher rank on this device.
 
 The case-study diagrams ship as light and dark SVG assets. After changing a Mermaid source, run `npx playwright install chromium` and `node scripts/render-system-diagrams.mjs` to refresh the assets.
-
-### TALL migration preview
-
-The Laravel preview serves the homepage, CV and HR case study with Blade. Livewire calculates leave quotes and processes reviewer decisions for the fictional leave desk. The attendance inspector and command search keep their Alpine interactions. The preview serves the existing CVs and approval API download and sends visitors to the public portfolio for sections awaiting migration. [Migration decision](docs/adr/0008-preview-the-tall-portfolio.md)
-
-Use PHP 8.4, Composer 2 and Node.js 24 in the preview worktree. If `.env` is absent, copy `.env.example` to `.env` and run `php artisan key:generate` after installing Composer dependencies.
-
-```sh
-composer install
-npm ci
-npm run build:tall
-npm run dev:tall
-```
-
-Open the [Laravel preview](http://127.0.0.1:8019/) or go directly to the [Livewire leave desk](http://127.0.0.1:8019/systems/02-hr-lifecycle-crm/#leave-engine). The build produces the preview assets and reuses Astro's generated command index and approval archives during the migration. In another terminal, run `composer test:tall` and point Playwright at the preview with `PLAYWRIGHT_WORKBENCH_URL=http://127.0.0.1:8019 npm run test:workbench -- tests/workbench/sys02.spec.mjs`. In PowerShell, set `$env:PLAYWRIGHT_WORKBENCH_URL = 'http://127.0.0.1:8019'` before running the npm command.
 
 ## Vault catalogue
 
@@ -95,7 +90,7 @@ The three extraction lists contain 97 original entries: 44 Project Tracking, 28 
 | T3 · Workflows | 12 Bilingual Ask palette · 13 Lifecycle stepper and status gate · 14 Needs-action digest and versioned inbox · 15 CSV importer and configurable register · 16 Signed terms and dual-line org chart |
 | T4 · Flagship engines | 17 Twelve-column desk and row packing · 18 Funding Sankey by currency · 19 Branch endpoint patch panel · 20 Gantt scheduling and month timesheet |
 
-To reuse a kit, open its stack tab and copy each labelled file into the corresponding path. Compile the shared styles with Tailwind v4. For Alpine, register the default model factory as `vaultKit` before starting Alpine. React examples export a component. Livewire examples pair a namespaced PHP class with `resources/views/livewire/<kit-id>.blade.php`. Copy any kit-local app/, resources/ and public/ support files into the corresponding Laravel directories. The Office example ships four downloadable sample files and loads SheetJS and docx-preview on demand. Install the dependency versions recorded in package.json. For its Livewire example, add resources/js/office-preview/register.ts to the application’s Vite entries and copy the model, reader and sample files alongside it. [Design tokens](src/styles/tokens.css) · [Preview styles](src/styles/vault-preview.css)
+To reuse a kit, open its stack tab and copy each labelled file into the corresponding path. Compile the shared styles with Tailwind v4. For Alpine, register the default model factory as `vaultKit` before starting Alpine. React examples export a component. Livewire examples pair a namespaced PHP class with `resources/views/livewire/<kit-id>.blade.php`. Copy any kit-local app/, resources/ and public/ support files into the corresponding Laravel directories. The Office example ships four downloadable sample files and loads SheetJS and docx-preview on demand. Install the dependency versions recorded in package.json. For its Livewire example, add resources/js/office-preview/register.ts to the application’s Vite entries and copy the model, reader and sample files alongside it. [Design tokens](src/styles/theme.css) · [Preview styles](src/styles/vault-preview.css)
 
 ## How to Replace Starter Assets
 
@@ -110,18 +105,21 @@ To reuse a kit, open its stack tab and copy each labelled file into the correspo
 ## Verify and deploy
 
 ```sh
-npm ci
+composer test
 npm run lint
 npm run format:check
 npm test
 npx astro check
 npm run build
 npx playwright install chromium
+npm run test:tall
 npm run test:workbench
 python scripts/audit-public.py
 ```
 
-The browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. To use a local Chromium executable for the workbench suite, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path. Run `npm run preview` to serve the static output yourself. To run the smoke tests in Chromium, Firefox and WebKit, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers` after building.
+The TALL browser suite starts Laravel and exercises Livewire requests and secondary resources through the same server. The PHP suite also exercises the native leave approval rules. Use `PLAYWRIGHT_TALL_URL` to run it against an existing Laravel server.
+
+The Astro browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. To use a local Chromium executable for the workbench suite, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path. Run `npm run preview` to serve the static output yourself. To run the smoke tests in Chromium, Firefox and WebKit, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers` after building.
 
 ESLint checks the maintained workbench JavaScript, TypeScript, React and Astro source. Prettier checks changed workbench source and CSS. Published Vault source snapshots keep their original formatting and have separate reuse tests. Local formatting checks compare with HEAD. Set `FORMAT_BASE_REF` to a commit to check a wider change. Run `node scripts/format-workbench-changes.mjs --write` to format those files.
 
@@ -136,7 +134,11 @@ npx playwright test --config tests/workbench/livewire.playwright.config.mjs
 
 Set `PLAYWRIGHT_LIVEWIRE_PORT` to an available loopback port when 4398 is occupied or blocked. Set `PLAYWRIGHT_LIVEWIRE_URL` to use an already prepared local fixture server.
 
-In Vercel, import the GitHub repository with the Astro preset. In Cloudflare Pages, connect the same repository and select the Astro preset. In either provider, use the repository root, Node 24, `npm run build` and output directory `dist`. Set `SITE_URL` to the public origin when a domain is assigned. Source links use `PUBLIC_SOURCE_REF` when set, then the provider’s Git commit SHA, then the public `main` branch. Only portfolio assets are copied into the static export. [Vercel deployment guide](https://docs.astro.build/en/guides/deploy/vercel/) · [Cloudflare Pages deployment guide](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
+Vercel builds `Dockerfile.vercel` with its Container runtime. The image runs PHP 8.4 with FrankenPHP and Caddy, uses `public/` as the document root, and includes the generated resources in `dist/`. Give each Vercel environment its own stable, sensitive `APP_KEY` so Laravel can verify encrypted cookies and Livewire requests across instances. The image defaults to secure cookie sessions. Prompt Builder cloud settings remain optional. [Vercel Laravel deployment guide](https://vercel.com/kb/guide/laravel-php-with-docker)
+
+For a release, verify the preview homepage, Workbench, CV, HR leave desk, and Vault lifecycle demo. Open a full browser tool and download an archive through the same origin. Once the preview and CI pass, merge to `main` and verify the production URL. [Production architecture](docs/adr/0009-serve-the-tall-portfolio.md)
+
+To publish only the Astro resources on a static host, use Node 24, `npm run build:resources`, and output directory `dist`. Set `SITE_URL` for links and `PUBLIC_SOURCE_REF` to pin source links to the release commit.
 
 Domain candidates are `youssefkharbout.dev`, `youss.dev`, `opskit.youss.dev` and `kharbout.dev`.
 

@@ -221,7 +221,7 @@ def audit_references(files, failures):
 
 def main():
     if not (DIST / "index.html").is_file() or not (DIST / "search-index.json").is_file():
-        sys.exit("Build the static site with npm run build before running this audit.")
+        sys.exit("Build the static resources with npm run build:resources before running this audit.")
     candidates = git_files()
     built = [p.relative_to(ROOT).as_posix() for p in DIST.rglob("*") if p.is_file()]
     source = [name for name in candidates if name.startswith(("src/", "public/"))]

@@ -1,0 +1,81 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Support\Facades\File;
+use Tests\TestCase;
+
+class ShowcaseTest extends TestCase
+{
+    private string $fixture;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->fixture = sys_get_temp_dir().DIRECTORY_SEPARATOR.'kharbout-showcase-'.bin2hex(random_bytes(8));
+        $dist = $this->fixture.'/dist';
+        $files = [
+            'developer/sql/index.html' => '<h1>SQL worksheet</h1>',
+            'developer/approval-api.zip' => 'archive fixture',
+            '_astro/demo.js' => 'export {}',
+            'vault/preview/sample/index.html' => '<h1>Vault preview</h1>',
+            'private.json' => '"fixture outside the public routes"',
+            'developer/private.txt' => 'fixture outside the published types',
+            'developer/.local.json' => '"dotfile fixture"',
+        ];
+
+        foreach ($files as $path => $content) {
+            File::ensureDirectoryExists(dirname($dist.'/'.$path));
+            File::put($dist.'/'.$path, $content);
+        }
+
+        config(['showcase.path' => $dist]);
+    }
+
+    protected function tearDown(): void
+    {
+        if (isset($this->fixture)) {
+            File::deleteDirectory($this->fixture);
+        }
+
+        parent::tearDown();
+    }
+
+    public function test_showcase_keeps_secondary_page_and_download_urls(): void
+    {
+        $page = $this->get('/developer/sql/');
+        $page->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8');
+        $this->assertSame('<h1>SQL worksheet</h1>', $page->baseResponse->getFile()->getContent());
+
+        $this->head('/developer/approval-api.zip')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/zip')
+            ->assertDownload('approval-api.zip');
+    }
+
+    public function test_showcase_preserves_sandbox_and_browser_module_headers(): void
+    {
+        $this->get('/vault/preview/sample/')
+            ->assertOk()
+            ->assertHeader('Content-Security-Policy', "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; sandbox allow-scripts allow-forms allow-downloads allow-popups allow-modals");
+
+        $this->get('/_astro/demo.js')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'text/javascript; charset=UTF-8')
+            ->assertHeader('Access-Control-Allow-Origin', '*')
+            ->assertHeader('X-Content-Type-Options', 'nosniff');
+    }
+
+    public function test_showcase_only_serves_public_build_artifacts(): void
+    {
+        $this->get('/private.json')->assertNotFound();
+        $this->get('/developer/private.txt')->assertNotFound();
+        $this->get('/developer/.local.json')->assertNotFound();
+        $this->get('/developer/%2e%2e/private.json')->assertNotFound();
+        $this->get('/developer/unknown/')->assertNotFound();
+
+        config(['showcase.path' => $this->fixture.'/missing']);
+        $this->get('/developer/sql/')->assertNotFound();
+    }
+}

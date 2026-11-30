@@ -1,0 +1,63 @@
+FROM node:24-bookworm-slim AS node
+FROM composer:2 AS composer
+
+FROM dunglas/frankenphp:1-php8.4-bookworm AS base
+WORKDIR /app
+RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+    && install-php-extensions intl zip opcache
+
+FROM base AS build
+COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+COPY --from=composer /usr/bin/composer /usr/local/bin/composer
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+    && mkdir -p bootstrap/cache storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs
+
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+ENV COMPOSER_ALLOW_SUPERUSER=1
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
+
+# These values are public build settings. Laravel reads APP_KEY only at runtime.
+ARG VERCEL=1
+ARG VERCEL_GIT_COMMIT_SHA
+ARG SITE_URL
+ARG PUBLIC_SOURCE_REF
+ARG PROMPT_BUILDER_ENABLED
+ARG PUBLIC_SUPABASE_URL
+ARG PUBLIC_SUPABASE_PUBLISHABLE_KEY
+RUN npm run build
+
+FROM base AS runtime
+COPY --from=build /app/artisan ./artisan
+COPY --from=build /app/composer.json ./composer.json
+COPY --from=build /app/app ./app
+COPY --from=build /app/bootstrap ./bootstrap
+COPY --from=build /app/config ./config
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/public ./public
+COPY --from=build /app/resources ./resources
+COPY --from=build /app/routes ./routes
+COPY --from=build /app/src ./src
+COPY --from=build /app/vendor ./vendor
+COPY --from=build --chown=www-data:www-data /app/storage ./storage
+COPY Caddyfile /etc/frankenphp/Caddyfile
+
+RUN setcap CAP_NET_BIND_SERVICE=+eip /usr/local/bin/frankenphp \
+    && chown -R www-data:www-data /app/bootstrap/cache /config/caddy /data/caddy
+
+ENV PORT=80 \
+    APP_NAME="Kharbout Works" \
+    APP_ENV=production \
+    APP_DEBUG=false \
+    PORTFOLIO_TRUST_PROXY=true \
+    LOG_CHANNEL=stderr \
+    CACHE_STORE=array \
+    SESSION_DRIVER=cookie \
+    SESSION_SECURE_COOKIE=true \
+    QUEUE_CONNECTION=sync
+
+USER www-data
+EXPOSE 80
+CMD ["frankenphp", "run", "--config", "/etc/frankenphp/Caddyfile"]

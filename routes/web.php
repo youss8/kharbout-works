@@ -1,18 +1,14 @@
 <?php
 
 use App\Http\Controllers\PortfolioController;
-use Illuminate\Http\Request;
+use App\Livewire\Home;
+use App\Livewire\StatusGatePreview;
+use App\Livewire\Workbench;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [PortfolioController::class, 'home']);
+Route::livewire('/', Home::class)->name('home');
+Route::livewire('/workbench', Workbench::class)->name('workbench');
+Route::livewire('/vault/livewire/status-gate-lifecycle', StatusGatePreview::class)
+    ->name('vault.livewire.status-gate-lifecycle');
 Route::get('/cv', [PortfolioController::class, 'cv']);
 Route::get('/systems/02-hr-lifecycle-crm', [PortfolioController::class, 'hr']);
-Route::get('/search-index.json', [PortfolioController::class, 'searchIndex']);
-Route::get('/developer/{archive}', [PortfolioController::class, 'approvalArchive'])
-    ->whereIn('archive', ['approval-api.zip', 'kharbout-approval-api.zip']);
-
-// Every route in the preview is explicit. Existing portfolio sections link back to production
-// until their Blade pages are ready.
-Route::get('/{path}', function (Request $request) {
-    return redirect()->away(config('portfolio.current_url').$request->getRequestUri());
-})->where('path', '(?:ai-kit|claude-code-skills|developer|lab|raw|scenarios|systems|templates|vault|workbench)(?:/.*)?');
