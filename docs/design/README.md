@@ -17,7 +17,7 @@ Compare the [desktop implementation](catalogue-desktop.png) and the [phone imple
 <details>
 <summary>Art direction and prompts</summary>
 
-The desktop cover uses the [full-size case image](../../resources/images/operations-case.webp). The phone layout loads a [smaller export](../../resources/images/operations-case-small.webp).
+The desktop cover uses the [full-size case image](https://github.com/youss8/kharbout-works/blob/75e97f68ba3e5c27f291b8911fbbfaa9d2f27790/resources/images/operations-case.webp). The phone layout loads a [smaller export](https://github.com/youss8/kharbout-works/blob/75e97f68ba3e5c27f291b8911fbbfaa9d2f27790/resources/images/operations-case-small.webp).
 
 **Case photograph**
 

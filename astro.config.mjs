@@ -6,7 +6,7 @@ import mdx from '@astrojs/mdx';
 import tailwind from '@tailwindcss/vite';
 import vaultPreviews from './scripts/vault-previews.mjs';
 
-// Both applications share this checkout. Only portfolio assets belong in the static export.
+// Publish only named assets so local files in public/ stay out of the static export.
 const staticFiles = new URL('./.astro/workbench-public/', import.meta.url);
 const sandboxCors = {
     origin: ['null', /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/],

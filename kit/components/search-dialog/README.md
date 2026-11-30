@@ -18,6 +18,6 @@ See `Example.tsx` for a complete host. Pass a synchronous `search(query)` functi
 
 Keep `open` in the host. Set it to true from a button marked `aria-haspopup="dialog"` or from your app's shortcut handler. Pass `onClose` to clear `open` and `onSelect` to handle the chosen result. The dialog requests a close before calling `onSelect`. The component handles the arrow keys, Enter and Escape once open, then restores focus if the original control still exists.
 
-Register Ctrl+K and Cmd+K once in the host application. The standalone page enables the handler in `Example.tsx` with `ownsShortcut`. The embedded catalogue preview leaves that flag off because its shell owns the shortcut. Use the optional `labels` prop to supply the title, input, close and empty-state text in your language. The dialog inherits the document's reading direction.
+Register Ctrl+K and Cmd+K once in the host application. The standalone page enables the handler in `Example.tsx` with `ownsShortcut`. The workbench preview leaves that flag off because command search owns the shortcut. Use the optional `labels` prop to supply the title, input, close and empty-state text in your language. The dialog inherits the document's reading direction.
 
 Keep the included MIT license notice with copies.

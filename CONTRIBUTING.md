@@ -8,6 +8,6 @@ Name branches for the change a reviewer will see. Use a short, lowercase name su
 
 Write commit subjects in the imperative and name the behavior that changed. For example, `fix: keep linked tickets visible when filters change` tells a reviewer what to check. Use the body for a decision or trade-off that the diff alone cannot explain.
 
-For a catalogue entry, document the dependencies, a small usage example, the usual points of customisation and a way to verify the result. Record significant architecture choices in `docs/adr/` when they arise. Explain the problem, options considered and consequences of the choice.
+For a workbench resource, document the dependencies, a small usage example, the usual points of customisation and a way to verify the result. Record significant architecture choices in `docs/adr/` when they arise. Explain the problem, options considered and consequences of the choice.
 
-Follow the [entry authoring guide](docs/adding-an-entry.md) when publishing a resource. Open the entry directly, find it from the shared search dialog, download its ZIP and follow the enclosed instructions in a fresh directory. Include the result of the independent reuse check in the pull request.
+Open the resource directly and find it from the shared search dialog. If it includes a download, follow the usage instructions in a fresh directory. Include the result of the independent reuse check in the pull request. [Entry authoring guide](docs/adding-an-entry.md)

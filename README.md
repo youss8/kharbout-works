@@ -1,10 +1,10 @@
 # Kharbout Works
 
-Youssef Kharbout’s TALL stack portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
+Youssef Kharbout’s engineering portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
 [Logo concept and palette](docs/design/kharbout-works-logo-concept.png)
 
-The homepage opens with the CV, selected work and a runnable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://localhost:4321/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
+The homepage opens with the CV, selected work and a downloadable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://localhost:4321/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
 
 ## Developer tools
 
@@ -55,9 +55,13 @@ Open the [local Prompt Builder](http://localhost:4321/ai-kit/prompt-builder/) to
 
 ## Architecture
 
-Astro builds static routes from four Zod-validated content collections. The service desk and estate monitor hydrate as React 19/TypeScript islands. Alpine 3 handles the HR, funding, toolkit and lab interactions. The six case-study fixtures and three Mermaid diagrams come directly from the master handoff.
+Astro runs on Node.js to build pages and downloads as static files in `dist/`, with four Zod-validated content collections. React 19 components written in TypeScript power the browser-based service desk, estate monitor and interactive developer tools. Alpine 3 handles the HR, funding, toolkit and lab interactions. Tailwind 4 compiles the styles. The six case-study fixtures and three Mermaid diagrams come directly from the master handoff.
 
-The Vault opens with a gallery of rendered kit previews. Filter the gallery, open a kit to try it, or copy the filtered URL. Each kit runs inside an isolated preview with viewport, theme, writing direction, grayscale and implementation controls. The Alpine and React previews use the same source files shown in their code tabs. The Livewire tab includes PHP and Blade. Shiki highlights the files at build time, and the browser fetches a source tab when it opens. The workbench uses Tailwind 4 with locally bundled Archivo for display type, Space Grotesk for interface text and JetBrains Mono for readings and code.
+The Vault opens with a gallery of rendered kit previews. Filter the gallery, open a kit to try it, or copy the filtered URL. Each kit runs inside an isolated preview with viewport, theme, writing direction, grayscale and implementation controls. The Alpine and React previews use the same source files shown in their code tabs. The Livewire 4 tab publishes PHP and Blade source for use in a separate Laravel project. Shiki highlights the files at build time, and the browser fetches a source tab when it opens. The workbench bundles Archivo for display type, Space Grotesk for interface text and JetBrains Mono for readings and code.
+
+The Request Trace player replays recorded results from the standalone Laravel 13.44.1 approval API. The downloadable project uses PDO SQLite and runs locally after extraction. PHP and Composer run and verify the standalone API and Vault Livewire examples in separate environments. The SQL lab runs queries against an in-memory SQLite fixture in a browser worker using sql.js 1.17.0 and WebAssembly.
+
+The Prompt Builder can store drafts on the device. When configured, its optional cloud features use Supabase Auth, PostgreSQL and Edge Functions for accounts, sharing and AI runs. [Prompt Builder setup](docs/prompt-builder.md)
 
 Vault previews on Vercel run in a sandbox. Use the embedded Vault preview to persist demo layout and saved-view preferences.
 
@@ -92,6 +96,8 @@ To reuse a kit, open its stack tab and copy each labelled file into the correspo
 
 ```sh
 npm ci
+npm run lint
+npm run format:check
 npm test
 npx astro check
 npm run build
@@ -100,7 +106,9 @@ npm run test:workbench
 python scripts/audit-public.py
 ```
 
-The browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. Run `npm run preview` to serve the static output yourself.
+The browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. To use a local Chromium executable for the workbench suite, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path. Run `npm run preview` to serve the static output yourself. To run the smoke tests in Chromium, Firefox and WebKit, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers` after building.
+
+ESLint checks the maintained workbench JavaScript, TypeScript, React and Astro source. Prettier checks changed workbench source and CSS. Published Vault source snapshots keep their original formatting and have separate reuse tests. Local formatting checks compare with HEAD. Set `FORMAT_BASE_REF` to a commit to check a wider change. Run `node scripts/format-workbench-changes.mjs --write` to format those files.
 
 The Node tests cover the seven shared domain kernels, schedule and timesheet transitions, contrast arithmetic, and a source and public-asset scan. To check private employer or product names, supply one name per line through the optional `VAULT_FORBIDDEN_TERMS` environment variable or GitHub Actions secret. The production audit also checks links and fixture integrity. [Vault upgrade verification](docs/vault-upgrade-verification.md) · [Earlier production checks](docs/production-verification.md)
 
@@ -117,86 +125,7 @@ In Vercel, import the GitHub repository with the Astro preset. In Cloudflare Pag
 
 Domain candidates are `youssefkharbout.dev`, `youss.dev`, `opskit.youss.dev` and `kharbout.dev`.
 
-## Laravel reference catalogue
-
-An open-source catalogue of components, pages, JavaScript utilities, Laravel modules and AI tools. Search by name or technology, filter by collection and open an entry for its preview, source, requirements and a quick verification step. The catalogue supports English, German and Arabic with right-to-left navigation. Reusable source examples retain their original text.
-
-### Open the catalogue
-
-![The catalogue in a desktop browser](docs/design/catalogue-desktop.png)
-
-[View the mobile layout](docs/design/catalogue-mobile.png).
-
-From the repository root, with Docker running:
-
-```sh
-docker compose up --build -d
-```
-
-Open [the local catalogue](http://127.0.0.1:8080). Run `docker compose down` to stop the preview. This configuration serves the local demonstration.
-
-If port 8080 is occupied, set `CATALOGUE_PORT` in your shell before starting Compose. For example, run `$env:CATALOGUE_PORT = '8137'` in PowerShell or `export CATALOGUE_PORT=8137` in a POSIX shell, then open [the alternate port](http://127.0.0.1:8137).
-
-For development, use PHP 8.4 with Phar enabled, Composer 2 and Node.js 24.
-
-```sh
-composer install
-php -r "file_exists('.env') || copy('.env.example', '.env');"
-php artisan key:generate
-npm ci
-npm run build:catalogue
-php artisan serve
-```
-
-Open [the development server](http://127.0.0.1:8000). Keep Laravel running and use `npm run dev:catalogue` in a second terminal for frontend hot reload. Generate an application key on initial setup. The catalogue uses file sessions and needs no database or AI-provider account.
-
-### What you can reuse
-
-| Entry | Try it | Take it into your project |
-| --- | --- | --- |
-| Copy code | Copy a snippet with the keyboard. | React button with independent clipboard feedback and a manual fallback. |
-| Keyboard search dialog | Press Ctrl+K or Cmd+K from any catalogue page. Type a term, use the arrow keys and press Enter. | [React dialog and standalone example](kit/components/search-dialog/README.md). |
-| Keyboard shortcut label | Compare the shortcut and command at narrow widths. | HTML and CSS for a wrapping command label. |
-| Empty search results | Clear an unmatched search and check focus. | [Standalone HTML page](kit/pages/empty-state-page/index.html). |
-| Shareable URL filters | Change a search term and inspect the generated URL. | [TypeScript functions](kit/utilities/url-filters/filters.ts) used by Browse. |
-| Catalogue search endpoint | Query a small public fixture and inspect the JSON. | [Laravel module](kit/modules/catalogue-search/README.md) with input validation and HTTP tests. |
-| Accessible UI review | Compare a review with the worked keyboard example. | [Claude skill and Gemini Gem instructions](kit/ai-tools/accessible-ui-review/README.md). |
-
-Each entry has a **Download source (.zip)** link. Extract the archive and open its README for requirements, setup and a quick check. The archive includes the MIT notice. Individual examples also have a Copy button.
-
-On the home page, use the **AI Skills, Gems & Command Vault** search or press Ctrl+K or Cmd+K to find a workflow by keyword, platform or `#tag`. Open it to fill its prompt variables, compare a simulated before-and-after example and copy the compiled prompt before continuing to your assistant. Add or edit workflows in [the Vault registry](app/Catalogue/WorkflowVault.php). **Example tested** means the built-in example ran in the intended tool or review process.
-
-To try the dialog outside Laravel, download it from its entry into an empty folder and extract it there. From the folder containing the extracted `package.json`, run `npm ci` and `npm run dev`, then open the local URL printed by Vite.
-
-### Follow a request
-
-The [routes](routes/web.php) send page requests to the [catalogue controller](app/Http/Controllers/CatalogueController.php). The [registry](app/Catalogue/EntryCatalogue.php) supplies entry metadata to [Browse](resources/js/pages/Browse.tsx) and [Entry](resources/js/pages/Entry.tsx). Both use the same search matcher. Each published slug has a page and a download route. The download controller builds a ZIP from an explicit list of repository files for that slug.
-
 See the [entry authoring guide](docs/adding-an-entry.md), the [architecture decisions](docs/adr/) and the [security checklist](docs/SECURITY_CHECKLIST.md).
-
-The download route caches ZIPs by the names and contents of their published files. HTTP clients can revalidate a download with its ETag. Catalogue links retain their query and category when the browser loads the HTML fallback.
-
-### Run the catalogue checks
-
-```sh
-composer validate --strict
-composer audit --locked --no-dev
-vendor/bin/pint --test
-composer analyse
-composer test
-npm run lint
-npm run format:check
-npm run test:kit
-npm run build:catalogue
-npx playwright install chromium
-npm run test:browser
-```
-
-ESLint checks the maintained workbench JavaScript, TypeScript, React and Astro source. Prettier also checks changed workbench source and CSS. Published Vault source snapshots keep their original formatting and have separate reuse tests. Local formatting checks compare with HEAD. Set `FORMAT_BASE_REF` to a commit to check a wider change. Run `node scripts/format-workbench-changes.mjs --write` to format those files.
-
-After building both applications, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers`. This runs the same six core flows in all three engines. Use the existing `PLAYWRIGHT_WORKBENCH_URL` and `PLAYWRIGHT_BASE_URL` overrides to test local servers already running.
-
-Playwright starts Laravel on port 8029 and uses the built assets. To test a running native or Docker preview, set `PLAYWRIGHT_BASE_URL` to its local URL. On Linux CI, install the browser with `npx playwright install --with-deps chromium`. To use an existing Chromium executable locally, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path.
 
 ## Roadmap
 

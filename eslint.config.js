@@ -19,18 +19,12 @@ export default defineConfig([
         languageOptions: { globals: { ...globals.browser, ...globals.node } },
     },
     {
-        files: [
-            'resources/js/**/*.{ts,tsx}',
-            'src/**/*.{ts,tsx}',
-            'kit/**/*.{ts,tsx}',
-            'tests/browser/**/*.ts',
-            '*.config.ts',
-        ],
+        files: ['src/**/*.{ts,tsx}', 'kit/components/search-dialog/*.tsx'],
         extends: [js.configs.recommended, tseslint.configs.recommended],
         rules: { '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }] },
     },
     {
-        files: ['resources/js/**/*.{ts,tsx}', 'kit/**/*.tsx', 'src/**/*.tsx'],
+        files: ['src/**/*.tsx', 'kit/components/search-dialog/*.tsx'],
         extends: [hooks.configs.flat.recommended],
         languageOptions: { globals: globals.browser },
     },
