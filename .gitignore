@@ -20,9 +20,9 @@
 /public/build
 /public/hot
 /public/storage
-/storage/*.key
-/storage/inertia-devtools
-/storage/pail
+# Local files from older catalogue checkouts
+/bootstrap/cache/
+/storage/
 /vendor
 /test-results
 /playwright-report
