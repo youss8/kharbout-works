@@ -40,6 +40,6 @@ export default defineConfig({
         // Preview modules are public assets loaded by the Vault's opaque sandbox.
         preview: { cors: sandboxCors },
     },
-    markdown: { shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-dimmed' } } },
+    markdown: { shikiConfig: { themes: { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } } },
     devToolbar: { enabled: false },
 });
