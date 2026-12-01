@@ -60,6 +60,44 @@
     --kw-font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     --kw-font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
 
+    --kw-text-xs: 0.75rem;
+    --kw-text-sm: 0.875rem;
+    --kw-text-md: 1.0625rem;
+    --kw-text-lg: 1.25rem;
+    --kw-text-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+    --kw-text-2xl: clamp(2rem, 1.5rem + 2vw, 2.75rem);
+    --kw-text-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+    --kw-text-4xl: clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem);
+
+    --kw-s1: 4px;
+    --kw-s2: 8px;
+    --kw-s3: 12px;
+    --kw-s4: 16px;
+    --kw-s5: 24px;
+    --kw-s6: 32px;
+    --kw-s7: 48px;
+    --kw-s8: 64px;
+    --kw-s9: 96px;
+    --kw-s10: 128px;
+    --kw-section: clamp(64px, 9vw, 128px);
+    --kw-gutter: clamp(16px, 4vw, 40px);
+    --kw-max: 1240px;
+
+    --kw-r-sm: 6px;
+    --kw-r-md: 10px;
+    --kw-r-lg: 16px;
+    --kw-r-pill: 999px;
+
+    --kw-fast: 120ms;
+    --kw-base: 200ms;
+    --kw-slow: 320ms;
+    --kw-mark-dur: 700ms;
+    --kw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --kw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --kw-enter: 900ms;
+    --kw-page: 650ms;
+    --kw-stagger: 70ms;
+
     --page-gutter: clamp(1rem, 4.3vw, 4.5rem);
     --assembly-blue: var(--kw-ink);
     --assembly-ink: var(--kw-ink);
@@ -99,6 +137,7 @@
     --kw-line: #262c36;
     --kw-line-strong: #3a4250;
     --kw-control: #69728a;
+    /* Same as light on purpose: tests/contrast.test.mjs parses each block separately. */
     --kw-marker: #ffe14d;
     --kw-marker-tint: #3a3210;
     --kw-marker-ink: #12161f;
