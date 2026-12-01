@@ -65,6 +65,8 @@ final class Home extends Component
             'profile' => $profile,
             'source' => self::SOURCE,
             'sourceLines' => SourceExcerpt::lines(base_path(self::SOURCE), 13, 80),
+            // The repository at the deployed commit, matching src/pages/index.astro.
+            'approvalSource' => $profile['repoUrl'].'/blob/'.rawurlencode((string) config('workbench.source_ref')).'/kit/modules/approval-api',
         ])
             ->title($profile['fullName'].', Laravel developer — Kharbout Works')
             ->layoutData([

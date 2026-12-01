@@ -9,21 +9,20 @@ test('the homepage links directly to the Laravel replay, source, tests and runna
     request,
 }) => {
     await page.goto('/');
-    const sample = page.getByRole('region', { name: 'Laravel approval workflow and tests' });
-    await expect(sample).toContainText('one approval and one audit event');
-    await expect(sample.getByRole('link', { name: 'Read PHP source' })).toHaveAttribute(
+    const sample = page.getByRole('region', { name: 'Two reviewers press Approve at the same second' });
+    await expect(sample).toContainText('One approval is saved, one audit event is written');
+    await expect(sample.getByRole('link', { name: 'Read the PHP source' })).toHaveAttribute(
         'href',
         /\/kit\/modules\/approval-api\/app\/ApproveRequest\.php$/,
     );
-    await expect(sample.getByRole('link', { name: 'Read acceptance tests' })).toHaveAttribute(
+    await expect(sample.getByRole('link', { name: 'Read the acceptance tests' })).toHaveAttribute(
         'href',
         /\/kit\/modules\/approval-api\/tests\/ApprovalTest\.php$/,
     );
-    await expect(sample.getByRole('link', { name: 'Download Laravel app and tests' })).toHaveAttribute(
-        'href',
-        '/developer/kharbout-approval-api.zip',
-    );
-    await sample.getByRole('link', { name: 'Replay the recorded test' }).click();
+    const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
+    await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
+    await expect(runnable).toHaveAttribute('download', '');
+    await sample.getByRole('link', { name: 'Replay the recorded run' }).click();
 
     await expect(page.getByRole('heading', { name: 'Request Debugger' })).toBeVisible();
     await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Request Debugger');

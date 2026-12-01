@@ -199,6 +199,8 @@
             <div class="kw-cluster" style="margin-block-start: var(--kw-s7)" wire:ignore>
                 <a class="kw-btn kw-btn--primary" href="/developer/request-trace/" data-de="Aufgezeichneten Lauf abspielen">Replay the recorded run</a>
                 <a class="kw-btn kw-btn--secondary" href="/developer/kharbout-approval-api.zip" download data-de='App und Tests herunterladen <span class="kw-arrow" aria-hidden="true">↓</span>'>Download the app and tests <span class="kw-arrow" aria-hidden="true">↓</span></a>
+                <a class="kw-btn kw-btn--ghost" href="{{ $approvalSource }}/app/ApproveRequest.php" data-de='PHP-Quellcode lesen <span class="kw-arrow" aria-hidden="true">↗</span>'>Read the PHP source <span class="kw-arrow" aria-hidden="true">↗</span></a>
+                <a class="kw-btn kw-btn--ghost" href="{{ $approvalSource }}/tests/ApprovalTest.php" data-de='Abnahmetests lesen <span class="kw-arrow" aria-hidden="true">↗</span>'>Read the acceptance tests <span class="kw-arrow" aria-hidden="true">↗</span></a>
                 <p class="kw-small" data-de="PHP 8.4 und PDO SQLite. Erst &lt;code&gt;composer install&lt;/code&gt;, dann &lt;code&gt;composer test&lt;/code&gt;.">PHP 8.4 and PDO SQLite. Run <code>composer install</code>, then <code>composer test</code>.</p>
             </div>
         </div>
