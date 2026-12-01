@@ -126,13 +126,18 @@ test('the CV has exact work links and both public A4 downloads', async ({ page }
     const brief = page.getByRole('region', { name: 'Hiring brief' });
     await expect(brief.locator('a[href^="/systems/03-portfolio-kpi-engine/"]')).not.toHaveCount(0);
     await expect(brief.locator('a[href^="/systems/02-hr-lifecycle-crm/"]')).not.toHaveCount(0);
+    await expect(brief.getByRole('link', { name: 'Download the PDFs' })).toHaveAttribute('href', '#downloads');
+    const downloads = page.getByRole('region', { name: 'Download the CV' });
+    await expect(downloads).toHaveAttribute('id', 'downloads');
 
     for (const [label, format] of [
-        ['English CV (PDF)', 'international'],
-        ['Deutscher Lebenslauf (PDF)', 'dach'],
+        ['Download the English CV (PDF)', 'international'],
+        ['Deutschen Lebenslauf herunterladen (PDF)', 'dach'],
     ]) {
+        const link = downloads.getByRole('link', { name: label });
+        await expect(link).toHaveAttribute('href', `/cv-${format}.pdf`);
         const pending = page.waitForEvent('download');
-        await brief.getByRole('link', { name: label }).click();
+        await link.click();
         const download = await pending;
         const file = testInfo.outputPath(`public-cv-${format}.pdf`);
         await download.saveAs(file);
@@ -145,7 +150,12 @@ test('the CV has exact work links and both public A4 downloads', async ({ page }
         expect(cv).toContain('Youssef Kharbout');
         expect(cv).toContain('Hope Center');
         expect(cv).not.toContain('Hiring brief');
+        expect(cv).not.toContain('Download the CV');
         expect(cv).toContain(format === 'dach' ? 'Berufserfahrung' : 'Professional experience');
+        // The public PDFs are exported from the current build, so they carry the self-hosted Marked Up fonts.
+        const fonts = execFileSync('pdffonts', [file], { encoding: 'utf8' });
+        expect(fonts).toMatch(/AtkinsonHyperlegibleNext/);
+        expect(fonts).not.toMatch(/PlusJakartaSans|Type 3/);
         const links = execFileSync('pdfinfo', ['-url', file], { encoding: 'utf8' });
         expect(links).toContain('https://kharbout-works.vercel.app/');
         expect(links).toContain('https://kharbout-works.vercel.app/systems/03-portfolio-kpi-engine/');

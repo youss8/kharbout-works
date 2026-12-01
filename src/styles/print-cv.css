@@ -1,406 +1,225 @@
+/*
+ * The CV page (src/pages/cv.astro): the Marked Up T6 document on screen, one A4 page in print.
+ * Marked Up tokens only. Print forces the light palette even when the reader chose dark mode.
+ */
+
+/* ---------- Screen ---------- */
 .cv-page {
-    width: min(1080px, calc(100% - clamp(2rem, 7vw, 7rem)));
-    margin: clamp(1.5rem, 4vw, 4rem) auto clamp(3rem, 7vw, 6rem);
-    font-variant-numeric: tabular-nums;
+    padding-block-start: var(--kw-s8);
 }
-.cv-page [x-cloak] {
-    display: none !important;
+.cv-contents a[aria-current] {
+    color: var(--kw-ink);
+    font-weight: 700;
+    text-decoration-color: var(--kw-marker);
+    text-decoration-thickness: 3px;
 }
-.cv-toolbar,
+/* Long German compounds, addresses and URLs wrap inside narrow cards and columns. */
 .cv-sheet {
-    border: 1px solid var(--border-hairline);
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-}
-.cv-toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 1rem 1.5rem;
-    padding: 1rem clamp(1rem, 3vw, 2rem);
-    margin-bottom: 1.75rem;
-    border-radius: 4px;
-}
-.cv-employer-setting,
-.cv-fieldset legend {
-    display: block;
-    font: 600 0.77rem/1.4 var(--font-sans);
-    color: var(--ink-secondary);
-}
-.cv-employer-setting {
-    flex: 1 1 12rem;
-    min-width: 0;
-}
-.cv-fieldset {
-    min-width: 0;
-    padding: 0;
-    margin: 0;
-    border: 0;
-}
-.cv-employer-setting input,
-.cv-formats {
-    margin-top: 0.45rem;
-}
-.cv-formats {
-    display: inline-flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
-}
-.cv-formats button,
-.cv-print,
-.cv-employer-setting input {
-    min-height: 2.55rem;
-    border-radius: 3px;
-    font: 600 0.8rem/1.35 var(--font-sans);
-    padding: 0.55rem 0.8rem;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-}
-.cv-toolbar button {
-    cursor: pointer;
-}
-.cv-formats button[aria-pressed='true'] {
-    color: var(--accent-primary);
-    border-color: currentColor;
-    background: var(--accent-tint);
-}
-.cv-toolbar :is(button, input):focus-visible {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 3px;
-}
-.cv-print {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
-    color: var(--bg-surface);
-}
-.cv-employer-setting input {
-    display: block;
-    width: 100%;
-    font-weight: 400;
-}
-.cv-sheet {
-    padding: clamp(1.25rem, 5vw, 4.25rem);
-    font: 400 0.93rem/1.57 var(--font-sans);
     overflow-wrap: anywhere;
 }
-.cv-sheet h1,
-.cv-sheet h2,
-.cv-sheet h3,
-.cv-sheet p,
-.cv-sheet dl,
-.cv-sheet dt,
-.cv-sheet dd,
-.cv-sheet ul,
-.cv-sheet address {
-    margin: 0;
+.cv-brief .kw-card__title {
+    overflow-wrap: break-word;
 }
-.cv-masthead {
-    display: flex;
-    justify-content: space-between;
+.cv-settings {
+    flex-direction: column;
     align-items: flex-start;
-    gap: 1rem;
+    gap: var(--kw-s4);
+    padding: var(--kw-s4);
 }
-.cv-kicker,
-.cv-period {
-    font: 500 0.72rem/1.5 var(--font-mono);
-    letter-spacing: 0.06em;
-    color: var(--accent-primary);
+.cv-settings > * {
+    min-inline-size: 0;
+    max-inline-size: 100%;
 }
-.cv-kicker {
-    text-transform: uppercase;
-}
-.cv-sheet h1 {
-    font-size: clamp(2.9rem, 6vw, 5.2rem);
-    letter-spacing: -0.06em;
-    line-height: 1.12;
-    margin: 0.5rem 0;
-}
-.cv-headline {
-    font-size: clamp(1.05rem, 2.3vw, 1.45rem);
-    font-weight: 500;
-}
-.cv-mobility {
-    margin-block-start: 0.55rem;
-    font-weight: 600;
-}
-.cv-contacts {
-    display: flex;
-    gap: 0.2rem 1rem;
-    color: var(--ink-secondary);
-    font-size: 0.79rem;
-    font-style: normal;
-    padding-top: 0.7rem;
+.cv-settings .kw-seg {
     flex-wrap: wrap;
 }
-.cv-contacts a {
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+.cv-highlights {
+    padding-inline-start: 1.25em;
+    list-style: disc;
+}
+.cv-highlights li + li {
+    margin-block-start: var(--kw-s2);
+}
+.cv-external {
+    margin-inline-start: 0.25em;
 }
 .cv-portrait {
-    display: grid;
-    place-items: center;
-    flex: none;
-    box-sizing: border-box;
-    width: 96px;
-    height: 116px;
+    inline-size: 96px;
+    block-size: 116px;
     overflow: hidden;
-    border: 1px solid var(--border-strong);
-    color: var(--accent-primary);
-    background: var(--accent-tint);
-    font: 600 2rem/1 var(--font-mono);
-    letter-spacing: -0.08em;
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-sm);
 }
 .cv-portrait img {
-    width: 100%;
-    height: 100%;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: cover;
 }
-.cv-section {
-    display: grid;
-    grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.75fr);
-    gap: clamp(1rem, 4vw, 2.65rem);
-    border-top: 1px solid var(--border-hairline);
-    padding-top: 1.4rem;
-    margin-top: 1.4rem;
-}
-.cv-sheet h2 {
-    font-size: 0.96rem;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.3;
-}
-.cv-sheet h3 {
-    font-size: 1.18rem;
-    line-height: 1.35;
-    margin: 0.35rem 0 0.1rem;
-}
-.cv-section p + p {
-    margin-top: 0.4rem;
-}
-.cv-stack {
-    display: grid;
-}
-.cv-stack > div {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1rem;
-    padding-block: 0.5rem;
-    border-top: 1px solid var(--border-hairline);
-}
-.cv-stack > div:first-child {
-    border-top: 0;
-    padding-top: 0;
-}
-.cv-stack > div:last-child {
-    padding-bottom: 0;
-}
-.cv-stack dt,
-.cv-languages dt,
-.cv-employer {
-    font-weight: 600;
-}
-.cv-job-location,
-.cv-stack dd,
-.cv-languages dd {
-    color: var(--ink-secondary);
-}
-.cv-sheet .cv-projects {
-    padding-inline-start: 1.2rem;
-    list-style: disc;
-    margin-top: 0.5rem;
-}
-.cv-projects li + li {
-    margin-top: 0.55rem;
-}
-.cv-languages {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.65rem 1.25rem;
-}
-.cv-sheet .cv-project-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1rem;
-    list-style: none;
-    padding: 0;
-    margin-block-start: 0.55rem;
-}
-.cv-project-links a,
-.cv-languages a {
-    color: var(--accent-primary);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-}
-.cv-projects li::marker {
-    color: var(--accent-primary);
-}
-@media screen and (max-width: 700px) {
-    .cv-section {
-        grid-template-columns: 1fr;
-        gap: 0.65rem;
-    }
-    .cv-section h2 {
-        color: var(--accent-primary);
-    }
-    .cv-stack > div {
-        grid-template-columns: 1fr;
-        gap: 0.15rem;
-    }
-    .cv-contacts {
+/* Below the two-column layout the contents become a compact grid above the document. */
+@media (max-width: 1023px) {
+    .cv-contents ul {
         display: grid;
-    }
-    .cv-contacts a {
-        display: inline-flex;
-        align-items: center;
-        min-block-size: 28px;
-    }
-    .cv-formats button {
-        min-height: 2.75rem;
-    }
-    .cv-sheet h1 {
-        font-size: clamp(2.2rem, 8vw, 3.5rem);
-    }
-}
-@media screen and (max-width: 480px) {
-    .cv-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-    }
-    .cv-employer-setting {
-        flex: auto;
-    }
-    .cv-print {
-        justify-content: center;
+        grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+        gap: 0 var(--kw-s4);
     }
 }
 
+/* ---------- Print: exactly one A4 page per language ---------- */
 @page {
     size: A4;
     margin: 15mm;
 }
 @media print {
+    html:has(.cv-page) {
+        color-scheme: light;
+        --kw-paper: white;
+        --kw-surface: white;
+        --kw-sunken: white;
+        --kw-ink: black;
+        --kw-ink-2: black;
+        --kw-ink-3: black;
+        --kw-line: color-mix(in srgb, black 18%, white);
+        --kw-line-strong: color-mix(in srgb, black 18%, white);
+        --kw-marker-ink: black;
+    }
     html:has(.cv-page),
     html:has(.cv-page) body {
         margin: 0 !important;
         padding: 0 !important;
-        background: #fff !important;
-        color: #000 !important;
-        color-scheme: light;
-        height: auto;
-        min-height: 0;
-        display: block;
+        background: white !important;
+        color: black !important;
     }
-    body:has(.cv-page) :is(.no-print, nav, footer, dialog, [role='dialog'], .skip-link),
-    body:has(.cv-page) > header {
+    /* Only the document prints: no shell, reviewer tools, contents, brief, settings or downloads. */
+    body:has(.cv-page)
+        :is(
+            .no-print,
+            .kw-noprint,
+            .kw-skip,
+            .kw-header,
+            .kw-footer,
+            .kw-dock,
+            .kw-progress,
+            .kw-notes,
+            .kw-scrim,
+            .kw-toast,
+            dialog,
+            [role='dialog'],
+            .cv-external
+        ),
+    body:has(.cv-page) > :is(header, footer) {
         display: none !important;
     }
     body:has(.cv-page) main {
         display: block;
+        inline-size: 100%;
+        max-inline-size: none;
         margin: 0;
-        padding: 0;
-        width: 100%;
-        max-width: none;
-    }
-    .cv-page {
-        --bg-surface: #fff;
-        --accent-tint: #fff;
-        --ink-primary: #000;
-        --ink-secondary: #000;
-        --accent-primary: #000;
-        --border-strong: #d4d4d4;
-        --border-hairline: #d4d4d4;
-        width: 100%;
-        max-width: none;
-        margin: 0;
-    }
-    .cv-sheet {
-        width: 100%;
-        max-width: none;
         padding: 0;
         border: 0;
-        background: #fff !important;
-        color: #000 !important;
-        font-size: 11pt;
-        line-height: 1.38;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
     }
-    .cv-sheet * {
-        color: #000 !important;
-        box-shadow: none !important;
+    .cv-page.kw-wrap {
+        display: block;
+        max-inline-size: none;
+        padding: 0;
     }
-    .cv-sheet .cv-kicker,
-    .cv-sheet .cv-period {
-        font: 500 10pt/1.4 var(--font-sans);
+    .cv-page .cv-sheet {
+        max-inline-size: none;
+        gap: 3mm;
+        font: 400 10pt/1.38 var(--kw-font-body);
+        color: black;
+        overflow-wrap: normal;
+    }
+    .cv-page .cv-sheet > section {
+        gap: 1.2mm;
+        padding-block-start: 2.2mm;
+        border-block-start: 0.5pt solid var(--kw-line);
+        break-inside: avoid;
+    }
+    /* Print sets every line in the static body face, so the PDF embeds plain TrueType fonts
+       (variable display and mono faces become Type 3 fonts, which some CV parsers skip). */
+    .cv-page .cv-sheet :is(h1, h2, h3, .kw-eyebrow, .kw-title-xl) {
+        font-family: var(--kw-font-body);
+        font-variation-settings: normal;
+    }
+    .cv-page .cv-sheet h1 {
+        font-size: 24pt;
+        line-height: 1.05;
+        max-inline-size: none;
+    }
+    .cv-page .cv-sheet h2 {
+        font-size: 12pt;
+        line-height: 1.2;
         letter-spacing: 0;
     }
-    .cv-sheet h1 {
-        font-size: 25pt;
-        margin: 1mm 0;
-    }
-    .cv-headline {
-        font-size: 12pt;
-    }
-    .cv-contacts {
-        padding-top: 1mm;
-        font-size: 9.5pt;
-        column-gap: 3mm;
-    }
-    .cv-mobility {
-        margin-block-start: 2mm;
-    }
-    .cv-section {
-        break-inside: avoid;
-        display: block;
-        margin-top: 4mm;
-        padding-top: 2.5mm;
-        border-top: 1px solid #d4d4d4;
-    }
-    .cv-sheet h2 {
-        font-size: 12pt;
-        margin-bottom: 1.25mm;
-    }
-    .cv-sheet h3 {
+    .cv-page .cv-sheet h3 {
         font-size: 11pt;
-        margin: 0;
+        line-height: 1.3;
+        letter-spacing: 0;
     }
-    .cv-sheet .cv-section p + p {
-        margin-top: 0.6mm;
+    .cv-page .cv-sheet .kw-eyebrow {
+        font-size: 8.5pt;
+        font-weight: 700;
+        color: black;
     }
-    .cv-sheet .cv-stack > div {
+    .cv-page .cv-masthead {
+        gap: 1.4mm;
+    }
+    .cv-page .cv-masthead .kw-lead {
+        font-size: 12pt;
+        max-inline-size: none;
+    }
+    .cv-page .cv-role {
+        gap: 1mm;
+    }
+    .cv-page .cv-sheet :is(.kw-prose, .kw-lead, .kw-muted) {
+        max-inline-size: none;
+        color: black;
+    }
+    .cv-page .cv-highlights {
+        padding-inline-start: 4.2mm;
+    }
+    .cv-page .cv-highlights li + li {
+        margin-block-start: 1mm;
+    }
+    .cv-page .cv-project-links {
+        gap: 0 4mm;
+    }
+    .cv-page .cv-project-links a {
+        text-decoration: underline;
+    }
+    /* Facts print as running “label value” lines, so text extraction keeps each pair together. */
+    .cv-page .cv-facts {
+        display: block;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        overflow: visible;
+        break-inside: avoid;
+    }
+    .cv-page .cv-facts > div {
         display: block;
         padding: 0;
+        margin: 0;
         border: 0;
     }
-    .cv-stack dt,
-    .cv-stack dd {
-        display: inline;
+    .cv-page .cv-facts > div + div {
+        margin-block-start: 0.4mm;
     }
-    .cv-stack dt {
+    .cv-page .cv-facts :is(dt, dd) {
+        display: inline;
+        margin: 0;
+    }
+    .cv-page .cv-facts dt {
         margin-inline-end: 2mm;
+        font: 700 10pt/1.38 var(--kw-font-body);
+        letter-spacing: 0;
+        text-transform: none;
+        color: black;
     }
-    .cv-sheet .cv-projects {
-        padding-inline-start: 4.2mm;
-        margin-top: 1mm;
-    }
-    .cv-projects li + li {
-        margin-top: 1.25mm;
-    }
-    .cv-languages {
-        display: block;
-    }
-    .cv-languages dt,
-    .cv-languages dd {
-        display: inline;
-    }
-    .cv-languages dt {
-        margin-inline-end: 1mm;
-    }
-    .cv-portrait {
-        background: #fff;
-        border: 1px solid #d4d4d4;
+    .cv-page .cv-facts dd {
+        font-weight: 400;
     }
 }

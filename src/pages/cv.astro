@@ -1,8 +1,16 @@
 ---
+/*
+ * The CV follows the T6 document template (docs/design/redesign/cv.html).
+ * Two languages meet here:
+ * - The site language (header EN/DE, `data-de`) translates the screen-only contents and hiring brief.
+ * - The CV mode (“English / International”, “Deutsch / DACH”) sets the printed document's language.
+ * A German site reader gets the DACH mode pressed on load. scripts/export-public-cv.mjs presses the
+ * mode buttons and reads `.cv-sheet[lang]`, so their names and the `CV ·` title prefix stay as they are.
+ */
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import BaseLayout from '../components/layout/BaseLayout.astro';
-import SectionRail from '../components/ui/SectionRail.astro';
+import { siteName } from '../data/brand';
 import { profile, selectedWork } from '../data/profile';
 import '../styles/print-cv.css';
 
@@ -10,52 +18,76 @@ const { fullName, headline, contact, availability, coreStack } = profile;
 const position = profile.experience[0];
 const degree = profile.education[0];
 const hasPortrait = existsSync(resolve('public', 'photo.jpg'));
+const deTitle = `Lebenslauf · ${fullName} · ${siteName}`;
+/** An Alpine expression that follows the CV mode. */
 const localized = (english: string, german: string) =>
     `dach ? ${JSON.stringify(german)} : ${JSON.stringify(english)}`;
+// src/lib/kw applies the site language before Alpine starts and marks it on <html lang>.
+const cvState = `{
+    dach: false,
+    site: 'en',
+    employer: ${JSON.stringify(position.defaultOrgLabel)},
+    init() {
+        if (document.documentElement.lang === 'de') {
+            this.site = 'de';
+            this.dach = true;
+        }
+    },
+}`;
+
 const germanLocation = 'Aleppo, Syrien';
-const germanRemote = 'Remote-Arbeit aus Aleppo ab Februar 2027';
-const germanRelocation = 'Umzug nach Deutschland für Ende 2027 oder Anfang 2028 geplant';
-const stackRows = [
-    ['Languages', 'Programmiersprachen', coreStack.languages],
-    ['Backend & data', 'Backend und Datenbanken', coreStack.backendAndData],
-    ['Frontend & UX', 'Frontend und UX', coreStack.frontendAndUx],
-    ['Testing & tools', 'Tests und Werkzeuge', coreStack.aiAndQuality],
+const germanPeriod = 'Nov. 2024 – heute (geplantes Ende: Jan. 2027)';
+const germanRole = 'Full-Stack-Webentwickler und Spezialist für IT-Systeme';
+const mastheadFacts = [
+    ['Available', 'Verfügbar', availability.remote, 'Remote-Arbeit aus Aleppo ab Februar 2027'],
+    [
+        'Relocation',
+        'Umzug',
+        availability.relocation,
+        'Umzug nach Deutschland für Ende 2027 oder Anfang 2028 geplant',
+    ],
+    ['Location', 'Standort', availability.location, germanLocation],
 ] as const;
-const contacts = [
-    { label: contact.email, href: 'mailto:' + contact.email },
-    { label: 'github.com/' + contact.githubHandle, href: contact.github },
+const contents = [
+    ['hiring-brief', 'Hiring brief', 'Kurzprofil für Recruiter'],
+    ['experience', 'Experience', 'Berufserfahrung'],
+    ['timeline', 'Career and relocation', 'Werdegang und Umzug'],
+    ['technical-stack', 'Technical stack', 'Technologien'],
+    ['education', 'Education', 'Ausbildung'],
+    ['languages', 'Languages', 'Sprachen'],
+    ['leadership', 'Leadership', 'Ehrenamt und Führung'],
+    ['contact', 'Contact', 'Kontakt'],
+    ['downloads', 'Downloads', 'Downloads'],
+] as const;
+const evidence = [
     {
-        label:
-            new URL(contact.linkedin).hostname.replace('www.', '') +
-            new URL(contact.linkedin).pathname,
-        href: contact.linkedin,
-    },
-    { label: new URL(contact.portfolioUrl).hostname, href: contact.portfolioUrl },
-];
-const chapters: Array<[string, string]> = [
-    ['hiring-brief', 'Hiring brief'],
-    ['experience', 'Experience'],
-    ['technical-stack', 'Technical stack'],
-    ['education', 'Education'],
-    ['languages', 'Languages'],
-    ['leadership', 'Leadership'],
-];
-const projectEvidence = [
-    {
-        ...selectedWork.tracking,
-        label: 'Read the Tracking case study',
+        href: selectedWork.tracking.href,
+        title: [selectedWork.tracking.title, 'Projekt-, Spender- und Fördermittelverwaltung'],
+        text: [
+            'Built the Laravel backend, tabbed workflows and automated tests for Hope Center’s first shared system for projects, donors, indicators and funding.',
+            'Laravel-Backend, Workflows in Tabs und automatisierte Tests für das erste gemeinsame System von Hope Center für Projekte, Spender, Indikatoren und Fördermittel.',
+        ],
+        action: ['Read the Tracking case study', 'Fallstudie Projektsteuerung lesen'],
     },
     {
-        ...selectedWork.hr,
-        label: 'Read the HR case study',
+        href: selectedWork.hr.href,
+        title: [selectedWork.hr.title, 'HR-Lebenszyklus und Urlaubsfreigaben'],
+        text: [
+            'Co-built the core and interface for Hope Center’s first digital HR workflows, used for contracts, employee records and leave.',
+            'Kern und Oberfläche der ersten digitalen HR-Abläufe von Hope Center mitentwickelt – für Verträge, Personalakten und Urlaub.',
+        ],
+        action: ['Read the HR case study', 'HR-Fallstudie lesen'],
     },
     {
-        title: 'Laravel approval API',
-        summary: 'Explore a reproducible test of concurrent approvals and request retries.',
-        label: 'Open the replay and tests',
         href: '/developer/request-trace/',
+        title: ['Laravel approval API', 'Laravel-Freigabe-API'],
+        text: [
+            'Explore a reproducible test of concurrent approvals and request retries.',
+            'Ein reproduzierbarer Test für gleichzeitige Freigaben und wiederholte Anfragen.',
+        ],
+        action: ['Open the replay and tests', 'Wiedergabe und Tests öffnen'],
     },
-];
+] as const;
 const germanHighlights = [
     'Tracking: Laravel-Backend, Routen, Registerkarten und automatisierte Tests für eine gemeinsame Anwendung entwickelt. Sie ersetzte Excel-Listen, E-Mails und mündliche Absprachen für knapp 20 Mitarbeitende aus Leitung, Finanzen, MEAL, Öffentlichkeitsarbeit und Projektteams.',
     'Personalverwaltung: Grundstruktur, Design und Bedienoberfläche vor der Einführung des RMS mitentwickelt. Fünf HR-Mitarbeitende und rund 50 weitere Mitarbeitende nutzten die Anwendung, die Abläufe für Verträge, Personaldaten und Urlaubsanträge erstmals digital abbildete.',
@@ -64,99 +96,166 @@ const projectLinks = [
     ['Tracking case study', 'Fallstudie zu Tracking', selectedWork.tracking.href],
     ['HR case study', 'Fallstudie zur Personalverwaltung', selectedWork.hr.href],
 ] as const;
+// A real dated sequence. Every entry repeats a fact stated elsewhere on the CV, so print leaves it out.
+const timeline = [
+    ['done', 'Scout youth leader', 'Ehrenamtliche Jugendarbeit bei den Pfadfindern', 'Since 2015', 'Seit 2015'],
+    [
+        'done',
+        `${degree.degree}, ${degree.institution}`,
+        `${degree.degree}, Universität Aleppo`,
+        'September 2025',
+        'September 2025',
+    ],
+    ['current', position.role, germanRole, position.period, germanPeriod],
+    ['upcoming', 'Open to remote work', 'Remote-Arbeit aus Aleppo', availability.month, 'Februar 2027'],
+    [
+        'upcoming',
+        'Relocation to Germany',
+        'Umzug nach Deutschland',
+        'Late 2027 or early 2028',
+        'Ende 2027 oder Anfang 2028',
+    ],
+] as const;
+const stackRows = [
+    ['Languages', 'Programmiersprachen', coreStack.languages],
+    ['Backend & data', 'Backend und Datenbanken', coreStack.backendAndData],
+    ['Frontend & UX', 'Frontend und UX', coreStack.frontendAndUx],
+    ['Testing & tools', 'Tests und Werkzeuge', coreStack.aiAndQuality],
+] as const;
 const germanLanguages: Record<string, [string, string]> = {
     Arabic: ['Arabisch', 'Muttersprache'],
     English: ['Englisch', 'C1 (EF SET)'],
     German: ['Deutsch', 'A1.2 (laufender Kurs), auf dem Weg zu B1'],
     French: ['Französisch', 'Grundkenntnisse'],
 };
+const linkedin = new URL(contact.linkedin);
+const contactRows = [
+    { term: ['Email', 'E-Mail'], label: contact.email, href: 'mailto:' + contact.email, external: false },
+    {
+        term: ['GitHub', 'GitHub'],
+        label: 'github.com/' + contact.githubHandle,
+        href: contact.github,
+        external: true,
+    },
+    {
+        term: ['LinkedIn', 'LinkedIn'],
+        label: linkedin.hostname.replace('www.', '') + linkedin.pathname,
+        href: contact.linkedin,
+        external: true,
+    },
+    {
+        term: ['Portfolio', 'Portfolio'],
+        label: new URL(contact.portfolioUrl).hostname,
+        href: contact.portfolioUrl,
+        external: true,
+    },
+] as const;
 ---
 
 <BaseLayout
     title={`CV · ${fullName}`}
     description={`${fullName} · ${headline}. English and German CV, Tracking case study, and Laravel work samples.`}
+    translated
 >
-    <div
-        class="cv-page"
-        x-data={`{ dach: false, employer: ${JSON.stringify(position.defaultOrgLabel)} }`}
-    >
-        <div class="cv-reader">
-            <SectionRail links={chapters} label="CV sections" heading="In this CV" />
-            <article
-                class="cv-sheet"
-                lang="en"
-                x-bind:lang="dach ? 'de' : 'en'"
-                aria-labelledby="cv-name"
-            >
-                <header class="cv-masthead">
-                    <div>
-                        <p class="cv-kicker" x-text={localized('Curriculum vitae', 'Lebenslauf')}>
-                            Curriculum vitae
-                        </p>
-                        <h1 id="cv-name">{fullName}</h1>
-                        <p class="cv-headline">{headline}</p>
-                        <div class="cv-mobility">
-                            <p x-text={localized(availability.remote, germanRemote)}>
-                                {availability.remote}
-                            </p>
-                            <p x-text={localized(availability.relocation, germanRelocation)}>
-                                {availability.relocation}
-                            </p>
-                        </div>
-                        <address class="cv-contacts" id="contact">
-                            <span x-text={localized(availability.location, germanLocation)}>
-                                {availability.location}
-                            </span>
-                            {contacts.map(({ label, href }) => (
-                                <a href={href}>{label}</a>
-                            ))}
-                        </address>
-                    </div>
-                    {hasPortrait && (
-                        <div class="cv-portrait" x-show="dach" x-cloak>
-                            <img
-                                src={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/photo.jpg`}
-                                alt={fullName}
-                                width="96"
-                                height="116"
-                            />
-                        </div>
-                    )}
-                </header>
-                <section
-                    class="cv-brief no-print"
-                    id="hiring-brief"
-                    aria-labelledby="brief-title"
-                    tabindex="-1"
-                    lang="en"
-                >
-                    <div class="cv-brief-header">
-                        <h2 id="brief-title">Hiring brief</h2>
-                        <nav aria-label="Download public CV">
-                            <a href="/cv-international.pdf" download>
-                                English CV (PDF)
-                            </a>
-                            <a href="/cv-dach.pdf" download lang="de" hreflang="de">
-                                Deutscher Lebenslauf (PDF)
-                            </a>
-                        </nav>
-                    </div>
-                    <ul>
-                        {projectEvidence.map(({ title, summary, label, href }) => (
+    <div class="kw-wrap kw-with-aside cv-page" x-data={cvState} data-de-title={deTitle}>
+        <nav class="kw-aside kw-noprint no-print cv-contents" aria-labelledby="cv-contents-h">
+            <div class="kw-stack" style="--space: var(--kw-s3)">
+                <p class="kw-eyebrow" id="cv-contents-h" data-de="In diesem Lebenslauf">In this CV</p>
+                <ul role="list" class="kw-stack kw-small" style="--space: var(--kw-s2)">
+                    {
+                        contents.map(([id, english, german]) => (
                             <li>
-                                <h3>{title}</h3>
-                                <p>{summary}</p>
-                                <a href={href}>
-                                    {label} <span aria-hidden="true">↗</span>
+                                <a href={'#' + id} data-de={german}>
+                                    {english}
                                 </a>
                             </li>
-                        ))}
-                    </ul>
-                </section>
-                <div class="cv-toolbar no-print" aria-label="CV settings" lang="en" x-cloak>
-                    <fieldset class="cv-fieldset">
-                        <legend>CV language</legend>
-                        <div class="cv-formats">
+                        ))
+                    }
+                </ul>
+            </div>
+        </nav>
+
+        <article
+            class="kw-doc cv-sheet"
+            lang="en"
+            x-bind:lang="dach ? 'de' : 'en'"
+            aria-labelledby="cv-name"
+        >
+            <header class="kw-pagehead cv-masthead">
+                <p class="kw-eyebrow" x-text={localized('Curriculum vitae', 'Lebenslauf')}>
+                    Curriculum vitae
+                </p>
+                <h1 id="cv-name">{fullName}</h1>
+                <p class="kw-lead">
+                    <span>{headline}</span>.{' '}<span
+                        x-text={localized(
+                            availability.careerFocus,
+                            'Ich baue und betreue Laravel- und Livewire-Anwendungen für operative Teams.',
+                        )}>{availability.careerFocus}</span
+                    >
+                </p>
+                <dl class="kw-facts cv-facts">
+                    {
+                        mastheadFacts.map(([term, germanTerm, value, germanValue]) => (
+                            <div>
+                                <dt x-text={localized(term, germanTerm)}>{term}</dt>
+                                <dd x-text={localized(value, germanValue)}>{value}</dd>
+                            </div>
+                        ))
+                    }
+                </dl>
+                {
+                    hasPortrait && (
+                        <div class="cv-portrait" x-show="dach" x-cloak>
+                            <img src="/photo.jpg" alt={fullName} width="96" height="116" />
+                        </div>
+                    )
+                }
+            </header>
+
+            <section
+                class="kw-noprint no-print cv-brief"
+                id="hiring-brief"
+                aria-labelledby="brief-h"
+                lang="en"
+                x-bind:lang="site"
+            >
+                <h2 id="brief-h" data-de="Kurzprofil für Recruiter">Hiring brief</h2>
+                <p class="kw-muted">
+                    <span data-de="Die direkten Belege hinter diesem Lebenslauf, in drei Links."
+                        >The direct evidence behind this CV, in three links.</span
+                    >{' '}<a href="#downloads" data-de="PDFs herunterladen">Download the PDFs</a>.
+                </p>
+                <ul role="list" class="kw-cards" style="--min: 13rem">
+                    {
+                        evidence.map(({ href, title, text, action }) => (
+                            <li class="kw-card">
+                                <h3 class="kw-card__title kw-card__title--sm">
+                                    <a class="kw-card__link" href={href} data-de={title[1]}>
+                                        {title[0]}
+                                    </a>
+                                </h3>
+                                <p class="kw-card__text kw-small" data-de={text[1]}>
+                                    {text[0]}
+                                </p>
+                                <p class="kw-card__foot kw-small">
+                                    <span data-de={action[1]}>{action[0]}</span>
+                                    <span class="kw-arrow" aria-hidden="true">
+                                        →
+                                    </span>
+                                </p>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+
+            <section class="kw-noprint no-print" aria-labelledby="cv-settings-h" lang="en" x-cloak>
+                <h2 class="kw-sr" id="cv-settings-h">CV settings</h2>
+                <div class="kw-toolbar cv-settings">
+                    <div class="kw-stack" style="--space: var(--kw-s2)">
+                        <span class="kw-small" id="cv-format-label"><strong>Print format</strong></span>
+                        <div class="kw-seg" role="group" aria-labelledby="cv-format-label">
                             <button
                                 type="button"
                                 aria-pressed="true"
@@ -175,88 +274,81 @@ const germanLanguages: Record<string, [string, string]> = {
                                 Deutsch / DACH
                             </button>
                         </div>
-                    </fieldset>
-                    <label class="cv-employer-setting" for="cv-employer">
-                        Employer for private PDF
+                    </div>
+                    <div class="kw-field cv-employer-setting">
+                        <label for="cv-employer">Employer for private PDF</label>
                         <input
+                            class="kw-input"
                             id="cv-employer"
                             name="cv-employer"
                             type="text"
                             autocomplete="off"
                             value={position.defaultOrgLabel}
+                            aria-describedby="cv-employer-help"
                             x-model="employer"
                         />
-                    </label>
-                    <button type="button" class="cv-print" x-on:click="window.print()">
+                        <p class="kw-field__help" id="cv-employer-help">
+                            Replaces the employer name in Experience for this browser visit only.
+                            Nothing is saved or sent.
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        class="kw-btn kw-btn--primary cv-print"
+                        x-on:click="window.print()"
+                    >
                         <svg
                             aria-hidden="true"
-                            width="17"
-                            height="17"
                             viewBox="0 0 24 24"
                             fill="none"
                             stroke="currentColor"
-                            stroke-width="1.6"
+                            stroke-width="1.75"
                             stroke-linejoin="round"
                         >
-                            <path d="M7 8V3h10v5M7 17H4V8h16v9h-3" />
-                            <path d="M7 14h10v7H7zM16 11h1" />
+                            <path d="M7 8V3h10v5M7 17H4V8h16v9h-3"></path>
+                            <path d="M7 14h10v7H7zM16 11h1"></path>
                         </svg>
                         Print / Save PDF
                     </button>
                 </div>
+            </section>
 
-                <section class="cv-section cv-experience" id="experience" tabindex="-1">
-                    <h2 x-text={localized('Professional experience', 'Berufserfahrung')}>
-                        Professional experience
-                    </h2>
-                    <div>
-                        <p
-                            class="cv-period"
-                            x-text={localized(
-                                position.period,
-                                'Nov. 2024 – heute (geplantes Ende: Jan. 2027)',
-                            )}
-                        >
-                            {position.period}
-                        </p>
-                        <h3
-                            x-text={localized(
-                                position.role,
-                                'Full-Stack-Webentwickler und Spezialist für IT-Systeme',
-                            )}
-                        >
-                            {position.role}
-                        </h3>
-                        <p
-                            class="cv-employer"
+            <section id="experience" aria-labelledby="experience-h">
+                <h2 id="experience-h" x-text={localized('Professional experience', 'Berufserfahrung')}>
+                    Professional experience
+                </h2>
+                <div class="kw-stack cv-role" style="--space: var(--kw-s3)">
+                    <p class="kw-eyebrow" x-text={localized(position.period, germanPeriod)}>
+                        {position.period}
+                    </p>
+                    <h3 class="kw-title-xl" x-text={localized(position.role, germanRole)}>
+                        {position.role}
+                    </h3>
+                    <p class="kw-muted">
+                        <strong
                             x-text={`employer.trim() || ${JSON.stringify(position.defaultOrgLabel)}`}
+                            >{position.defaultOrgLabel}</strong
+                        >{' · '}<span x-text={localized(position.location, germanLocation)}
+                            >{position.location}</span
                         >
-                            {position.defaultOrgLabel}
-                        </p>
-                        <p
-                            class="cv-job-location"
-                            x-text={localized(position.location, germanLocation)}
-                        >
-                            {position.location}
-                        </p>
-                        <ul class="cv-projects">
-                            {position.highlights.map((highlight, index) => (
-                                <li
-                                    x-text={localized(
-                                        highlight,
-                                        germanHighlights[index] ?? highlight,
-                                    )}
-                                >
+                    </p>
+                    <ul class="kw-prose cv-highlights">
+                        {
+                            position.highlights.map((highlight, index) => (
+                                <li x-text={localized(highlight, germanHighlights[index] ?? highlight)}>
                                     {highlight}
                                 </li>
-                            ))}
-                        </ul>
-                        <ul
-                            class="cv-project-links"
-                            aria-label="Project case studies"
-                            x-bind:aria-label={localized('Project case studies', 'Fallstudien')}
-                        >
-                            {projectLinks.map(([english, german, href]) => (
+                            ))
+                        }
+                    </ul>
+                    <ul
+                        role="list"
+                        class="kw-cluster kw-small cv-project-links"
+                        aria-label="Project case studies"
+                        x-bind:aria-label={localized('Project case studies', 'Fallstudien')}
+                    >
+                        {
+                            projectLinks.map(([english, german, href]) => (
                                 <li>
                                     <a
                                         href={new URL(href, contact.portfolioUrl).href}
@@ -265,203 +357,187 @@ const germanLanguages: Record<string, [string, string]> = {
                                         {english}
                                     </a>
                                 </li>
-                            ))}
-                        </ul>
-                    </div>
-                </section>
-                <section class="cv-section" id="technical-stack" tabindex="-1">
-                    <h2 x-text={localized('Technical skills', 'Technische Kenntnisse')}>
-                        Technical skills
-                    </h2>
-                    <dl class="cv-stack">
-                        {stackRows.map(([english, german, tools]) => (
+                            ))
+                        }
+                    </ul>
+                </div>
+            </section>
+
+            <section class="kw-noprint no-print" id="timeline" aria-labelledby="timeline-h">
+                <h2 id="timeline-h" x-text={localized('Career and relocation', 'Werdegang und Umzug')}>
+                    Career and relocation
+                </h2>
+                <ol class="kw-track kw-track--vertical">
+                    {
+                        timeline.map(([state, english, german, when, germanWhen]) => (
+                            <li data-state={state}>
+                                <strong x-text={localized(english, german)}>{english}</strong>
+                                <span x-text={localized(when, germanWhen)}>{when}</span>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </section>
+
+            <section id="technical-stack" aria-labelledby="stack-h">
+                <h2 id="stack-h" x-text={localized('Technical skills', 'Technische Kenntnisse')}>
+                    Technical skills
+                </h2>
+                <dl class="kw-facts cv-facts">
+                    {
+                        stackRows.map(([english, german, tools]) => (
                             <div>
                                 <dt x-text={localized(english, german)}>{english}</dt>
                                 <dd>{tools.join(' · ')}</dd>
                             </div>
-                        ))}
-                    </dl>
-                </section>
-                <section class="cv-section" id="education" tabindex="-1">
-                    <h2 x-text={localized('Education', 'Ausbildung')}>Education</h2>
-                    <div>
-                        <p>
-                            <strong lang="en">{degree.degree}</strong> ·{' '}
-                            <span x-text={localized(degree.institution, 'Universität Aleppo')}>
-                                {degree.institution}
-                            </span>
-                            {' · '}
-                            <span
-                                x-text={localized(
-                                    degree.details,
-                                    'September 2025 · Fünfjähriges Studium',
-                                )}
-                            >
-                                {degree.details}
-                            </span>
-                        </p>
-                    </div>
-                </section>
-                <section class="cv-section" id="languages" tabindex="-1">
-                    <h2 x-text={localized('Languages', 'Sprachen')}>Languages</h2>
-                    <dl class="cv-languages">
-                        {profile.languages.map(({ name, level }) => {
-                            const [translatedName, translatedLevel] = germanLanguages[name] ?? [
-                                name,
-                                level,
-                            ];
+                        ))
+                    }
+                </dl>
+            </section>
+
+            <section id="education" aria-labelledby="education-h">
+                <h2 id="education-h" x-text={localized('Education', 'Ausbildung')}>Education</h2>
+                <p>
+                    <strong lang="en">{degree.degree}</strong> ·{' '}
+                    <span x-text={localized(degree.institution, 'Universität Aleppo')}>
+                        {degree.institution}
+                    </span>
+                    {' · '}
+                    <span x-text={localized(degree.details, 'September 2025 · Fünfjähriges Studium')}>
+                        {degree.details}
+                    </span>
+                </p>
+            </section>
+
+            <section id="languages" aria-labelledby="languages-h">
+                <h2 id="languages-h" x-text={localized('Languages', 'Sprachen')}>Languages</h2>
+                <dl class="kw-facts cv-facts">
+                    {
+                        profile.languages.map(({ name, level }) => {
+                            const [germanName, germanLevel] = germanLanguages[name] ?? [name, level];
                             return (
                                 <div>
-                                    <dt x-text={localized(name, translatedName)}>{name}</dt>
+                                    <dt x-text={localized(name, germanName)}>{name}</dt>
                                     <dd>
                                         {name === 'English' ? (
-                                            <a
-                                                href={contact.englishCertificateUrl}
-                                                x-text={localized(level, translatedLevel)}
-                                            >
-                                                {level}
+                                            <a href={contact.englishCertificateUrl}>
+                                                <span x-text={localized(level, germanLevel)}>{level}</span>
+                                                <span class="cv-external" aria-hidden="true">
+                                                    ↗
+                                                </span>
                                             </a>
                                         ) : (
-                                            <span x-text={localized(level, translatedLevel)}>
-                                                {level}
-                                            </span>
+                                            <span x-text={localized(level, germanLevel)}>{level}</span>
                                         )}
                                     </dd>
                                 </div>
                             );
-                        })}
-                    </dl>
-                </section>
-                <section class="cv-section cv-leadership" id="leadership" tabindex="-1">
-                    <h2 x-text={localized('Volunteering', 'Ehrenamt')}>Volunteering</h2>
-                    <p
-                        x-text={localized(
-                            profile.leadership.sections[0],
-                            'Seit 2015 ehrenamtliche Jugendarbeit bei den Pfadfindern und Leitung von Workshops.',
-                        )}
+                        })
+                    }
+                </dl>
+            </section>
+
+            <section id="leadership" aria-labelledby="leadership-h">
+                <h2 id="leadership-h" x-text={localized('Volunteering', 'Ehrenamt')}>Volunteering</h2>
+                <p
+                    x-text={localized(
+                        profile.leadership.sections[0],
+                        'Seit 2015 ehrenamtliche Jugendarbeit bei den Pfadfindern und Leitung von Workshops.',
+                    )}
+                >
+                    {profile.leadership.sections[0]}
+                </p>
+            </section>
+
+            <section id="contact" aria-labelledby="contact-h">
+                <h2 id="contact-h" x-text={localized('Contact', 'Kontakt')}>Contact</h2>
+                <dl class="kw-facts cv-facts">
+                    {
+                        contactRows.map(({ term, label, href, external }) => (
+                            <div>
+                                <dt x-text={localized(term[0], term[1])}>{term[0]}</dt>
+                                <dd>
+                                    <a href={href}>
+                                        {/* A break after “@” keeps the address whole on each side. */}
+                                        {label.includes('@') ? (
+                                            <Fragment>{label.split('@')[0]}@<wbr />{label.split('@')[1]}</Fragment>
+                                        ) : (
+                                            label
+                                        )}
+                                        {external && (
+                                            <span class="cv-external" aria-hidden="true">
+                                                ↗
+                                            </span>
+                                        )}
+                                    </a>
+                                </dd>
+                            </div>
+                        ))
+                    }
+                </dl>
+            </section>
+
+            <section class="kw-noprint no-print" id="downloads" aria-labelledby="downloads-h" lang="en">
+                <h2 id="downloads-h">Download the CV</h2>
+                <p class="kw-muted">
+                    Both public PDFs use the default employer name. To print a version with another
+                    employer name, change it in the settings above and print this page.
+                </p>
+                <div class="kw-cluster">
+                    <a class="kw-btn kw-btn--secondary" href="/cv-international.pdf" download>
+                        Download the English CV (PDF)
+                        <span class="kw-arrow" aria-hidden="true">↓</span>
+                    </a>
+                    <a
+                        class="kw-btn kw-btn--secondary"
+                        href="/cv-dach.pdf"
+                        download
+                        lang="de"
+                        hreflang="de"
                     >
-                        {profile.leadership.sections[0]}
-                    </p>
-                </section>
-            </article>
-        </div>
+                        Deutschen Lebenslauf herunterladen (PDF)
+                        <span class="kw-arrow" aria-hidden="true">↓</span>
+                    </a>
+                </div>
+                <p class="kw-small">
+                    Files: <code>cv-international.pdf</code> and <code>cv-dach.pdf</code>.
+                </p>
+            </section>
+        </article>
     </div>
+    <script>
+        // BaseLayout renders the body element; src/lib/kw reads the German page title from it. Module
+        // scripts run in document order, so this one runs before the shared module in BaseLayout.
+        // (A parser-blocking inline script here would make Chromium skip the page transition.)
+        const page = document.querySelector<HTMLElement>('.cv-page');
+        if (page?.dataset.deTitle) document.body.dataset.deTitle = page.dataset.deTitle;
+
+        // Mark the section being read in the contents list.
+        const links = [...document.querySelectorAll<HTMLAnchorElement>('.cv-contents a[href^="#"]')];
+        const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+        let queued = false;
+        function markCurrent() {
+            queued = false;
+            const line = innerHeight * 0.34;
+            let current = -1;
+            sections.forEach((section, index) => {
+                if (section && section.getClientRects().length && section.getBoundingClientRect().top < line)
+                    current = index;
+            });
+            links.forEach((link, index) => {
+                if (index === current) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            });
+        }
+        addEventListener(
+            'scroll',
+            () => {
+                if (queued) return;
+                queued = true;
+                requestAnimationFrame(markCurrent);
+            },
+            { passive: true },
+        );
+        markCurrent();
+    </script>
 </BaseLayout>
-<style>
-    @media screen {
-        .cv-brief {
-            margin-block: 1.45rem;
-            border-block: 1px solid var(--border-hairline);
-        }
-        .cv-brief-header {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem 1.25rem;
-            padding-block: 0.9rem;
-        }
-        .cv-brief li p {
-            color: var(--ink-secondary);
-        }
-        .cv-brief nav {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0 1rem;
-        }
-        .cv-brief a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25rem;
-            min-block-size: 44px;
-            color: var(--accent-primary);
-            text-underline-offset: 0.2em;
-        }
-        .cv-brief ul {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-            padding: 0;
-            gap: 1px;
-            background: var(--border-hairline);
-            border-block-start: 1px solid var(--border-hairline);
-            list-style: none;
-        }
-        .cv-brief li {
-            padding: 0.75rem;
-            background: var(--bg-surface);
-        }
-        .cv-brief li h3 {
-            margin-block-end: 0.35rem;
-        }
-        .cv-page {
-            width: min(1440px, 100%);
-            padding-inline: var(--page-gutter, clamp(1rem, 4vw, 4rem));
-        }
-        .cv-reader {
-            display: grid;
-            grid-template-columns: minmax(10rem, 0.6fr) minmax(0, 2.7fr);
-            align-items: start;
-            gap: clamp(1rem, 3.8vw, 3.8rem);
-        }
-        .cv-sheet {
-            border: 1px solid var(--border-hairline);
-            border-block-start: 0.36rem solid var(--assembly-blue);
-            padding: clamp(1.2rem, 3.9vw, 3.8rem);
-        }
-        .cv-sheet h1 {
-            font-family: var(--font-display);
-            font-weight: 750;
-            line-height: 1.02;
-        }
-        .cv-kicker {
-            color: var(--accent-primary);
-        }
-        .cv-toolbar {
-            background: var(--bg-subtle);
-            border: 0;
-            border-block: 1px solid var(--border-hairline);
-            border-radius: 0;
-            margin: 1.4rem 0 0;
-            padding: 0.95rem;
-            gap: 0.75rem 1rem;
-        }
-        .cv-toolbar :is(button, input) {
-            min-height: 44px;
-            border-radius: 0;
-        }
-        .cv-toolbar .cv-print {
-            color: #fff;
-            background: var(--assembly-blue);
-            border-color: var(--assembly-blue);
-        }
-        .cv-sheet .cv-section {
-            grid-template-columns: minmax(8rem, 0.9fr) minmax(0, 2.7fr);
-        }
-    }
-    @media screen and (max-width: 850px) {
-        .cv-reader {
-            grid-template-columns: 1fr;
-        }
-        .cv-reader :global(.section-rail) {
-            display: flex;
-            flex-wrap: nowrap;
-            align-items: center;
-            overflow-x: auto;
-            padding: 0.2rem;
-            gap: 0.25rem 0.4rem;
-        }
-        .cv-reader :global(.section-rail > *) {
-            flex: none;
-            white-space: nowrap;
-            width: auto;
-        }
-        .cv-reader :global(.section-rail p) {
-            margin: 0;
-        }
-    }
-    @media screen and (max-width: 700px) {
-        .cv-sheet .cv-section {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
