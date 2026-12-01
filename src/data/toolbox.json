@@ -1,0 +1,294 @@
+{
+    "counts": {
+        "vaultKits": 20,
+        "developerTools": 5,
+        "templates": 5,
+        "blueprints": 11,
+        "skillGuides": 123,
+        "labPrototypes": 4
+    },
+    "demos": [
+        {
+            "title": "KPI cockpit",
+            "text": "Compare portfolio rollups",
+            "href": "/systems/03-portfolio-kpi-engine/#kpi-cockpit"
+        },
+        {
+            "title": "Leave approval desk",
+            "text": "Price and approve a request",
+            "href": "/systems/02-hr-lifecycle-crm/#leave-engine"
+        },
+        {
+            "title": "Funding flow",
+            "text": "Trace funding by currency",
+            "href": "/systems/03-portfolio-kpi-engine/#funding-flow"
+        },
+        {
+            "title": "Attendance & contracts",
+            "text": "Review timesheets and signed terms",
+            "href": "/systems/02-hr-lifecycle-crm/#attendance-amend"
+        }
+    ],
+    "scenarios": [
+        { "label": "Run the sponsor report scenario", "href": "/scenarios/sponsor-report/" },
+        { "label": "Try the timesheet scenario", "href": "/scenarios/close-timesheet/" }
+    ],
+    "evidence": [
+        {
+            "tag": "tested",
+            "label": "Tested",
+            "meaning": "An example or test ran and passed. The page says where and when."
+        },
+        {
+            "tag": "recorded",
+            "label": "Recorded",
+            "meaning": "A real run was captured and replays exactly. Nothing executes live."
+        },
+        {
+            "tag": "planned",
+            "label": "Planned",
+            "meaning": "Written and reviewed, but no example has run in its intended tool yet."
+        },
+        {
+            "tag": "synthetic",
+            "label": "Synthetic",
+            "meaning": "Works end to end on fictional data. Figures are not real results."
+        },
+        {
+            "tag": "guide",
+            "label": "Guide only",
+            "meaning": "Instructions you can load. The original tool has its own requirements."
+        }
+    ],
+    "groups": [
+        {
+            "id": "reusable-code",
+            "name": "Reusable code",
+            "count": "20 kits · 1 recipe · installer",
+            "summary": "Interface patterns taken from real operations systems, each with Alpine, React and Livewire source.",
+            "items": [
+                {
+                    "id": "directory-vault",
+                    "eyebrow": "20 kits",
+                    "evidence": "tested",
+                    "title": "Vault kits",
+                    "href": "/vault/",
+                    "text": "Twenty kits curated from 97 extraction entries. Filter by tier, source system or original ID such as PT-25."
+                },
+                {
+                    "eyebrow": "React recipe",
+                    "evidence": "synthetic",
+                    "title": "Approval workflow recipe",
+                    "href": "/vault/recipes/approval-workflow/",
+                    "text": "Build an approval workflow with the downloadable React recipe."
+                },
+                {
+                    "eyebrow": "Installer",
+                    "evidence": "synthetic",
+                    "title": "Kit installer",
+                    "href": "/developer/vault-install/",
+                    "text": "Inspect the source and dependencies, then run a kit in a clean project."
+                }
+            ]
+        },
+        {
+            "id": "developer-tools",
+            "name": "Developer tools",
+            "count": "5 tools",
+            "summary": "Replay recorded requests, rerun acceptance cases and check query results against fixtures.",
+            "items": [
+                {
+                    "eyebrow": "Request Debugger",
+                    "evidence": "recorded",
+                    "title": "Replay an approval race",
+                    "href": "/developer/request-trace/",
+                    "text": "Replay two reviewers racing to approve the same request and trace the database writes."
+                },
+                {
+                    "eyebrow": "Workflow Regression Lab",
+                    "evidence": "tested",
+                    "title": "Compare workflow changes",
+                    "href": "/developer/workflow-regression/",
+                    "text": "Run the same acceptance tests against two versions of an approval policy."
+                },
+                {
+                    "eyebrow": "CSV Test Pack Builder",
+                    "evidence": "synthetic",
+                    "title": "Build a CSV test pack",
+                    "href": "/developer/csv-test-packs/",
+                    "text": "Generate repeatable CSV edge cases and expected rows for your importer tests."
+                },
+                {
+                    "eyebrow": "SQL Result Lab",
+                    "evidence": "tested",
+                    "title": "Compare SQL results",
+                    "href": "/developer/sql/",
+                    "text": "Run two SQLite queries side by side and trace an inflated total to its joined rows."
+                },
+                {
+                    "eyebrow": "Stack Parity Lab",
+                    "evidence": "recorded",
+                    "title": "Compare React and Livewire",
+                    "href": "/developer/stack-parity/",
+                    "text": "Follow the same workflow test in React and Livewire and compare the results."
+                }
+            ]
+        },
+        {
+            "id": "planning-templates",
+            "name": "Planning templates",
+            "count": "5 templates · 2 checks",
+            "summary": "Documents and checks to settle scope, permissions and handover before anyone writes code.",
+            "items": [
+                {
+                    "id": "directory-templates",
+                    "eyebrow": "Template",
+                    "evidence": "guide",
+                    "title": "System architecture spec",
+                    "href": "/templates/",
+                    "text": "Decide the data boundaries, lifecycle, permissions and rollout for a new operational workflow."
+                },
+                {
+                    "eyebrow": "Template",
+                    "evidence": "guide",
+                    "title": "Pre-code readiness checklist",
+                    "href": "/templates/",
+                    "text": "Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation."
+                },
+                {
+                    "eyebrow": "Template",
+                    "evidence": "guide",
+                    "title": "State machine and permission matrix",
+                    "href": "/templates/",
+                    "text": "Define allowed state transitions, the actors who may request them and the evidence each transition requires."
+                },
+                {
+                    "eyebrow": "Template",
+                    "evidence": "guide",
+                    "title": "Scope and priority trade-off matrix",
+                    "href": "/templates/",
+                    "text": "Compare the delivery, capacity and verification impact of late scope changes before agreeing a release decision."
+                },
+                {
+                    "eyebrow": "Template",
+                    "evidence": "guide",
+                    "title": "Technical handover guide",
+                    "href": "/templates/",
+                    "text": "Transfer repository ownership, runtime configuration, scheduled work, operational invariants and acceptance evidence."
+                },
+                {
+                    "eyebrow": "Check",
+                    "evidence": "synthetic",
+                    "title": "Workflow tester",
+                    "href": "/templates/workflow-tester/",
+                    "text": "Test workflow permissions against a sample approval flow or an imported contract, then export the contract, diagram and cases."
+                },
+                {
+                    "eyebrow": "Check",
+                    "evidence": "synthetic",
+                    "title": "KPI report check",
+                    "href": "/templates/kpi-report-check/",
+                    "text": "Map CSV columns and review the rows behind each period’s pooled and site-average rates. The file stays in your browser."
+                }
+            ]
+        },
+        {
+            "id": "ai-workflows",
+            "name": "AI workflows",
+            "count": "11 blueprints · 123 skill guides",
+            "summary": "A prompt builder, prompt blueprints, recorded runs and a directory of Claude Code skill guides.",
+            "items": [
+                {
+                    "eyebrow": "Tool",
+                    "evidence": "recorded",
+                    "title": "Prompt Builder",
+                    "href": "/ai-kit/prompt-builder/",
+                    "text": "Build a prompt from scratch or start from an everyday or engineering workflow. Edit and export either variant.",
+                    "release": "prompt-builder"
+                },
+                {
+                    "id": "directory-ai-kit",
+                    "eyebrow": "11 blueprints",
+                    "evidence": "planned",
+                    "title": "Prompt blueprints",
+                    "href": "/ai-kit/",
+                    "text": "Gems, skills and workflows with named variables, from schema design to OAuth tool integration."
+                },
+                {
+                    "eyebrow": "English and Arabic",
+                    "evidence": "recorded",
+                    "title": "Recorded prompt runs",
+                    "href": "/ai-kit/prompt-evidence/",
+                    "text": "Compare a plain request with a structured prompt using the same fictional facts, scored against one rubric."
+                },
+                {
+                    "id": "directory-claude-code-skills",
+                    "eyebrow": "123 guides",
+                    "evidence": "planned",
+                    "title": "Claude Code skills",
+                    "href": "/claude-code-skills/",
+                    "text": "Guides grouped by task, each with inputs, usage steps, an example prompt and a check for the result."
+                }
+            ]
+        },
+        {
+            "id": "decision-scenarios",
+            "name": "Decision scenarios",
+            "count": "2 scenarios",
+            "summary": "Short exercises that ask you to make the call an operations lead makes, using fictional data.",
+            "items": [
+                {
+                    "eyebrow": "Sponsor report",
+                    "evidence": "synthetic",
+                    "title": "Decide what to report",
+                    "href": "/scenarios/sponsor-report/",
+                    "text": "Choose what goes into a sponsor report. A versioned link reopens the same decisions on another device."
+                },
+                {
+                    "eyebrow": "Timesheet close",
+                    "evidence": "synthetic",
+                    "title": "Close a timesheet",
+                    "href": "/scenarios/close-timesheet/",
+                    "text": "Resolve a month’s timesheet before it closes. A versioned link reopens the same decisions on another device."
+                }
+            ]
+        },
+        {
+            "id": "side-projects",
+            "name": "Side projects",
+            "count": "4 prototypes",
+            "summary": "Personal Lab prototypes outside operations software, each with a working demonstration.",
+            "items": [
+                {
+                    "id": "directory-lab",
+                    "eyebrow": "Lab",
+                    "evidence": "synthetic",
+                    "title": "Plan your perfect date",
+                    "href": "/lab/",
+                    "text": "Match preferences, a time window and a spending limit to a two-stop itinerary."
+                },
+                {
+                    "eyebrow": "Lab",
+                    "evidence": "synthetic",
+                    "title": "Daily habit tracker",
+                    "href": "/lab/",
+                    "text": "Check in on a calendar and see how a missed day changes a streak."
+                },
+                {
+                    "eyebrow": "Lab",
+                    "evidence": "synthetic",
+                    "title": "Landing page UX redesigns",
+                    "href": "/lab/",
+                    "text": "Compare two treatments of the same workshop brief, then try the agenda in each."
+                },
+                {
+                    "eyebrow": "Lab",
+                    "evidence": "synthetic",
+                    "title": "Customize your own meal",
+                    "href": "/lab/",
+                    "text": "Compose a bowl within dietary constraints and see its price and nutrition change."
+                }
+            ]
+        }
+    ]
+}

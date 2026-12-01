@@ -13,7 +13,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.workbench')]
-#[Title('Workbench')]
+#[Title('Toolbox')]
 final class Workbench extends Component
 {
     private const INSTRUMENTS = [

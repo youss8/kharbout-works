@@ -97,20 +97,39 @@ test('the race keeps the German copy through Livewire updates', async ({ page })
 });
 
 test('the workbench recalculates retention through Livewire', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/workbench/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
+    await expect(page).toHaveTitle('Toolbox');
     const toolbox = page
         .getByRole('navigation', { name: 'Primary navigation' })
         .getByRole('link', { name: 'Toolbox' });
     await expect(toolbox).toHaveAttribute('href', '/workbench/');
     await expect(toolbox).toHaveAttribute('aria-current', 'page');
     const main = page.getByRole('main');
-    await expect(main.getByText('67.8%', { exact: true })).toBeVisible();
+    await expect(main.locator('.kw-pagehead .kw-eyebrow')).toHaveText('Toolbox');
+    const headline = main.getByRole('heading', { level: 1 });
+    await expect(headline).toHaveText('Everything you can take and reuse');
+    await expect(main.getByRole('heading', { level: 2 })).toHaveText([
+        'Reusable code',
+        'Developer tools',
+        'Planning templates',
+        'AI workflows',
+        'Decision scenarios',
+        'Side projects',
+        'Try a live reading',
+    ]);
+    // The motion engine splits the headline into words; Livewire must leave them in place.
+    await expect(headline.locator('.kw-w').first()).toBeAttached();
+    const reading = main.getByRole('region', { name: 'Try a live reading' });
+    await expect(reading.getByText('67.8%', { exact: true })).toBeVisible();
 
     const update = page.waitForResponse(isLivewireUpdate);
-    await main.getByRole('button', { name: 'Site average' }).click();
+    await reading.getByRole('button', { name: 'Site average' }).click();
     expect((await update).ok()).toBe(true);
-    await expect(main.getByText('59.6%', { exact: true })).toBeVisible();
+    await expect(reading.getByText('59.6%', { exact: true })).toBeVisible();
+    await expect(headline.locator('.kw-w').first()).toBeAttached();
+    await expect(headline).toHaveText('Everything you can take and reuse');
 });
 
 test('Laravel and static pages share one header and footer', async ({ page, request }) => {

@@ -1,36 +1,46 @@
 ---
 import { getCollection } from 'astro:content';
-import {
-    ArrowUpRight,
-    BookOpen,
-    Braces,
-    CalendarDays,
-    ChartNoAxesCombined,
-    FlaskConical,
-    Folders,
-    GitBranch,
-    Layers3,
-    Network,
-    Search,
-    Workflow,
-} from 'lucide-react';
 import FeaturedWorkflows from '../components/demos/FeaturedWorkflows';
 import { leaveDesk } from '../components/demos/hr-alpine.js';
 import { kpiCockpit } from '../components/demos/portfolio-alpine.js';
 import BaseLayout from '../components/layout/BaseLayout.astro';
-import { siteName } from '../data/brand';
 import { skillGuides } from '../data/claude-skills';
+import { developerTools } from '../data/developer-tools';
 import { labProjects } from '../data/lab';
-import { profile, selectedWork } from '../data/profile';
-import { sponsorScenario, timesheetScenario } from '../lib/operations-scenarios';
-import '../styles/home-assembly.css';
+import { selectedWork } from '../data/profile';
+import toolbox from '../data/toolbox.json';
+import { promptBuilderEnabled } from '../lib/prompt-builder/release';
 
-const [systems, vault, blueprints, templates] = await Promise.all([
-    getCollection('systems'),
+const [vault, blueprints, templates] = await Promise.all([
     getCollection('vault'),
     getCollection('ai-kit'),
     getCollection('templates'),
 ]);
+
+// resources/views/livewire/workbench.blade.php renders the same groups from toolbox.json,
+// so the build stops if the counts written there drift from the content.
+const counted = {
+    vaultKits: vault.length,
+    developerTools: developerTools.filter(({ id }) => id !== 'vault-install').length,
+    templates: templates.length,
+    blueprints: blueprints.length,
+    skillGuides: skillGuides.length,
+    labPrototypes: labProjects.length,
+};
+for (const [key, count] of Object.entries(counted)) {
+    const written = toolbox.counts[key as keyof typeof counted];
+    if (written !== count) {
+        throw new Error(`src/data/toolbox.json lists ${written} ${key}, but the content has ${count}.`);
+    }
+}
+
+const evidence = Object.fromEntries(toolbox.evidence.map(({ tag, label }) => [tag, label]));
+const builder = promptBuilderEnabled();
+const groups = toolbox.groups.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => item.release !== 'prompt-builder' || builder),
+}));
+
 const leave = leaveDesk();
 const full = leave.priced;
 leave.form.partOfDay = 'am';
@@ -39,154 +49,140 @@ const kpi = kpiCockpit();
 const pooled = kpi.result;
 const pooledRate = kpi.show(pooled.actual);
 kpi.method = 'naive';
-const portfolio = selectedWork.tracking.href;
-const hr = selectedWork.hr.href;
-const demos = [
-    {
-        title: 'KPI cockpit',
-        text: 'Compare portfolio rollups',
-        href: selectedWork.tracking.demoHref,
-        icon: ChartNoAxesCombined,
-    },
-    {
-        title: 'Leave approval desk',
-        text: 'Price and approve a request',
-        href: selectedWork.hr.demoHref,
-        icon: CalendarDays,
-    },
-    {
-        title: 'Funding flow',
-        text: 'Trace funding by currency',
-        href: portfolio + '#funding-flow',
-        icon: GitBranch,
-    },
-    {
-        title: 'Attendance & contracts',
-        text: 'Review timesheets and signed terms',
-        href: hr + '#attendance-amend',
-        icon: Workflow,
-    },
-];
-const resources = [
-    {
-        path: 'systems',
-        name: 'System sandboxes',
-        count: systems.reduce((sum, item) => sum + item.data.demoIds.length, 0),
-        detail: 'Case studies and working demos',
-        icon: Network,
-    },
-    {
-        path: 'vault',
-        name: 'Component vault',
-        count: vault.length,
-        detail: 'Reusable operational interfaces',
-        icon: Layers3,
-    },
-    {
-        path: 'ai-kit',
-        name: 'AI engineering toolkit',
-        count: blueprints.length,
-        detail: 'Prompt blueprints and a builder',
-        icon: Braces,
-    },
-    {
-        path: 'claude-code-skills',
-        name: 'Claude Code skills',
-        count: skillGuides.length,
-        detail: 'Guides, examples and agent support',
-        icon: BookOpen,
-    },
-    {
-        path: 'templates',
-        name: 'Operations templates',
-        count: templates.length,
-        detail: 'Architecture and handover documents',
-        icon: Folders,
-    },
-    {
-        path: 'lab',
-        name: 'R&D lab',
-        count: labProjects.length,
-        detail: 'Independent working prototypes',
-        icon: FlaskConical,
-    },
-];
 ---
 
 <BaseLayout
-    title="Workbench"
-    description="Try interactive workflow examples, browse reusable code, and open the engineering tools."
+    title="Toolbox"
+    description="Reusable kits, developer tools, planning templates, AI workflows, decision scenarios and side projects, each with an evidence tag."
 >
     <noscript>
         <style is:inline>
-            [data-workflow-controls] {
+            [data-workflow-controls],
+            .kw-pagehead [data-ask-open] {
                 display: none !important;
             }
         </style>
     </noscript>
-    <div class="ha-home ha-workbench">
-        <header class="ha-workbench-heading">
-            <h1>Workbench</h1>
-            <p>Try a workflow or find reusable code and tools for your own project.</p>
+    <div class="kw-wrap pb-16">
+        <header class="kw-pagehead">
+            <p class="kw-eyebrow">Toolbox</p>
+            <h1>Everything you can take and reuse</h1>
+            <p class="kw-lead">
+                Kits, developer tools, templates, prompts and side projects in six groups. Copy
+                anything here into your own project.
+            </p>
+            <div class="kw-cluster">
+                <button class="kw-btn kw-btn--primary" type="button" aria-haspopup="dialog" data-ask-open>
+                    Search the Toolbox
+                </button>
+                <a class="kw-btn kw-btn--secondary" href="/vault/">
+                    Browse the {toolbox.counts.vaultKits} Vault kits
+                </a>
+            </div>
+            <nav aria-label="Toolbox groups">
+                <ul class="kw-cluster" role="list">
+                    {groups.map(({ id, name }) => (
+                        <li>
+                            <a href={'#' + id}>{name}</a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
         </header>
 
-        <section class="ha-library" aria-labelledby="directory-heading">
-            <div class="ha-section-head">
-                <h2 id="directory-heading">Tools and resources</h2>
-                <button type="button" data-ask-open aria-haspopup="dialog">
-                    <Search size={16} aria-hidden="true" /> Search {siteName}
-                </button>
-            </div>
-            <div class="ha-resource-list">
-                {resources.map(({ path, name, count, detail, icon: Icon }) => (
-                    <a href={'/' + path + '/'} id={'directory-' + path}>
-                        <div>
-                            <Icon size={22} strokeWidth={1.6} aria-hidden="true" />
-                            <span aria-label={count + ' entries'}>
-                                {String(count).padStart(2, '0')}
-                            </span>
-                        </div>
-                        <h3>
-                            {name}
-                            <ArrowUpRight size={19} aria-hidden="true" />
-                        </h3>
-                        <p>{detail}</p>
-                    </a>
+        <section class="kw-callout" aria-labelledby="legend-h">
+            <strong id="legend-h">
+                Every item carries an evidence tag that says how far it has been proven
+            </strong>
+            <dl class="kw-cards kw-legend" style="--min: 13rem">
+                {toolbox.evidence.map(({ tag, label, meaning }) => (
+                    <div class="kw-stack" style="--space: var(--kw-s2)">
+                        <dt>
+                            <span class={'kw-evidence kw-evidence--' + tag}>{label}</span>
+                        </dt>
+                        <dd class="kw-small">{meaning}</dd>
+                    </div>
                 ))}
+            </dl>
+        </section>
+    </div>
+
+    {groups.map((group, index) => (
+        <section
+            class:list={['kw-section', { 'kw-section--band': index % 2 === 0 }]}
+            id={group.id}
+            aria-labelledby={group.id + '-h'}
+        >
+            <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+                <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+                    <p class="kw-door__count">{group.count}</p>
+                    <h2 id={group.id + '-h'}>{group.name}</h2>
+                    <p class="kw-muted">{group.summary}</p>
+                </div>
+                <div class="kw-cards" style="--min: 16rem">
+                    {group.items.map((item) => (
+                        <article class="kw-card">
+                            <div class="kw-card__meta">
+                                <span class="kw-eyebrow">{item.eyebrow}</span>
+                                <span class={'kw-evidence kw-evidence--' + item.evidence}>
+                                    {evidence[item.evidence]}
+                                </span>
+                            </div>
+                            <h3 class="kw-card__title kw-card__title--sm">
+                                <a class="kw-card__link" id={item.id} href={item.href}>
+                                    {item.title}
+                                </a>
+                            </h3>
+                            <p class="kw-card__text">{item.text}</p>
+                        </article>
+                    ))}
+                </div>
             </div>
         </section>
+    ))}
 
-        <section class="ha-workflow-section" aria-labelledby="ha-workflows">
-            <div class="ha-workflow-intro">
-                <h2 id="ha-workflows">
-                    Try a workflow<span>.</span>
-                </h2>
-                <p>
-                    Change an input and watch the calculation update. Open the full demo to trace
-                    the rule behind the result.
+    <section
+        class="kw-section kw-section--band"
+        id="live-reading"
+        aria-labelledby="live-reading-h"
+        data-no-reveal
+    >
+        <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+            <div class="kw-stack" style="--space: var(--kw-s3)">
+                <p><span class="kw-evidence kw-evidence--synthetic">{evidence.synthetic}</span></p>
+                <h2 id="live-reading-h">Try a live reading</h2>
+                <p class="kw-muted">
+                    Change an input to see what a rule does with fictional data. Open the full demo
+                    to trace the rule behind the result.
                 </p>
-                <p>
-                    <a href={sponsorScenario}>
-                        Run the sponsor report scenario <span aria-hidden="true">↗</span>
-                    </a>
-                </p>
-                <p>
-                    <a href={timesheetScenario}>
-                        Try the timesheet scenario <span aria-hidden="true">↗</span>
-                    </a>
-                </p>
-                <nav aria-label="Try a system demo" class="ha-demo-index">
-                    {demos.map(({ title, text, href, icon: Icon }) => (
-                        <a href={href}>
-                            <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
-                            <span>
-                                <b>{title}</b>
-                                <small>{text}</small>
-                            </span>
-                            <ArrowUpRight size={16} aria-hidden="true" />
-                        </a>
-                    ))}
+                <nav class="kw-door" aria-label="Try a system demo">
+                    <div class="kw-door__head">
+                        <strong>Full demos</strong>
+                        <span class="kw-door__count">{toolbox.demos.length} demos</span>
+                    </div>
+                    <ul>
+                        {toolbox.demos.map(({ title, text, href }) => (
+                            <li>
+                                <a href={href}>
+                                    <span>
+                                        {title}
+                                        <span class="block font-normal text-ink-secondary">{text}</span>
+                                    </span>
+                                    <span class="kw-arrow" aria-hidden="true">→</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
                 </nav>
+                <ul class="kw-stack" role="list" style="--space: var(--kw-s1)">
+                    {toolbox.scenarios.map(({ label, href }) => (
+                        <li>
+                            <a class="inline-flex min-h-11 items-center font-semibold" href={href}>
+                                {label}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
             <FeaturedWorkflows
                 client:load
@@ -213,25 +209,6 @@ const resources = [
                     href: selectedWork.hr.demoHref,
                 }}
             />
-        </section>
-
-        <section class="ha-principles" aria-labelledby="pillars-heading">
-            <div class="ha-section-head">
-                <h2 id="pillars-heading">
-                    Engineering principles<span>.</span>
-                </h2>
-            </div>
-            <div>
-                {profile.pillars.map((pillar) => (
-                    <details>
-                        <summary>
-                            {pillar.title}
-                            <span aria-hidden="true">+</span>
-                        </summary>
-                        <p>{pillar.summary}</p>
-                    </details>
-                ))}
-            </div>
-        </section>
-    </div>
+        </div>
+    </section>
 </BaseLayout>
