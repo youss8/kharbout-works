@@ -1,20 +1,40 @@
-<div class="ha-home ha-workbench">
-    <header class="ha-workbench-heading">
-        <a href="/vault/#status-gate-lifecycle" class="inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Back to the Vault</a>
+<div class="kw-wrap kw-wrap--wide">
+    {{-- The kw scripts animate the page head, so Livewire leaves it alone. --}}
+    <header class="kw-pagehead kw-pagehead--compact" wire:ignore>
+        <nav class="kw-crumbs" aria-label="Breadcrumb">
+            <ol>
+                <li><a href="/vault/">Vault</a></li>
+                <li><a href="/vault/#status-gate-lifecycle">Lifecycle Stepper &amp; Status Gate</a></li>
+                <li aria-current="page">Livewire preview</li>
+            </ol>
+        </nav>
         <h1>Proposal lifecycle</h1>
-        <p>Move a sample proposal out of review. Approval requires a signed agreement, a confirmed budget and a reason.</p>
+        <p class="kw-muted">Move a sample proposal out of review. Approval requires a signed agreement, a confirmed budget and a reason.</p>
+        <div class="kw-cluster">
+            <span class="kw-evidence kw-evidence--synthetic">Sample proposal</span>
+            <span class="kw-small">Rendered by Livewire on this Laravel server.</span>
+            <a class="kw-small" href="/vault/source/status-gate-lifecycle/livewire/">View the Livewire source</a>
+        </div>
     </header>
 
-    <div class="mt-6 max-w-4xl border border-hairline bg-surface p-4 sm:p-6
-        [&_.kit-panel]:grid [&_.kit-panel]:gap-4
-        [&_button]:min-h-11 [&_button]:cursor-pointer [&_button]:border [&_button]:border-strong [&_button]:px-3 [&_button]:text-sm [&_button]:font-semibold
-        [&_button:hover]:border-accent [&_button:disabled]:cursor-default [&_button:disabled]:opacity-50
-        [&_dialog]:m-auto [&_dialog]:max-h-[90dvh] [&_dialog]:w-[min(32rem,calc(100%_-_2rem))] [&_dialog]:border [&_dialog]:border-strong [&_dialog]:bg-surface [&_dialog]:p-4 [&_dialog]:text-ink
-        [&_dialog::backdrop]:bg-black/50 [&_dialog[open]]:grid [&_dialog[open]]:gap-3
-        [&_label]:flex [&_label]:flex-wrap [&_label]:items-center [&_label]:gap-2
-        [&_select]:border [&_select]:border-strong [&_select]:p-2 [&_textarea]:w-full [&_textarea]:border [&_textarea]:border-strong [&_textarea]:p-2">
-        <livewire:status-gate-lifecycle />
+    <div class="kw-workspace">
+        <section class="kw-pane" aria-labelledby="status-gate-stage">
+            <div class="kw-pane__head">
+                <h2 id="status-gate-stage">Live example</h2>
+                <span class="kw-small kw-mono">status-gate-lifecycle</span>
+            </div>
+            <div class="kw-pane__body kw-kit-stage">
+                <livewire:status-gate-lifecycle />
+            </div>
+        </section>
+        <p class="kw-statusbar">
+            <span>App\Livewire\StatusGateLifecycle</span>
+            <span>Signed agreement, confirmed budget and a reason before approval</span>
+            <span>Version check on every transition</span>
+        </p>
     </div>
-
-    <a href="/vault/source/status-gate-lifecycle/livewire/" class="mt-3 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">View the Livewire source</a>
 </div>
+
+@assets
+    @vite('src/styles/kw/pages/t10a.css')
+@endassets

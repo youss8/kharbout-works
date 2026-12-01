@@ -1,47 +1,51 @@
 .stack-parity {
     display: grid;
-    gap: 1.2rem;
+    gap: var(--kw-s4);
     min-inline-size: 0;
-    --parity-gutter: clamp(0.9rem, 3vw, 1.6rem);
+    --parity-gutter: var(--kw-s4);
 }
 
 .parity-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: start;
-    gap: 0.85rem 1.5rem;
+    gap: var(--kw-s3) var(--kw-s5);
     padding: var(--parity-gutter);
-    border: 1px solid var(--border-hairline);
-    border-block-start: 3px solid var(--accent-primary);
-    background: var(--bg-surface);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
 }
 
 .parity-toolbar h2,
 .parity-checkpoint__title h2 {
-    margin: 0 0 0.35rem;
-    font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+    margin: 0 0 var(--kw-s2);
+    font: 700 var(--kw-text-lg) / 1.3 var(--kw-font-body);
+    letter-spacing: 0;
 }
 
 .parity-toolbar p,
 .parity-state p {
-    color: var(--ink-secondary);
+    color: var(--kw-ink-2);
     overflow-wrap: anywhere;
 }
 
 .parity-toolbar .parity-runtime {
-    margin-block-start: 0.65rem;
-    color: var(--ink-muted);
-    font: 500 0.76rem / 1.5 var(--font-mono);
+    margin-block-start: var(--kw-s3);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.6 var(--kw-font-mono);
 }
 
 .parity-feedback {
     grid-column: 1 / -1;
-    font-weight: 650;
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line);
+    font-weight: 700;
 }
 
 .parity-checkpoints {
     display: grid;
-    gap: 0.7rem;
+    gap: var(--kw-s4);
+    margin: 0;
     padding: 0;
     list-style: none;
 }
@@ -49,8 +53,9 @@
 .parity-checkpoint {
     min-inline-size: 0;
     padding: var(--parity-gutter);
-    border: 1px solid var(--border-hairline);
-    background: var(--bg-surface);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
 }
 
 .parity-checkpoint__title {
@@ -58,8 +63,8 @@
     align-items: baseline;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0.35rem 0.65rem;
-    margin-block-end: 0.5rem;
+    gap: var(--kw-s2) var(--kw-s3);
+    margin-block-end: var(--kw-s3);
 }
 
 .parity-checkpoint__title h2 {
@@ -69,62 +74,66 @@
 .parity-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    padding: 0.2rem 0.45rem;
-    color: var(--status-crit);
-    background: var(--status-crit-tint);
-    font: 650 0.78rem / 1.35 var(--font-mono);
+    gap: var(--kw-s1);
+    min-block-size: 28px;
+    padding-inline: var(--kw-s3);
+    border-radius: var(--kw-r-pill);
+    color: var(--kw-fail);
+    background: var(--kw-fail-bg);
+    font: 600 var(--kw-text-sm) / 1.35 var(--kw-font-body);
 }
 
 .parity-badge[data-match='true'] {
-    color: var(--status-ok);
-    background: var(--status-ok-tint);
+    color: var(--kw-pass);
+    background: var(--kw-pass-bg);
 }
 
 .parity-checkpoint__columns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    gap: var(--kw-s3);
 }
 
 .parity-state {
     min-inline-size: 0;
-    padding: 0.75rem;
-    border-inline-start: 2px solid var(--border-strong);
-    background: var(--bg-canvas);
+    padding: var(--kw-s3) var(--kw-s4);
+    border-radius: var(--kw-r-md);
+    background: var(--kw-sunken);
 }
 
 .parity-state h3 {
-    margin: 0 0 0.35rem;
-    color: var(--ink-secondary);
-    font-size: 0.85rem;
+    margin: 0 0 var(--kw-s2);
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .parity-state .parity-reading {
-    color: var(--ink-primary);
-    font: 650 clamp(1rem, 2.5vw, 1.35rem) / 1.3 var(--font-mono);
-    margin-block-end: 0.25rem;
+    color: var(--kw-ink);
+    font: 600 var(--kw-text-lg) / 1.3 var(--kw-font-mono);
+    margin-block-end: var(--kw-s1);
 }
 
 .parity-reading span {
-    color: var(--ink-muted);
+    color: var(--kw-ink-3);
     font-size: 0.8em;
 }
 
 .parity-event {
-    margin-block-start: 0.65rem;
-    padding-block-start: 0.55rem;
-    border-block-start: 1px solid var(--border-hairline);
+    margin-block-start: var(--kw-s3);
+    padding-block-start: var(--kw-s2);
+    border-block-start: 1px solid var(--kw-line);
 }
 
 .parity-event dt {
-    color: var(--ink-secondary);
-    font-size: 0.8rem;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-xs);
 }
 
 .parity-event dd {
     margin-inline-start: 0;
-    color: var(--ink-primary);
+    color: var(--kw-ink);
     overflow-wrap: anywhere;
 }
 

@@ -1,27 +1,83 @@
 ---
-import { ArrowLeft } from 'lucide-react';
 import BaseLayout from './BaseLayout.astro';
+import WorkspaceHead from './WorkspaceHead.astro';
+import { developerPath, developerTools } from '../../data/developer-tools';
 import '../../styles/developer.css';
+import '../../styles/kw/pages/t10a.css';
+
+type ToolId = (typeof developerTools)[number]['id'];
 
 interface Props {
     title: string;
     description: string;
+    /** The tool this page belongs to. The switcher marks it as the current page. */
+    tool: ToolId;
+    /** An extra breadcrumb between "Developer tools" and this page. */
+    parent?: { label: string; href: string };
+    evidence?: { kind: 'tested' | 'recorded' | 'synthetic' | 'guide'; label: string };
+    /** Static facts for the status bar under the workspace. */
+    status?: string[];
 }
 
-const { title, description } = Astro.props;
+const { title, description, tool, parent, evidence, status = [] } = Astro.props;
+const crumbs = [
+    { label: 'Toolbox', href: '/workbench/' },
+    { label: 'Developer tools', href: '/developer/' },
+    ...(parent ? [parent] : []),
+];
+const hasCluster = Boolean(evidence) || Astro.slots.has('actions');
 ---
 
 <BaseLayout title={title} description={description}>
-    <div class="dev-shell">
-        <header class="dev-heading">
-            <a class="dev-back" href="/developer/">
-                <ArrowLeft size={16} aria-hidden="true" />
-                Developer tools
-            </a>
-            <h1>{title}</h1>
-            <p>{description}</p>
-            <slot name="actions" />
-        </header>
-        <slot />
+    <div class="kw-wrap kw-wrap--wide">
+        {
+            hasCluster ? (
+                <WorkspaceHead {title} {description} {crumbs}>
+                    {evidence && (
+                        <span class={`kw-evidence kw-evidence--${evidence.kind}`}>
+                            {evidence.label}
+                        </span>
+                    )}
+                    <slot name="actions" />
+                </WorkspaceHead>
+            ) : (
+                <WorkspaceHead {title} {description} {crumbs} />
+            )
+        }
+        <div class="kw-workspace">
+            <slot />
+            {
+                status.length > 0 && (
+                    <p class="kw-statusbar">
+                        {status.map((fact) => (
+                            <span>{fact}</span>
+                        ))}
+                    </p>
+                )
+            }
+        </div>
+        <nav class="kw-door kw-door--grid" aria-labelledby="developer-tools-title">
+            <div class="kw-door__head">
+                <h2 id="developer-tools-title" class="kw-title-xl">Developer tools</h2>
+                <span class="kw-door__count">{developerTools.length} tools</span>
+            </div>
+            <ul>
+                {
+                    developerTools.map((item) => (
+                        <li>
+                            <a
+                                href={developerPath(item.id)}
+                                aria-current={item.id === tool ? 'page' : undefined}
+                            >
+                                {item.title}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
     </div>
 </BaseLayout>

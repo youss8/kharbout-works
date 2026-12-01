@@ -1,5 +1,4 @@
 ---
-import { Download } from 'lucide-react';
 import DeveloperPage from '../../components/layout/DeveloperPage.astro';
 import StackParity from '../../components/tools/StackParity';
 ---
@@ -7,21 +6,24 @@ import StackParity from '../../components/tools/StackParity';
 <DeveloperPage
     title="Stack Parity Lab"
     description="Run the React lifecycle model against the same approval fixture used to verify the Livewire implementation."
+    tool="stack-parity"
+    evidence={{ kind: 'recorded', label: 'Recorded Livewire trace' }}
+    status={[
+        'One fixture for React and Livewire',
+        'React runs in your browser',
+        'Checks run with node --test',
+    ]}
 >
-    <div class="dev-actions" slot="actions">
-        <a class="dev-button" href="/developer/stack-parity.zip" download>
-            <Download size={16} aria-hidden="true" /> Download fixture and checks
+    <Fragment slot="actions">
+        <a class="kw-btn kw-btn--secondary kw-btn--sm" href="/developer/stack-parity.zip" download>
+            Download fixture and checks <span class="kw-arrow" aria-hidden="true">↓</span>
         </a>
-        <a class="dev-button" href="/vault/source/status-gate-lifecycle/react/">
-            React source
-        </a>
-        <a class="dev-button" href="/vault/source/status-gate-lifecycle/livewire/">
-            Livewire source
-        </a>
-    </div>
+        <a class="kw-small" href="/vault/source/status-gate-lifecycle/react/">React source</a>
+        <a class="kw-small" href="/vault/source/status-gate-lifecycle/livewire/">Livewire source</a>
+    </Fragment>
     <StackParity client:load />
     <noscript>
-        <p>
+        <p class="kw-callout">
             Enable JavaScript to run the React model. The recorded Livewire trace is shown below the
             controls.
         </p>

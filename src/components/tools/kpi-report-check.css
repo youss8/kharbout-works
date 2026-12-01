@@ -2,48 +2,51 @@
     display: grid;
     grid-template-columns: minmax(17rem, 0.86fr) minmax(0, 2fr);
     align-items: start;
-    gap: clamp(1rem, 2vw, 1.75rem);
+    gap: var(--kw-s4);
 }
 
 .kpi-check-panel {
     min-inline-size: 0;
-    border: 1px solid var(--border-hairline);
-    background: var(--bg-surface);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+    overflow: clip;
 }
 
 .kpi-check-panel-title {
-    padding: 0.95rem clamp(0.85rem, 2vw, 1.5rem);
-    border-block-end: 1px solid var(--border-hairline);
+    padding: var(--kw-s3) var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
 }
 
 .kpi-check-panel-title h2 {
-    font-size: clamp(1.25rem, 2vw, 1.65rem);
+    font: 700 var(--kw-text-md) / 1.3 var(--kw-font-body);
+    letter-spacing: 0;
 }
 
 .kpi-check-input,
 .kpi-check-results,
 .kpi-check-empty {
-    padding: clamp(0.85rem, 2vw, 1.5rem);
+    padding: var(--kw-s4);
 }
 
 .kpi-check-input {
     display: grid;
     min-inline-size: 0;
-    row-gap: 0.6rem;
+    row-gap: var(--kw-s3);
 }
 
 .kpi-check-note,
 .kpi-check-empty {
-    color: var(--ink-secondary);
-    font-size: 0.88rem;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
     overflow-wrap: anywhere;
 }
 
 .kpi-check label,
 .kpi-check-mapping legend {
     min-inline-size: 0;
-    font-weight: 650;
-    font-size: 0.9rem;
+    font-weight: 700;
+    font-size: var(--kw-text-sm);
 }
 
 .kpi-check select,
@@ -53,17 +56,17 @@
     min-block-size: 44px;
     min-inline-size: 0;
     max-inline-size: 100%;
-    border: 1px solid var(--border-strong);
-    border-radius: 3px;
-    padding: 0.45rem 0.65rem;
-    color: var(--ink-primary);
-    background: var(--bg-surface);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-sm);
+    padding: var(--kw-s2) var(--kw-s3);
+    color: var(--kw-ink);
+    background: var(--kw-surface);
 }
 
 .kpi-check textarea {
     inline-size: 100%;
     resize: vertical;
-    font: 400 1rem/1.45 var(--font-mono);
+    font: 400 1rem/1.45 var(--kw-font-mono);
 }
 
 .kpi-check input[type='file'] {
@@ -71,27 +74,34 @@
 }
 
 .kpi-check input::file-selector-button {
-    padding-inline: 0.25rem;
-    color: var(--accent-primary);
-    font-weight: 650;
+    padding-inline: var(--kw-s1);
+    color: var(--kw-ink);
+    font-weight: 700;
     cursor: pointer;
 }
 
 .kpi-check button {
-    font-weight: 650;
+    border-radius: var(--kw-r-md);
+    padding-inline: var(--kw-s4);
+    font-weight: 700;
+    font-size: var(--kw-text-sm);
     overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
 .kpi-check button:hover:not(:disabled) {
-    color: var(--accent-primary);
-    border-color: var(--accent-primary);
-    background: var(--accent-tint);
+    border-color: var(--kw-ink);
 }
 
 .kpi-check .kpi-check-primary {
-    border-color: var(--accent-primary);
-    color: var(--bg-surface);
-    background: var(--accent-primary);
+    border-color: var(--kw-action);
+    color: var(--kw-on-action);
+    background: var(--kw-action);
+}
+
+.kpi-check .kpi-check-primary:hover:not(:disabled) {
+    border-color: var(--kw-action);
+    background: color-mix(in srgb, var(--kw-action) 86%, var(--kw-paper));
 }
 
 .kpi-check-actions,
@@ -100,7 +110,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.55rem 1rem;
+    gap: var(--kw-s2) var(--kw-s4);
 }
 
 .kpi-check-toolbar {
@@ -108,7 +118,7 @@
 }
 
 .kpi-check-toolbar h3 {
-    font-size: 1.15rem;
+    font-size: var(--kw-text-md);
 }
 
 .kpi-check-period,
@@ -116,7 +126,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.3rem 0.65rem;
+    gap: var(--kw-s1) var(--kw-s3);
 }
 
 .kpi-check-toolbar select {
@@ -129,38 +139,40 @@
 
 .kpi-check-mapping {
     min-inline-size: 0;
-    margin: 0 clamp(0.85rem, 2vw, 1.5rem) 1rem;
-    border: 1px solid var(--border-hairline);
-    padding: 0.65rem;
+    margin: 0 var(--kw-s4) var(--kw-s4);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-md);
+    padding: var(--kw-s3);
 }
 
 .kpi-check-mapping legend {
-    padding-inline: 0.25rem;
+    padding-inline: var(--kw-s1);
 }
 
 .kpi-check-mapping > div {
     display: grid;
-    gap: 0.4rem;
+    gap: var(--kw-s2);
 }
 
 .kpi-check-mapping > div > div {
     display: grid;
     grid-template-columns: minmax(5.45rem, 0.6fr) minmax(0, 1fr);
     align-items: center;
-    gap: 0.45rem;
+    gap: var(--kw-s2);
 }
 
 .kpi-check-alert {
-    color: var(--status-crit);
-    margin-block-start: 0.4rem;
+    color: var(--kw-fail);
+    font-weight: 600;
+    margin-block-start: var(--kw-s2);
 }
 
 .kpi-check-jump {
     display: inline-flex;
     align-items: center;
-    color: var(--accent-primary);
+    color: var(--kw-ink);
     min-block-size: 44px;
-    margin: 0 clamp(0.85rem, 2vw, 1.5rem) 0.6rem;
+    margin: 0 var(--kw-s4) var(--kw-s3);
     text-decoration: underline;
     text-underline-offset: 0.2em;
 }
@@ -169,38 +181,44 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1px;
-    margin-block: 0.85rem 0.5rem;
-    border: 1px solid var(--border-hairline);
-    background: var(--border-hairline);
+    margin-block: var(--kw-s4) var(--kw-s2);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-line);
+    overflow: clip;
 }
 
 .kpi-check-metrics > div {
-    padding: 0.85rem clamp(0.7rem, 2vw, 1.3rem);
-    background: var(--bg-surface);
+    padding: var(--kw-s4) var(--kw-s5);
+    background: var(--kw-surface);
 }
 
 .kpi-check-metrics > div:first-child {
-    background: var(--accent-tint);
+    background: var(--kw-marker-tint);
 }
 
 .kpi-check-metrics dt {
-    font-weight: 650;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .kpi-check-metrics dd {
     margin: 0;
-    color: var(--ink-secondary);
-    font-size: 0.85rem;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
 }
 
 .kpi-check-metrics dd:first-of-type {
-    margin-block: 0.15rem 0.25rem;
-    color: var(--ink-primary);
-    font: 720 clamp(1.7rem, 3.8vw, 3.6rem) / 1.07 var(--font-display);
+    margin-block: var(--kw-s1);
+    color: var(--kw-ink);
+    font: 700 var(--kw-text-2xl) / 1.07 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
 }
 
 .kpi-check-record-header {
-    margin-block: 1.35rem 0.6rem;
+    margin-block: var(--kw-s5) var(--kw-s3);
 }
 
 .kpi-check-filter {
@@ -209,59 +227,64 @@
 }
 
 .kpi-check-filter input {
-    accent-color: var(--accent-primary);
-    inline-size: 1.125rem;
-    block-size: 1.125rem;
+    accent-color: var(--kw-action);
+    inline-size: 20px;
+    block-size: 20px;
 }
 
 .kpi-check-table {
     max-inline-size: 100%;
     overflow: auto;
-    border: 1px solid var(--border-hairline);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-md);
 }
 
 .kpi-check-table table {
     inline-size: 100%;
     min-inline-size: 34rem;
     border-collapse: collapse;
-    font-size: 0.88rem;
+    font-size: var(--kw-text-sm);
 }
 
 .kpi-check-table :is(th, td) {
-    padding: 0.65rem 0.55rem;
+    padding: var(--kw-s3);
     text-align: start;
     vertical-align: top;
     overflow-wrap: anywhere;
 }
 
 .kpi-check-table thead {
-    background: var(--bg-subtle);
+    background: var(--kw-sunken);
+}
+
+.kpi-check-table thead th {
+    font-weight: 700;
 }
 
 .kpi-check-table tbody tr {
-    border-block-start: 1px solid var(--border-hairline);
+    border-block-start: 1px solid var(--kw-line);
 }
 
 .kpi-check-table td span {
     display: block;
-    color: var(--ink-secondary);
+    color: var(--kw-ink-2);
 }
 
 .kpi-check-table [data-status='Included'] {
-    color: var(--status-ok);
+    color: var(--kw-pass);
 }
 
 .kpi-check-table [data-status='Missing'] {
-    color: var(--status-warn);
+    color: var(--kw-wait);
 }
 
 .kpi-check-table :is([data-status='Invalid'], [data-status='Duplicate']) {
-    color: var(--status-crit);
+    color: var(--kw-fail);
 }
 
 .kpi-check-pages,
 .kpi-check-export {
-    margin-block-start: 0.85rem;
+    margin-block-start: var(--kw-s4);
 }
 
 .kpi-check-pages {

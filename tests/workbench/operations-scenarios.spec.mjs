@@ -35,6 +35,13 @@ test('the sponsor scenario shares the chosen method and reporting cutoff', async
     await expect(
         page.getByRole('heading', { name: 'What number would you report?' }),
     ).toBeVisible();
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText(
+        'What number would you report?',
+    );
+    await expect(
+        page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Toolbox' }),
+    ).toHaveAttribute('href', '/workbench/');
+    await expect(page.locator('.kw-workspace .scenario-board')).toBeVisible();
     await expect(page.getByText('67.8%', { exact: true })).toHaveCount(0);
 
     const firstChoice = page.getByRole('button', { name: /Pool the participants/ });

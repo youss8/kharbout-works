@@ -26,6 +26,12 @@ test('the homepage links directly to the Laravel replay, source, tests and runna
     await sample.getByRole('link', { name: 'Replay the recorded test' }).click();
 
     await expect(page.getByRole('heading', { name: 'Request Debugger' })).toBeVisible();
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Request Debugger');
+    await expect(
+        page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Developer tools' }),
+    ).toHaveAttribute('href', '/developer/');
+    await expect(page.locator('.kw-workspace .request-debugger')).toBeVisible();
+    await expect(page.locator('.kw-statusbar')).toContainText('Laravel 13.44.1');
     const start = page.getByRole('button', { name: 'Approve at the same time' });
     await expect(start).toBeEnabled();
     await start.press('Enter');
@@ -126,12 +132,20 @@ test('developer tools are discoverable from the directory and command search', a
     await page.goto('/developer/');
     await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(781);
+    await expect(page.locator('.kw-pagehead h1')).toHaveText('Developer tools');
     const tools = page.getByRole('navigation', { name: 'Open a developer tool' });
     await expect(tools.getByRole('link')).toHaveCount(5);
+    await expect(tools.locator('.kw-card')).toHaveCount(5);
     await page.getByRole('button', { name: 'Open command search' }).click();
     await page.getByRole('combobox').fill('SQL Result Lab');
     await page.getByRole('option', { name: /SQL Result Lab/ }).click();
     await expect(page.getByRole('heading', { name: 'SQL Result Lab' })).toBeVisible();
+    const switcher = page.getByRole('navigation', { name: 'Developer tools', exact: true });
+    await expect(switcher.getByRole('link')).toHaveCount(6);
+    await expect(switcher.getByRole('link', { name: /SQL Result Lab/ })).toHaveAttribute(
+        'aria-current',
+        'page',
+    );
 });
 
 test('SQL clears an earlier error when the next worker times out and can still run again', async ({

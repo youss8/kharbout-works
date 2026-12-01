@@ -9,6 +9,7 @@ test('runs the real React workflow by keyboard, compares the recorded Livewire t
 }, info) => {
     await page.setViewportSize({ width: 320, height: 780 });
     await page.goto('/developer/stack-parity/');
+    await expect(page.locator('.kw-workspace .stack-parity')).toBeVisible();
     await expect(page.getByText('Livewire · recorded')).toHaveCount(3);
     await expect(page.getByText('Pending run')).toHaveCount(3);
     const run = page.getByRole('button', { name: 'Run React comparison' });
@@ -37,6 +38,7 @@ test('runs the real React workflow by keyboard, compares the recorded Livewire t
     const download = page.getByRole('link', { name: 'Download fixture and checks' });
     await expect(download).toHaveAttribute('href', '/developer/stack-parity.zip');
     await expect(download).toHaveAttribute('download', '');
+    await expect(download).toHaveClass(/\bkw-btn\b/);
     const bytes = await page.evaluate(
         async (href) => {
             const response = await fetch(href);

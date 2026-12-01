@@ -9,6 +9,8 @@ test('generate Arabic CSV fixtures with custom outcomes and download a self-cont
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto('/developer/csv-test-packs/');
     await expect(page.locator('.csv-pack')).not.toHaveAttribute('inert', '');
+    await expect(page.locator('.kw-workspace .csv-pack')).toBeVisible();
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('CSV Test Pack Builder');
     await expect(page.getByText('3 accepted')).toBeVisible();
 
     await page.getByLabel('Seed').fill('../path');

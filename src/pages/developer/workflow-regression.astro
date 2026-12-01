@@ -12,9 +12,18 @@ const example = workflowRegressionExamples(workflowExample(template?.body ?? '')
 <DeveloperPage
     title="Workflow Regression Lab"
     description="Run the same cases against two approval policies. Inspect each decision and download the suite to run in CI."
+    tool="workflow-regression"
+    evidence={{ kind: 'tested', label: 'CI suite included' }}
+    status={[
+        'Baseline and candidate policies',
+        'Compared in your browser',
+        'Suite runs with node --test',
+    ]}
 >
     <WorkflowRegressionLab {example} client:load />
     <noscript>
-        <p>Enable JavaScript to compare policies and export a test suite on this device.</p>
+        <p class="kw-callout">
+            Enable JavaScript to compare policies and export a test suite on this device.
+        </p>
     </noscript>
 </DeveloperPage>

@@ -1,6 +1,5 @@
 ---
 import {
-    ArrowLeft,
     ArrowRight,
     Clipboard,
     FileText,
@@ -22,8 +21,8 @@ import {
 } from '../../../lib/prompt-builder/model';
 import { modelProfiles } from '../../../lib/prompt-builder/profiles';
 import { presets, workflows } from '../../../lib/prompt-builder/workflows';
+import '../../../styles/kw/pages/t10a.css';
 import '../../../styles/prompt-builder.css';
-import '../../../styles/resource-workspaces.css';
 
 export function getStaticPaths() {
     return promptBuilderEnabled() ? [{ params: { path: undefined } }] : [];
@@ -35,46 +34,58 @@ export function getStaticPaths() {
     description="Build, edit, and reuse prompts for everyday work and software engineering in English or Arabic."
 >
     <div
-        class="prompt-builder"
+        class="prompt-builder kw-wrap kw-wrap--wide"
         x-data="promptBuilder"
         x-bind:lang="locale"
         x-bind:dir="locale === 'ar' ? 'rtl' : 'ltr'"
         x-on:hashchange.window="cloud.followLink()"
         x-on:beforeunload.window="guardNavigation($event)"
     >
-        <header class="builder-intro">
-            <a class="builder-back" href="/ai-kit/">
-                <ArrowLeft size={17} className="directional-icon" aria-hidden="true" />
-                <span x-text="t.kit">AI engineering toolkit</span>
-            </a>
-            <label class="builder-language" x-cloak>
-                <Languages size={19} aria-hidden="true" />
-                <span class="sr-only" x-text="t.language">
-                    Interface language
-                </span>
-                <select x-bind:value="locale" x-on:change="setLocale($event.target.value)">
-                    <option lang="en" value="en">
-                        English
-                    </option>
-                    <option lang="ar" value="ar">
-                        العربية
-                    </option>
-                </select>
-            </label>
+        <header class="kw-pagehead kw-pagehead--compact builder-intro">
+            <nav
+                class="kw-crumbs"
+                aria-label="Breadcrumb"
+                x-bind:aria-label="locale === 'ar' ? 'مسار التنقل' : 'Breadcrumb'"
+            >
+                <ol>
+                    <li>
+                        <a class="builder-back" href="/ai-kit/">
+                            <span x-text="t.kit">AI engineering toolkit</span>
+                        </a>
+                    </li>
+                    <li aria-current="page" x-text="t.title">Build a prompt</li>
+                </ol>
+            </nav>
             <h1 x-text="t.title">Build a prompt</h1>
-            <p x-text="t.intro">
+            <p class="kw-muted" x-text="t.intro">
                 Start with a task. Add what the assistant needs to know, then edit and export your
                 prompt.
             </p>
+            <div class="kw-cluster">
+                <label class="builder-language" x-cloak>
+                    <Languages size={19} aria-hidden="true" />
+                    <span class="sr-only" x-text="t.language">
+                        Interface language
+                    </span>
+                    <select x-bind:value="locale" x-on:change="setLocale($event.target.value)">
+                        <option lang="en" value="en">
+                            English
+                        </option>
+                        <option lang="ar" value="ar">
+                            العربية
+                        </option>
+                    </select>
+                </label>
+            </div>
         </header>
         <noscript>
-            <p class="builder-panel">
+            <p class="kw-callout">
                 Enable JavaScript to use the Prompt Builder. فعّل JavaScript لاستخدام منشئ الموجّهات.
             </p>
         </noscript>
-        <div class="builder-app" x-cloak>
+        <div class="builder-app kw-workspace" x-cloak>
             <nav
-                class="builder-stations"
+                class="builder-stations kw-toolbar"
                 x-bind:aria-label="locale === 'ar' ? 'أقسام منشئ الموجّهات' : 'Builder sections'"
             >
                 <a href="#builder-input-heading" x-text="t.workspace">

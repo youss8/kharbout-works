@@ -39,6 +39,7 @@ test('catch and repair the self-approval regression in the browser and downloade
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/developer/workflow-regression/');
     await expect(page.locator('.workflow-regression')).not.toHaveAttribute('inert', '');
+    await expect(page.locator('.kw-workspace .workflow-regression')).toBeVisible();
     const status = page.locator('.regression-summary__result');
     await expect(status).toContainText('3/4 passing · 1 regression');
     const selfApproval = page

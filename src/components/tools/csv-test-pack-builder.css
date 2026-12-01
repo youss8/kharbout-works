@@ -2,29 +2,35 @@
     display: grid;
     grid-template-columns: minmax(15rem, 0.72fr) minmax(0, 1.8fr);
     align-items: start;
-    gap: clamp(0.85rem, 2.5vw, 1.75rem);
+    gap: var(--kw-s4);
 }
 
 .csv-pack-panel {
     min-inline-size: 0;
-    border: 1px solid var(--border-hairline);
-    background: var(--bg-surface);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+    overflow: clip;
 }
 
 .csv-pack-panel-header,
 .csv-pack-form,
 .csv-pack-download {
-    padding: clamp(0.85rem, 2vw, 1.4rem);
+    padding: var(--kw-s4);
 }
 
 .csv-pack-panel-header {
-    border-block-end: 1px solid var(--border-hairline);
+    padding-block: var(--kw-s3);
+}
+
+.csv-pack-panel-header {
+    border-block-end: 1px solid var(--kw-line);
 }
 
 .csv-pack-panel-header h2 {
-    margin-block: 0 0.3rem;
-    font: 700 clamp(1.2rem, 2.2vw, 1.8rem) / 1.14 var(--font-display);
-    letter-spacing: -0.035em;
+    margin-block: 0 var(--kw-s1);
+    font: 700 var(--kw-text-md) / 1.3 var(--kw-font-body);
+    letter-spacing: 0;
 }
 
 .csv-pack-panel-header p,
@@ -32,8 +38,8 @@
 .csv-pack-input span,
 .csv-pack-expected span {
     margin: 0;
-    color: var(--ink-secondary);
-    font-size: 0.87rem;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
     overflow-wrap: anywhere;
 }
 
@@ -41,41 +47,42 @@
 .csv-pack-form label {
     display: grid;
     min-inline-size: 0;
-    gap: 0.3rem;
+    gap: var(--kw-s2);
 }
 
 .csv-pack-form {
-    gap: 0.8rem;
+    gap: var(--kw-s4);
 }
 
 .csv-pack-form label {
-    font-size: 0.9rem;
-    font-weight: 650;
+    font-size: var(--kw-text-sm);
+    font-weight: 700;
 }
 
 .csv-pack-form :is(input[type='text'], select) {
     inline-size: 100%;
     min-inline-size: 0;
     min-block-size: 44px;
-    border: 1px solid var(--border-strong);
-    background: var(--bg-surface);
-    color: var(--ink-primary);
-    font: 400 1rem/1.3 var(--font-sans);
-    padding: 0.38rem 0.55rem;
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-sm);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
+    font: 400 1rem/1.3 var(--kw-font-body);
+    padding: var(--kw-s2) var(--kw-s3);
 }
 
 .csv-pack-form .csv-pack-checkbox {
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    column-gap: 0.55rem;
+    column-gap: var(--kw-s2);
     min-block-size: 44px;
     cursor: pointer;
 }
 
 .csv-pack-checkbox input {
-    inline-size: 1.12rem;
-    block-size: 1.12rem;
-    accent-color: var(--accent-primary);
+    inline-size: 20px;
+    block-size: 20px;
+    accent-color: var(--kw-action);
 }
 
 .csv-pack-summary,
@@ -83,7 +90,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem 0.65rem;
+    gap: var(--kw-s2) var(--kw-s3);
 }
 
 .csv-pack-summary {
@@ -91,21 +98,27 @@
 }
 
 .csv-pack-counts span {
-    padding: 0.22rem 0.44rem;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 24px;
+    padding-inline: var(--kw-s2);
     border: 1px solid currentColor;
-    font: 600 0.71rem/1.3 var(--font-mono);
+    border-radius: var(--kw-r-sm);
+    font: 500 var(--kw-text-xs)/1.3 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
 }
 
 .csv-pack [data-outcome='accepted'] {
-    color: var(--status-ok);
+    color: var(--kw-pass);
 }
 
 .csv-pack [data-outcome='rejected'] {
-    color: var(--status-crit);
+    color: var(--kw-fail);
 }
 
 .csv-pack [data-outcome='skipped'] {
-    color: var(--status-warn);
+    color: var(--kw-wait);
 }
 
 .csv-pack-cases {
@@ -118,23 +131,23 @@
     display: grid;
     grid-template-columns: 2.2rem minmax(0, 1fr) minmax(7rem, 0.48fr);
     align-items: start;
-    gap: 0.4rem 0.6rem;
-    padding: 0.68rem clamp(0.85rem, 2vw, 1.4rem);
-    border-block-end: 1px solid var(--border-hairline);
+    gap: var(--kw-s1) var(--kw-s3);
+    padding: var(--kw-s3) var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
 }
 
 .csv-pack-case:nth-child(even) {
-    background: var(--bg-subtle);
+    background: var(--kw-sunken);
 }
 
 .csv-pack-number,
 .csv-pack-expected strong {
-    font: 600 0.73rem/1.6 var(--font-mono);
+    font: 500 var(--kw-text-xs)/1.6 var(--kw-font-mono);
 }
 
 .csv-pack-number {
     padding-block-start: 0.1rem;
-    color: var(--ink-secondary);
+    color: var(--kw-ink-2);
 }
 
 .csv-pack-input,
@@ -144,7 +157,7 @@
 }
 
 .csv-pack-input strong {
-    font-size: 0.9rem;
+    font-size: var(--kw-text-sm);
     overflow-wrap: anywhere;
 }
 
@@ -153,24 +166,24 @@
 }
 
 .csv-pack-source {
-    padding-inline: clamp(0.85rem, 2vw, 1.4rem);
-    border-block-end: 1px solid var(--border-hairline);
+    padding-inline: var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
 }
 
 .csv-pack-source summary {
     align-content: center;
     min-block-size: 44px;
     cursor: pointer;
-    font-size: 0.88rem;
-    font-weight: 650;
+    font-size: var(--kw-text-sm);
+    font-weight: 700;
 }
 
 .csv-pack-source pre {
-    margin-block-end: 0.75rem;
+    margin-block-end: var(--kw-s3);
 }
 
 .csv-pack-download .dev-actions {
-    margin-block: 0 0.6rem;
+    margin-block: 0 var(--kw-s3);
 }
 
 .csv-pack-download code {
@@ -178,17 +191,20 @@
 }
 
 .csv-pack-download .csv-pack-notice {
-    margin-block-start: 0.3rem;
+    margin-block-start: var(--kw-s1);
     min-block-size: 1.5em;
 }
 
 .csv-pack .csv-pack-error {
     margin: 0;
-    padding: 0.65rem 0.75rem;
-    color: var(--status-crit);
-    background: var(--status-crit-tint);
-    border: 1px solid currentColor;
-    font-size: 0.88rem;
+    padding: var(--kw-s3) var(--kw-s4);
+    color: var(--kw-ink);
+    background: var(--kw-fail-bg);
+    border: 0;
+    border-inline-start: 4px solid var(--kw-fail);
+    border-radius: var(--kw-r-md);
+    font-size: var(--kw-text-sm);
+    font-weight: 600;
 }
 
 @media (max-width: 800px) {
