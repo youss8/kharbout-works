@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt blueprints — Kharbout Works</title>
+<meta name="description" content="Eleven prompt blueprints (gems, skills and workflows) with named variables, plus recorded prompt runs in English and Arabic.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+<div class="kw-wrap">
+    <header class="kw-pagehead">
+      <nav class="kw-crumbs" aria-label="Breadcrumb"><ol><li><a href="toolbox.html">Toolbox</a></li><li>AI workflows</li></ol></nav>
+      <h1>Prompt blueprints</h1>
+      <p class="kw-lead">Eleven reusable gems, skills and workflows for engineering work. Fill in the named variables, then run the prompt in the assistant it was written for.</p>
+      <div class="kw-cards" style="--min: 18rem">
+        <div class="kw-door">
+          <div class="kw-door__head"><h2 class="kw-card__title kw-card__title--sm">Prompt Builder</h2><span class="kw-door__count">Tool</span></div>
+          <p class="kw-small">Build a prompt from scratch or start from an everyday or engineering workflow. Edit and export either variant, or save a draft on this device.</p>
+          <div><a class="kw-btn kw-btn--primary" href="prompt-builder.html">Open the Prompt Builder</a></div>
+        </div>
+        <div class="kw-door">
+          <div class="kw-door__head"><h2 class="kw-card__title kw-card__title--sm">Recorded prompt runs</h2><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+          <p class="kw-small">Compare a plain request with a structured prompt using the same fictional facts, in English and Arabic. Read both inputs and the rubric used to score the answers.</p>
+          <div><a class="kw-btn kw-btn--secondary" href="#runs">See the recorded runs</a></div>
+        </div>
+      </div>
+    </header>
+
+    <section aria-label="Filter blueprints">
+      <form class="kw-filterbar" role="search" onsubmit="return false">
+        <div class="kw-filterbar__row">
+          <div class="kw-field kw-filterbar__grow">
+            <label for="bp-q">Search blueprints</label>
+            <input class="kw-input" id="bp-q" type="search" placeholder="Try migration, SQL or OAuth" autocomplete="off">
+          </div>
+          <div class="kw-filterbar__group" role="group" aria-labelledby="f-kind"><span id="f-kind">Type</span>
+            <div class="kw-cluster" style="--space: var(--kw-s2)" data-chip-group>
+              <button class="kw-chip" type="button" data-value="" aria-pressed="true">All <span class="kw-count">11</span></button>
+              <button class="kw-chip" type="button" data-value="gem" aria-pressed="false">Gems <span class="kw-count">4</span></button>
+              <button class="kw-chip" type="button" data-value="skill" aria-pressed="false">Skills <span class="kw-count">4</span></button>
+              <button class="kw-chip" type="button" data-value="workflow" aria-pressed="false">Workflows <span class="kw-count">3</span></button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="kw-results">
+      <p role="status" data-count><strong>11 blueprints</strong></p>
+      <p class="kw-small">Every blueprint is a starter. It stays Planned until a run is recorded.</p>
+    </div>
+    <ul class="kw-cards" role="list" style="--min: 19rem">
+        <li class="kw-card" data-bp data-kind="gem" data-search="first-principles database &amp; invariant architect turn a domain brief into entity boundaries, transactional invariants and a verification plan. architecture gem domain domain db_engine database engine scale_constraints scale constraints">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Gem · Architecture</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">First-principles database &amp; invariant architect</a></h3>
+          <p class="kw-card__text">Turn a domain brief into entity boundaries, transactional invariants and a verification plan.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">DOMAIN · DB_ENGINE · SCALE_CONSTRAINTS</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Gemini Gems</span><span class="kw-tag">ChatGPT Projects</span><span class="kw-tag">Claude Projects</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="gem" data-search="postgresql row security &amp; trigger review review the roles, table policies, invoker semantics and audit ownership of a postgresql model. backend &amp; sql gem roles_list application roles sensitive_tables sensitive tables audit_requirements audit requirements">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Gem · Backend &amp; SQL</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">PostgreSQL row security &amp; trigger review</a></h3>
+          <p class="kw-card__text">Review the roles, table policies, invoker semantics and audit ownership of a PostgreSQL model.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">ROLES_LIST · SENSITIVE_TABLES · AUDIT_REQUIREMENTS</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Gemini Gems</span><span class="kw-tag">ChatGPT Projects</span><span class="kw-tag">Claude Projects</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="gem" data-search="laravel 13 &amp; livewire 4 code reviewer review action transactions, authorization boundaries and query growth in a single module. code review gem module_name module concurrency_risk concurrency risk auth_policy authorization policy">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Gem · Code Review</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Laravel 13 &amp; Livewire 4 code reviewer</a></h3>
+          <p class="kw-card__text">Review action transactions, authorization boundaries and query growth in a single module.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">MODULE_NAME · CONCURRENCY_RISK · AUTH_POLICY</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Gemini Gems</span><span class="kw-tag">ChatGPT Projects</span><span class="kw-tag">Claude Projects</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="gem" data-search="bug report to engineering fix specification convert an ambiguous product bug into a bounded, reproducible functional check. operations gem raw_bug_report bug report stack stack affected_flow affected flow">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Gem · Operations</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Bug report to engineering fix specification</a></h3>
+          <p class="kw-card__text">Convert an ambiguous product bug into a bounded, reproducible functional check.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">RAW_BUG_REPORT · STACK · AFFECTED_FLOW</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Gemini Gems</span><span class="kw-tag">ChatGPT Projects</span><span class="kw-tag">Claude Projects</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="skill" data-search="expand–contract migration playbook plan a compatible column transition across mixed application versions and resumable backfills. backend &amp; sql skill table_name table old_column current column new_column replacement column">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Skill · Backend &amp; SQL</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Expand–contract migration playbook</a></h3>
+          <p class="kw-card__text">Plan a compatible column transition across mixed application versions and resumable backfills.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">TABLE_NAME · OLD_COLUMN · NEW_COLUMN</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Codex</span><span class="kw-tag">Claude Code</span><span class="kw-tag">ChatGPT</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="skill" data-search="n+1 and pooled sql auditor audit aggregate correctness and query count under grouped sql reads. backend &amp; sql skill query_context query context group_by_mode database grouping mode">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Skill · Backend &amp; SQL</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">N+1 and pooled SQL auditor</a></h3>
+          <p class="kw-card__text">Audit aggregate correctness and query count under grouped SQL reads.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">QUERY_CONTEXT · GROUP_BY_MODE</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Codex</span><span class="kw-tag">Claude Code</span><span class="kw-tag">ChatGPT</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="skill" data-search="clean-room publication review review text, fixtures and export artifacts for a public clean-room release. code review skill repo_domain repository domain sensitive_entities sensitive entity classes">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Skill · Code Review</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Clean-room publication review</a></h3>
+          <p class="kw-card__text">Review text, fixtures and export artifacts for a public clean-room release.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">REPO_DOMAIN · SENSITIVE_ENTITIES</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Codex</span><span class="kw-tag">Claude Code</span><span class="kw-tag">ChatGPT</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="skill" data-search="token-budgeted engineering context select the smallest evidence set an engineer needs to complete a bounded task. operations skill task_scope task scope token_limit token limit">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Skill · Operations</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Token-budgeted engineering context</a></h3>
+          <p class="kw-card__text">Select the smallest evidence set an engineer needs to complete a bounded task.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">TASK_SCOPE · TOKEN_LIMIT</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">Codex</span><span class="kw-tag">Claude Code</span><span class="kw-tag">ChatGPT</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="workflow" data-search="oauth mcp tool integration blueprint design tools that preserve signed-in identity, scoped access and traceable writes. architecture workflow tool_count number of tools auth_provider identity provider">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Workflow · Architecture</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">OAuth MCP tool integration blueprint</a></h3>
+          <p class="kw-card__text">Design tools that preserve signed-in identity, scoped access and traceable writes.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">TOOL_COUNT · AUTH_PROVIDER</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">ChatGPT</span><span class="kw-tag">Claude</span><span class="kw-tag">Gemini</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="workflow" data-search="provider-agnostic llm gateway fallback preserve data-sharing consent, deadlines and auditability across provider transitions. backend &amp; sql workflow primary_provider primary provider fallback_provider fallback provider">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Workflow · Backend &amp; SQL</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Provider-agnostic LLM gateway fallback</a></h3>
+          <p class="kw-card__text">Preserve data-sharing consent, deadlines and auditability across provider transitions.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">PRIMARY_PROVIDER · FALLBACK_PROVIDER</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">ChatGPT</span><span class="kw-tag">Claude</span><span class="kw-tag">Gemini</span></div>
+        </li>
+        <li class="kw-card" data-bp data-kind="workflow" data-search="intake-to-triage escalation workflow trace a structured intake through routing, acknowledgement and time-based escalation. operations workflow intake_source intake source routing_target routing destination">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Workflow · Operations</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+          <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Intake-to-triage escalation workflow</a></h3>
+          <p class="kw-card__text">Trace a structured intake through routing, acknowledgement and time-based escalation.</p>
+          <p class="kw-small">Variables: <span class="kw-mono">INTAKE_SOURCE · ROUTING_TARGET</span></p>
+          <div class="kw-card__foot"><span class="kw-tag">ChatGPT</span><span class="kw-tag">Claude</span><span class="kw-tag">Gemini</span></div>
+        </li>
+    </ul>
+    <div class="kw-empty" data-empty hidden>
+      <strong>No blueprints match these filters</strong>
+      <p data-empty-text>Try another word or type.</p>
+      <button class="kw-btn kw-btn--secondary" type="button" data-clear>Clear filters</button>
+    </div>
+  </div>
+
+  <section class="kw-section kw-section--band" id="runs" aria-labelledby="runs-h" style="margin-block-start: var(--kw-section)">
+    <div class="kw-wrap kw-stack" style="--space: var(--kw-s6)">
+      <div class="kw-sechead">
+        <div>
+          <p class="kw-eyebrow">Recorded prompt runs</p>
+          <h2 id="runs-h">Does a structured prompt help?</h2>
+          <p>Each pair used the same fictional facts in separate requests to the same assistant. Run on 25 November 2026 and scored by GPT-5.6 Sol in Codex.</p>
+        </div>
+        <span class="kw-evidence kw-evidence--recorded">Recorded</span>
+      </div>
+      <div class="kw-scroll">
+        <table class="kw-table">
+          <caption class="kw-sr">Checks met by plain requests and structured prompts, by assistant and language</caption>
+          <thead><tr><th scope="col">Assistant</th><th scope="col">Language</th><th scope="col" class="num">Pairs</th><th scope="col" class="num">Plain</th><th scope="col" class="num">Structured</th><th scope="col" class="num">Change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Codex <span class="kw-mono kw-small">gpt-5.6-sol</span></th><td>English</td><td class="num">8 of 8</td><td class="num">47/49</td><td class="num">49/49</td><td class="num">+2 checks</td></tr>
+            <tr><th scope="row">Qwen via Ollama <span class="kw-mono kw-small">qwen3:8b</span></th><td>English</td><td class="num">8 of 8</td><td class="num">40/49</td><td class="num">46/49</td><td class="num">+6 checks</td></tr>
+            <tr><th scope="row">Claude Code <span class="kw-mono kw-small">claude-haiku-4-5-20251001</span></th><td>English</td><td class="num">2 of 8</td><td class="num">12/12</td><td class="num">11/12</td><td class="num">−1 check</td></tr>
+            <tr><th scope="row">Codex <span class="kw-mono kw-small">gpt-5.6-sol</span></th><td>Arabic</td><td class="num">8 of 8</td><td class="num">39/49</td><td class="num">49/49</td><td class="num">+10 checks</td></tr>
+            <tr><th scope="row">Qwen via Ollama <span class="kw-mono kw-small">qwen3:8b</span></th><td>Arabic</td><td class="num">8 of 8</td><td class="num">39/49</td><td class="num">36/49</td><td class="num">−3 checks</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="kw-small kw-prose">Claude Code finished two pairs before the configured provider returned a credit limit. In Arabic, Qwen met fewer checks with the structured prompts than with the plain requests.</p>
+
+      <div class="kw-stack" style="--space: var(--kw-s4)">
+        <h3>One pair in both languages: draft an email</h3>
+        <div class="kw-cards" style="--min: 18rem">
+          <figure class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Codex · English · plain request</span><span class="kw-mono kw-small">6/6 → 6/6</span></div>
+            <blockquote class="kw-stack" style="--space: var(--kw-s2)">
+              <p>Draft an email.</p>
+              <p>Recipient: The volunteer team</p>
+              <p>Purpose: Ask volunteers to confirm whether they can attend Thursday.</p>
+              <p>Details to include: Please reply by Tuesday evening.</p>
+            </blockquote>
+            <figcaption class="kw-small">The structured prompt met the same 6 of 6 checks.</figcaption>
+          </figure>
+          <figure class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Codex · Arabic · plain request</span><span class="kw-mono kw-small">5/6 → 6/6</span></div>
+            <blockquote class="kw-stack" lang="ar" dir="rtl" style="--space: var(--kw-s2)">
+              <p>صياغة بريد إلكتروني.</p>
+              <p>المستلم: فريق المتطوعين</p>
+              <p>الهدف: اطلب من المتطوعين تأكيد إمكانية حضورهم يوم الخميس.</p>
+              <p>التفاصيل المطلوب ذكرها: يرجى الرد بحلول مساء الثلاثاء.</p>
+            </blockquote>
+            <figcaption class="kw-small">The structured prompt raised this pair from 5 to 6 checks.</figcaption>
+          </figure>
+        </div>
+        <p><a href="#">Compare all recorded prompts and their rubric</a> · <a href="#" download>Download the recorded scores (JSON) <span aria-hidden="true">↓</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const s = { kind: '', q: '' };
+  const q = document.getElementById('bp-q');
+  const cards = [...document.querySelectorAll('[data-bp]')];
+  const countEl = document.querySelector('[data-count]'), empty = document.querySelector('[data-empty]'), emptyText = document.querySelector('[data-empty-text]');
+  const apply = () => {
+    const words = s.q.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach((c) => { const ok = (!s.kind || c.dataset.kind === s.kind) && words.every((w) => c.dataset.search.includes(w)); c.hidden = !ok; if (ok) n++; });
+    countEl.innerHTML = '<strong>' + n + (n === 1 ? ' blueprint' : ' blueprints') + '</strong>' + (s.kind || s.q ? ' <span class="kw-small">of 11</span>' : '');
+    empty.hidden = n > 0;
+    emptyText.textContent = s.q ? 'No blueprint mentions “' + s.q + '”. Try another word or type.' : 'Try another type.';
+  };
+  document.querySelector('[data-chip-group]').addEventListener('kw-filter', (e) => { s.kind = e.detail || ''; apply(); });
+  q.addEventListener('input', () => { s.q = q.value.trim(); apply(); });
+  document.querySelector('[data-clear]').addEventListener('click', () => {
+    s.kind = ''; s.q = ''; q.value = '';
+    document.querySelectorAll('[data-chip-group] .kw-chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.value === '')));
+    apply(); q.focus();
+  });
+})();
+</script>
+</body>
+</html>

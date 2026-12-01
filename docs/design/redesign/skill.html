@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Copy skill — Kharbout Works</title>
+<meta name="description" content="UX Copy: a Claude Code skill guide for short interface text, with inputs, an example prompt tested in Codex, install steps and downloads.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
+.kw-output li { padding: var(--kw-s3) var(--kw-s4); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--kw-s2); }
+</style>
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+<div class="kw-wrap">
+    <header class="kw-pagehead">
+      <nav class="kw-crumbs" aria-label="Breadcrumb"><ol><li><a href="toolbox.html">Toolbox</a></li><li><a href="skills.html">Claude Code skills</a></li><li><a href="skills.html">Design</a></li><li aria-current="page">UX Copy</li></ol></nav>
+      <p class="kw-eyebrow">Skill · Design · Beginner</p>
+      <h1>UX Copy</h1>
+      <p class="kw-lead">Writes short interface text for decisions, errors, empty states, and calls to action. Variants let a team compare tone while keeping the action clear.</p>
+      <div class="kw-cluster">
+        <span class="kw-evidence kw-evidence--tested">Tested</span>
+        <span class="kw-small">Example passed in Codex 0.144.6 on <time datetime="2026-11-25">2026-11-25</time></span>
+        <span class="kw-small">Also listed as <span class="kw-mono">design-ux-copy · microcopy</span></span>
+      </div>
+      <div class="kw-cluster">
+        <a class="kw-btn kw-btn--primary" href="#" download>Download the guide (ZIP) <span class="kw-arrow" aria-hidden="true">↓</span></a>
+        <a class="kw-btn kw-btn--secondary" href="#install">Install it in your project</a>
+      </div>
+    </header>
+
+    <div class="kw-with-aside kw-with-aside--end">
+      <div class="kw-stack" style="--space: var(--kw-s8)">
+        <section class="kw-stack" id="inputs" aria-labelledby="inputs-h" style="--space: var(--kw-s3)">
+          <h2 id="inputs-h">What you need</h2>
+          <p class="kw-prose">The surrounding UI, what just happened, what the person can do next, and any length or vocabulary limits.</p>
+        </section>
+
+        <section class="kw-stack" id="usage" aria-labelledby="usage-h" style="--space: var(--kw-s3)">
+          <h2 id="usage-h">How to use it</h2>
+          <ol class="kw-prose">
+            <li>Name the component, the person reading it, and the exact system behavior behind the text.</li>
+            <li>Request a few variants and a short explanation of where each might confuse the reader.</li>
+          </ol>
+        </section>
+
+        <section class="kw-stack" id="example" aria-labelledby="example-h" style="--space: var(--kw-s4)">
+          <h2 id="example-h">Example prompt</h2>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>Example prompt</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#example-prompt">Copy prompt</button></div>
+<pre id="example-prompt" class="kw-wrap-text" tabindex="0"><code>Write three messages for a ticket kiosk when the selected seat has just sold. The visitor can choose another seat without losing the rest of the order. Keep each message under 90 characters.</code></pre>
+          </div>
+          <div class="kw-callout">
+            <strong>Check the result</strong>
+            <p>Count the characters, read the copy in the kiosk layout, and confirm each suggested next action is available.</p>
+          </div>
+        </section>
+
+        <section class="kw-stack" id="status" aria-labelledby="status-h" style="--space: var(--kw-s4)">
+          <h2 id="status-h">Example status</h2>
+          <div class="kw-callout kw-callout--pass">
+            <strong>Passed in Codex 0.144.6. Checked <time datetime="2026-11-25">2026-11-25</time>.</strong>
+            <p>Codex ran the kiosk prompt with the CollectiveBrain edition of UX Copy. The three messages measured 62, 58 and 66 characters. All three fit at 320 and 800 pixels. Choosing another seat preserved the other item, its quantity and its price.</p>
+          </div>
+          <figure class="kw-stack" style="--space: var(--kw-s2)">
+            <figcaption class="kw-eyebrow">The three messages Codex returned</figcaption>
+            <ol class="kw-stack kw-output" role="list" style="--space: var(--kw-s2)">
+              <li><q>That seat just sold. Choose another—your order is still saved.</q> <span class="kw-mono kw-small">62 characters</span></li>
+              <li><q>That seat’s gone, but your order isn’t. Pick another seat.</q> <span class="kw-mono kw-small">58 characters</span></li>
+              <li><q>Just missed it! Pick a new seat—we’ve kept the rest of your order.</q> <span class="kw-mono kw-small">66 characters</span></li>
+            </ol>
+          </figure>
+          <p class="kw-small">Tested skill file: <a href="https://collectivebrain.de/en/skills/design-ux-copy/SKILL.md">CollectiveBrain edition of UX Copy <span aria-hidden="true">↗</span></a> · SHA-256 <span class="kw-mono">5ac2648a66bd…</span></p>
+        </section>
+
+        <section class="kw-stack" id="support" aria-labelledby="support-h" style="--space: var(--kw-s4)">
+          <h2 id="support-h">Agent support</h2>
+          <div class="kw-scroll">
+            <table class="kw-table">
+              <caption class="kw-sr">Agents that can use UX Copy, and the evidence for each</caption>
+              <thead><tr><th scope="col">Agent</th><th scope="col">Evidence</th><th scope="col">Source</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Codex</th><td><span class="kw-evidence kw-evidence--tested">Example passed</span></td><td><a href="https://collectivebrain.de/en/skills/design-ux-copy/SKILL.md">collectivebrain.de <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">Claude Code</th><td>Publisher lists support</td><td><a href="https://github.com/anthropics/knowledge-work-plugins">github.com <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">Cowork</th><td>Publisher lists support</td><td><a href="https://github.com/anthropics/knowledge-work-plugins">github.com <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">Claude Desktop</th><td>Directory lists support</td><td><a href="https://collectivebrain.de/en/skills/design-ux-copy/">collectivebrain.de <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">Cursor</th><td>Standard format</td><td><a href="https://cursor.com/docs/context/skills">cursor.com <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">Gemini CLI</th><td>Standard format</td><td><a href="https://geminicli.com/docs/cli/skills/">geminicli.com <span aria-hidden="true">↗</span></a></td></tr>
+                <tr><th scope="row">GitHub Copilot</th><td>Standard format</td><td><a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills">docs.github.com <span aria-hidden="true">↗</span></a></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="kw-small">Publisher and directory labels say who lists the original skill. Standard format means the agent reads this type of skill file. The example status records whether the full workflow has been tested.</p>
+        </section>
+
+        <section class="kw-stack" id="install" aria-labelledby="install-h" style="--space: var(--kw-s4)">
+          <h2 id="install-h">Install it in your project</h2>
+          <div class="kw-cluster"><span class="kw-eyebrow" id="agent-seg">Your agent</span>
+            <div class="kw-seg" role="group" aria-labelledby="agent-seg" data-install>
+              <button type="button" data-value="claude" aria-pressed="true">Claude Code</button>
+              <button type="button" data-value="codex" aria-pressed="false">Codex</button>
+            </div>
+          </div>
+          <ol class="kw-prose">
+            <li>Extract the ZIP.</li>
+            <li>Place its <code>guide-design-ux-copy/</code> folder inside <code data-install-dir>.claude/skills/</code> in your project. If you downloaded the Markdown file alone, create that folder and save the file as <code>SKILL.md</code>.</li>
+            <li>In <span data-install-agent>Claude Code</span>, type <code data-install-cmd>/guide-design-ux-copy</code>.</li>
+            <li>Supply the inputs listed above and try the example prompt. Install any required publisher tools separately.</li>
+          </ol>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>Folder layout</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#install-path">Copy path</button></div>
+<pre id="install-path" tabindex="0"><code><span data-install-dir>.claude/skills/</span>guide-design-ux-copy/SKILL.md</code></pre>
+          </div>
+          <p class="kw-small">Discovery verified: Codex 0.144.6 and Claude Code 2.1.185 each found this guide after it was extracted into a fresh project. Checked <time datetime="2026-11-25">2026-11-25</time>.</p>
+        </section>
+
+        <section class="kw-stack" id="downloads" aria-labelledby="downloads-h" style="--space: var(--kw-s4)">
+          <h2 id="downloads-h">Downloads</h2>
+          <p class="kw-muted">The ZIP contains this site's instructions and the guide data. You can also download either file on its own.</p>
+          <div class="kw-cluster">
+            <a class="kw-btn kw-btn--secondary" href="#" download>Download the Markdown skill file <span class="kw-arrow" aria-hidden="true">↓</span></a>
+            <a class="kw-btn kw-btn--secondary" href="#" download>Download the guide JSON <span class="kw-arrow" aria-hidden="true">↓</span></a>
+          </div>
+        </section>
+
+        <section class="kw-stack" id="source" aria-labelledby="source-h" style="--space: var(--kw-s4)">
+          <h2 id="source-h">Source and publisher</h2>
+          <div class="kw-cluster">
+            <a class="kw-btn kw-btn--ghost" href="https://raw.githubusercontent.com/anthropics/knowledge-work-plugins/5e504ae11498f2b8daa30d86b7dab97b2ecd8092/design/skills/ux-copy/SKILL.md">Open original SKILL.md <span class="kw-arrow" aria-hidden="true">↗</span></a>
+            <a class="kw-btn kw-btn--ghost" href="https://github.com/anthropics/knowledge-work-plugins/tree/main/design">Open the complete plugin <span class="kw-arrow" aria-hidden="true">↗</span></a>
+            <a class="kw-btn kw-btn--ghost" href="https://github.com/anthropics/knowledge-work-plugins/archive/5e504ae11498f2b8daa30d86b7dab97b2ecd8092.zip">Download the publisher repository (ZIP) <span class="kw-arrow" aria-hidden="true">↓</span></a>
+          </div>
+          <dl class="kw-facts">
+            <div><dt>Credited to</dt><dd>Anthropic</dd></div>
+            <div><dt>Listed for</dt><dd>Claude Code · Cowork · Claude Desktop</dd></div>
+            <div><dt>Version</dt><dd class="kw-mono">v1.0</dd></div>
+            <div><dt>Updated</dt><dd class="kw-mono">2026-04-12</dd></div>
+          </dl>
+          <p class="kw-small">Listing: <a href="https://collectivebrain.de/en/skills/design-ux-copy/">CollectiveBrain, in English <span aria-hidden="true">↗</span></a> · Upstream: <a href="https://github.com/anthropics/knowledge-work-plugins/tree/main/design/skills/ux-copy">anthropics/knowledge-work-plugins · ux-copy <span aria-hidden="true">↗</span></a></p>
+        </section>
+      </div>
+
+      <aside class="kw-aside" aria-label="Contents">
+        <nav class="kw-stack" aria-labelledby="toc-h" style="--space: var(--kw-s2)">
+          <p class="kw-eyebrow" id="toc-h">On this page</p>
+          <ul class="kw-stack" role="list" style="--space: var(--kw-s2)">
+            <li><a href="#inputs">What you need</a></li>
+            <li><a href="#usage">How to use it</a></li>
+            <li><a href="#example">Example prompt</a></li>
+            <li><a href="#status">Example status</a></li>
+            <li><a href="#support">Agent support</a></li>
+            <li><a href="#install">Install it</a></li>
+            <li><a href="#downloads">Downloads</a></li>
+            <li><a href="#source">Source and publisher</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+
+  <section class="kw-section" aria-labelledby="related-h">
+    <div class="kw-wrap">
+      <div class="kw-sechead"><div><p class="kw-eyebrow">Related guides</p><h2 id="related-h">More design guides</h2></div><a class="kw-btn kw-btn--ghost" href="skills.html">All 18 design guides <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+      <ul class="kw-cards" role="list" style="--min: 18rem">
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Design Critique</a></h3><p class="kw-card__text">Reviews a screen through the task a visitor came to complete. Findings explain how hierarchy, affordances, or inconsistent patterns help or get in the way.</p></li>
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Accessibility Review (WCAG 2.1 AA)</a></h3><p class="kw-card__text">Examines a design or running interface against WCAG 2.1 Level A and AA criteria. The report identifies barriers and the hands-on checks still needed.</p></li>
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">User Research Synthesis</a></h3><p class="kw-card__text">Groups observations from interviews, surveys, or support tickets into themes and turns those themes into testable product questions.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const opts = { claude: ['.claude/skills/', 'Claude Code', 'type', '/guide-design-ux-copy'], codex: ['.agents/skills/', 'Codex', 'select', '$guide-design-ux-copy'] };
+  document.querySelector('[data-install]').addEventListener('kw-change', (e) => {
+    const [dir, agent, verb, cmd] = opts[e.detail];
+    document.querySelectorAll('[data-install-dir]').forEach((el) => (el.textContent = dir));
+    document.querySelector('[data-install-agent]').textContent = agent;
+    const c = document.querySelector('[data-install-cmd]');
+    c.textContent = cmd; c.previousSibling.textContent = ', ' + verb + ' ';
+  });
+})();
+</script>
+</body>
+</html>

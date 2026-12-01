@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every page — Kharbout Works</title>
+<meta name="description" content="Every current route on the site, its new navigation group, its page template and the concept page that shows it.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="">
+<div data-kw-header></div>
+
+<main id="main">
+  <!-- T2 Index · Route map. Generated from src/pages/, routes/web.php and their data files. -->
+  <header class="kw-wrap kw-pagehead">
+    <p class="kw-eyebrow">Reference · Route map</p>
+    <h1>Every page</h1>
+    <p class="kw-lead">Find any current URL, see where it lives in the new navigation, which template it uses and which concept page shows it. No URL changes in the redesign.</p>
+  </header>
+
+  <div class="kw-wrap kw-stack" style="--space: var(--kw-s7)">
+    <section aria-labelledby="summary-h" class="kw-stack" style="--space: var(--kw-s4)">
+      <h2 id="summary-h" class="kw-sr">Summary</h2>
+      <dl class="kw-facts">
+        <div><dt>Route rows</dt><dd class="kw-mono">101</dd></div>
+        <div><dt>Page URLs</dt><dd class="kw-mono">241</dd></div>
+        <div><dt>Download endpoints</dt><dd class="kw-mono">382</dd></div>
+        <div><dt>Data endpoints</dt><dd class="kw-mono">20</dd></div>
+      </dl>
+      <dl class="kw-facts">
+        <div><dt>T1 Story</dt><dd class="kw-mono">1 page</dd></div>
+        <div><dt>T2 Index</dt><dd class="kw-mono">3 pages</dd></div>
+        <div><dt>T3 Catalogue</dt><dd class="kw-mono">6 pages</dd></div>
+        <div><dt>T4 Detail</dt><dd class="kw-mono">217 pages</dd></div>
+        <div><dt>T5 Workspace</dt><dd class="kw-mono">13 pages</dd></div>
+        <div><dt>T6 Document</dt><dd class="kw-mono">1 page</dd></div>
+      </dl>
+      <p class="kw-small">Sources: every file under <code>src/pages/</code>, the three routes in <code>routes/web.php</code> and the two CV PDFs in <code>public/</code>. Dynamic routes are expanded from their data: 3 systems, 2 scenarios, 20 Vault kits plus 10 earlier previews, 9 skill categories (123 guides), 2 installable kits and 16 raw Markdown files. Rows that group several URLs say how many in the URLs column.</p>
+      <nav aria-label="Route groups" class="kw-cluster" style="--space: var(--kw-s2)">
+        <a class="kw-chip" href="#home">Home <span class="kw-count">1</span></a>
+        <a class="kw-chip" href="#work">Work <span class="kw-count">4</span></a>
+        <a class="kw-chip" href="#toolbox">Toolbox <span class="kw-count">2</span></a>
+        <a class="kw-chip" href="#reusable">Toolbox · Reusable code <span class="kw-count">95</span></a>
+        <a class="kw-chip" href="#devtools">Toolbox · Developer tools <span class="kw-count">5</span></a>
+        <a class="kw-chip" href="#templates">Toolbox · Planning templates <span class="kw-count">3</span></a>
+        <a class="kw-chip" href="#ai">Toolbox · AI workflows <span class="kw-count">127</span></a>
+        <a class="kw-chip" href="#scenarios">Toolbox · Decision scenarios <span class="kw-count">2</span></a>
+        <a class="kw-chip" href="#side">Toolbox · Side projects <span class="kw-count">1</span></a>
+        <a class="kw-chip" href="#cv">CV <span class="kw-count">1</span></a>
+        <a class="kw-chip" href="#downloads">Download endpoints <span class="kw-count">382</span></a>
+        <a class="kw-chip" href="#data">Data endpoints <span class="kw-count">20</span></a>
+      </nav>
+    </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="home" aria-labelledby="home-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="home-h">Home</h2>
+      <p class="kw-muted">The story page recruiters land on. <span class="kw-mono kw-small">1 rows · 1 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T1"><td><code>/</code></td><td>Home<br><span class="kw-small kw-mono">routes/web.php (Livewire Home) · src/pages/index.astro</span></td><td>Home</td><td><span class="kw-tag">T1 Story</span></td><td class="num">1</td><td><a href="index.html">index.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="work" aria-labelledby="work-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="work-h">Work</h2>
+      <p class="kw-muted">The three case studies and their runnable demos. <span class="kw-mono kw-small">4 rows · 4 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T2"><td><code>/systems/</code></td><td>Systems comparison<br><span class="kw-small kw-mono">src/pages/systems/index.astro</span></td><td>Work</td><td><span class="kw-tag">T2 Index</span></td><td class="num">1</td><td><a href="work.html">work.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/systems/03-portfolio-kpi-engine/</code></td><td>Funding, portfolio and KPI analytics (SYS-03)<br><span class="kw-small kw-mono">src/pages/systems/[slug].astro</span></td><td>Work</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="case-study.html">case-study.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/systems/02-hr-lifecycle-crm/</code></td><td>HR lifecycle platform (SYS-02)<br><span class="kw-small kw-mono">src/pages/systems/[slug].astro</span></td><td>Work</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="case-study.html">case-study.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/systems/01-it-ops-helpdesk/</code></td><td>IT operations and asset helpdesk (SYS-01)<br><span class="kw-small kw-mono">src/pages/systems/[slug].astro</span></td><td>Work</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="case-study.html">case-study.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="toolbox" aria-labelledby="toolbox-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="toolbox-h">Toolbox</h2>
+      <p class="kw-muted">The Toolbox index and the developer tools index. <span class="kw-mono kw-small">2 rows · 2 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T2"><td><code>/workbench/</code></td><td>Workbench, becomes Toolbox<br><span class="kw-small kw-mono">routes/web.php (Livewire Workbench) · src/pages/workbench.astro</span></td><td>Toolbox</td><td><span class="kw-tag">T2 Index</span></td><td class="num">1</td><td><a href="toolbox.html">toolbox.html</a></td></tr>
+          <tr data-tpl="T2"><td><code>/developer/</code></td><td>Developer tools index<br><span class="kw-small kw-mono">src/pages/developer/index.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T2 Index</span></td><td class="num">1</td><td><a href="toolbox.html">toolbox.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="reusable" aria-labelledby="reusable-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="reusable-h">Toolbox · Reusable code</h2>
+      <p class="kw-muted">The Vault, its 20 kits, earlier previews, the approval recipe and the kit installer. Each kit row covers its preview and three source pages. <span class="kw-mono kw-small">35 rows · 95 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T3"><td><code>/vault/</code></td><td>Dual-stack component vault<br><span class="kw-small kw-mono">src/pages/vault/index.astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="vault.html">vault.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/status-tone-vocabulary/<br>/vault/source/status-tone-vocabulary/{alpine,react,livewire}/</code></td><td>01 Status and urgency vocabulary <span class="kw-tag">T1 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/two-band-progress-sla/<br>/vault/source/two-band-progress-sla/{alpine,react,livewire}/</code></td><td>02 Two-band progress and SLA drain <span class="kw-tag">T1 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/currency-guard-balance/<br>/vault/source/currency-guard-balance/{alpine,react,livewire}/</code></td><td>03 Currency guard and leave balance <span class="kw-tag">T1 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/zero-safe-signal-tiles/<br>/vault/source/zero-safe-signal-tiles/{alpine,react,livewire}/</code></td><td>04 Zero-safe queue signals <span class="kw-tag">T1 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/redacted-pay-day-state/<br>/vault/source/redacted-pay-day-state/{alpine,react,livewire}/</code></td><td>05 Withheld pay and attendance day states <span class="kw-tag">T1 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/shared-options-popover/<br>/vault/source/shared-options-popover/{alpine,react,livewire}/</code></td><td>06 Shared assignee popover <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/saved-views-sticky-filters/<br>/vault/source/saved-views-sticky-filters/{alpine,react,livewire}/</code></td><td>07 Role-scoped saved views <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/guarded-modals-dirty-close/<br>/vault/source/guarded-modals-dirty-close/{alpine,react,livewire}/</code></td><td>08 Guarded edits and confirmations <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/failure-honest-boundaries/<br>/vault/source/failure-honest-boundaries/{alpine,react,livewire}/</code></td><td>09 Failure, retry and formula-safe CSV <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/office-pdf-preview/<br>/vault/source/office-pdf-preview/{alpine,react,livewire}/</code></td><td>10 Local Office and PDF preview <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/fail-closed-role-drawer/<br>/vault/source/fail-closed-role-drawer/{alpine,react,livewire}/</code></td><td>11 Fail-closed role drawer <span class="kw-tag">T2 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/bilingual-ask-palette/<br>/vault/source/bilingual-ask-palette/{alpine,react,livewire}/</code></td><td>12 Bilingual Ask palette <span class="kw-tag">T3 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/status-gate-lifecycle/<br>/vault/source/status-gate-lifecycle/{alpine,react,livewire}/</code></td><td>13 Lifecycle stepper and status gate <span class="kw-tag">T3 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/needs-action-inbox/<br>/vault/source/needs-action-inbox/{alpine,react,livewire}/</code></td><td>14 Needs-action digest and versioned inbox <span class="kw-tag">T3 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/spreadsheet-importer-register/<br>/vault/source/spreadsheet-importer-register/{alpine,react,livewire}/</code></td><td>15 CSV importer and configurable register <span class="kw-tag">T3 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/amendment-diff-org-chart/<br>/vault/source/amendment-diff-org-chart/{alpine,react,livewire}/</code></td><td>16 Signed terms and dual-line org chart <span class="kw-tag">T3 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/flush-row-desk-grid/<br>/vault/source/flush-row-desk-grid/{alpine,react,livewire}/</code></td><td>17 Twelve-column desk and row packing <span class="kw-tag">T4 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/html-svg-sankey-flow/<br>/vault/source/html-svg-sankey-flow/{alpine,react,livewire}/</code></td><td>18 Funding Sankey by currency <span class="kw-tag">T4 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/patch-panel-estate-strip/<br>/vault/source/patch-panel-estate-strip/{alpine,react,livewire}/</code></td><td>19 Branch endpoint patch panel <span class="kw-tag">T4 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/gantt-and-timesheet-machines/<br>/vault/source/gantt-and-timesheet-machines/{alpine,react,livewire}/</code></td><td>20 Gantt scheduling and month timesheet <span class="kw-tag">T4 tier</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/pages/vault/source/[slug]/[stack].astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/approval-stepper-checklist/</code></td><td>Versioned Approval Stepper & Gates <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/approval-stepper-checklist.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/command-ask-bar/</code></td><td>Intent-Aware Ctrl+K Command Bar <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/command-ask-bar.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/config-driven-register/</code></td><td>Config-Driven Generic Register <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/config-driven-register.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/dirty-modal-guard/</code></td><td>Dirty-Form Modal Close Guard <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/dirty-modal-guard.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/guarded-workflow-kanban/</code></td><td>Guarded Workflow Kanban Board <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/guarded-workflow-kanban.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/live-quoting-composer/</code></td><td>Live-Quoting Request Composer <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/live-quoting-composer.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/patch-panel-strip/</code></td><td>Patch-Panel Status Strip <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/patch-panel-strip.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/sla-priority-queue/</code></td><td>SLA Priority Queue & Bulk Bar <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/sla-priority-queue.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/slice-kpi-tiles/</code></td><td>Interactive Slice KPI Tiles <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/slice-kpi-tiles.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/preview/status-vocabulary-primitives/</code></td><td>Accessible Status & Money Primitives <span class="kw-small">(earlier example, kept for existing links)</span><br><span class="kw-small kw-mono">src/pages/vault/preview/[slug].astro · src/content/vault/status-vocabulary-primitives.json</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/vault/livewire/status-gate-lifecycle</code></td><td>Lifecycle stepper on Livewire<br><span class="kw-small kw-mono">routes/web.php (StatusGatePreview)</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/vault/recipes/approval-workflow/</code></td><td>Approval workflow recipe<br><span class="kw-small kw-mono">src/pages/vault/recipes/approval-workflow/index.astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/vault-install/</code></td><td>Installable Vault kits<br><span class="kw-small kw-mono">src/pages/developer/vault-install/index.astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/vault-install/keyboard-search/</code></td><td>Keyboard search dialog<br><span class="kw-small kw-mono">src/pages/developer/vault-install/keyboard-search.astro</span></td><td>Toolbox · Reusable code</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="devtools" aria-labelledby="devtools-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="devtools-h">Toolbox · Developer tools</h2>
+      <p class="kw-muted">Workspaces that replay, compare and check engineering work. <span class="kw-mono kw-small">5 rows · 5 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T5"><td><code>/developer/request-trace/</code></td><td>Request debugger: replay an approval race<br><span class="kw-small kw-mono">src/pages/developer/request-trace.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/workflow-regression/</code></td><td>Workflow regression lab<br><span class="kw-small kw-mono">src/pages/developer/workflow-regression.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/csv-test-packs/</code></td><td>CSV test pack builder<br><span class="kw-small kw-mono">src/pages/developer/csv-test-packs.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/sql/</code></td><td>SQL result lab<br><span class="kw-small kw-mono">src/pages/developer/sql.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/developer/stack-parity/</code></td><td>Stack parity lab<br><span class="kw-small kw-mono">src/pages/developer/stack-parity.astro</span></td><td>Toolbox · Developer tools</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="templates" aria-labelledby="templates-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="templates-h">Toolbox · Planning templates</h2>
+      <p class="kw-muted">Five templates and two tools that check plans and reports. <span class="kw-mono kw-small">3 rows · 3 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T3"><td><code>/templates/</code></td><td>Ops and engineering templates<br><span class="kw-small kw-mono">src/pages/templates/index.astro</span></td><td>Toolbox · Planning templates</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/templates/workflow-tester/</code></td><td>Workflow and permission tester<br><span class="kw-small kw-mono">src/pages/templates/workflow-tester.astro</span></td><td>Toolbox · Planning templates</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/templates/kpi-report-check/</code></td><td>KPI report check<br><span class="kw-small kw-mono">src/pages/templates/kpi-report-check.astro</span></td><td>Toolbox · Planning templates</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="ai" aria-labelledby="ai-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="ai-h">Toolbox · AI workflows</h2>
+      <p class="kw-muted">The Prompt Builder, prompt blueprints, recorded runs and 123 Claude Code skill guides, grouped here by category. <span class="kw-mono kw-small">13 rows · 127 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T3"><td><code>/ai-kit/</code></td><td>AI engineering toolkit (prompt blueprints)<br><span class="kw-small kw-mono">src/pages/ai-kit/index.astro</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/ai-kit/prompt-builder/</code></td><td>Prompt Builder <span class="kw-small">(built only when the release flag is on)</span><br><span class="kw-small kw-mono">src/pages/ai-kit/prompt-builder/[...path].astro</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="prompt-builder.html">prompt-builder.html</a></td></tr>
+          <tr data-tpl="T3"><td><code>/ai-kit/prompt-evidence/</code></td><td>Recorded prompt runs<br><span class="kw-small kw-mono">src/pages/ai-kit/prompt-evidence/index.astro</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="T3"><td><code>/claude-code-skills/</code></td><td>Claude Code skills directory<br><span class="kw-small kw-mono">src/pages/claude-code-skills/index.astro</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="skills.html">skills.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/design-design-critique/</span></code></td><td>Design guides <span class="kw-small">(topic <code>?topic=design</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/design.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">18</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/brand-voice-enforcement/</span></code></td><td>Branding guides <span class="kw-small">(topic <code>?topic=branding</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/branding.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">6</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/vercel-react-best-practices/</span></code></td><td>Product guides <span class="kw-small">(topic <code>?topic=product</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/product.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">7</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/anthropic-canvas-design/</span></code></td><td>Visual guides <span class="kw-small">(topic <code>?topic=visual</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/visual.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">4</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/anthropic-skill-creator/</span></code></td><td>AI &amp; automation guides <span class="kw-small">(topic <code>?topic=ai-automation</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/ai-automation.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">12</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/security-audit/</span></code></td><td>Development &amp; code guides <span class="kw-small">(topic <code>?topic=development</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/development.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">29</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/marketing-campaign-plan/</span></code></td><td>Content &amp; marketing guides <span class="kw-small">(topic <code>?topic=content-marketing</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/content-marketing.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">26</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/anthropic-pdf/</span></code></td><td>Office &amp; data guides <span class="kw-small">(topic <code>?topic=office-data</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/office-data.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">10</td><td><a href="skill.html">skill.html</a></td></tr>
+          <tr data-tpl="T4"><td><code>/claude-code-skills/&lt;slug&gt;/<br><span class="kw-small">e.g. /claude-code-skills/webapp-testing/</span></code></td><td>Collections &amp; tools guides <span class="kw-small">(topic <code>?topic=collections-tools</code>)</span><br><span class="kw-small kw-mono">src/pages/claude-code-skills/[slug].astro · src/data/claude-skills/collections-tools.json</span></td><td>Toolbox · AI workflows</td><td><span class="kw-tag">T4 Detail</span></td><td class="num">11</td><td><a href="skill.html">skill.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="scenarios" aria-labelledby="scenarios-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="scenarios-h">Toolbox · Decision scenarios</h2>
+      <p class="kw-muted">Two fictional decisions you can reopen from a versioned link. <span class="kw-mono kw-small">2 rows · 2 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T5"><td><code>/scenarios/sponsor-report/</code></td><td>What number would you report?<br><span class="kw-small kw-mono">src/pages/scenarios/[scenario].astro</span></td><td>Toolbox · Decision scenarios</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="scenario.html">scenario.html</a></td></tr>
+          <tr data-tpl="T5"><td><code>/scenarios/close-timesheet/</code></td><td>Can you close this timesheet?<br><span class="kw-small kw-mono">src/pages/scenarios/[scenario].astro</span></td><td>Toolbox · Decision scenarios</td><td><span class="kw-tag">T5 Workspace</span></td><td class="num">1</td><td><a href="scenario.html">scenario.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="side" aria-labelledby="side-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="side-h">Toolbox · Side projects</h2>
+      <p class="kw-muted">Four personal prototypes on one page: date planner, habit tracker, landing page redesigns and meal configurator. <span class="kw-mono kw-small">1 rows · 1 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T3"><td><code>/lab/</code></td><td>R&amp;D lab<br><span class="kw-small kw-mono">src/pages/lab/index.astro · src/data/lab.ts</span></td><td>Toolbox · Side projects</td><td><span class="kw-tag">T3 Catalogue</span></td><td class="num">1</td><td><a href="lab.html">lab.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="cv" aria-labelledby="cv-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="cv-h">CV</h2>
+      <p class="kw-muted">The CV document, hiring brief and contact details. <span class="kw-mono kw-small">1 rows · 1 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="T6"><td><code>/cv/</code></td><td>CV<br><span class="kw-small kw-mono">src/pages/cv.astro</span></td><td>CV</td><td><span class="kw-tag">T6 Document</span></td><td class="num">1</td><td><a href="cv.html">cv.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="downloads" aria-labelledby="downloads-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="downloads-h">Download endpoints</h2>
+      <p class="kw-muted">Files the pages offer. They have no page of their own, so the concept link shows where each one is offered. <span class="kw-mono kw-small">14 rows · 382 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="—"><td><code>/cv-international.pdf</code></td><td>English CV<br><span class="kw-small kw-mono">public/cv-international.pdf (static file)</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="cv.html#downloads">cv.html#downloads</a></td></tr>
+          <tr data-tpl="—"><td><code>/cv-dach.pdf</code></td><td>German CV<br><span class="kw-small kw-mono">public/cv-dach.pdf (static file)</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="cv.html#downloads">cv.html#downloads</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/approval-api.zip</code></td><td>Laravel approval API and tests<br><span class="kw-small kw-mono">src/pages/developer/approval-api.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/kharbout-approval-api.zip</code></td><td>Laravel approval API (stable filename)<br><span class="kw-small kw-mono">src/pages/developer/kharbout-approval-api.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/workflow-regression/runner.zip</code></td><td>Workflow regression runner<br><span class="kw-small kw-mono">src/pages/developer/workflow-regression/runner.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/csv-test-packs/scaffold.zip</code></td><td>CSV test pack scaffold<br><span class="kw-small kw-mono">src/pages/developer/csv-test-packs/scaffold.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/stack-parity.zip</code></td><td>Stack parity example<br><span class="kw-small kw-mono">src/pages/developer/stack-parity.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="developer-tool.html">developer-tool.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/vault/recipes/approval-workflow.zip</code></td><td>Approval workflow recipe<br><span class="kw-small kw-mono">src/pages/vault/recipes/approval-workflow.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/search-dialog.zip</code></td><td>Installable kit: search-dialog<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/kharbout-vault-search-dialog.zip</code></td><td>Installable kit: search-dialog (stable filename)<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/saved-views.zip</code></td><td>Installable kit: saved-views<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/kharbout-vault-saved-views.zip</code></td><td>Installable kit: saved-views (stable filename)<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/claude-code-skills/download/catalogue.zip</code></td><td>Every skill guide in one ZIP<br><span class="kw-small kw-mono">src/pages/claude-code-skills/download/catalogue.zip.ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="skills.html">skills.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/claude-code-skills/download/&lt;slug&gt;/{SKILL.md, guide.json, &lt;slug&gt;.zip}</code></td><td>Per-guide files for all 123 guides<br><span class="kw-small kw-mono">src/pages/claude-code-skills/download/[slug]/[file].ts</span></td><td>Download endpoint (no page)</td><td><span class="kw-small">No page</span></td><td class="num">369</td><td><a href="skill.html">skill.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kw-stack" style="--space: var(--kw-s4)" id="data" aria-labelledby="data-h" data-group>
+    <div class="kw-stack" style="--space: var(--kw-s2)">
+      <h2 id="data-h">Data endpoints</h2>
+      <p class="kw-muted">Machine-readable files that power search, installers and raw Markdown views. <span class="kw-mono kw-small">20 rows · 20 URLs</span></p>
+    </div>
+    <div class="kw-scroll">
+      <table class="kw-table">
+        <thead><tr><th scope="col">Current URL</th><th scope="col">Page</th><th scope="col">New nav group</th><th scope="col">Template</th><th scope="col" class="num">URLs</th><th scope="col">Concept</th></tr></thead>
+        <tbody>
+          <tr data-tpl="—"><td><code>/search-index.json</code></td><td>Command palette search index<br><span class="kw-small kw-mono">src/pages/search-index.json.ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="index.html">index.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/ai-kit/prompt-evidence/recorded-runs.json</code></td><td>Recorded prompt runs<br><span class="kw-small kw-mono">src/pages/ai-kit/prompt-evidence/recorded-runs.json.ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/search-dialog.json</code></td><td>Kit registry item: search-dialog<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].json.ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/developer/vault-install/saved-views.json</code></td><td>Kit registry item: saved-views<br><span class="kw-small kw-mono">src/pages/developer/vault-install/[kit].json.ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="vault-kit.html">vault-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/gem-bug-to-spec.md</code></td><td>Raw Markdown: Bug report to engineering fix specification<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/gem-laravel-livewire-reviewer.md</code></td><td>Raw Markdown: Laravel 13 &amp; Livewire 4 code reviewer<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/gem-postgres-rls-hardener.md</code></td><td>Raw Markdown: PostgreSQL row security &amp; trigger review<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/gem-schema-architect.md</code></td><td>Raw Markdown: First-principles database &amp; invariant architect<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/skill-clean-room-sanitizer.md</code></td><td>Raw Markdown: Clean-room publication review<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/skill-expand-contract-migration.md</code></td><td>Raw Markdown: Expand–contract migration playbook<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/skill-n1-pooled-sql-auditor.md</code></td><td>Raw Markdown: N+1 and pooled SQL auditor<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/skill-token-budget-context.md</code></td><td>Raw Markdown: Token-budgeted engineering context<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/workflow-intake-triage-pipeline.md</code></td><td>Raw Markdown: Intake-to-triage escalation workflow<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/workflow-llm-gateway-fallback.md</code></td><td>Raw Markdown: Provider-agnostic LLM gateway fallback<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/ai-kit/workflow-mcp-oauth-ops.md</code></td><td>Raw Markdown: OAuth MCP tool integration blueprint<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="ai-kit.html">ai-kit.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/templates/01-system-architecture-spec.md</code></td><td>Raw Markdown: System Architecture Spec<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/templates/02-pre-code-readiness-checklist.md</code></td><td>Raw Markdown: Pre-Code Readiness Checklist<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/templates/03-state-machine-permission-matrix.md</code></td><td>Raw Markdown: State Machine &amp; Permission Matrix<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/templates/04-scope-tradeoff-alignment.md</code></td><td>Raw Markdown: Scope &amp; Priority Trade-Off Matrix<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+          <tr data-tpl="—"><td><code>/raw/templates/05-technical-handover-guide.md</code></td><td>Raw Markdown: Technical Handover Guide<br><span class="kw-small kw-mono">src/pages/raw/[collection]/[...file].ts</span></td><td>Data endpoint</td><td><span class="kw-small">No page</span></td><td class="num">1</td><td><a href="templates.html">templates.html</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+</body>
+</html>

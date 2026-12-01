@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side projects — Kharbout Works</title>
+<meta name="description" content="Four personal, unshipped prototypes: a date planner, a habit tracker, a landing page study and a meal configurator. Each has a working demo with sample data.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+  <div class="kw-wrap">
+    <header class="kw-pagehead">
+      <p class="kw-eyebrow">Toolbox · Side projects</p>
+      <h1>Side projects</h1>
+      <p class="kw-lead">Four personal prototypes I built to try an interaction idea. None of them shipped, and none is part of my Laravel work. Each one has a working demo with sample data.</p>
+    </header>
+
+    <div class="kw-filterbar" role="search">
+      <div class="kw-field">
+        <label for="lab-q" class="kw-sr">Search side projects</label>
+        <input class="kw-input" id="lab-q" type="search" placeholder="Search by name or idea" autocomplete="off">
+      </div>
+      <div class="kw-cluster" style="--space: var(--kw-s2)" data-chip-group aria-label="Filter by what the demo stores">
+        <button class="kw-chip" type="button" data-value="" aria-pressed="true">All <span class="kw-count">4</span></button>
+        <button class="kw-chip" type="button" data-value="session" aria-pressed="false">Nothing saved <span class="kw-count">3</span></button>
+        <button class="kw-chip" type="button" data-value="browser" aria-pressed="false">Saves in your browser <span class="kw-count">1</span></button>
+      </div>
+    </div>
+
+    <div class="kw-stack" style="--space: var(--kw-s5); padding-block: var(--kw-s5) var(--kw-s7)">
+      <p class="kw-small" role="status" data-count>Showing 4 of 4</p>
+
+      <div class="kw-cards" style="--min: 22rem" data-grid>
+        <article class="kw-card" data-store="session">
+          <div class="kw-card__meta"><span class="kw-tag">Unshipped prototype</span><span class="kw-evidence kw-evidence--synthetic">Sample data</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Plan your perfect date</a></h2>
+          <p class="kw-muted">Match preferences, a time window and a spending limit to a two-stop itinerary.</p>
+          <p class="kw-small">A three-step form picks two of eight sample stops that fit the time, the budget and an indoor-only option. When nothing fits, it says which limit to relax.</p>
+          <div class="kw-card__foot"><span class="kw-tag">Alpine.js</span><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Build an itinerary <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="kw-card" data-store="browser">
+          <div class="kw-card__meta"><span class="kw-tag">Unshipped prototype</span><span class="kw-evidence kw-evidence--synthetic">Sample data</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Daily habit tracker</a></h2>
+          <p class="kw-muted">Check in on a calendar and see how a missed day changes a streak.</p>
+          <p class="kw-small">A 28-day calendar for three habits: read, walk and practise. Check-ins are saved in this browser, and the page falls back to the current visit when storage is unavailable.</p>
+          <div class="kw-card__foot"><span class="kw-tag">Alpine.js</span><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Track a habit <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="kw-card" data-store="session">
+          <div class="kw-card__meta"><span class="kw-tag">Unshipped prototype</span><span class="kw-evidence kw-evidence--synthetic">Sample data</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Landing page redesign study</a></h2>
+          <p class="kw-muted">Compare two treatments of the same workshop brief, then try the agenda in each.</p>
+          <p class="kw-small">Switch between the original and revised layouts of a 90-minute workshop page. The revision groups the time, headline and agenda action.</p>
+          <div class="kw-card__foot"><span class="kw-tag">Alpine.js</span><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Compare landing pages <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+        </article>
+        <article class="kw-card" data-store="session">
+          <div class="kw-card__meta"><span class="kw-tag">Unshipped prototype</span><span class="kw-evidence kw-evidence--synthetic">Sample data</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Customize your own meal</a></h2>
+          <p class="kw-muted">Compose a bowl within dietary constraints and see its price and nutrition change.</p>
+          <p class="kw-small">Exclude soy or sesame, set optional protein, carb and fat targets, and watch toppings that break a rule become unavailable with the reason shown.</p>
+          <div class="kw-card__foot"><span class="kw-tag">Alpine.js</span><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Configure a meal <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+        </article>
+      </div>
+
+      <div class="kw-empty" data-empty hidden>
+        <strong data-empty-text>No side projects match.</strong>
+        <span>Try another word, or show all four.</span>
+        <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-clear>Clear filters</button>
+      </div>
+
+      <div class="kw-callout">
+        <strong>Looking for the Laravel work?</strong>
+        <span>The case studies show the systems I built for a real organisation. <a href="work.html">Read the case studies</a></span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('[data-grid] .kw-card')];
+  const q = document.getElementById('lab-q');
+  const chips = document.querySelector('[data-chip-group]');
+  let store = '';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!store || c.dataset.store === store) && (!term || c.textContent.toLowerCase().includes(term));
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelector('[data-count]').textContent = `Showing ${shown} of ${cards.length}`;
+    document.querySelector('[data-empty]').hidden = shown > 0;
+    document.querySelector('[data-empty-text]').textContent = term ? `No side projects match “${q.value.trim()}”.` : 'No side projects in this group.';
+  };
+  q.addEventListener('input', apply);
+  chips.addEventListener('kw-filter', (e) => { store = e.detail; apply(); });
+  document.querySelector('[data-clear]').addEventListener('click', () => {
+    q.value = ''; store = '';
+    chips.querySelectorAll('.kw-chip').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    apply();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,244 +1,409 @@
 ---
-version: alpha
-name: "Youssef’s Operations Kit"
-description: "An illustrated parts catalogue for developers choosing an entry to reuse."
+version: 2.0
+name: "Kharbout Works — Marked Up"
+description: "Design system for Youssef Kharbout's portfolio and toolbox. Every page, component and agent edit follows this file."
+supersedes: "Cobalt parts catalogue (v1, retired 2026-12-01)"
+reference-concept: "docs/design/redesign/index.html"
 colors:
-  paper: "#FAF8F3"
-  index: "#EEECE6"
-  ink: "#171A22"
-  muted: "#535760"
-  primary: "#173FB4"
-  cobalt-hover: "#17399E"
-  cobalt-pressed: "#102B78"
-  on-cobalt: "#FFFFFF"
-  rule: "#D4D2CB"
-  control-border: "#747872"
-  focus: "#1649CB"
+  light:
+    paper: "#F6F7F9"
+    surface: "#FFFFFF"
+    sunken: "#EDEFF3"
+    ink: "#12161F"
+    ink-2: "#485062"
+    ink-3: "#626A7C"
+    line: "#DDE1E8"
+    line-strong: "#B9BFCB"
+    control: "#7C8496"
+    marker: "#FFE14D"
+    marker-ink: "#12161F"
+    action: "#12161F"
+    on-action: "#FFFFFF"
+    pass: "#0B7A55"
+    pass-bg: "#E3F4EC"
+    wait: "#9A4700"
+    wait-bg: "#FDF0E0"
+    fail: "#B42318"
+    fail-bg: "#FDECEA"
+    info: "#2B4C9B"
+    info-bg: "#E8EEFB"
+  dark:
+    paper: "#0F1217"
+    surface: "#161A21"
+    sunken: "#0B0D11"
+    ink: "#ECEFF4"
+    ink-2: "#A9B1C1"
+    ink-3: "#8C95A7"
+    line: "#262C36"
+    line-strong: "#3A4250"
+    control: "#69728A"
+    marker: "#FFE14D"
+    marker-ink: "#12161F"
+    action: "#ECEFF4"
+    on-action: "#12161F"
+    pass: "#3DD69A"
+    pass-bg: "#0F2A21"
+    wait: "#F0A04B"
+    wait-bg: "#2D1E0B"
+    fail: "#FF7B6E"
+    fail-bg: "#2F1412"
+    info: "#8FB0FF"
+    info-bg: "#141E36"
 typography:
-  feature-title: { fontFamily: Inter, fontSize: 56px, fontWeight: 700, lineHeight: 1.14, letterSpacing: -2px }
-  feature-title-compact: { fontFamily: Inter, fontSize: 40px, fontWeight: 700, lineHeight: 1.08, letterSpacing: -1.5px }
-  index-title: { fontFamily: Inter, fontSize: 40px, fontWeight: 700, lineHeight: 1.2, letterSpacing: -1.2px }
-  index-title-compact: { fontFamily: Inter, fontSize: 28px, fontWeight: 700, lineHeight: 1.2, letterSpacing: -0.8px }
-  masthead: { fontFamily: Inter, fontSize: 28px, fontWeight: 700, lineHeight: 1.14, letterSpacing: -0.9px }
-  masthead-compact: { fontFamily: Inter, fontSize: 20px, fontWeight: 700, lineHeight: 1.2, letterSpacing: -0.65px }
-  entry-title: { fontFamily: Inter, fontSize: 20px, fontWeight: 600, lineHeight: 1.2 }
-  lead: { fontFamily: Inter, fontSize: 20px, fontWeight: 400, lineHeight: 1.4 }
-  body: { fontFamily: Inter, fontSize: 16px, fontWeight: 400, lineHeight: 1.5 }
-  action: { fontFamily: Inter, fontSize: 16px, fontWeight: 600, lineHeight: 1.5 }
-  control: { fontFamily: Inter, fontSize: 16px, fontWeight: 500, lineHeight: 1.5 }
-  small: { fontFamily: Inter, fontSize: 14px, fontWeight: 400, lineHeight: 1.43 }
-  technical: { fontFamily: "IBM Plex Mono", fontSize: 14px, fontWeight: 400, lineHeight: 1.43 }
-spacing:
-  unit: 8px
-  control-inset: 16px
-  gutter: 24px
-  entrance-visible-ratio: 0.2
-  group-gap: 32px
-  target: 48px
-  section-compact: 56px
-  masthead: 64px
-  row: 80px
-  section-wide: 96px
-  cta-width: 200px
-  shell-max: 1440px
-  hairline: 1px
-  ring-width: 3px
-  ring-offset: 3px
-rounded:
-  flat: 0px
-  control: 4px
-motion:
-  fast: { duration: 150ms }
-  base: { duration: 250ms }
-  slow: { duration: 400ms }
-  child-stagger: { delay: 60ms }
-  headline-limit: { duration: 800ms }
-  scroll-scrub: { timingFunction: linear }
-  enter: { timingFunction: "cubic-bezier(0.2, 0, 0, 1)" }
-  exit: { timingFunction: "cubic-bezier(0.4, 0, 1, 1)" }
-  emphasized: { timingFunction: "cubic-bezier(0.65, 0, 0.35, 1)" }
-components:
-  primary-action:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-cobalt}"
-    typography: "{typography.action}"
-    rounded: "{rounded.control}"
-    height: "{spacing.target}"
-    width: "{spacing.cta-width}"
-  primary-action-hover: { backgroundColor: "{colors.cobalt-hover}", textColor: "{colors.on-cobalt}" }
-  primary-action-active: { backgroundColor: "{colors.cobalt-pressed}", textColor: "{colors.on-cobalt}" }
-  primary-action-focus: { backgroundColor: "{colors.primary}", textColor: "{colors.on-cobalt}" }
-  primary-action-disabled: { backgroundColor: "{colors.rule}", textColor: "{colors.muted}" }
-
-  masthead-action:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    height: "{spacing.target}"
-    rounded: "{rounded.flat}"
-  masthead-action-hover: { backgroundColor: "{colors.paper}", textColor: "{colors.primary}" }
-  masthead-action-active: { backgroundColor: "{colors.paper}", textColor: "{colors.cobalt-pressed}" }
-  masthead-action-focus: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  masthead-action-disabled: { backgroundColor: "{colors.paper}", textColor: "{colors.muted}" }
-
-  search-field:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    height: "{spacing.target}"
-  search-field-hover: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  search-field-active: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  search-field-focus: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  search-field-disabled: { backgroundColor: "{colors.rule}", textColor: "{colors.muted}" }
-
-  category-select:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    rounded: "{rounded.control}"
-    height: "{spacing.target}"
-  category-select-hover: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  category-select-active: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  category-select-focus: { backgroundColor: "{colors.paper}", textColor: "{colors.ink}" }
-  category-select-disabled: { backgroundColor: "{colors.rule}", textColor: "{colors.muted}" }
-
-  compact-category:
-    backgroundColor: "{colors.index}"
-    textColor: "{colors.ink}"
-    typography: "{typography.control}"
-    height: "{spacing.target}"
-    rounded: "{rounded.flat}"
-  compact-category-hover: { backgroundColor: "{colors.index}", textColor: "{colors.primary}" }
-  compact-category-active: { backgroundColor: "{colors.index}", textColor: "{colors.cobalt-pressed}" }
-  compact-category-focus: { backgroundColor: "{colors.index}", textColor: "{colors.ink}" }
-  compact-category-disabled: { backgroundColor: "{colors.index}", textColor: "{colors.muted}" }
-
-  entry-row:
-    backgroundColor: "{colors.index}"
-    textColor: "{colors.ink}"
-    typography: "{typography.entry-title}"
-    rounded: "{rounded.flat}"
-    height: "{spacing.row}"
-  entry-row-hover: { backgroundColor: "{colors.index}", textColor: "{colors.primary}" }
-  entry-row-active: { backgroundColor: "{colors.index}", textColor: "{colors.cobalt-pressed}" }
-  entry-row-focus: { backgroundColor: "{colors.index}", textColor: "{colors.ink}" }
-  entry-row-disabled: { backgroundColor: "{colors.index}", textColor: "{colors.muted}" }
+  display: { family: "Bricolage Grotesque", weights: [600, 700], axes: "opsz 12–96, wdth 75–100" }
+  body: { family: "Atkinson Hyperlegible Next", weights: [400, 600, 700] }
+  mono: { family: "Geist Mono", weights: [400, 500] }
+  arabic: { family: "IBM Plex Sans Arabic", weights: [400, 600] }
+  scale:
+    xs: "0.75rem"
+    sm: "0.875rem"
+    md: "1.0625rem"
+    lg: "1.25rem"
+    xl: "clamp(1.5rem, 1.2rem + 1vw, 1.875rem)"
+    2xl: "clamp(2rem, 1.5rem + 2vw, 2.75rem)"
+    3xl: "clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem)"
+    4xl: "clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem)"
+spacing: { base: 4px, scale: [4, 8, 12, 16, 24, 32, 48, 64, 96, 128] }
+radius: { sm: 6px, md: 10px, lg: 16px, pill: 999px }
+grid: { max: 1240px, columns: { phone: 4, tablet: 8, desktop: 12 }, gap: 24px, gutter: "clamp(16px, 4vw, 40px)" }
+breakpoints: { sm: 640px, md: 1024px, lg: 1280px }
+motion: { fast: 120ms, base: 200ms, slow: 320ms, enter: 900ms, mark: 700ms, page: 650ms, stagger: 70ms, ease: "cubic-bezier(0.2, 0.8, 0.2, 1)", ease-out: "cubic-bezier(0.16, 1, 0.3, 1)" }
 ---
 
-# Youssef’s Operations Kit
+# Kharbout Works design system: “Marked Up”
 
-## Overview
+This is the single source of truth for how the website looks and behaves. It applies to the Laravel and Livewire pages (`resources/views`), the Astro pages (`src/pages`), every React and Alpine demo, and every generated HTML document in `docs/`.
 
-A developer opening the catalogue should see something they can take into a project. The featured **Copy code** entry puts its purpose, requirements and **Open component** action together. The cobalt engraving of a tool case gives the kit its identity. On the phone it sits beside the title, leaving room for the first index result in the same viewport. [Approved desktop mockup](docs/design/illustrated-catalogue-desktop-1440x900.png) · [Approved iOS mockup](docs/design/illustrated-catalogue-ios-393x852.png)
+**Rule zero for agents:** before you change any visible file, read this whole document. Use only the tokens defined here. If you need something this file doesn't cover, add it here first in the same change and explain why. Never invent a one-off colour, font, size, radius or shadow inside a component.
 
-This guide covers the illustrated catalogue’s light appearance. The PNGs establish its resting state. The prototype demonstrates keyboard focus, the accessible field border and the scroll choreography. Its two-column field guide becomes a compact pinned visual on tall phones. The front matter follows the Google Labs alpha format. [Working HTML prototype](docs/design/illustrated-catalogue.html) · [DESIGN.md specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)
+The reference implementation is the concept in [`docs/design/redesign/`](docs/design/redesign/index.html). Its [`kw.css`](docs/design/redesign/kw.css) is the canonical stylesheet, and production styles must match it. The [living style guide](docs/design/redesign/system.html) shows every component and state.
 
-## Colors
+---
 
-Use `paper` for the masthead, feature spread and input surfaces. The warmer gray `index` runs edge to edge beneath the catalogue, so a reader can find the list before reading its heading. Use `ink` for decisions such as entry names and control values. Use `muted` for supporting text such as requirements, descriptions, counts and search hints.
+## 1. Who the site is for and what it must do
 
-Reserve the solid cobalt `primary` fill for the single primary action. The same ink can outline the illustration, mark the current page and point to an entry without creating another filled button. White lettering stays legible as the button darkens through hover and press. Use `rule` for decorative separators and the disabled fill. Use the stronger `{colors.control-border}` where the edge helps identify an editable field.
-
-### WCAG AA contrast audit
-
-The table covers every permitted text/background combination in the approved views and the specified states. Ratios use opaque sRGB relative luminance, with pass/fail evaluated before rounding. All text is checked at **4.5:1**, including large headings and disabled labels. WCAG exempts inactive controls from its text requirement. The checks here keep their labels readable as well. [WCAG 2.2 text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
-
-| Foreground | Background | Text use | Ratio | AA |
-| --- | --- | --- | ---: | --- |
-| `ink` | `paper` | Feature, masthead, entered query, desktop selector | 16.39:1 | Pass |
-| `ink` | `index` | List heading, entry titles, compact selector | 14.72:1 | Pass |
-| `muted` | `paper` | Breadcrumb, feature requirements, search hint, disabled navigation | 6.82:1 | Pass |
-| `muted` | `index` | Entry metadata, summaries, count, disabled row or compact selector | 6.13:1 | Pass |
-| `primary` | `paper` | Masthead hover | 8.22:1 | Pass |
-| `primary` | `index` | Row title and compact selector on hover | 7.39:1 | Pass |
-| `cobalt-pressed` | `paper` | Pressed masthead action | 12.07:1 | Pass |
-| `cobalt-pressed` | `index` | Pressed row title or compact selector | 10.85:1 | Pass |
-| `on-cobalt` | `primary` | Primary action at rest and on keyboard focus | 8.73:1 | Pass |
-| `on-cobalt` | `cobalt-hover` | Primary action on hover | 9.93:1 | Pass |
-| `on-cobalt` | `cobalt-pressed` | Primary action during press | 12.81:1 | Pass |
-| `muted` | `rule` | Disabled primary action, input and desktop selector | 4.79:1 | Pass |
-
-**Flagged non-text pair.** The mockup’s original field outline (`#B7B7AD`) measures **1.90:1** against the paper field and **1.71:1** against the index. It falls below the **3:1** threshold for a boundary used to identify a control. The implementation token `control-border` reaches **4.23:1** against paper and **3.80:1** against the index. Keep the lighter decorative row rules. The offset `{colors.focus}` outline reaches **6.94:1** on paper and **6.24:1** on the index. Leave a surface-colored gap around the solid button so the ring is visible. [WCAG 2.2 non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html)
-
-## Typography
-
-Inter carries the explanatory prose and controls. IBM Plex Mono makes small technical strings easy to pick out in a list. Keep product and technology names in their original spelling. The compact feature uses 14px Inter for the requirements so “React · TypeScript · Clipboard API” fits on one line at the reference width.
-
-| Role | Desktop | iOS | Reason |
-| --- | ---: | ---: | --- |
-| Featured entry | 56px | 40px | The entry name leads the spread. The phone title can wrap beside the engraving. |
-| Index heading | 40px | 28px | A distinct second heading marks the start of the results. |
-| Masthead wordmark | 28px | 20px | The brand stays legible alongside navigation or the menu trigger. |
-| Featured description | 20px | 16px | A short explanation fits within the first screen. |
-| Row title / body / action | 20px / 16px / 16px | Same | Weight distinguishes a destination from its description and controls. |
-| Breadcrumbs, counts, requirements and hints | 14px | 14px | A quieter size preserves room for meaningful metadata. |
-
-Allow up to 70 characters per prose line. Use logical alignment and natural wrapping for translation and text zoom. Inter falls back to Segoe UI or a system sans. IBM Plex Mono falls back to Consolas or monospace. Use a readable Arabic-capable sans in the Arabic locale and preserve the reading direction of technical strings.
-
-## Layout
-
-Use an 8px grid for spacing. An 8px gap binds an icon to its label, 16px gives controls room for text, and 24–32px separates related groups. The 1px rules and 3px focus strokes are optical details. Controls have a 48px minimum target along both axes, including the language and menu triggers.
-
-| Landmark | Desktop · 1440 × 900 | iOS · 393 × 852 |
+| Reader | Arrives wanting | We give them |
 | --- | --- | --- |
-| Masthead | 64px tall, 96px inline inset. The prototype adds a Field guide link beside Catalogue, AI workflows and language. | 64px tall, 24px inline inset. The wordmark and menu share a row. The tablet also uses the menu to keep longer translated labels readable. |
-| Feature | 96px section padding. Copy on the leading side, engraving on the trailing side. | 56px section padding. Title and engraving share a row, followed by description, requirements and action. |
-| Index | Begins at y = 544px. Heading and count lead, with search and category alongside. | Begins at y = 528px. Heading and count share a line. Search and category stack beneath. |
-| Result | 80px row with pictogram, title, summary, category, stack and directional arrow. | 80px row with title, stack and arrow. The first result is visible at the reference size. |
+| **Recruiter or hiring manager** (primary) | To know in 90 seconds who Youssef is, whether he fits a Laravel role and how to get his CV | The home page story, two case studies, the CV, availability and relocation facts |
+| **Engineer reviewing him** (secondary) | Proof he can write production Laravel code | Runnable demos, source, tests and downloads in each case study and in the Toolbox |
+| **Developer reusing material** (tertiary) | A kit, tool, template or prompt to copy | The Toolbox catalogues |
 
-The reference coordinates describe the two approved captures. Center the shell at a maximum width of `spacing.shell-max` (1440px), with the paper and index backgrounds extending to the viewport edges. Use the compact layout below 768px. At 768–1023px, keep the index controls and story steps in reading order as space permits. From 1024px, use the wide layout and its two-column story when the pinned illustration fits vertically. Let sections and rows grow with content. Mirror directional arrows and use inline-start for copy in RTL. Keep the case illustration decorative and outside the tab order.
+Every page answers three questions above the fold: **what this is**, **why it matters to the reader**, and **what to do next** (one primary action).
 
-## Elevation & Depth
+### Information architecture
 
-The change from paper to the index band groups the collection. A 1px rule separates adjacent entries while their shared columns allow direct comparison. Keep the engraving’s hatch marks inside the artwork. Flat fills and square section edges carry the same visual hierarchy on both viewports.
+The top navigation has exactly three destinations, plus search and contact:
 
-## Shapes
+```
+[KW] Kharbout Works      Work   Toolbox   CV        [Search  Ctrl K]  [Contact]
+```
 
-Use a 4px radius on the filled action, search field and desktop selector so their boundaries read as controls. Masthead items, the compact category trigger and entry rows use square edges. Give the entire row one link target. The trailing arrow belongs to that link.
-
-## Motion
-
-| Token | Use | Rationale |
+| Label | URL | Contains |
 | --- | --- | --- |
-| `fast` · 150ms | Hover feedback and closing a user-opened menu. | Local feedback should settle before the next keystroke. |
-| `base` · 250ms | Masked hero words, section entrances and opening a panel. | A short entrance connects a change to its starting point. |
-| `slow` · 400ms | Count-ups and explicit in-page jumps when animated. | A little more time makes the change legible. |
-| `child-stagger` · 60ms | Space the start of adjacent word or child entrances. | A small offset follows reading order. |
-| `headline-limit` · 800ms | Cap the complete headline sequence, including its last word. | The entry name is ready to read promptly in each language. |
-| `scroll-scrub` · scroll progress | Hero background shift, sticky story illustration and page progress. | Linear progress follows native scroll in both directions, with automatic duration and no timed catch-up. |
+| Work | `/systems/` | The three case studies and their live demos |
+| Toolbox | `/workbench/` | Everything reusable, in six groups (below) |
+| CV | `/cv/` | The CV document with English and German PDFs |
+| Contact | `/cv/#contact` | Email, LinkedIn and GitHub |
 
-Use `enter` as an element comes to rest, `exit` as it leaves, and `emphasized` for an explicit change of location. Animate only transform and opacity. Switch state colors and focus outlines immediately. Preserve the audited text colors on their opaque surfaces throughout. Word masks reveal full-strength ink. Decorative layers can fade independently.
+**Toolbox groups** (always in this order, with these names):
 
-1. **Featured entry.** On load, reveal the headline word by word in reading order. Keep one accessible heading and the full line layout from the first frame. Use the child stagger and shorten the sequence for longer translations to finish within the headline limit. As the feature scrolls out, translate its decorative background by up to one 8px unit. Keep the copy, action and artwork legible in place.
-2. **Section entrances.** Once 20% of a section’s entrance group is visible (`spacing.entrance-visible-ratio`, a fraction of the observed area), fade the decorative layer and lift its children by `spacing.gutter` (24px) into place with `base` and `enter`. Offset adjacent children by 60ms. Observe the group heading or a bounded group when a section exceeds the viewport. Run each entrance once and show the final state immediately on focus or a direct anchor jump. Filtered results update together.
-3. **Sticky story.** Move from **Copy code** to **Accessible UI review**, then to **Catalogue search endpoint**. Give each entry a matching visual. Pin the visual in the leading column on desktop and tablet. On a tall phone, reserve space for a compact visual above the scrolling prose. Map the distance between adjacent steps to their crossfade, so reversing scroll reverses the transition. Release the pin at the story boundary. On short screens, pair each visual with its own text in normal reading order.
-4. **Progress and counts.** Scale a 3px cobalt page-progress line (`spacing.ring-width`) from inline-start using the root scroll range. Its length gives a quick sense of position from 0% at the top to 100% at the bottom. When a count first enters view, count up once to its real value within `slow`. Reserve the final number’s width and expose that value to assistive technology from the start. Filtering updates the count immediately and announces the final result once.
-5. **Navigation and controls.** Hide the masthead on downward scroll and reveal it on upward scroll. Keep it visible at the top, while a menu is open or while focus is inside it. A keyboard move to the masthead must reveal it immediately. Mark the current section with the cobalt underline and `aria-current="location"` on its in-page link. Keep visible hover, press and keyboard-focus cues on every interactive control. Release sticky filters at the index boundary and restore focus to the trigger when a panel closes.
+1. **Reusable code**: Vault kits (`/vault/`), approval workflow recipe, kit installer
+2. **Developer tools**: request trace, workflow regression, CSV test packs, SQL results, stack parity
+3. **Planning templates**: five templates, workflow tester, KPI report check
+4. **AI workflows**: Prompt Builder, prompt blueprints, recorded prompt runs, Claude Code skills
+5. **Decision scenarios**: sponsor report, timesheet close
+6. **Side projects**: the four Lab prototypes
 
-Use native scroll and view timelines for continuous effects. A native `ScrollTimeline` can drive story opacity from offsets measured between the three steps. Browsers without that timeline can derive the same opacity from scroll position on the next animation frame. Use Intersection Observer to start count-ups and unobserve completed entrances. Keep the complete story readable when observers or scripting are unavailable.
+**Keep existing URLs.** The redesign changes labels and layouts, not paths. A path may move only with a redirect in `vercel.json` and in Laravel routes.
 
-**Reduced motion.** Under `prefers-reduced-motion: reduce`, render the complete headline, final numbers and entrance end states immediately. Lay out all story visuals with their steps, keep the hero background still and the masthead visible, and use instant anchor navigation. Show page progress as a plain percentage that updates in place. Preserve focus, active-section highlighting, expanded state, result announcements and keyboard order, including when the preference changes during use.
+---
 
-## Voice & Content Strategy
+## 2. The signature: the highlighter mark
 
-Name the reusable item, describe what it does and show the tools it requires. Use sentence case for “Copy code”, “All entries” and “All categories”. **Open component** names the destination and distinguishes opening an entry from copying its source. “AI workflows” gives the navigation destination a meaning before a visitor opens it. When a filter yields zero results, name the query and offer to clear the filter.
+The site's one memorable device is a **yellow highlighter stroke** behind a key phrase, the mark a reviewer makes on a CV. It says “this is the part that matters.”
 
-## Components
+- **Use it at most once per page**, on the phrase that carries the page's point (for example, “operations teams” in the home headline, or the outcome sentence in a case study). The only exception is the home page's scroll-filled thesis (M14), whose key phrases fill with marker as they're read.
+- It's drawn with `.kw-mark` (a skewed `linear-gradient` background on inline text). It animates once, left to right, over `motion.mark` when it scrolls into view. With `prefers-reduced-motion`, it appears without animation.
+- The marker colour may also show **selection and current state**: the active nav item underline, the selected filter chip, the current step in a status track and `::selection`.
+- **Never** use marker yellow for buttons, large fills, backgrounds of cards, icons, charts or decorative shapes. Never put body text on it except inside `.kw-mark`.
 
-The unsuffixed front-matter entry is the default. Variant entries override the listed properties and keep the base dimensions and typography. Treat `active` as the moment of a press. A current page or selected value persists after release. Keyboard focus adds an immediate 3px `focus` outline, offset 3px, around the whole target even when it is also hovered, pressed or selected.
+### Reviewer mode (the signature you can hold)
 
-| Component | Default | Hover | Active | Focus | Disabled |
-| --- | --- | --- | --- | --- | --- |
-| `primary-action` | One 200 × 48px cobalt link to the featured entry, with a white label and arrow. | Darken the fill. | Use the deepest blue until release. | Ring outside the button. | Muted label on the rule-colored fill. Remove navigation. |
-| `masthead-action` | Ink on paper for navigation, language and the compact menu. A cobalt underline and current-page semantics identify Catalogue. | Cobalt label or icon. | Deep blue label or icon. | Ring around the full target. | Muted, with activation unavailable. |
-| `search-field` | Paper fill, control border, magnifier, muted 14px hint and ink query. Give the field a persistent accessible name. | Use a cobalt border. | Use a deep blue border. | Ring around the field and show the text caret. | Muted value and hint on the rule-colored fill. |
-| `category-select` | Paper fill, control border, selected value and chevron. | Use a cobalt border. | Deepen the border during press. | Ring around the selector. | Muted value on the rule-colored fill. |
-| `compact-category` | Label and chevron sit directly on the index. The label always names the current selection. | Cobalt label and chevron. | Deep blue label and chevron. | Ring around both. | Muted label. The selector cannot open. |
-| `entry-row` | Ink title, muted details and one cobalt link arrow across the row. | Underline the title and turn it cobalt. | Use deep blue on the title and arrow. | Outline the entire row. | Use muted text, omit the link arrow and render a static row. |
+A floating **highlighter button** (`.kw-pen`, bottom of the viewport on the inline-end side) turns on reviewer mode. While it's on, the cursor becomes a highlighter nib, and any text the reader selects is marked with `.kw-mark--reader`, the same stroke in the reader's hand. Marks are kept per page in `localStorage` (`kw-marks`). The **Notes** panel lists every mark across the site, grouped by page, with “Copy my notes” and “Email my notes to Youssef”. Nothing leaves the browser unless the reader sends it. The pen and the panel are keyboard-operable, and the panel is a labelled dialog. Reader marks don't count toward the one-mark-per-page limit.
 
-Opening a menu exposes its expanded state. Selecting a category updates the label, count and results together. Keep disabled controls at full color opacity and expose disabled semantics. Rows for published entries lead to their own pages. If a proposed entry is shown, label it **Planned** until its example runs.
+### Status track (content-driven companion)
 
-## Do's and Don'ts
+Use `.kw-track` **only for content that really is a sequence**: an approval moving through states, the career timeline, a scenario's steps, a workflow demo. Never use it for unordered lists or as a “01 / 02 / 03” decoration. Never number items that aren't steps.
 
-Keep one filled action per viewport. Show requirements where the developer decides whether to open an entry. Keep controls, result text and focus targets in place while state colors change. An empty search, a longer translation or larger text should be able to use more vertical space without covering another control.
+---
+
+## 3. Colour
+
+All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex values in components are a review failure.
+
+| Token | Role | Rules |
+| --- | --- | --- |
+| `paper` | Page background | The only page background. |
+| `surface` | Cards, panels, inputs, menus | Sits on `paper`. |
+| `sunken` | Code blocks, previews, wells, table headers | Never for whole sections. |
+| `ink` | Headlines and body text | Body text is always `ink`. |
+| `ink-2` | Secondary text: leads, meta and descriptions | Minimum contrast 7:1 on `paper`. |
+| `ink-3` | Tertiary: captions, timestamps, placeholders | Minimum 4.5:1 on `surface`. Never for paragraphs. |
+| `line` | Dividers, card borders | 1px only. |
+| `line-strong` | Hovered card borders, table and track rails | Decorative only, never the sole boundary of a control. |
+| `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
+| `marker` | Signature and current state | See section 2. |
+| `action` / `on-action` | Primary button fill and its text | One primary button per view. |
+| `pass` / `wait` / `fail` / `info` (+ `-bg`) | Real status only | Approved, tested or synthetic data uses `pass`. Pending, planned or held uses `wait`. Rejected, conflict or error uses `fail`. Neutral notices use `info`. |
+
+**Data visualisation** uses `--kw-data-1` to `--kw-data-4` (ink blue, green, amber and plum, defined in `kw.css`). Charts have direct labels instead of relying on colour alone.
+
+**Dark mode:** follow `prefers-color-scheme` unless the reader picks a theme. The choice is stored in `localStorage` under `kw-theme` and applied as `[data-theme]` on `<html>`. Every token has a dark value. Never write a colour that only works in one theme.
+
+**Contrast floor:** body text 7:1, UI text and controls 4.5:1, non-text UI (borders, focus, icons) 3:1. Run `tests/contrast.test.mjs` after any token change.
+
+---
+
+## 4. Typography
+
+| Role | Family | Use |
+| --- | --- | --- |
+| Display | **Bricolage Grotesque** 700, `wdth` 88, `opsz` auto | Page titles (`h1`), section titles (`h2`), card titles at `xl` and above. Never for body text, buttons or labels. |
+| Body | **Atkinson Hyperlegible Next** 400 / 600 / 700 | All prose, UI text, buttons, inputs and `h3` to `h6`. |
+| Mono | **Geist Mono** 400 / 500 | Code, file paths, IDs (`PT-25`), numbers in data tables, evidence and status labels. Never for sentences. |
+| Arabic | **IBM Plex Sans Arabic** 400 / 600 | Any `lang="ar"` content. Set `dir="rtl"` on the element. |
+
+Self-host with Fontsource in production (`@fontsource-variable/bricolage-grotesque`, `@fontsource/atkinson-hyperlegible-next`, `@fontsource-variable/geist-mono`, `@fontsource/ibm-plex-sans-arabic`), `font-display: swap`. Preload only the display and body regular weights.
+
+### Scale
+
+| Token | Size | Line height | Tracking | Used for |
+| --- | --- | --- | --- | --- |
+| `4xl` | 44–92px fluid | 0.96 | −0.035em | Home hero headline only |
+| `3xl` | 40–68px fluid | 1.0 | −0.03em | Page `h1` |
+| `2xl` | 32–44px fluid | 1.08 | −0.02em | Section `h2` |
+| `xl` | 24–30px fluid | 1.2 | −0.01em | Card titles, `h3` in long documents |
+| `lg` | 20px | 1.45 | 0 | Lead paragraphs, max 60ch |
+| `md` | 17px | 1.6 | 0 | Body text, max 68ch |
+| `sm` | 14px | 1.5 | 0 | Meta, helper text, table cells |
+| `xs` | 12px | 1.4 | +0.06em uppercase (mono only) | Eyebrows, evidence tags |
+
+- **Sentence case** everywhere, including buttons and headings. Never use all-caps outside mono `xs` labels.
+- Headlines end without a full stop.
+- One `h1` per page. Don't skip heading levels.
+- Lines never exceed 68ch for prose and 60ch for leads.
+
+---
+
+## 5. Layout, grid and spacing
+
+### Grid
+
+- Container: `.kw-wrap`, max width **1240px**, inline padding `clamp(16px, 4vw, 40px)`.
+- Columns: **4** below 640px, **8** from 640px, **12** from 1024px. Gap 24px. Use `.kw-grid` with `--span` on children, or CSS Grid `auto-fit` with `minmax(min(100%, 18rem), 1fr)` for card collections.
+- Breakpoints are **mobile-first** `min-width` queries at 640, 1024 and 1280. No other breakpoints. Prefer container queries (`@container`) inside components.
+- The page never scrolls horizontally at 320px. Tables scroll inside their own `.kw-scroll` wrapper.
+
+### Spacing (4px base)
+
+`--kw-s1` 4 · `s2` 8 · `s3` 12 · `s4` 16 · `s5` 24 · `s6` 32 · `s7` 48 · `s8` 64 · `s9` 96 · `s10` 128
+
+| Context | Token |
+| --- | --- |
+| Inside a control (button, input) | `s3` vertical, `s4` / `s5` horizontal |
+| Inside a card | `s5` (phone), `s6` (≥640px) |
+| Between related items (label → field, title → text) | `s2` – `s3` |
+| Between items in a list or grid | `s5` |
+| Between groups inside a section | `s7` |
+| Between page sections | `--kw-section` = `clamp(64px, 9vw, 128px)` |
+
+Use `gap` on flex and grid parents. **Never** use margins on children to space siblings, and never mix both on the same element.
+
+### Flex and grid conventions
+
+- **Stack** (`.kw-stack`): vertical flex with `gap: var(--space, var(--kw-s4))`.
+- **Cluster** (`.kw-cluster`): horizontal wrap flex with `gap: var(--kw-s3)` and `align-items: center`, for buttons, tags and meta.
+- **Split** (`.kw-split`): two columns from 1024px (`7fr 5fr` by default). It stacks below that.
+- **Cards** (`.kw-cards`): auto-fit grid with `minmax(min(100%, 18rem), 1fr)`.
+- **Sidebar layout** (`.kw-with-aside`): content plus a sticky 16rem aside from 1024px. Use it for filters, document contents and workspaces.
+
+### Radius, borders and elevation
+
+- Radius: `sm` 6px (tags, inputs, code), `md` 10px (buttons, small cards), `lg` 16px (panels, large cards, preview frames), `pill` (chips, status pills).
+- Borders: 1px `line`. On hover a card's border becomes `line-strong`. Never use a border thicker than 1px except the 3px focus ring.
+- Elevation: `--kw-shadow-1` for resting cards that float over content, `--kw-shadow-2` for menus, the command palette and popovers. Don't stack shadows and borders on the same element.
+
+---
+
+## 6. Page templates
+
+Every page uses exactly one of these six templates. Before building a page, look up its template in the [route map](docs/design/redesign/sitemap.html).
+
+| Template | Used by | Skeleton |
+| --- | --- | --- |
+| **T1 Story** | Home | Hero (headline + lead + **two doors**: “The 60-second version” opens the brief, and “Read the full story” scrolls on + live approval card) → facts strip → case files with real product screens → scroll-filled thesis → proof you can run → how I work → the road to Germany → toolbox doors → contact band |
+| **T2 Index** | Work, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
+| **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
+| **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
+| **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. Full width up to 1440px. |
+| **T6 Document** | CV, setup guides, reports in `docs/` | Narrow 68ch column, contents aside, print stylesheet |
+
+Every page header (`.kw-pagehead`) has: an optional mono eyebrow giving the **section name** (for example, `Toolbox · Developer tools`), the `h1`, one lead sentence that says what the reader can do here, and an optional action cluster.
+
+---
+
+## 7. Components
+
+Class names use the `kw-` prefix. Blade components live in `resources/views/components/kw/`, Astro components in `src/components/kw/`, and React components in `src/components/kw/react/`. All three render the same markup and classes.
+
+| Component | Class | Rules |
+| --- | --- | --- |
+| Button | `.kw-btn` + `--primary` / `--secondary` / `--ghost` / `--sm` | 44px minimum height (36px for `--sm` in dense toolbars only). At most one `--primary` per section (per screen of content). The header's Contact button is always `--secondary`. The label says exactly what happens (“Download the Laravel app”, not “Download”). External links add `↗`, downloads add `↓`. |
+| Link | plain `a` | Underlined (`text-underline-offset: 0.2em`, 1px thick, `line-strong`). On hover the underline turns `ink` and 2px thick. |
+| Evidence tag | `.kw-evidence` + `--tested` / `--recorded` / `--planned` / `--synthetic` / `--guide` | Mono `xs`. Says how much a claim is proven. Every demo, kit, prompt and skill shows one. “Planned” stays until an example runs, as AGENTS.md requires. |
+| Status pill | `.kw-pill` + `--pass` / `--wait` / `--fail` / `--info` | Has a dot and a text label. Never colour alone. |
+| Tag | `.kw-tag` | Neutral metadata (stack, category). Not clickable unless it's a filter chip. |
+| Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `ink` fill and a marker-colour underline. |
+| Card | `.kw-card` | `surface`, 1px `line`, radius `lg`, padding `s5`/`s6`. The whole card is clickable through a stretched link on its title. Its contents run top to bottom: meta row → title (display `xl`) → description (max 3 lines) → footer cluster. |
+| Work card | `.kw-card--work` | Adds role, ownership, users reached and stack. It's used for case studies only. |
+| Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. |
+| Facts strip | `.kw-facts` | A definition list of short facts (availability, location, languages), separated by 1px lines. It isn't a “big number” hero. |
+| Page header | `.kw-pagehead` | See section 6. |
+| Breadcrumb | `.kw-crumbs` | On T4 and T5 pages. Separator `/`, current page not linked. |
+| Tabs | `.kw-tabs` | `role="tablist"`, arrow-key navigation. The active tab has `ink` text and a 3px marker underline. |
+| Segmented control | `.kw-seg` | For 2–4 mutually exclusive view options (language, stack, viewport). |
+| Input, select, textarea | `.kw-field` | Label above, helper below, error below in `fail` with an icon. 44px height. Placeholders are never labels. |
+| Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘K` on macOS). |
+| Command palette | `.kw-palette` | A modal dialog at 640px max width with grouped results, keyboard navigation and Arabic support. Results show the section name in mono `xs`. |
+| Code block | `.kw-code` | `sunken`, radius `md`, Geist Mono `sm`. Filename bar with a copy button. Shiki themes: `github-light` / `github-dark-dimmed`. |
+| Preview frame | `.kw-frame` | Radius `lg`, 1px `line`, toolbar above (viewport, theme, direction, stack). |
+| Status track | `.kw-track` | Real sequences only. Completed steps show `ink`, the current step `marker`, and upcoming steps `line-strong`. |
+| Callout | `.kw-callout` + status modifier | Notices. Starts with a bold one-line summary. |
+| Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
+| Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
+| Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
+| Footer | `.kw-footer` | Contact, three nav links, theme switch, repository link and “Synthetic data notice”. |
+| Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
+| Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
+| Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |
+| Choice card | `.kw-choice` on a `label.kw-card` | A radio or checkbox decision that needs a sentence of consequence. The checked card gets an `ink` border and a marker edge. |
+| Value bar | `.kw-bar > span` with `--value` | A single proportion beside its number. Never without the number. |
+| Code lines | `.kw-code__line`, `--hit`, `__gutter`, `.kw-code--wrap` | Line-numbered source. The line being discussed uses `--hit`. Use `--wrap` for prose-like prompts and editable text. |
+| Preview device | `.kw-device` with `data-viewport` and `data-gray` | Inside `.kw-frame__stage`. Use `data-theme` on the device to preview a theme without changing the page. |
+| Track step button / rejected step | `.kw-track__btn`, `li[data-state="rejected"]` | Use the button when the reader can jump to a step. Rejected uses `fail` with a dashed ring. |
+| Contents nav | `.kw-toc` or `nav` inside `.kw-aside` | T4 and T6. A list of section links with a left rule. |
+| Reader panel | `.kw-reader` | A T4 reading view shown inside another page (for example, a template opened from its catalogue). |
+| Document | `.kw-doc` | The T6 column: 68ch, sections spaced `s8`. It has its own print rules. |
+| 60-second brief | `dialog.kw-brief` | A native `<dialog>` opened from the hero's first door (`[data-open-brief]`). It holds the role, stack, education, languages, availability pills, three proofs as links, and Download CV, Email and Read the full story. Everything a recruiter needs fits on one screen without scrolling at 1280×800. |
+| Thesis | `.kw-thesis` > `.kw-thesis__text` with `.kw-thesis__key` | One statement per site (home). Words darken as they're read, and the key phrases fill with marker (M14). |
+| Product screen | `figure.kw-screen` (`__bar`, `__dots`, `__url`, `img`, `figcaption`) | A **real** capture of a runnable demo in a browser frame. Use `--focus` to crop to the working area and `--ratio` for shape. Captures come from `docs/design/redesign/capture-screens.mjs`. Never use mock-ups or stock imagery. |
+| Outcome line | `.kw-outcome` | The first line under every case title: the result in one sentence, with a marker rule on the leading edge. State only outcomes recorded in the case-study source. |
+| Case file | `.kw-card.kw-casefile` (`__main`, `__facts`) | A work card with story, outcome and facts on one side and a product screen on the other. Used in folder stacks (M6). It must stay shorter than the viewport on desktop. |
+| Language switch | `.kw-lang` in the header | Appears only on pages with `body[data-i18n]`. See section 9. |
+| Dock | `.kw-dock` | Highlighter · Notes · CV ↓. The CV is always one click away on every page. |
+| Footer name | `.kw-footer__name` | The full name, fitted edge to edge, revealed by the curtain footer. Use it only in the footer. The hero must state value, not just a name. |
+
+**Demo internals.** A runnable demo (a leave-quote calendar, a status-gate mock) may keep a page-scoped `<style>` only for parts that exist nowhere else. It must sit inside a `.kw-frame` or `.kw-pane`, use only `--kw-*` tokens and use `kw-` names, and it starts with the comment `/* Demo internals */`. If a second page needs the pattern, move it into `kw.css`.
+
+**Theme scoping.** `data-theme="light"` or `data-theme="dark"` works on any element, not only `<html>`. Use it for previews and for side-by-side specimens.
+
+**Layout properties don't inherit.** `--space`, `--min`, `--cols` and `--panes` are registered with `inherits: false`, so a nested stack takes its default gap unless it sets its own.
+
+### Icons
+
+Use **Lucide** (`lucide-react`, or inline SVG copied from Lucide for Blade and Astro) at 18px or 20px with a 1.75 stroke in `currentColor`. Icons sit beside text and never replace a label, except the theme switch and close buttons, which carry `aria-label`.
+
+---
+
+## 8. Motion: “the review”
+
+Every animation on this site comes from one idea: **a reviewer reading a file and marking what matters.** Pages arrive with a highlighter swipe. Content rises as the reader reaches it. Sections slide over one another like papers on a desk. Proof plays out line by line. If a motion doesn't express reading, marking, stacking or a real sequence, it doesn't belong.
+
+### Tokens
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--kw-fast` | 120ms | Hover, press, focus |
+| `--kw-base` | 200ms | Menus, tabs, chips |
+| `--kw-slow` | 320ms | Panels, palette, header hide and show |
+| `--kw-enter` | 900ms | Page-load headline rise |
+| `--kw-mark-dur` | 700ms | Highlighter stroke |
+| `--kw-page` | 650ms | Page-to-page view transition |
+| `--kw-ease` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Default |
+| `--kw-ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Arrivals: rises, wipes, morphs |
+| `--kw-stagger` | 70ms | Delay step between siblings (`--i` × stagger) |
+
+### Pattern catalogue (the only motion allowed)
+
+| ID | Pattern | How | Where |
+| --- | --- | --- | --- |
+| M1 | **Highlighter wipe page transition** | Cross-document View Transitions (`@view-transition { navigation: auto }`). The new page is revealed by a skewed clip-path swipe while the old page sinks slightly. The header stays still (`view-transition-name: kw-header`). | Every page |
+| M2 | **Title morph** | The clicked card's title gets `view-transition-name: kw-title` before navigation, and the destination `h1` carries the same name. | Card → detail pages |
+| M3 | **Headline rise** | `[data-split]` headings are split into lines, and each line rises through a mask with a stagger. The highlighter draws afterwards. | Page `h1` and hero, once per load |
+| M4 | **Reveal on reading** | `.kw-reveal` elements rise 24px and fade in as they enter the viewport. Use the scroll-driven `animation-timeline: view()` where supported, with an IntersectionObserver fallback. Grid children stagger by `--i`. | Section heads, cards, doors, facts |
+| M5 | **Sheet over** | A section with `.kw-sheet` slides up over a pinned predecessor (`.kw-pin`), which scales to 0.96 and dims as it's covered. The sheet has an `lg` top radius and `shadow-2`. | Home hero → work, case-study header → body |
+| M6 | **Folder stack** | `.kw-stack-cards > *` are sticky with an offset of `--i` × 28px, so each card overlaps the one before. A covered card scales down by up to 5% and dims. | Case studies on Home and Work |
+| M7 | **Sideways journey** | `.kw-journey` is a tall section with a sticky viewport, and vertical scroll moves the track sideways. Below 1024px, or with reduced motion, it becomes a vertical track. | The road to Germany on Home. The CV keeps a vertical track because it has to print. |
+| M8 | **Scrollytelling code** | `.kw-story` keeps a sticky code panel on one side. As each step on the other side becomes active, it highlights its real source lines. | The approval race (Home, developer tool) |
+| M9 | **Spotlight border** | Cards track the pointer (`--mx`, `--my`) and show a soft light on the border. It's pointer-only, so touch devices skip it. | `.kw-card`, `.kw-door` |
+| M10 | **Count-up** | `[data-count]` numbers count from 0 when revealed, using tabular numerals so the width never jumps. | Real figures only |
+| M11 | **Reading progress and the quiet header** | A 3px marker bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page |
+| M12 | **Curtain footer** | From 1024px the footer sits beneath `main`, which lifts away to reveal it. | Every page |
+| M13 | **Reviewer mode** | See section 2. Selected text becomes a highlighter mark that's collected in the notes panel. | Every page |
+| M14 | **Thesis fill** | As `.kw-thesis__text` scrolls through the viewport, words go from `ink-3` to `ink` and the key phrases fill with marker. | Home only |
+| M15 | **Screen rise** | `.kw-screen` tilts up from a 9° perspective and settles as it's revealed. | Product screens |
+
+### Rules
+
+- **Animate only `transform`, `opacity`, `clip-path` and `filter`.** Never animate layout properties. Scroll handlers are passive and batched with `requestAnimationFrame`.
+- **Reading always wins.** No animation may delay a link, hide content that's already in view, or move text while it's being read. Content is visible without JavaScript.
+- **No scroll hijacking.** Scroll speed and direction are never changed. Pinned sections use `position: sticky` only.
+- **One set piece per screen.** M5–M8 never share a viewport.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5, M9 and M10 are off (content shows in its final state), M6 shows a plain list, M7 shows a vertical track, and M8 keeps its line highlighting but jumps instead of animating.
+- **Budget:** at most 1 set piece and 12 revealed elements per viewport. No library over 15kB for motion. Everything here is native CSS plus `kw.js`.
+
+---
+
+## 9. Writing
+
+### Languages (English and German)
+
+- English is the default. German exists for the pages German recruiters read first: **Home, Work and the CV**. Those pages carry `body[data-i18n]` and a `data-de-title`.
+- Put a translation on the element itself: `data-de="…"` (HTML allowed) and `data-de-label` for `aria-label`. `kw.js` swaps them in before anything renders, and the chrome (navigation, footer, dock) translates through `kwT(en, de)`.
+- Use the formal **Sie** form, German typography („…“, a space before %, 1.000), and job titles a German recruiter would search for (for example, “Full-Stack-Entwickler”).
+- Every German string must be reviewed by a fluent speaker before release. Mark new, unreviewed strings in the pull request.
+
+### Rejected patterns
+
+These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
+
+### Copy rules
+
+- Write from the reader's side: “Read my CV”, “Try the leave quote”, “Download the Laravel app and tests”.
+- Use plain English, active voice, sentence case and no exclamation marks.
+- Say who did what precisely and honestly (“Co-built”, “Solo build”, “≈80% of the code”), as the case-study data already records.
+- Errors explain what happened and how to fix it. Empty states offer the next step.
+- Every synthetic figure carries a `--synthetic` evidence tag.
+
+---
+
+## 10. Accessibility and quality floor
+
+- WCAG 2.2 AA minimum. Body text contrast 7:1.
+- Visible focus on every interactive element: a 3px `ink` outline at 2px offset, plus a 6px marker halo (`.kw-focus` / `:focus-visible`).
+- Touch targets 44×44px minimum.
+- Use logical properties only (`margin-inline`, `padding-block`, `inset-inline-start`), so RTL works without overrides.
+- Every page has a skip link, landmarks (`header`, `nav`, `main`, `footer`) and a unique `<title>` in the form `Page — Kharbout Works`.
+- Images have `alt` text. Decorative SVGs get `aria-hidden="true"`.
+- Print: the CV and documents hide navigation and print in ink on white.
+
+---
+
+## 11. Checklist before you finish any UI change
+
+1. Only `--kw-*` tokens are used. No raw hex, px font sizes or ad-hoc shadows.
+2. The page uses one of the six templates and has one `h1`, at most one primary button per section and at most one highlighter mark.
+3. It works at 320, 640, 1024 and 1440px wide, in light and dark themes, and in RTL where Arabic appears.
+4. Keyboard only: every control is reachable with a visible focus ring.
+5. The copy follows section 9, and evidence tags are truthful.
+6. If you needed a new token or component, you added it to this file and to `kw.css` in the same change.

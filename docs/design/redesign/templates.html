@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning templates — Kharbout Works</title>
+<meta name="description" content="Five worked planning templates for architecture, readiness, permissions, scope trade-offs and handover, plus a workflow permission tester and a KPI report check.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+  <div class="kw-wrap">
+    <!-- T3 Catalogue · page header -->
+    <header class="kw-pagehead">
+      <p class="kw-eyebrow">Toolbox · Planning templates</p>
+      <h1>Planning templates</h1>
+      <p class="kw-lead">Use a worked template to agree on invariants, review a scope change or hand a system to its next owner. Two browser tools check the result.</p>
+    </header>
+
+    <!-- Search + filter bar (sticky) -->
+    <div class="kw-filterbar" role="search">
+      <div class="kw-field">
+        <label for="tpl-q" class="kw-sr">Search templates and tools</label>
+        <input class="kw-input" id="tpl-q" type="search" placeholder="Search by title or summary" autocomplete="off">
+      </div>
+      <div class="kw-cluster" style="--space: var(--kw-s2)" data-chip-group aria-label="Filter by category">
+        <button class="kw-chip" type="button" data-value="" aria-pressed="true">All <span class="kw-count">7</span></button>
+        <button class="kw-chip" type="button" data-value="Architecture" aria-pressed="false">Architecture <span class="kw-count">1</span></button>
+        <button class="kw-chip" type="button" data-value="Planning" aria-pressed="false">Planning <span class="kw-count">2</span></button>
+        <button class="kw-chip" type="button" data-value="Operations" aria-pressed="false">Operations <span class="kw-count">1</span></button>
+        <button class="kw-chip" type="button" data-value="Handover" aria-pressed="false">Handover <span class="kw-count">1</span></button>
+        <button class="kw-chip" type="button" data-value="Tool" aria-pressed="false">Tools <span class="kw-count">2</span></button>
+      </div>
+    </div>
+
+    <div class="kw-stack" style="--space: var(--kw-s5); padding-block: var(--kw-s5) var(--kw-s7)">
+      <p class="kw-small" role="status" data-count>Showing 7 of 7</p>
+
+      <div class="kw-cards" data-grid>
+        <article class="kw-card" data-cat="Architecture">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Architecture</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">System architecture spec</a></h2>
+          <p class="kw-card__text">Decide the data boundaries, lifecycle, permissions and rollout for a new operational workflow.</p>
+          <div class="kw-card__foot"><span class="kw-tag">.md</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-dl="01-system-architecture-spec.md">Download Markdown <span class="kw-arrow" aria-hidden="true">↓</span></button></div>
+        </article>
+        <article class="kw-card" data-cat="Planning">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Planning</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Pre-code readiness checklist</a></h2>
+          <p class="kw-card__text">Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation.</p>
+          <div class="kw-card__foot"><span class="kw-tag">.md</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-dl="02-pre-code-readiness-checklist.md">Download Markdown <span class="kw-arrow" aria-hidden="true">↓</span></button></div>
+        </article>
+        <article class="kw-card" data-cat="Operations">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Operations</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#detail">State machine and permission matrix</a></h2>
+          <p class="kw-card__text">Define allowed state transitions, the actors who may request them and the evidence each transition requires.</p>
+          <div class="kw-card__foot"><span class="kw-tag">.md</span><span class="kw-tag">JSON Schema</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-dl="03-state-machine-permission-matrix.md">Download Markdown <span class="kw-arrow" aria-hidden="true">↓</span></button></div>
+        </article>
+        <article class="kw-card" data-cat="Planning">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Planning</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Scope and priority trade-off matrix</a></h2>
+          <p class="kw-card__text">Compare the delivery, capacity and verification impact of late scope changes before agreeing a release decision.</p>
+          <div class="kw-card__foot"><span class="kw-tag">.md</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-dl="04-scope-tradeoff-alignment.md">Download Markdown <span class="kw-arrow" aria-hidden="true">↓</span></button></div>
+        </article>
+        <article class="kw-card" data-cat="Handover">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Handover</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Technical handover guide</a></h2>
+          <p class="kw-card__text">Transfer repository ownership, runtime configuration, scheduled work, operational invariants and acceptance evidence.</p>
+          <div class="kw-card__foot"><span class="kw-tag">.md</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-dl="05-technical-handover-guide.md">Download Markdown <span class="kw-arrow" aria-hidden="true">↓</span></button></div>
+        </article>
+        <article class="kw-card" data-cat="Tool">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Tool · workflow tester</span><span class="kw-evidence kw-evidence--tested">Browser tested</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Test workflow permissions</a></h2>
+          <p class="kw-card__text">Try an action as a particular actor. See which rules allow it, where the record would go and the audit event it would write.</p>
+          <div class="kw-card__foot"><span class="kw-tag">Contract</span><span class="kw-tag">Diagram</span><span class="kw-tag">Acceptance cases</span></div>
+        </article>
+        <article class="kw-card" data-cat="Tool" id="kpi-check">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Tool · KPI report check</span><span class="kw-evidence kw-evidence--tested">Browser tested</span></div>
+          <h2 class="kw-card__title"><a class="kw-card__link" href="#">Check a KPI report</a></h2>
+          <p class="kw-card__text">Map your CSV columns and see which site returns feed each period's pooled and site-average rates. The file stays in your browser.</p>
+          <div class="kw-card__foot"><span class="kw-tag">CSV</span><span class="kw-tag">Validation report</span></div>
+        </article>
+      </div>
+
+      <div class="kw-empty" data-empty hidden>
+        <strong data-empty-text>No templates match.</strong>
+        <span>Try another word, or show every template and tool.</span>
+        <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-clear>Clear filters</button>
+      </div>
+    </div>
+
+    <!-- T4 reading view, opened from a card -->
+    <section class="kw-reader" id="detail" aria-labelledby="detail-h" tabindex="-1">
+      <nav class="kw-crumbs" aria-label="Breadcrumb">
+        <ol><li><a href="toolbox.html">Toolbox</a></li><li><a href="#main">Planning templates</a></li><li aria-current="page">State machine and permission matrix</li></ol>
+      </nav>
+      <div class="kw-stack" style="--space: var(--kw-s3)">
+        <h2 id="detail-h">State machine and permission matrix</h2>
+        <p class="kw-lead">Define allowed state transitions, the actors who may request them and the evidence each transition requires.</p>
+        <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-evidence kw-evidence--guide">Worked example</span><span class="kw-tag">Operations</span><span class="kw-tag">Markdown + JSON Schema</span></div>
+      </div>
+      <div class="kw-cluster">
+        <button class="kw-btn kw-btn--primary" type="button" data-dl="03-state-machine-permission-matrix.md">Download the template (.md) <span class="kw-arrow" aria-hidden="true">↓</span></button>
+        <button class="kw-btn kw-btn--secondary" type="button" data-dl="03-state-machine-permission-matrix.schema.json">Download the JSON Schema <span class="kw-arrow" aria-hidden="true">↓</span></button>
+        <a class="kw-btn kw-btn--ghost" href="#">Try it in the workflow tester <span class="kw-arrow" aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="kw-tabs" role="tablist" aria-label="Template views">
+        <button role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="true" tabindex="0">Rendered preview</button>
+        <button role="tab" id="tab-raw" aria-controls="panel-raw" aria-selected="false" tabindex="-1">Raw Markdown</button>
+        <button role="tab" id="tab-schema" aria-controls="panel-schema" aria-selected="false" tabindex="-1">JSON Schema</button>
+      </div>
+
+      <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" class="kw-with-aside">
+        <aside class="kw-aside" aria-label="On this template">
+          <nav><p class="kw-eyebrow" style="padding-block-end: var(--kw-s2)">Contents</p>
+            <ol><li><a href="#t-register">Example review register</a></li><li><a href="#t-instance">Machine-readable instance</a></li><li><a href="#t-enforce">Enforcement sequence</a></li><li><a href="#t-verify">Verification cases</a></li></ol>
+          </nav>
+        </aside>
+        <div class="kw-prose">
+          <h3>Workflow transition contract</h3>
+          <p>Record one row per allowed edge. An absent edge is denied. A transition requires both permission on the record and evidence that the named guard passes.</p>
+          <h3 id="t-register">Example review register</h3>
+          <div class="kw-scroll">
+            <table class="kw-table">
+              <thead><tr><th scope="col">From</th><th scope="col">Action</th><th scope="col">To</th><th scope="col">Allowed role and scope</th><th scope="col">Required evidence</th><th scope="col">Audit event</th></tr></thead>
+              <tbody>
+                <tr><td>Draft</td><td>Submit</td><td>Review</td><td>Author of this record</td><td>Required fields complete</td><td>Submitted</td></tr>
+                <tr><td>Review</td><td>Return</td><td>Draft</td><td>Reviewer for this branch</td><td>Written return reason</td><td>Returned</td></tr>
+                <tr><td>Review</td><td>Approve</td><td>Approved</td><td>Reviewer for this branch</td><td>Reviewer differs from author</td><td>Approved</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3 id="t-instance">Machine-readable instance</h3>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>workflow.json</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#t-json">Copy</button></div>
+<pre id="t-json"><code>{
+  <span class="f">"version"</span>: 1,
+  <span class="f">"initial"</span>: <span class="s">"draft"</span>,
+  <span class="f">"states"</span>: [<span class="s">"draft"</span>, <span class="s">"review"</span>, <span class="s">"approved"</span>],
+  <span class="f">"roles"</span>: [<span class="s">"author"</span>, <span class="s">"reviewer"</span>],
+  <span class="f">"transitions"</span>: [
+    {"from":"draft","to":"review","action":"submit","roles":["author"],"requires":["owns_record","complete"],"auditEvent":"submitted"},
+    {"from":"review","to":"draft","action":"return","roles":["reviewer"],"requires":["same_branch","return_reason"],"auditEvent":"returned"},
+    {"from":"review","to":"approved","action":"approve","roles":["reviewer"],"requires":["same_branch","different_author"],"auditEvent":"approved"}
+  ]
+}</code></pre>
+          </div>
+          <h3 id="t-enforce">Enforcement sequence</h3>
+          <ol>
+            <li><strong>Validate the document.</strong> Check it against the JSON Schema, check that every state and role reference exists, and reject duplicate actions for one source state.</li>
+            <li><strong>Resolve the actor.</strong> Take the actor from the authenticated session. Scope and lock the record before re-reading its version and state.</li>
+            <li><strong>Check the edge.</strong> Find the declared edge and evaluate each requirement against server-owned facts. Return a specific rejection if one fails.</li>
+            <li><strong>Write in one transaction.</strong> Write the new state, increment the version and append the audit event together. Use an idempotency key for retryable requests.</li>
+          </ol>
+          <h3 id="t-verify">Verification cases</h3>
+          <ul>
+            <li>An author submits a complete record once. A replay produces no second transition or event.</li>
+            <li>A reviewer trying to approve their own record is refused. Both the stored state and version remain unchanged.</li>
+            <li>A return without a reason is refused. Supplying a reason updates the review state and records the objection.</li>
+            <li>Two reviewers race on the same version. One transition commits, and the second reviewer sees the updated state.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="panel-raw" role="tabpanel" aria-labelledby="tab-raw" hidden>
+        <div class="kw-code">
+          <div class="kw-code__bar"><span>03-state-machine-permission-matrix.md</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#t-raw">Copy</button></div>
+<pre id="t-raw"><code>## Workflow transition contract
+
+Record one row per allowed edge. An absent edge is denied. A transition requires both permission on the record and evidence that the named guard passes.
+
+### Example review register
+
+| From | Action | To | Allowed role and scope | Required evidence | Audit event |
+| --- | --- | --- | --- | --- | --- |
+| Draft | Submit | Review | Author of this record | Required fields complete | Submitted |
+| Review | Return | Draft | Reviewer for this branch | Written return reason | Returned |
+| Review | Approve | Approved | Reviewer for this branch | Reviewer differs from author | Approved |</code></pre>
+        </div>
+      </div>
+
+      <div id="panel-schema" role="tabpanel" aria-labelledby="tab-schema" hidden>
+        <div class="kw-code">
+          <div class="kw-code__bar"><span>03-state-machine-permission-matrix.schema.json</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#t-schema">Copy</button></div>
+<pre id="t-schema"><code>{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Workflow permission matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "initial", "states", "roles", "transitions"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "initial": { "$ref": "#/$defs/name" },
+    "states": { "$ref": "#/$defs/names" },
+    "roles": { "$ref": "#/$defs/names" },
+    "transitions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["from", "to", "action", "roles", "requires", "auditEvent"],
+        "properties": {
+          "from": { "$ref": "#/$defs/name" },
+          "to": { "$ref": "#/$defs/name" },
+          "action": { "$ref": "#/$defs/name" },
+          "roles": { "$ref": "#/$defs/names" },
+          "requires": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/name" } },
+          "auditEvent": { "$ref": "#/$defs/name" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+    "names": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/name" } }
+  }
+}</code></pre>
+        </div>
+      </div>
+
+      <div class="kw-callout">
+        <strong>Related</strong>
+        <span>The <a href="developer-tool.html">approval race replay</a> runs the last verification case against a real Laravel endpoint.</span>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const cards = [...document.querySelectorAll('[data-grid] .kw-card')];
+  const q = document.getElementById('tpl-q');
+  const chips = document.querySelector('[data-chip-group]');
+  let cat = '';
+  const apply = () => {
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!cat || c.dataset.cat === cat) && (!term || c.textContent.toLowerCase().includes(term));
+      c.hidden = !ok; if (ok) shown++;
+    });
+    document.querySelector('[data-count]').textContent = `Showing ${shown} of ${cards.length}`;
+    document.querySelector('[data-empty]').hidden = shown > 0;
+    document.querySelector('[data-empty-text]').textContent = term ? `No templates match “${q.value.trim()}”.` : 'No templates in this category.';
+  };
+  q.addEventListener('input', apply);
+  chips.addEventListener('kw-filter', (e) => { cat = e.detail; apply(); });
+  document.querySelector('[data-clear]').addEventListener('click', () => {
+    q.value = ''; cat = '';
+    chips.querySelectorAll('.kw-chip').forEach((b, i) => b.setAttribute('aria-pressed', String(i === 0)));
+    apply();
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dl]'); if (!b) return;
+    window.kwToast('Downloaded ' + b.dataset.dl);
+  });
+})();
+</script>
+</body>
+</html>

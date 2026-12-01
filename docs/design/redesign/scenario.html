@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decide what to report — Kharbout Works</title>
+<meta name="description" content="A fictional sponsor report is due. Two sites filed their retention results and one hasn't. Decide what figure to publish and what to do when the last return comes in.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+  <div class="kw-wrap kw-wrap--wide">
+    <header class="kw-pagehead kw-pagehead--compact">
+      <nav class="kw-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="toolbox.html">Toolbox</a></li>
+          <li><a href="toolbox.html#scenarios">Decision scenarios</a></li>
+          <li aria-current="page">Sponsor report</li>
+        </ol>
+      </nav>
+      <h1>Decide what to report</h1>
+      <p class="kw-muted">A fictional sponsor report is due. Two sites filed their retention results. One hasn’t. Decide what figure to publish and what to do when the last return comes in.</p>
+      <div class="kw-cluster">
+        <span class="kw-evidence kw-evidence--synthetic">Fictional data</span>
+        <span class="kw-small">Same rule as the KPI cockpit in the funding tracking case study.</span>
+        <a class="kw-small" href="case-study.html">Why the rule exists</a>
+      </div>
+    </header>
+
+    <div class="kw-workspace">
+      <div class="kw-toolbar" role="toolbar" aria-label="Scenario controls">
+        <div class="kw-seg" role="group" aria-label="Scenario" data-scenario-seg>
+          <button type="button" data-value="sponsor" aria-pressed="true">Decide what to report</button>
+          <button type="button" data-value="timesheet" aria-pressed="false">Close a timesheet</button>
+        </div>
+        <span class="kw-toolbar__sep" aria-hidden="true"></span>
+        <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy-link>Copy replay link</button>
+        <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-restart>Restart scenario</button>
+      </div>
+
+      <!-- Second scenario, shown by the switch -->
+      <section class="kw-callout" data-timesheet hidden aria-labelledby="ts-h">
+        <strong id="ts-h">Close a timesheet</strong>
+        <span>Two missing punches are holding up a fictional November timesheet. Resolve both exceptions and get the month from employee confirmation to the HR lock, including a refused attempt to approve your own timesheet.</span>
+        <span><a href="#">Open the timesheet scenario <span aria-hidden="true">→</span></a></span>
+      </section>
+
+      <div class="kw-stack" style="--space: var(--kw-s4)" data-sponsor>
+        <div class="kw-pane">
+          <div class="kw-pane__body">
+            <ol class="kw-track" aria-label="Scenario steps" data-track>
+              <li data-state="done"><strong>Read the returns</strong><span>2 of 3 sites</span></li>
+              <li data-state="current"><strong>Choose a calculation</strong><span>Pooled or average</span></li>
+              <li data-state="todo"><strong>Handle the late return</strong><span>Valley Office</span></li>
+              <li data-state="todo"><strong>Record the decision</strong><span>Versioned link</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="kw-panes">
+          <!-- Input pane -->
+          <section class="kw-pane" aria-labelledby="returns-h">
+            <div class="kw-pane__head"><h2 id="returns-h">Site returns</h2><span class="kw-small kw-mono">Cutoff 2026-09-30</span></div>
+            <div class="kw-pane__body">
+              <p class="kw-small">Placement retention at 6 months, September 2026.</p>
+              <div class="kw-scroll">
+                <table class="kw-table">
+                  <thead><tr><th scope="col">Site</th><th scope="col" class="num">Retained</th><th scope="col" class="num">Rate</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">North Hub</th><td class="num">52 of 70</td><td class="num">74.3%</td></tr>
+                    <tr><th scope="row">Harbor Point</th><td class="num">9 of 20</td><td class="num">45.0%</td></tr>
+                    <tr><th scope="row">Valley Office</th><td class="num" data-valley-count><span class="kw-pill kw-pill--wait">Missing</span></td><td class="num" data-valley-rate>—</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <fieldset class="kw-stack" style="--space: var(--kw-s3)">
+                <legend>Choose a calculation</legend>
+                <label class="kw-card kw-choice"><input type="radio" name="method" value="pooled"><span class="kw-stack" style="--space: var(--kw-s1)"><strong>Pool the participants</strong><span class="kw-small">Give each participant equal weight. Big sites count for more.</span></span></label>
+                <label class="kw-card kw-choice"><input type="radio" name="method" value="average"><span class="kw-stack" style="--space: var(--kw-s1)"><strong>Average the site rates</strong><span class="kw-small">Give each reporting site equal weight. A 20-person site counts as much as a 70-person one.</span></span></label>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- Result pane -->
+          <section class="kw-pane" aria-labelledby="result-h">
+            <div class="kw-pane__head"><h2 id="result-h">What the report would say</h2><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <div class="kw-pane__body" aria-live="polite">
+              <p class="kw-empty" data-empty><strong>No figure yet</strong>Choose a calculation to compare both rates.</p>
+              <dl class="kw-facts" data-figures hidden>
+                <div data-fig="pooled"><dt>Pooled participants</dt><dd><span class="kw-title-xl" data-pooled>—</span><div class="kw-bar" aria-hidden="true"><span data-pooled-bar></span></div><span class="kw-small" data-pooled-note></span></dd></div>
+                <div data-fig="average"><dt>Equal-weight site average</dt><dd><span class="kw-title-xl" data-average>—</span><div class="kw-bar" aria-hidden="true"><span data-average-bar></span></div><span class="kw-small" data-average-note></span></dd></div>
+              </dl>
+              <p class="kw-small" data-delta hidden></p>
+
+              <fieldset class="kw-stack" style="--space: var(--kw-s3)" data-late hidden>
+                <legend>A return arrives after the cutoff</legend>
+                <p class="kw-small">Valley Office reports 12 of 30 participants retained. What would you do with the report?</p>
+                <label class="kw-card kw-choice"><input type="radio" name="cutoff" value="original"><span class="kw-stack" style="--space: var(--kw-s1)"><strong>Keep the original cutoff</strong><span class="kw-small">The published figure stays as it is, with two sites.</span></span></label>
+                <label class="kw-card kw-choice"><input type="radio" name="cutoff" value="revised"><span class="kw-stack" style="--space: var(--kw-s1)"><strong>Revise with the late return</strong><span class="kw-small">Adds 30 participants, 12 of them retained. Both rates fall.</span></span></label>
+              </fieldset>
+
+              <section class="kw-callout kw-callout--pass" aria-labelledby="record-h" data-record hidden>
+                <strong id="record-h">Decision record</strong>
+                <p class="kw-small" id="decision-text" data-decision></p>
+                <div class="kw-cluster" style="--space: var(--kw-s2); padding-block-start: var(--kw-s2)">
+                  <button class="kw-btn kw-btn--primary kw-btn--sm" type="button" data-copy-decision>Copy decision</button>
+                  <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-copy-link>Copy replay link</button>
+                  <a class="kw-small" href="templates.html#kpi-check">Check my own report <span aria-hidden="true">→</span></a>
+                </div>
+              </section>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="kw-statusbar" role="status">
+        <span>sponsor-report</span>
+        <span data-sb-query>?v=1</span>
+        <span>The link reopens these exact decisions. The v=1 version keeps old links valid if the scenario changes.</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const sites = [['North Hub', 52, 70], ['Harbor Point', 9, 20]];
+  const late = ['Valley Office', 12, 30];
+  const VERSION = '1';
+  const calc = (rows) => {
+    const n = rows.reduce((a, r) => a + r[1], 0), d = rows.reduce((a, r) => a + r[2], 0);
+    return { n, d, pooled: 100 * n / d, average: 100 * rows.reduce((a, r) => a + r[1] / r[2], 0) / rows.length, included: rows.length };
+  };
+  const pct = (v) => v.toFixed(1) + '%';
+  const $ = (s) => document.querySelector(s);
+  let method = null, cutoff = null;
+
+  const read = () => {
+    const q = new URLSearchParams(location.search);
+    if (q.get('v') !== VERSION) return;
+    if (['pooled', 'average'].includes(q.get('method'))) method = q.get('method');
+    if (method && ['original', 'revised'].includes(q.get('cutoff'))) cutoff = q.get('cutoff');
+  };
+  const write = () => {
+    const p = method ? new URLSearchParams({ v: VERSION, method, ...(cutoff ? { cutoff } : {}) }) : null;
+    const url = new URL(location.href);
+    url.search = p ? p.toString() : '';
+    try { history.replaceState(history.state, '', url); } catch {}
+    $('[data-sb-query]').textContent = p ? '?' + p.toString() : '?v=1';
+  };
+
+  const render = () => {
+    document.querySelectorAll('input[name="method"]').forEach((r) => (r.checked = r.value === method));
+    document.querySelectorAll('input[name="cutoff"]').forEach((r) => (r.checked = r.value === cutoff));
+    const revised = cutoff === 'revised';
+    const rows = revised ? [...sites, late] : sites;
+    const r = calc(rows), original = calc(sites);
+    $('[data-valley-count]').innerHTML = revised ? '12 of 30' : '<span class="kw-pill kw-pill--wait">Missing</span>';
+    $('[data-valley-rate]').textContent = revised ? '40.0%' : '—';
+
+    $('[data-empty]').hidden = !!method;
+    $('[data-figures]').hidden = !method;
+    $('[data-late]').hidden = !method;
+    $('[data-pooled]').textContent = pct(r.pooled);
+    $('[data-average]').textContent = pct(r.average);
+    $('[data-pooled-bar]').style.setProperty('--value', r.pooled + '%');
+    $('[data-average-bar]').style.setProperty('--value', r.average + '%');
+    $('[data-pooled-note]').textContent = `${r.n} of ${r.d} people`;
+    $('[data-average-note]').textContent = `${r.included} of 3 sites reporting`;
+    document.querySelectorAll('[data-fig]').forEach((d) => (d.style.background = d.dataset.fig === method ? 'var(--kw-sunken)' : ''));
+    const delta = $('[data-delta]');
+    delta.hidden = !cutoff;
+    delta.textContent = revised
+      ? `The pooled rate was ${pct(original.pooled)} with two sites. Including the late return adds 30 participants, 12 of whom were retained.`
+      : 'The published result stays at the original cutoff with two sites.';
+
+    const record = $('[data-record]');
+    record.hidden = !(method && cutoff);
+    if (method && cutoff) {
+      const name = method === 'average' ? 'Equal-weight site average' : 'Pooled participant rate';
+      const val = method === 'average' ? r.average : r.pooled;
+      const how = method === 'average'
+        ? `Average of the site rates (${rows.map((x) => x[1] + '/' + x[2]).join(', ')})`
+        : `${r.n} retained out of ${r.d} participants`;
+      const names = new Intl.ListFormat('en').format(rows.map((x) => x[0]));
+      $('[data-decision]').textContent = `${name} · ${pct(val)}. ${how}. ${r.included} of 3 sites reporting. Includes ${names}. ` +
+        (revised ? 'Valley Office’s late return is included in the revision to the 2026-09-30 cutoff report.' : 'Valley Office is excluded from the 2026-09-30 cutoff report.');
+    }
+
+    const stage = !method ? 1 : !cutoff ? 2 : 3;
+    document.querySelectorAll('[data-track] li').forEach((li, i) => (li.dataset.state = i < stage ? 'done' : i === stage ? 'current' : 'todo'));
+    write();
+  };
+
+  document.addEventListener('change', (e) => {
+    if (e.target.name === 'method') { method = e.target.value; render(); }
+    if (e.target.name === 'cutoff') { cutoff = e.target.value; render(); }
+  });
+  const copy = (text, msg) => {
+    const done = () => window.kwToast(msg);
+    try { navigator.clipboard.writeText(text).then(done, () => window.kwToast('Copy was unavailable. Copy the page address instead')); } catch { done(); }
+  };
+  document.querySelectorAll('[data-copy-link]').forEach((b) => b.addEventListener('click', () => copy(location.href, 'Replay link copied')));
+  $('[data-copy-decision]').addEventListener('click', () => copy($('[data-decision]').textContent + '\n' + location.href, 'Decision copied'));
+  $('[data-restart]').addEventListener('click', () => { method = cutoff = null; render(); window.kwToast('Scenario restarted'); });
+  $('[data-scenario-seg]').addEventListener('kw-change', (e) => {
+    const ts = e.detail === 'timesheet';
+    $('[data-timesheet]').hidden = !ts;
+    $('[data-sponsor]').hidden = ts;
+  });
+  read();
+  render();
+})();
+</script>
+</body>
+</html>

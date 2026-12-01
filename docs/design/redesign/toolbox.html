@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbox — Kharbout Works</title>
+<meta name="description" content="Reusable kits, developer tools, planning templates, AI workflows, decision scenarios and side projects, each with an evidence tag.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+<div class="kw-wrap">
+    <header class="kw-pagehead">
+      <p class="kw-eyebrow">Toolbox</p>
+      <h1>Everything you can take and reuse</h1>
+      <p class="kw-lead">Kits, developer tools, templates, prompts and side projects in six groups. Copy anything here into your own project.</p>
+      <div class="kw-cluster">
+        <button class="kw-btn kw-btn--primary" type="button" data-open-palette>Search the Toolbox</button>
+        <a class="kw-btn kw-btn--secondary" href="vault.html">Browse the 20 Vault kits</a>
+      </div>
+      <nav aria-label="Toolbox groups">
+        <ul class="kw-cluster" role="list">
+          <li><a href="#reusable-code">Reusable code</a></li>
+          <li><a href="#developer-tools">Developer tools</a></li>
+          <li><a href="#planning-templates">Planning templates</a></li>
+          <li><a href="#ai-workflows">AI workflows</a></li>
+          <li><a href="#decision-scenarios">Decision scenarios</a></li>
+          <li><a href="#side-projects">Side projects</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="kw-callout" aria-labelledby="legend-h">
+      <strong id="legend-h">Every item carries an evidence tag that says how far it has been proven</strong>
+      <dl class="kw-cards kw-legend" style="--min: 13rem">
+        <div class="kw-stack" style="--space: var(--kw-s2)"><dt><span class="kw-evidence kw-evidence--tested">Tested</span></dt><dd class="kw-small">An example or test ran and passed. The page says where and when.</dd></div>
+        <div class="kw-stack" style="--space: var(--kw-s2)"><dt><span class="kw-evidence kw-evidence--recorded">Recorded</span></dt><dd class="kw-small">A real run was captured and replays exactly. Nothing executes live.</dd></div>
+        <div class="kw-stack" style="--space: var(--kw-s2)"><dt><span class="kw-evidence kw-evidence--planned">Planned</span></dt><dd class="kw-small">Written and reviewed, but no example has run in its intended tool yet.</dd></div>
+        <div class="kw-stack" style="--space: var(--kw-s2)"><dt><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></dt><dd class="kw-small">Works end to end on fictional data. Figures are not real results.</dd></div>
+        <div class="kw-stack" style="--space: var(--kw-s2)"><dt><span class="kw-evidence kw-evidence--guide">Guide only</span></dt><dd class="kw-small">Instructions you can load. The original tool has its own requirements.</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="kw-section kw-section--band" id="reusable-code" aria-labelledby="reusable-code-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">20 kits · 1 recipe · installer</p>
+        <h2 id="reusable-code-h">Reusable code</h2>
+        <p class="kw-muted">Interface patterns taken from real operations systems, each with Alpine, React and Livewire source.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">20 kits</span><span class="kw-evidence kw-evidence--tested">Tested</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="vault.html">Vault kits</a></h3>
+            <p class="kw-card__text">Twenty kits curated from 97 extraction entries. Filter by tier, source system or original ID such as PT-25.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">React recipe</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Approval workflow recipe</a></h3>
+            <p class="kw-card__text">Build an approval workflow with the downloadable React recipe.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Installer</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Kit installer</a></h3>
+            <p class="kw-card__text">Inspect the source and dependencies, then run a kit in a clean project.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kw-section" id="developer-tools" aria-labelledby="developer-tools-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">5 tools</p>
+        <h2 id="developer-tools-h">Developer tools</h2>
+        <p class="kw-muted">Replay recorded requests, rerun acceptance cases and check query results against fixtures.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Request Debugger</span><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Replay an approval race</a></h3>
+            <p class="kw-card__text">Replay two reviewers racing to approve the same request and trace the database writes.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Workflow Regression Lab</span><span class="kw-evidence kw-evidence--tested">Tested</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Compare workflow changes</a></h3>
+            <p class="kw-card__text">Run the same acceptance tests against two versions of an approval policy.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">CSV Test Pack Builder</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Build a CSV test pack</a></h3>
+            <p class="kw-card__text">Generate repeatable CSV edge cases and expected rows for your importer tests.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">SQL Result Lab</span><span class="kw-evidence kw-evidence--tested">Tested</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Compare SQL results</a></h3>
+            <p class="kw-card__text">Run two SQLite queries side by side and trace an inflated total to its joined rows.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Stack Parity Lab</span><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="developer-tool.html">Compare React and Livewire</a></h3>
+            <p class="kw-card__text">Follow the same workflow test in React and Livewire and compare the results.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kw-section kw-section--band" id="planning-templates" aria-labelledby="planning-templates-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">5 templates · 2 checks</p>
+        <h2 id="planning-templates-h">Planning templates</h2>
+        <p class="kw-muted">Documents and checks to settle scope, permissions and handover before anyone writes code.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Template</span><span class="kw-evidence kw-evidence--guide">Guide only</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="templates.html">System architecture spec</a></h3>
+            <p class="kw-card__text">Decide the data boundaries, lifecycle, permissions and rollout for a new operational workflow.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Template</span><span class="kw-evidence kw-evidence--guide">Guide only</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="templates.html">Pre-code readiness checklist</a></h3>
+            <p class="kw-card__text">Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Template</span><span class="kw-evidence kw-evidence--guide">Guide only</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="templates.html">State machine and permission matrix</a></h3>
+            <p class="kw-card__text">Define allowed state transitions, the actors who may request them and the evidence each transition requires.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Template</span><span class="kw-evidence kw-evidence--guide">Guide only</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="templates.html">Scope and priority trade-off matrix</a></h3>
+            <p class="kw-card__text">Compare the delivery, capacity and verification impact of late scope changes before agreeing a release decision.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Template</span><span class="kw-evidence kw-evidence--guide">Guide only</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="templates.html">Technical handover guide</a></h3>
+            <p class="kw-card__text">Transfer repository ownership, runtime configuration, scheduled work, operational invariants and acceptance evidence.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Check</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Workflow tester</a></h3>
+            <p class="kw-card__text">Test workflow permissions against a sample approval flow or an imported contract, then export the contract, diagram and cases.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Check</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">KPI report check</a></h3>
+            <p class="kw-card__text">Map CSV columns and review the rows behind each period’s pooled and site-average rates. The file stays in your browser.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kw-section" id="ai-workflows" aria-labelledby="ai-workflows-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">134 items</p>
+        <h2 id="ai-workflows-h">AI workflows</h2>
+        <p class="kw-muted">A prompt builder, prompt blueprints, recorded runs and a directory of Claude Code skill guides.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Tool</span><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="prompt-builder.html">Prompt Builder</a></h3>
+            <p class="kw-card__text">Build a prompt from scratch or start from an everyday or engineering workflow. Edit and export either variant.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">11 blueprints</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="ai-kit.html">Prompt blueprints</a></h3>
+            <p class="kw-card__text">Gems, skills and workflows with named variables, from schema design to OAuth tool integration.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">English and Arabic</span><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="ai-kit.html#runs">Recorded prompt runs</a></h3>
+            <p class="kw-card__text">Compare a plain request with a structured prompt using the same fictional facts, scored against one rubric.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">123 guides</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skills.html">Claude Code skills</a></h3>
+            <p class="kw-card__text">Guides grouped by task, each with inputs, usage steps, an example prompt and a check for the result.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kw-section kw-section--band" id="decision-scenarios" aria-labelledby="decision-scenarios-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">2 scenarios</p>
+        <h2 id="decision-scenarios-h">Decision scenarios</h2>
+        <p class="kw-muted">Short exercises that ask you to make the call an operations lead makes, using fictional data.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Sponsor report</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="scenario.html">Decide what to report</a></h3>
+            <p class="kw-card__text">Choose what goes into a sponsor report. A versioned link reopens the same decisions on another device.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Timesheet close</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="scenario.html">Close a timesheet</a></h3>
+            <p class="kw-card__text">Resolve a month’s timesheet before it closes. A versioned link reopens the same decisions on another device.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="kw-section" id="side-projects" aria-labelledby="side-projects-h">
+    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+      <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+        <p class="kw-door__count">4 prototypes</p>
+        <h2 id="side-projects-h">Side projects</h2>
+        <p class="kw-muted">Personal Lab prototypes outside operations software, each with a working demonstration.</p>
+      </div>
+      <div class="kw-cards" style="--min: 16rem">
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Lab</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="lab.html">Plan your perfect date</a></h3>
+            <p class="kw-card__text">Match preferences, a time window and a spending limit to a two-stop itinerary.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Lab</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="lab.html">Daily habit tracker</a></h3>
+            <p class="kw-card__text">Check in on a calendar and see how a missed day changes a streak.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Lab</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="lab.html">Landing page UX redesigns</a></h3>
+            <p class="kw-card__text">Compare two treatments of the same workshop brief, then try the agenda in each.</p>
+          </article>
+          <article class="kw-card">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Lab</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="lab.html">Customize your own meal</a></h3>
+            <p class="kw-card__text">Compose a bowl within dietary constraints and see its price and nutrition change.</p>
+          </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+</body>
+</html>

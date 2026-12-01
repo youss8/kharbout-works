@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code skills — Kharbout Works</title>
+<meta name="description" content="A directory of 123 Claude Code skill guides by task, with inputs, example prompts, agent support and downloads.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
+.kw-support { list-style: none; margin: 0; padding-inline: 0; font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); flex-direction: column; align-items: start; gap: 0; }
+</style>
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+<div class="kw-wrap">
+    <header class="kw-pagehead">
+      <nav class="kw-crumbs" aria-label="Breadcrumb"><ol><li><a href="toolbox.html">Toolbox</a></li><li>AI workflows</li></ol></nav>
+      <h1>Claude Code skills</h1>
+      <p class="kw-lead">Find a skill for the task in front of you. Each of the 123 guides lists the inputs you need, a prompt to try and a way to check the result.</p>
+      <div class="kw-cluster">
+        <a class="kw-btn kw-btn--primary" href="#" download>Download every guide (ZIP) <span class="kw-arrow" aria-hidden="true">↓</span></a>
+        <a class="kw-btn kw-btn--ghost" href="#labels">What the labels mean</a>
+      </div>
+    </header>
+
+    <section aria-label="Filter guides">
+      <form class="kw-filterbar" role="search" onsubmit="return false">
+        <div class="kw-filterbar__row">
+          <div class="kw-field kw-filterbar__grow">
+            <label for="guide-q">Search guides</label>
+            <input class="kw-input" id="guide-q" type="search" placeholder="Try PDF, React or brand voice" autocomplete="off">
+          </div>
+          <div class="kw-field kw-filterbar__fixed">
+            <label for="guide-agent">Agent for the original skill</label>
+            <select class="kw-select" id="guide-agent">
+              <option value="">All agents</option>
+              <option>Amp</option>
+              <option>Antigravity</option>
+              <option>Antigravity CLI</option>
+              <option>ChatGPT Desktop</option>
+              <option>Claude Code</option>
+              <option>Claude Desktop</option>
+              <option>Claude.ai</option>
+              <option>Cline</option>
+              <option>Codex</option>
+              <option>Command Code</option>
+              <option>Cowork</option>
+              <option>Cursor</option>
+              <option>DeepSeek Harness</option>
+              <option>Devin</option>
+              <option>Factory Droid</option>
+              <option>Gemini CLI</option>
+              <option>GitHub Copilot</option>
+              <option>Grok Build</option>
+              <option>Hermes Agent</option>
+              <option>Kimi Code</option>
+              <option>Kiro</option>
+              <option>Mistral Vibe</option>
+              <option>Muse</option>
+              <option>OpenCode</option>
+              <option>Pi</option>
+              <option>Qoder</option>
+              <option>Qwen Code</option>
+              <option>Replit Agent</option>
+              <option>Rovo Dev</option>
+              <option>Trae</option>
+              <option>Veto</option>
+              <option>Windsurf</option>
+            </select>
+          </div>
+          <label class="kw-check"><input type="checkbox" id="guide-tested"> Tested examples only</label>
+        </div>
+        <div class="kw-filterbar__group" role="group" aria-labelledby="f-cat"><span id="f-cat">Category</span>
+          <div class="kw-cluster" style="--space: var(--kw-s2)" data-chip-group>
+            <button class="kw-chip" type="button" data-value="" aria-pressed="true">All <span class="kw-count">123</span></button>
+            <button class="kw-chip" type="button" data-value="design" aria-pressed="false">Design <span class="kw-count">18</span></button>
+            <button class="kw-chip" type="button" data-value="branding" aria-pressed="false">Branding <span class="kw-count">6</span></button>
+            <button class="kw-chip" type="button" data-value="product" aria-pressed="false">Product <span class="kw-count">7</span></button>
+            <button class="kw-chip" type="button" data-value="visual" aria-pressed="false">Visual <span class="kw-count">4</span></button>
+            <button class="kw-chip" type="button" data-value="ai-automation" aria-pressed="false">AI &amp; automation <span class="kw-count">12</span></button>
+            <button class="kw-chip" type="button" data-value="development" aria-pressed="false">Development &amp; code <span class="kw-count">29</span></button>
+            <button class="kw-chip" type="button" data-value="content-marketing" aria-pressed="false">Content &amp; marketing <span class="kw-count">26</span></button>
+            <button class="kw-chip" type="button" data-value="office-data" aria-pressed="false">Office &amp; data <span class="kw-count">10</span></button>
+            <button class="kw-chip" type="button" data-value="collections-tools" aria-pressed="false">Collections &amp; tools <span class="kw-count">11</span></button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <div class="kw-results">
+      <p role="status" data-count><strong>123 guides</strong></p>
+      <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-clear hidden>Clear filters</button>
+    </div>
+
+    <div class="kw-stack" style="--space: var(--kw-s8)">
+      <section class="kw-stack" data-group="design" aria-labelledby="cat-design" style="--space: var(--kw-s5)">
+        <h2 id="cat-design" class="kw-title-xl">Design <span class="kw-door__count" data-group-count>18</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="design critique design-design-critique design-critique anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Design Critique</a></h3>
+            <p class="kw-card__text">Reviews a screen through the task a visitor came to complete. Findings explain how hierarchy, affordances, or inconsistent patterns help or get in the way.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+4 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="accessibility review (wcag 2.1 aa) design-accessibility-review accessibility-review wcag anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Accessibility Review (WCAG 2.1 AA)</a></h3>
+            <p class="kw-card__text">Examines a design or running interface against WCAG 2.1 Level A and AA criteria. The report identifies barriers and the hands-on checks still needed.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="Codex" data-agents="Codex|Claude Code|Claude Desktop|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="ux copy design-ux-copy design-ux-copy microcopy anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--tested">Tested</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">UX Copy</a></h3>
+            <p class="kw-card__text">Writes short interface text for decisions, errors, empty states, and calls to action. Variants let a team compare tone while keeping the action clear.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Example passed</li><li>Claude Code · Publisher lists support</li><li>+4 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="user research synthesis design-research-synthesis research-synthesis anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">User Research Synthesis</a></h3>
+            <p class="kw-card__text">Groups observations from interviews, surveys, or support tickets into themes and turns those themes into testable product questions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="design handoff spec design-design-handoff design-handoff anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Design Handoff Spec</a></h3>
+            <p class="kw-card__text">Turns an approved design into an engineering brief covering component states, tokens, breakpoints, keyboard behavior, and edge cases.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="design system audit &amp; extend design-design-system design-system anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Design System Audit &amp; Extend</a></h3>
+            <p class="kw-card__text">Finds drift across tokens and components, then describes the smallest extension that handles a recurring design need.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="user research planning design-user-research design-user-research user-research anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">User Research Planning</a></h3>
+            <p class="kw-card__text">Builds a research plan around a decision, including recruitment, a suitable method, the session script, and observable success criteria.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude.ai|Cowork" data-search="anthropic frontend design anthropic-frontend-design frontend-design anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Anthropic Frontend Design</a></h3>
+            <p class="kw-card__text">Creates a working web interface with a deliberate visual direction, from typography and spacing to how the layout adapts to its content.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Cline|Cursor|GitHub Copilot" data-search="vercel web design guidelines vercel-web-design-guidelines web-design-guidelines vercel labs">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Vercel Web Design Guidelines</a></h3>
+            <p class="kw-card__text">Reviews a web interface against Vercel’s interface guidelines and turns findings about interaction, layout, forms, and accessibility into specific code changes.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Cowork" data-search="figma to code figma-to-code figma-to-code collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Figma to Code</a></h3>
+            <p class="kw-card__text">Translates Figma frames into responsive HTML/CSS or React, mapping repeated structures to the project’s components and design tokens.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude.ai|Cowork" data-search="theme factory theme-factory theme-factory anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Theme Factory</a></h3>
+            <p class="kw-card__text">Applies a coordinated palette and type pairing to an existing artifact or develops a custom theme for a particular audience.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot" data-search="ux flow &amp; wireframer ux-flow-wireframer ux-flow-wireframer ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">UX Flow &amp; Wireframer</a></h3>
+            <p class="kw-card__text">Sketches screen-by-screen user journeys and low-fidelity wireframes so a team can inspect decisions, forks, and recovery paths before styling.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Codex|Claude Code|Antigravity|Cursor|DeepSeek Harness|Devin|Gemini CLI|GitHub Copilot|Grok Build|Hermes Agent|Kiro|Mistral Vibe|OpenCode|Pi|Qoder|Replit Agent|Rovo Dev|Trae|Veto" data-search="impeccable impeccable impeccable paul bakaus">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Impeccable</a></h3>
+            <p class="kw-card__text">Helps improve an interface through targeted design critique and revisions informed by the product’s users and its visual system.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+16 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="emil design eng emil-design-eng emil-design-eng emilkowalski">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Emil Design Eng</a></h3>
+            <p class="kw-card__text">Uses Emil Kowalski’s design-engineering guidance to tune transitions and decide when an interaction benefits from motion.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="review animations review-animations review-animations emilkowalski">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Review Animations</a></h3>
+            <p class="kw-card__text">Reviews motion code against an animation reference and produces a decision supported by concrete findings and proposed edits.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code" data-search="shadcn shadcn shadcn/ui shadcn">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">shadcn</a></h3>
+            <p class="kw-card__text">Helps find, compose, and modify shadcn/ui components while respecting a project’s registry configuration, styling, and component structure.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="apple design apple-design apple-design emilkowalski">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Apple Design</a></h3>
+            <p class="kw-card__text">Explains Apple-style gesture motion, including interruptible springs, release velocity, and settling an element at a snap point.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="design" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="animation vocabulary animation-vocabulary animation-vocabulary emilkowalski">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Animation Vocabulary</a></h3>
+            <p class="kw-card__text">Identifies the established motion-design term for an observed effect so designers and developers can discuss the same behavior precisely.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="branding" aria-labelledby="cat-branding" style="--space: var(--kw-s5)">
+        <h2 id="cat-branding" class="kw-title-xl">Branding <span class="kw-door__count" data-group-count>6</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="brand voice enforcement brand-voice-enforcement brand-voice-enforcement anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Brand Voice Enforcement</a></h3>
+            <p class="kw-card__text">Applies a team’s existing voice guide to a new draft, with attention to terminology, sentence style, and how tone shifts across channels.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code|Cowork" data-search="brand voice guidelines generator brand-voice-guideline-generation brand-voice-guideline-generation anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Brand Voice Guidelines Generator</a></h3>
+            <p class="kw-card__text">Infers a working voice guide from approved writing, including preferred words, sentence patterns, example rewrites, and points the team still needs to decide.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code|Cowork" data-search="discover brand materials brand-voice-discover-brand brand-voice-discover-brand anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Discover Brand Materials</a></h3>
+            <p class="kw-card__text">Inventories approved brand materials across connected workspaces and helps identify the most current guidance for voice, visual identity, and positioning.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code|Cowork" data-search="brand review marketing-brand-review marketing-brand-review anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Brand Review</a></h3>
+            <p class="kw-card__text">Checks finished marketing copy against the agreed brand voice and messaging pillars, with the offending passage and a suggested replacement for each deviation.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="anthropic brand application anthropic-brand-guidelines brand-guidelines anthropic-brand-guidelines anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Anthropic Brand Application</a></h3>
+            <p class="kw-card__text">Applies Anthropic’s published visual palette and typographic conventions to an artifact where that identity is appropriate.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="branding" data-tested-in="" data-agents="Claude Code" data-search="brandkit brandkit brandkit brand board ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Brandkit</a></h3>
+            <p class="kw-card__text">Builds a single visual brand board connecting a positioning statement to a palette, type system, logo directions, and sample applications.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="product" aria-labelledby="cat-product" style="--space: var(--kw-s5)">
+        <h2 id="cat-product" class="kw-title-xl">Product <span class="kw-door__count" data-group-count>7</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Codex|Claude Code|Cline|Cursor|GitHub Copilot|OpenCode" data-search="vercel react best practices vercel-react-best-practices vercel-react-best-practices react-best-practices vercel labs">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Vercel React Best Practices</a></h3>
+            <p class="kw-card__text">Reviews React and Next.js code for performance costs such as sequential requests, unnecessarily large client bundles, and repeated rendering.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Claude Code" data-search="website builder (landing page component system) website-builder website-builder ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Website Builder (Landing Page Component System)</a></h3>
+            <p class="kw-card__text">Assembles a campaign landing page from an existing component library and can save it as a WordPress draft for editorial review.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot" data-search="ux research interview kit ux-research-interview-kit ux-research-interview-kit ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">UX Research Interview Kit</a></h3>
+            <p class="kw-card__text">Produces an interview screener, a timed question guide, a note-taking template, and a way to compare observations across interviews.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot" data-search="persona workshop facilitator persona-workshop-facilitator persona-workshop-facilitator ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Persona Workshop Facilitator</a></h3>
+            <p class="kw-card__text">Builds B2B personas from observed buying decisions and work patterns, with evidence and validation questions for each proposed segment.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot" data-search="b2b value proposition mapper b2b-value-proposition-mapper b2b-value-proposition-mapper ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">B2B Value Proposition Mapper</a></h3>
+            <p class="kw-card__text">Connects a buyer’s problem to a product capability, an outcome, and supporting evidence that sales or product teams can substantiate.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot" data-search="founder pitch deck coach founder-pitch-deck-coach founder-pitch-deck-coach ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Founder Pitch Deck Coach</a></h3>
+            <p class="kw-card__text">Shapes a pitch into a sequence of defensible claims, with one job per slide, a suggested visual, and a clear ask at the end.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="product" data-tested-in="" data-agents="Claude Code|Cowork" data-search="github actions: minuten sparen github-actions-sparen github-actions-sparen save github actions minutes collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">GitHub Actions: Minuten sparen</a></h3>
+            <p class="kw-card__text">Finds avoidable GitHub Actions runner time in CI and deployment workflows, such as repeated builds, stale runs, and jobs triggered by unrelated changes.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="visual" aria-labelledby="cat-visual" style="--space: var(--kw-s5)">
+        <h2 id="cat-visual" class="kw-title-xl">Visual <span class="kw-door__count" data-group-count>4</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="visual" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="canvas design anthropic-canvas-design canvas-design anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Canvas Design</a></h3>
+            <p class="kw-card__text">Creates original static artwork such as posters or covers as PNG or PDF, using a visual concept to guide composition, texture, and typography.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="visual" data-tested-in="" data-agents="Claude Code|Cowork" data-search="divi wordpress editing anthropic-divi-edit anthropic-divi-edit divi builder ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">DIVI WordPress Editing</a></h3>
+            <p class="kw-card__text">Guides edits to WordPress sites built with Divi, including module changes, template adjustments, performance work, and migration planning.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="visual" data-tested-in="" data-agents="Claude Code" data-search="imagegen-frontend-mobile imagegen-frontend-mobile mobile screen mockups ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">imagegen-frontend-mobile</a></h3>
+            <p class="kw-card__text">Uses image generation to visualize mobile app screens from a product brief, producing mockups for pitches and product discussions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="visual" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="algorithmic art algorithmic-art algorithmic-art p5.js anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Algorithmic Art</a></h3>
+            <p class="kw-card__text">Creates generative art in p5.js, with a short artistic premise, adjustable parameters, and a random seed that can reproduce a composition.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="ai-automation" aria-labelledby="cat-ai-automation" style="--space: var(--kw-s5)">
+        <h2 id="cat-ai-automation" class="kw-title-xl">AI &amp; automation <span class="kw-door__count" data-group-count>12</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="skill creator anthropic-skill-creator skill-creator anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Skill Creator</a></h3>
+            <p class="kw-card__text">Turns a recurring task into a Claude skill and tests whether its instructions trigger on the right requests.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Cowork" data-search="create cowork plugin cowork-create-cowork-plugin create-cowork-plugin anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Cowork skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Create Cowork Plugin</a></h3>
+            <p class="kw-card__text">Packages a team workflow as a Cowork plugin that can contain skills, commands and connector configuration.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Cowork · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Cowork" data-search="customize cowork plugin cowork-cowork-plugin-customizer cowork-plugin-customizer anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Cowork skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Customize Cowork Plugin</a></h3>
+            <p class="kw-card__text">Adapts an existing Cowork plugin to a team’s tools, field names and working conventions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Cowork · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Desktop|Cowork" data-search="schedule tasks anthropic-schedule schedule anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Cowork feature</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Schedule Tasks</a></h3>
+            <p class="kw-card__text">Sets up recurring Cowork tasks with a defined cadence, input and destination for each run.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Desktop · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Cowork" data-search="setup cowork anthropic-setup-cowork setup-cowork anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Cowork skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Setup Cowork</a></h3>
+            <p class="kw-card__text">Guides a new Cowork user through choosing plugins, connecting tools and completing a first task for their role.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Cowork · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code" data-search="google ads performance analyzer google-ads-analyzer google-ads-analyzer ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Google Ads Performance Analyzer</a></h3>
+            <p class="kw-card__text">Summarizes exported Google Ads performance by campaign and builds pivot tables to investigate changes in cost or conversions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code" data-search="vopixsounds vopixsounds vopixsounds vopix">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">VopixSounds</a></h3>
+            <p class="kw-card__text">Configures different system sounds for Claude Code attention notifications and the end of a turn.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="claude api referenz claude-api claude-api claude api reference anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Reference skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Claude API Referenz</a></h3>
+            <p class="kw-card__text">Helps implement and debug Anthropic SDK integrations, including streaming, tool calls, token use and model configuration.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="mcp builder mcp-builder mcp-builder model context protocol builder anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">MCP Builder</a></h3>
+            <p class="kw-card__text">Designs and implements an MCP server that exposes an API through typed, documented tools for an assistant.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="task observer task-observer task-observer eoghan henn">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Task Observer</a></h3>
+            <p class="kw-card__text">Records recurring corrections during work and turns them into candidate improvements to an existing skill or ideas for a new one.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="find skills find-skills find-skills vercel-labs">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Find Skills</a></h3>
+            <p class="kw-card__text">Searches the agent-skills ecosystem for installable workflows and reports candidates with their source and installation details.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="ai-automation" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot|OpenCode" data-search="azure ai azure-ai azure-ai microsoft">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Azure AI</a></h3>
+            <p class="kw-card__text">Guides development with Azure AI services including Search, Speech and Document Intelligence, with SDK patterns and service-specific diagnostics.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="development" aria-labelledby="cat-development" style="--space: var(--kw-s5)">
+        <h2 id="cat-development" class="kw-title-xl">Development &amp; code <span class="kw-door__count" data-group-count>29</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code" data-search="security audit security-audit security-audit cloudflare security audit cloudflare">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Security Audit</a></h3>
+            <p class="kw-card__text">Reviews application source for security defects and records the evidence, impact and remediation for each finding.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity|Cursor|Devin|Factory Droid|Gemini CLI|GitHub Copilot|Grok Build|Hermes Agent|Kimi Code|Muse|OpenCode|Pi|Qwen Code" data-search="superpowers superpowers superpowers obra/superpowers obra">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Superpowers</a></h3>
+            <p class="kw-card__text">Provides coordinated engineering workflows for clarifying requirements, planning, test-driven development, debugging and review.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+12 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Gemini CLI" data-search="google agents cli adk code google-agents-cli-adk-code google-agents-cli-adk-code google adk google">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Google Agents CLI ADK Code</a></h3>
+            <p class="kw-card__text">Looks up Google Agent Development Kit patterns for implementing agents, tools, callbacks and state in Python or Go.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Cowork|Cursor" data-search="agent browser agent-browser agent-browser vercel agent browser vercel-labs">
+            <div class="kw-card__meta"><span class="kw-eyebrow">CLI skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Agent Browser</a></h3>
+            <p class="kw-card__text">Controls a browser from the command line to exercise UI flows, inspect page structure and capture evidence.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Amp|Claude Desktop|Cowork|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="tdd mattpocock-tdd tdd test-driven development matt pocock tdd mattpocock">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">TDD</a></h3>
+            <p class="kw-card__text">Builds a change through short cycles of failing and passing tests written against observable behavior.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Amp|Claude Desktop|Cowork|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="setup matt pocock skills setup-matt-pocock-skills setup-matt-pocock-skills mattpocock">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Setup Matt Pocock Skills</a></h3>
+            <p class="kw-card__text">Configures a repository’s issue tracker, triage vocabulary and documentation locations for Matt Pocock’s engineering workflows.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Gemini CLI|OpenCode" data-search="caveman caveman caveman juliusbrussee">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Caveman</a></h3>
+            <p class="kw-card__text">Offers terse response styles and tools for compressing frequently loaded context while preserving technical facts.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Cursor|GitHub Copilot|OpenCode|Pi" data-search="typescript advanced types typescript-advanced-types typescript-advanced-types wshobson">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">TypeScript Advanced Types</a></h3>
+            <p class="kw-card__text">Models relationships between inputs and outputs using TypeScript generics, conditional types, mapped types and other type-system features.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+6 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="herdr herdrdev-herdr herdr herdrdev/herdr herdrdev">
+            <div class="kw-card__meta"><span class="kw-eyebrow">CLI skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Herdr</a></h3>
+            <p class="kw-card__text">Lets Claude inspect and coordinate terminal panes, running tasks and agents inside a Herdr workspace.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Gemini CLI" data-search="google agents cli deploy google-agents-cli-deploy google-agents-cli-deploy google">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Google Agents CLI Deploy</a></h3>
+            <p class="kw-card__text">Prepares and deploys an agent to a supported Google Cloud runtime, with guidance for staging, service accounts and rollback.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork|GitHub Copilot" data-search="playwright-cli playwright-cli playwright cli microsoft">
+            <div class="kw-card__meta"><span class="kw-eyebrow">CLI skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">playwright-cli</a></h3>
+            <p class="kw-card__text">Uses Playwright’s command-line browser sessions to inspect pages, exercise controls and diagnose failures in browser tests.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Cursor|Devin|Gemini CLI|GitHub Copilot|Grok Build|Hermes Agent|Kimi Code|OpenCode|Pi|Qoder|Qwen Code" data-search="ponytail ponytail ponytail dietrichgebert">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Ponytail</a></h3>
+            <p class="kw-card__text">Keeps implementation changes small and provides review workflows for identifying unnecessary code, bugs and deferred cleanup.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+11 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="turborepo turborepo turborepo turbo vercel">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Turborepo</a></h3>
+            <p class="kw-card__text">Uses Turborepo’s version-matched guidance to set up task dependencies, caching and selective builds in a monorepo.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Gemini CLI" data-search="google agents cli publish google-agents-cli-publish google-agents-cli-publish google">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Google Agents CLI Publish</a></h3>
+            <p class="kw-card__text">Registers an already deployed agent with a Gemini Enterprise application so an intended audience can discover and use it.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cline|Cowork|Cursor|GitHub Copilot" data-search="supabase postgres best practices supabase-postgres-best-practices supabase-postgres-best-practices postgresql supabase">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Supabase Postgres Best Practices</a></h3>
+            <p class="kw-card__text">Applies Supabase’s PostgreSQL guidance to schema choices, indexing, query plans, data access policies and migrations.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+4 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Claude.ai|Cowork|Cursor|Gemini CLI|OpenCode" data-search="accessibility accessibility accessibility wcag 2.2 web-quality-skills addyosmani">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Accessibility</a></h3>
+            <p class="kw-card__text">Reviews web implementation against accessibility criteria and helps fix barriers in semantics, keyboard interaction, focus and contrast.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="fastify best practices fastify-best-practices fastify-best-practices mcollina">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Fastify Best Practices</a></h3>
+            <p class="kw-card__text">Guides Fastify route, schema, plugin and lifecycle design for Node.js services.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Amp|Claude Desktop|Cowork|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="improve codebase architecture improve-codebase-architecture improve-codebase-architecture matt pocock architecture mattpocock">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Improve Codebase Architecture</a></h3>
+            <p class="kw-card__text">Identifies shallow modules and proposes deeper boundaries that reduce how much a caller needs to know about the implementation.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Amp|Claude Desktop|Cowork|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="handoff mattpocock-handoff handoff matt pocock handoff mattpocock">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Handoff</a></h3>
+            <p class="kw-card__text">Writes a handoff from the current conversation so a fresh session can continue with the decisions, evidence and outstanding work it needs.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Gemini CLI" data-search="google agents cli workflow google-agents-cli-workflow google-agents-cli-workflow google agents cli workflow google">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Google Agents Cli Workflow</a></h3>
+            <p class="kw-card__text">Coordinates an ADK agent project across requirements, scaffolding, implementation, evaluation and release using the Google agents-cli skills.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cline|Command Code|Cowork|Cursor|Gemini CLI|GitHub Copilot|Kiro|OpenCode" data-search="code review and quality code-review-and-quality code-review-and-quality addyosmani">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Code Review And Quality</a></h3>
+            <p class="kw-card__text">Reviews a proposed change against its requirements and identifies specific correctness, clarity, design and test issues before merge.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Cursor|Gemini CLI|GitHub Copilot|OpenCode" data-search="azure validate azure-validate azure-validate microsoft">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Azure Validate</a></h3>
+            <p class="kw-card__text">Checks an approved Azure deployment plan against configuration, infrastructure definitions, identity permissions and platform prerequisites.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cowork|Cursor|GitHub Copilot|OpenCode|Pi" data-search="tailwind design system tailwind-design-system tailwind-design-system tailwind css v4 wshobson">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Tailwind Design System</a></h3>
+            <p class="kw-card__text">Builds reusable Tailwind v4 components from shared CSS tokens, with explicit variants, responsive layouts and theme states.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+6 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Cowork|Cursor|Gemini CLI|GitHub Copilot|OpenCode" data-search="azure storage azure-storage azure-storage microsoft">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Azure Storage</a></h3>
+            <p class="kw-card__text">Helps choose and operate Azure storage services, including inspecting blob containers, choosing access tiers and using SDKs or Azure tooling.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="pick ui library pick-ui-library pick-ui-library pick ui library emilkowalski">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Pick Ui Library</a></h3>
+            <p class="kw-card__text">Matches a specific frontend interaction to one library from Emil Kowalski’s curated list and considers whether the dependency is already present.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="lark event lark-event lark-event feishu events larksuite">
+            <div class="kw-card__meta"><span class="kw-eyebrow">CLI skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Lark Event</a></h3>
+            <p class="kw-card__text">Subscribes to Lark or Feishu events through lark-cli and reads each event as one JSON object in a newline-delimited stream.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cline|Cowork|Cursor|GitHub Copilot" data-search="supabase supabase supabase supabase platform supabase">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Supabase</a></h3>
+            <p class="kw-card__text">Provides product-specific guidance for Supabase features including Auth, Storage, Realtime, Edge Functions and their client integrations.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+4 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Claude Desktop|Cline|Command Code|Cowork|Cursor|Gemini CLI|GitHub Copilot|Kiro|OpenCode" data-search="security and hardening security-and-hardening security-and-hardening addyosmani">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Security And Hardening</a></h3>
+            <p class="kw-card__text">Applies secure-by-default implementation practices to application boundaries, including validation, least privilege and sensitive-data handling.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+9 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="development" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Cowork|Cursor|GitHub Copilot|OpenCode" data-search="workers best practices workers-best-practices workers-best-practices cloudflare workers cloudflare">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Workers Best Practices</a></h3>
+            <p class="kw-card__text">Reviews Cloudflare Workers implementation and configuration for runtime concerns such as streaming, bindings, asynchronous work and request-scoped state.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+4 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="content-marketing" aria-labelledby="cat-content-marketing" style="--space: var(--kw-s5)">
+        <h2 id="cat-content-marketing" class="kw-title-xl">Content &amp; marketing <span class="kw-door__count" data-group-count>26</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="campaign plan marketing-campaign-plan campaign brief anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Campaign Plan</a></h3>
+            <p class="kw-card__text">Turn a launch goal into a channel plan, weekly calendar and measurement plan that fit the team's budget.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="content creation marketing-content-creation channel copy anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Content Creation</a></h3>
+            <p class="kw-card__text">Develop a draft for a particular channel, with a hook, level of detail and call to action that suit its readers.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="email sequence marketing-email-sequence drip campaign anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Email Sequence</a></h3>
+            <p class="kw-card__text">Draft a series of emails and specify who enters it, how long to wait, and which event moves a reader to another branch or ends the sequence.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Cowork" data-search="seo audit marketing-seo-audit search engine optimization audit anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">SEO Audit</a></h3>
+            <p class="kw-card__text">Review search visibility across content, page structure and technical signals, then prioritize the work by likely value and effort.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Desktop|Cowork" data-search="seo / geo / aeo website audit seo-geo-aeo-audit seo-geo-aeo generative engine optimization answer engine optimization snlabat">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">SEO / GEO / AEO Website Audit</a></h3>
+            <p class="kw-card__text">Assess how a site supports search indexing, citation by generative search and extraction of direct answers. Deliver the findings as Word and PDF reports.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Desktop · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Cowork" data-search="competitive brief marketing-competitive-brief competitive positioning anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Competitive Brief</a></h3>
+            <p class="kw-card__text">Compare the promises, language, visual choices and pricing signals on a small set of competing sites to find a credible position for your offer.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Codex|Claude Code|Cowork|Cursor|Gemini CLI|GitHub Copilot" data-search="performance report marketing-performance-report marketing reporting anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Performance Report</a></h3>
+            <p class="kw-card__text">Explain campaign results against targets, separate measured changes from possible causes, and choose what to test next.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Standard format</li><li>Claude Code · Publisher lists support</li><li>+3 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code" data-search="ai marketing team ai-marketing-team simulated marketing team ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">AI Marketing Team</a></h3>
+            <p class="kw-card__text">Ask a strategist, copywriter and analyst to challenge the same campaign idea, then bring their decisions into a single brief.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code" data-search="keyword strategy planner keyword-strategy-planner keyword csv planner ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Keyword Strategy Planner</a></h3>
+            <p class="kw-card__text">Turn a keyword export into a prioritized set of pages, each built around a search intent and a distinct primary term.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code" data-search="ux copy refiner ux-copy-refiner form microcopy ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">UX Copy Refiner</a></h3>
+            <p class="kw-card__text">Improve existing labels, buttons, helper text and errors so a reader can predict an action or recover from a mistake.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code" data-search="sales enablement pack sales-enablement-pack sales battlecards ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Sales Enablement Pack</a></h3>
+            <p class="kw-card__text">Turn product evidence and recurring sales questions into a one-page pitch, competitive talking points and replies to objections.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="doc co-authoring workflow doc-coauthoring doc-coauthoring document co-authoring anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Doc Co-Authoring Workflow</a></h3>
+            <p class="kw-card__text">Write a decision document with Claude in stages, then give a fresh reader the draft to find gaps that the authors overlook.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="interne kommunikation internal-comms internal-comms internal communications anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Interne Kommunikation</a></h3>
+            <p class="kw-card__text">Shape verified team notes into a status update, leadership memo, incident recap, FAQ or internal newsletter for a named audience.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="seo strategy: 90-day roadmap seo-strategie-roadmap quarterly seo roadmap collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">SEO Strategy: 90-Day Roadmap</a></h3>
+            <p class="kw-card__text">Convert a backlog of search improvements into a quarter of work by scoring impact, confidence and ease against the team's capacity.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="keyword research with topic clusters keyword-recherche-cluster topic cluster research collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Keyword Research with Topic Clusters</a></h3>
+            <p class="kw-card__text">Research achievable search themes and organize them into pillar pages and supporting articles that match the site's existing coverage.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="search console analysis: find quick wins search-console-analyse google search console gsc quick wins collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Search Console Analysis: Find Quick Wins</a></h3>
+            <p class="kw-card__text">Use page and query performance to spot declining clicks, weak click-through rates, overlapping URLs and pages close to stronger positions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="seo competitive analysis seo-wettbewerbsanalyse seo competitor content gap collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">SEO Competitive Analysis</a></h3>
+            <p class="kw-card__text">Compare your pages with competitors ranking for a particular search theme and identify content gaps that deserve an editorial brief.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="write seo articles seo-artikel-schreiben seo article writing collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Write SEO Articles</a></h3>
+            <p class="kw-card__text">Draft an article around the reader's search intent, including a title, search snippet, useful headings and relevant internal links.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="on-page optimisation for existing pages onpage-optimierung on-page optimization collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">On-Page Optimisation for Existing Pages</a></h3>
+            <p class="kw-card__text">Improve one existing page's title, metadata, heading structure and opening answer using the target query and the current content.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="plan internal linking interne-verlinkung internal links site architecture collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Plan Internal Linking</a></h3>
+            <p class="kw-card__text">Find pages with few incoming links and disconnected topic clusters, then specify the source page, target, anchor and placement of each useful link.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="set up a backlink campaign backlink-kampagne editorial outreach collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Set Up a Backlink Campaign</a></h3>
+            <p class="kw-card__text">Plan editorial outreach around a resource worth citing, select relevant publishers and draft messages that explain the benefit to their readers.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="indexing audit indexierungs-audit index coverage audit collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Indexing Audit</a></h3>
+            <p class="kw-card__text">Compare intended search visibility with sitemap, indexing and crawl evidence, then identify pages to keep, consolidate, exclude or investigate.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="generate schema markup schema-markup-generator json-ld structured data collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Generate Schema Markup</a></h3>
+            <p class="kw-card__text">Choose an appropriate structured-data type for a page and draft JSON-LD whose properties match facts visible to readers.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="optimize your brand serp brand-serp-optimierung brand search results collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Optimize Your Brand SERP</a></h3>
+            <p class="kw-card__text">Inventory what appears for a brand name and prioritize updates to owned pages, profiles and inconsistent public references.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="local seo audit local-seo-audit google business profile local search collective brain">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Local SEO Audit</a></h3>
+            <p class="kw-card__text">Review a local business's profile, directory listings, reviews, location pages and nearby competitors to prioritize fixes for a particular market.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="content-marketing" data-tested-in="" data-agents="Codex|Claude Code|ChatGPT Desktop|Claude Desktop|Cowork|Cursor|Gemini CLI|OpenCode" data-search="defuddle defuddle web page to markdown obsidianmd">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Defuddle</a></h3>
+            <p class="kw-card__text">Extract an article's main text and metadata from a web page into Markdown for research notes or further editing.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="office-data" aria-labelledby="cat-office-data" style="--space: var(--kw-s5)">
+        <h2 id="cat-office-data" class="kw-title-xl">Office &amp; data <span class="kw-door__count" data-group-count>10</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="pdf workflows anthropic-pdf pdf anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">PDF Workflows</a></h3>
+            <p class="kw-card__text">Reads and transforms PDF files. Typical jobs include extracting text or tables, combining pages, and using OCR to read scanned documents.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="word document creation anthropic-docx docx word anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Word Document Creation</a></h3>
+            <p class="kw-card__text">Creates and edits Word documents with editable headings, lists, tables, page furniture, and other structured layout features.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="excel spreadsheets anthropic-xlsx xlsx excel anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Excel Spreadsheets</a></h3>
+            <p class="kw-card__text">Builds or revises Excel workbooks with structured data, formulas, formatting, and charts that respond to changed inputs.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Claude.ai|Cowork" data-search="powerpoint presentations anthropic-pptx pptx powerpoint anthropic">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">PowerPoint Presentations</a></h3>
+            <p class="kw-card__text">Creates and edits PowerPoint slide decks from outlines, notes, or existing presentations, with layouts suited to the audience and source material.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Cowork" data-search="notion ops connector notion-ops-connector notion-ops-connector ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Notion Ops Connector</a></h3>
+            <p class="kw-card__text">Reads and updates Notion databases while respecting their property types and checking for existing records before creating new ones.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Codex|Claude Code|ChatGPT Desktop|Claude Desktop|Cowork|Cursor|Gemini CLI|OpenCode" data-search="obsidian markdown obsidian-markdown obsidian-markdown kepano">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Obsidian Markdown</a></h3>
+            <p class="kw-card__text">Writes notes using Obsidian’s Markdown extensions, including wikilinks, embeds, callouts, tags, and YAML properties.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Codex|Claude Code|ChatGPT Desktop|Claude Desktop|Cowork|Cursor|Gemini CLI|OpenCode" data-search="obsidian bases obsidian-bases obsidian-bases .base kepano">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Obsidian Bases</a></h3>
+            <p class="kw-card__text">Creates or edits .base files that present vault notes as filtered views with columns, formulas, sort orders, and summaries.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork" data-search="lark-im lark-im lark im feishu messaging larksuite">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">lark-im</a></h3>
+            <p class="kw-card__text">Uses the Lark CLI’s messaging capabilities to find conversations, read threads, and work with messages or attachments in a Lark workspace.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork|Gemini CLI" data-search="gws-gmail gws-gmail gws gmail google workspace cli gmail googleworkspace">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">gws-gmail</a></h3>
+            <p class="kw-card__text">Works with Gmail messages, labels, and threads through the Google Workspace CLI, including reading unread mail and preparing replies.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="office-data" data-tested-in="" data-agents="Claude Code|Claude Desktop|Cowork|Gemini CLI" data-search="gws drive gws-drive gws-drive google workspace cli drive googleworkspace">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Gws Drive</a></h3>
+            <p class="kw-card__text">Uses the Google Workspace CLI to find, copy, upload, or export Drive files and work with shared-drive resources.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Directory lists support</li><li>+2 more</li></ul>
+          </li>
+        </ul>
+      </section>
+      <section class="kw-stack" data-group="collections-tools" aria-labelledby="cat-collections-tools" style="--space: var(--kw-s5)">
+        <h2 id="cat-collections-tools" class="kw-title-xl">Collections &amp; tools <span class="kw-door__count" data-group-count>11</span></h2>
+        <ul class="kw-cards" role="list" style="--min: 17rem">
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Claude Code|Claude.ai" data-search="webapp testing webapp-testing webapp-testing web application testing ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Webapp Testing</a></h3>
+            <p class="kw-card__text">Use Playwright to exercise a local web app as a visitor would, inspect browser messages and collect evidence of a failing interaction.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Claude Code|Claude.ai" data-search="slack gif creator slack-gif-creator slack-gif-creator ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Slack GIF Creator</a></h3>
+            <p class="kw-card__text">Build a short animated GIF for a Slack message or custom emoji, with control over motion, palette and file size.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code" data-search="spartan ai toolkit spartan-ai-toolkit spartan-ai-toolkit c0x12c/ai-toolkit ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Spartan AI Toolkit</a></h3>
+            <p class="kw-card__text">A collection of engineering workflows, rules and specialist skills for taking a feature or bug through planning, tests and review.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Amp|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="mattpocock/skills mattpocock-skills matt pocock skills skills for real engineers ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">mattpocock/skills</a></h3>
+            <p class="kw-card__text">Matt Pocock's set of engineering and productivity skills for sharpening a design, diagnosing behavior, writing tests and transferring work between sessions.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+7 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Claude Code|Cowork" data-search="planetscale planetscale planetscale planetscale database skills planetscale/database-skills ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">PlanetScale</a></h3>
+            <p class="kw-card__text">PlanetScale publishes skills for MySQL, Postgres, Vitess and Neki. Its Claude plugin bundles those engine guides with PlanetScale operations skills and a connector for inspecting live databases.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Claude Code" data-search="code simplifier code-simplifier code-simplifier ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Plugin</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Code Simplifier</a></h3>
+            <p class="kw-card__text">Anthropic's code-simplifier agent reviews recently changed code for unnecessary complexity and improves readability while preserving observable behavior.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Guide only</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Antigravity|Gemini CLI" data-search="terrashark terrashark terrashark terraform skill ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">TerraShark</a></h3>
+            <p class="kw-card__text">Review or write Terraform and OpenTofu configurations with guidance on module boundaries, provider assumptions and likely failure modes.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+1 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Claude Desktop|Claude.ai|Gemini CLI|GitHub Copilot|Pi|Windsurf" data-search="humanizer humanizer humanizer blader/humanizer ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Humanizer</a></h3>
+            <p class="kw-card__text">Edit generic or inflated prose into ordinary language while keeping facts, qualifications and the author's point intact.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+5 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Amp|Cursor|Devin|Gemini CLI|GitHub Copilot|OpenCode|Pi|Windsurf" data-search="grill me grill-me grill-me grill me &amp; handoff ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Grill Me</a></h3>
+            <p class="kw-card__text">Matt Pocock's interview skill surfaces unresolved decisions in a plan before implementation. Its companion Handoff skill can carry those decisions into another session.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+7 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Antigravity CLI|Cline|Command Code|Cursor|Gemini CLI|GitHub Copilot|Kiro|OpenCode" data-search="agent skills agent-skills addy osmani addyosmani/agent-skills ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Collection</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">Agent Skills</a></h3>
+            <p class="kw-card__text">Addy Osmani's engineering collection groups skills around defining a feature, planning work, implementing it, testing, reviewing and shipping.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li><li>+7 more</li></ul>
+          </li>
+          <li class="kw-card" data-guide data-cat="collections-tools" data-tested-in="" data-agents="Codex|Claude Code|Cursor" data-search="rea rea reverse engineer anything morluto/rea ">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Skill and MCP server</span><span class="kw-evidence kw-evidence--planned">Planned</span></div>
+            <h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="skill.html">REA</a></h3>
+            <p class="kw-card__text">Reverse Engineer Anything helps explain how an existing application works using evidence from the program. Here, a maintainer uses its findings on a user-visible feature to write a migration manual.</p>
+            <ul class="kw-card__foot kw-support" role="list" aria-label="Agent support"><li>Codex · Publisher lists support</li><li>Claude Code · Publisher lists support</li></ul>
+          </li>
+        </ul>
+      </section>
+    </div>
+    <div class="kw-empty" data-empty hidden>
+      <strong>No guides match these filters</strong>
+      <p data-empty-text>Try another name, agent or category.</p>
+      <button class="kw-btn kw-btn--secondary" type="button" data-clear>Clear filters</button>
+    </div>
+
+    <section class="kw-section" id="labels" aria-labelledby="labels-h">
+      <div class="kw-split" style="--cols: 5fr 7fr">
+        <div class="kw-stack" style="--space: var(--kw-s3)">
+          <h2 id="labels-h">What the labels mean</h2>
+          <p class="kw-muted">Prompts stay Planned until someone runs them in their intended assistant. One guide has a recorded, passing example so far.</p>
+        </div>
+        <dl class="kw-stack kw-legend" style="--space: var(--kw-s4)">
+          <div class="kw-stack" style="--space: var(--kw-s1)"><dt><span class="kw-evidence kw-evidence--tested">Tested</span></dt><dd class="kw-small">The example prompt ran in the named agent and its output passed the guide's check.</dd></div>
+          <div class="kw-stack" style="--space: var(--kw-s1)"><dt><span class="kw-evidence kw-evidence--planned">Planned</span></dt><dd class="kw-small">The guide is written, but its example has not run yet. Some of these record a separate tool check.</dd></div>
+          <div class="kw-stack" style="--space: var(--kw-s1)"><dt><span class="kw-evidence kw-evidence--guide">Guide only</span></dt><dd class="kw-small">The agent can load these instructions. The original workflow has its own requirements.</dd></div>
+          <div class="kw-stack" style="--space: var(--kw-s1)"><dt class="kw-small"><strong>Publisher, directory and standard format</strong></dt><dd class="kw-small">Who lists support for the original skill, or whether the agent reads this kind of skill file.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const s = { cat: '', q: '', agent: '', tested: false };
+  const q = document.getElementById('guide-q'), agent = document.getElementById('guide-agent'), tested = document.getElementById('guide-tested');
+  const guides = [...document.querySelectorAll('[data-guide]')];
+  const groups = [...document.querySelectorAll('[data-group]')];
+  const countEl = document.querySelector('[data-count]'), empty = document.querySelector('[data-empty]'), emptyText = document.querySelector('[data-empty-text]');
+  const clears = document.querySelectorAll('[data-clear]');
+  const norm = (v) => v.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  guides.forEach((g) => (g.dataset.norm = norm(g.dataset.search)));
+  const apply = () => {
+    const words = norm(s.q).split(' ').filter(Boolean);
+    let n = 0;
+    guides.forEach((g) => {
+      const ok = (!s.cat || g.dataset.cat === s.cat)
+        && (!s.agent || g.dataset.agents.split('|').includes(s.agent))
+        && (!s.tested || (s.agent ? g.dataset.testedIn === s.agent : g.dataset.testedIn !== ''))
+        && words.every((w) => g.dataset.norm.includes(w));
+      g.hidden = !ok; if (ok) n++;
+    });
+    groups.forEach((sec) => {
+      const shown = sec.querySelectorAll('[data-guide]:not([hidden])').length;
+      sec.hidden = shown === 0; sec.querySelector('[data-group-count]').textContent = shown;
+    });
+    const filtered = s.cat || s.q || s.agent || s.tested;
+    countEl.innerHTML = '<strong>' + n + (n === 1 ? ' guide' : ' guides') + '</strong>' + (filtered ? ' <span class="kw-small">of 123</span>' : '');
+    empty.hidden = n > 0;
+    emptyText.textContent = s.tested && s.agent ? 'No example has been tested in ' + s.agent + ' yet. Turn off Tested examples only or pick another agent.' : 'Try another name, agent or category.';
+    clears.forEach((b) => { if (!b.closest('[data-empty]')) b.hidden = !filtered; });
+  };
+  document.querySelector('[data-chip-group]').addEventListener('kw-filter', (e) => { s.cat = e.detail || ''; apply(); });
+  q.addEventListener('input', () => { s.q = q.value; apply(); });
+  agent.addEventListener('change', () => { s.agent = agent.value; apply(); });
+  tested.addEventListener('change', () => { s.tested = tested.checked; apply(); });
+  clears.forEach((b) => b.addEventListener('click', () => {
+    Object.assign(s, { cat: '', q: '', agent: '', tested: false }); q.value = ''; agent.value = ''; tested.checked = false;
+    document.querySelectorAll('[data-chip-group] .kw-chip').forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.value === '')));
+    apply(); q.focus();
+  }));
+})();
+</script>
+</body>
+</html>

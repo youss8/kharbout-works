@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system — Kharbout Works</title>
+<meta name="description" content="The living style guide for Marked Up: every token and component from DESIGN.md with its states, in both themes.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
+.kw-swatch { inline-size: 100%; block-size: 56px; border-radius: var(--kw-r-md); border: 1px solid var(--kw-line); }
+.kw-specimen { display: grid; gap: var(--kw-s2); padding-block: var(--kw-s4); border-block-end: 1px solid var(--kw-line); }
+.kw-specimen:last-child { border-block-end: 0; }
+.kw-well { --space: var(--kw-s3); padding: var(--kw-s5); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); background: var(--kw-surface); display: grid; gap: var(--kw-s4); min-width: 0; }
+.kw-rule { font-size: var(--kw-text-sm); color: var(--kw-ink-2); padding-inline-start: var(--kw-s3); border-inline-start: 3px solid var(--kw-line-strong); max-width: 68ch; }
+</style>
+</head>
+<body data-section="">
+<div data-kw-header></div>
+
+<main id="main">
+  <div class="kw-wrap">
+    <header class="kw-pagehead">
+      <p class="kw-eyebrow">Reference · DESIGN.md v2.0</p>
+      <h1>Design system</h1>
+      <p class="kw-lead">Every token and component of “Marked Up” with its states. Build from these parts, and change DESIGN.md first when something is missing.</p>
+      <div class="kw-cluster">
+        <button class="kw-btn kw-btn--secondary" type="button" data-theme-toggle>Switch theme to compare</button>
+        <a href="sitemap.html">Every page and its template</a>
+      </div>
+    </header>
+
+    <div class="kw-with-aside" style="padding-block-end: var(--kw-s8)">
+      <aside class="kw-aside" aria-label="Contents">
+        <nav>
+          <p class="kw-eyebrow" style="padding-block-end: var(--kw-s2)">Contents</p>
+          <ol>
+            <li><a href="#colour">Colour</a></li><li><a href="#type">Typography</a></li><li><a href="#spacing">Spacing</a></li><li><a href="#grid">Grid</a></li>
+            <li><a href="#radius">Radius and elevation</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#labels">Evidence, pills, chips, tags</a></li>
+            <li><a href="#cards">Cards, doors, facts</a></li><li><a href="#nav">Header, crumbs, tabs</a></li><li><a href="#forms">Forms and search</a></li>
+            <li><a href="#code">Code, frame, table</a></li><li><a href="#feedback">Callouts, empty, toast</a></li><li><a href="#tracks">Status tracks</a></li>
+            <li><a href="#mark">Highlighter mark</a></li><li><a href="#rtl">Arabic and RTL</a></li><li><a href="#motion">Motion</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <div class="kw-stack" style="--space: var(--kw-s8)">
+
+        <!-- Colour -->
+        <section id="colour" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="colour-h">
+          <h2 id="colour-h">Colour</h2>
+          <p class="kw-rule">All colours come from the <code>--kw-*</code> custom properties. Hex values in components are a review failure.</p>
+          <div class="kw-cards" style="--min: 16rem">
+            <div data-theme="light" class="kw-card"><span class="kw-eyebrow">data-theme="light"</span><div class="kw-cluster"><span class="kw-evidence kw-evidence--tested">Tested</span><span class="kw-pill kw-pill--wait">Pending</span><span class="kw-mark">Marked</span></div><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Secondary</button></div>
+            <div data-theme="dark" class="kw-card"><span class="kw-eyebrow">data-theme="dark"</span><div class="kw-cluster"><span class="kw-evidence kw-evidence--tested">Tested</span><span class="kw-pill kw-pill--wait">Pending</span><span class="kw-mark">Marked</span></div><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Secondary</button></div>
+          </div>
+          <p class="kw-small">Any element can carry <code>data-theme</code> to preview either theme without switching the page. The swatches below follow the page theme.</p>
+          <div class="kw-scroll">
+            <table class="kw-table">
+              <thead><tr><th scope="col">Swatch</th><th scope="col">Token</th><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
+              <tbody>
+                <tr><td style="min-inline-size: 5rem"><div class="kw-swatch" style="background: var(--kw-paper)"></div></td><td class="kw-mono">paper</td><td>The only page background</td><td class="kw-mono">#F6F7F9</td><td class="kw-mono">#0F1217</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-surface)"></div></td><td class="kw-mono">surface</td><td>Cards, panels, inputs, menus</td><td class="kw-mono">#FFFFFF</td><td class="kw-mono">#161A21</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-sunken)"></div></td><td class="kw-mono">sunken</td><td>Code, previews, wells, table headers</td><td class="kw-mono">#EDEFF3</td><td class="kw-mono">#0B0D11</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink)"></div></td><td class="kw-mono">ink</td><td>Headlines and body text</td><td class="kw-mono">#12161F</td><td class="kw-mono">#ECEFF4</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-2)"></div></td><td class="kw-mono">ink-2</td><td>Leads, meta, descriptions (7:1)</td><td class="kw-mono">#485062</td><td class="kw-mono">#A9B1C1</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-3)"></div></td><td class="kw-mono">ink-3</td><td>Captions, timestamps, placeholders</td><td class="kw-mono">#626A7C</td><td class="kw-mono">#8C95A7</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-line)"></div></td><td class="kw-mono">line</td><td>Dividers and card borders, 1px</td><td class="kw-mono">#DDE1E8</td><td class="kw-mono">#262C36</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-line-strong)"></div></td><td class="kw-mono">line-strong</td><td>Input borders, hovered cards (3:1)</td><td class="kw-mono">#B9BFCB</td><td class="kw-mono">#3A4250</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-marker)"></div></td><td class="kw-mono">marker</td><td>Signature and current state only</td><td class="kw-mono">#FFE14D</td><td class="kw-mono">#FFE14D</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-action)"></div></td><td class="kw-mono">action / on-action</td><td>Primary button fill and its text</td><td class="kw-mono">#12161F / #FFFFFF</td><td class="kw-mono">#ECEFF4 / #12161F</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-pass-bg); border-color: var(--kw-pass)"></div></td><td class="kw-mono">pass / pass-bg</td><td>Approved, tested, synthetic data</td><td class="kw-mono">#0B7A55 / #E3F4EC</td><td class="kw-mono">#3DD69A / #0F2A21</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-wait-bg); border-color: var(--kw-wait)"></div></td><td class="kw-mono">wait / wait-bg</td><td>Pending, planned, held</td><td class="kw-mono">#9A4700 / #FDF0E0</td><td class="kw-mono">#F0A04B / #2D1E0B</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-fail-bg); border-color: var(--kw-fail)"></div></td><td class="kw-mono">fail / fail-bg</td><td>Rejected, conflict, error</td><td class="kw-mono">#B42318 / #FDECEA</td><td class="kw-mono">#FF7B6E / #2F1412</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-info-bg); border-color: var(--kw-info)"></div></td><td class="kw-mono">info / info-bg</td><td>Neutral notices</td><td class="kw-mono">#2B4C9B / #E8EEFB</td><td class="kw-mono">#8FB0FF / #141E36</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="kw-rule">Charts use <code>--kw-data-1</code> to <code>--kw-data-4</code> and label values directly instead of relying on colour alone.</p>
+          <div class="kw-cards" style="--min: 8rem">
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-1)"></div><span class="kw-small kw-mono">data-1 · ink blue</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-2)"></div><span class="kw-small kw-mono">data-2 · green</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-3)"></div><span class="kw-small kw-mono">data-3 · amber</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-4)"></div><span class="kw-small kw-mono">data-4 · plum</span></div>
+          </div>
+        </section>
+
+        <!-- Typography -->
+        <section id="type" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="type-h">
+          <h2 id="type-h">Typography</h2>
+          <p class="kw-rule">Bricolage Grotesque for titles, Atkinson Hyperlegible Next for prose and UI, Geist Mono for code, IDs and labels. Sentence case everywhere, and headlines end without a full stop.</p>
+          <div class="kw-well" style="gap: 0">
+            <div class="kw-specimen"><span class="kw-eyebrow">4xl · 44–92px · home hero only</span><p class="kw-hero-title kw-display">Operations teams</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">3xl · 40–68px · page h1</span><p class="kw-display" style="font-size: var(--kw-text-3xl); line-height: 1; letter-spacing: -0.03em">Planning templates</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">2xl · 32–44px · section h2</span><p class="kw-display" style="font-size: var(--kw-text-2xl); line-height: 1.08; letter-spacing: -0.02em">Two reviewers, one approval</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">xl · 24–30px · card titles</span><p class="kw-title-xl">HR lifecycle and leave approvals</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">lg · 20px · leads, max 60ch</span><p class="kw-lead">Approvals, HR records, funding and KPIs in shared web apps.</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">md · 17px · body, max 68ch</span><p class="kw-prose">The second reviewer gets a 409 Conflict, and the database keeps one approval and one audit event.</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">sm · 14px · meta, helpers, table cells</span><p class="kw-small">Requires PHP 8.4 and PDO SQLite.</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">xs · 12px · mono uppercase labels</span><p class="kw-eyebrow">Toolbox · Developer tools</p></div>
+            <div class="kw-specimen"><span class="kw-eyebrow">Mono · code, IDs, numbers</span><p class="kw-mono">REQ-1042 · PT-25 · 67.8%</p></div>
+          </div>
+        </section>
+
+        <!-- Spacing -->
+        <section id="spacing" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="spacing-h">
+          <h2 id="spacing-h">Spacing</h2>
+          <p class="kw-rule">A 4px base. Space siblings with <code>gap</code> on the parent, never with margins on children.</p>
+          <div class="kw-well">
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s1 · 4</span><span style="display: block; inline-size: var(--kw-s1); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s2 · 8</span><span style="display: block; inline-size: var(--kw-s2); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s3 · 12</span><span style="display: block; inline-size: var(--kw-s3); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s4 · 16</span><span style="display: block; inline-size: var(--kw-s4); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s5 · 24</span><span style="display: block; inline-size: var(--kw-s5); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s6 · 32</span><span style="display: block; inline-size: var(--kw-s6); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s7 · 48</span><span style="display: block; inline-size: var(--kw-s7); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s8 · 64</span><span style="display: block; inline-size: var(--kw-s8); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s9 · 96</span><span style="display: block; inline-size: var(--kw-s9); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 6rem">s10 · 128</span><span style="display: block; inline-size: var(--kw-s10); block-size: var(--kw-s3); background: var(--kw-ink)"></span></div>
+            <p class="kw-small">Inside a control s3 × s4/s5 · inside a card s5 (phone), s6 (640px and up) · between list items s5 · between groups s7 · between sections <code>--kw-section</code>.</p>
+          </div>
+        </section>
+
+        <!-- Grid -->
+        <section id="grid" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="grid-h">
+          <h2 id="grid-h">Grid</h2>
+          <p class="kw-rule">4 columns below 640px, 8 from 640px, 12 from 1024px, with a 24px gap. Breakpoints are mobile-first at 640, 1024 and 1280 only.</p>
+          <div class="kw-well">
+            <div class="kw-grid" aria-label="Column demo">
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div style="--span: 1; --span-md: 1; --span-sm: 1; block-size: var(--kw-s8); background: var(--kw-info-bg); border-radius: var(--kw-r-sm)"></div>
+              <div class="kw-small kw-mono" style="--span: 8; --span-md: 5; --span-sm: 4; padding: var(--kw-s3); background: var(--kw-sunken); border-radius: var(--kw-r-sm)">--span: 8 · --span-md: 5 · --span-sm: 4</div>
+              <div class="kw-small kw-mono" style="--span: 4; --span-md: 3; --span-sm: 4; padding: var(--kw-s3); background: var(--kw-sunken); border-radius: var(--kw-r-sm)">4 · 3 · 4</div>
+            </div>
+            <p class="kw-small">Resize the window: the first row shows 12, 8 or 4 cells per line. The page never scrolls sideways at 320px.</p>
+          </div>
+        </section>
+
+        <!-- Radius and elevation -->
+        <section id="radius" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="radius-h">
+          <h2 id="radius-h">Radius and elevation</h2>
+          <p class="kw-rule">Borders are 1px <code>line</code>. Use shadow-1 for resting cards that float, shadow-2 for menus and the palette, and never a shadow and a border together.</p>
+          <div class="kw-cards" style="--min: 9rem">
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border: 1px solid var(--kw-line-strong); border-radius: var(--kw-r-sm)"></div><span class="kw-small kw-mono">r-sm · 6 · tags, inputs, code</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border: 1px solid var(--kw-line-strong); border-radius: var(--kw-r-md)"></div><span class="kw-small kw-mono">r-md · 10 · buttons, small cards</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border: 1px solid var(--kw-line-strong); border-radius: var(--kw-r-lg)"></div><span class="kw-small kw-mono">r-lg · 16 · panels, frames</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border: 1px solid var(--kw-line-strong); border-radius: var(--kw-r-pill)"></div><span class="kw-small kw-mono">r-pill · chips, pills</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border-radius: var(--kw-r-lg); box-shadow: var(--kw-shadow-1)"></div><span class="kw-small kw-mono">shadow-1 · resting</span></div>
+            <div class="kw-stack" style="--space: var(--kw-s2)"><div style="block-size: var(--kw-s9); background: var(--kw-surface); border-radius: var(--kw-r-lg); box-shadow: var(--kw-shadow-2)"></div><span class="kw-small kw-mono">shadow-2 · menus, palette</span></div>
+          </div>
+        </section>
+
+        <!-- Buttons and links -->
+        <section id="buttons" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="buttons-h">
+          <h2 id="buttons-h">Buttons and links</h2>
+          <p class="kw-rule">One primary button per view. The label says exactly what happens; external links add ↗ and downloads add ↓. 44px minimum, 36px for <code>--sm</code> in dense toolbars only.</p>
+          <div class="kw-well">
+            <div class="kw-cluster">
+              <button class="kw-btn kw-btn--primary" type="button">Read my CV</button>
+              <button class="kw-btn kw-btn--secondary" type="button">Download the app and tests <span class="kw-arrow" aria-hidden="true">↓</span></button>
+              <button class="kw-btn kw-btn--ghost" type="button">All three case studies <span class="kw-arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div class="kw-cluster">
+              <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Small secondary</button>
+              <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button">Small ghost</button>
+              <button class="kw-btn kw-btn--ghost kw-btn--icon" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+            </div>
+            <div class="kw-cluster">
+              <button class="kw-btn kw-btn--secondary" type="button" disabled>Disabled</button>
+              <button class="kw-btn kw-btn--secondary kw-focus" type="button">Focus ring (shown)</button>
+              <span class="kw-small">Hover: primary lightens, secondary border turns <code>ink</code>, ghost gets a <code>sunken</code> fill.</span>
+            </div>
+            <p>A plain <a href="#buttons">underlined link</a> uses a 1px <code>line-strong</code> underline that turns <code>ink</code> and 2px on hover. An <a href="#">external link ↗</a> says so.</p>
+          </div>
+        </section>
+
+        <!-- Labels -->
+        <section id="labels" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="labels-h">
+          <h2 id="labels-h">Evidence tags, pills, chips and tags</h2>
+          <p class="kw-rule">Every demo, kit, prompt and skill shows an evidence tag. Pills carry real status with a dot and text, never colour alone.</p>
+          <div class="kw-well">
+            <div class="kw-cluster"><span class="kw-evidence kw-evidence--tested">Tested</span><span class="kw-evidence kw-evidence--recorded">Recorded</span><span class="kw-evidence kw-evidence--planned">Planned</span><span class="kw-evidence kw-evidence--synthetic">Synthetic</span><span class="kw-evidence kw-evidence--guide">Guide</span></div>
+            <div class="kw-cluster"><span class="kw-pill kw-pill--pass">Approved</span><span class="kw-pill kw-pill--wait">Manager review</span><span class="kw-pill kw-pill--fail">409 Conflict</span><span class="kw-pill kw-pill--info">Optional</span></div>
+            <div class="kw-cluster" data-chip-group aria-label="Example filter">
+              <button class="kw-chip" type="button" aria-pressed="true">All <span class="kw-count">20</span></button>
+              <button class="kw-chip" type="button" aria-pressed="false">Alpine <span class="kw-count">20</span></button>
+              <button class="kw-chip" type="button" aria-pressed="false">Livewire <span class="kw-count">20</span></button>
+            </div>
+            <div class="kw-cluster"><span class="kw-tag">Laravel</span><span class="kw-tag">Livewire</span><span class="kw-tag">MySQL</span><span class="kw-tag">Pest</span></div>
+          </div>
+        </section>
+
+        <!-- Cards -->
+        <section id="cards" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="cards-h">
+          <h2 id="cards-h">Cards, doors and facts</h2>
+          <p class="kw-rule">A card runs meta → title → description (max 3 lines) → footer, and the whole card is clickable through its title link. Work cards are for case studies only.</p>
+          <div class="kw-cards">
+            <article class="kw-card">
+              <div class="kw-card__meta"><span class="kw-eyebrow">Planning</span><span class="kw-evidence kw-evidence--guide">Worked example</span></div>
+              <h3 class="kw-card__title"><a class="kw-card__link" href="templates.html">Pre-code readiness checklist</a></h3>
+              <p class="kw-card__text">Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation.</p>
+              <div class="kw-card__foot"><span class="kw-tag">.md</span></div>
+            </article>
+            <div class="kw-door">
+              <div class="kw-door__head"><h3>Developer tools</h3><span class="kw-door__count">5 tools</span></div>
+              <p class="kw-small">Replay requests, compare workflow changes and check SQL results.</p>
+              <ul><li><a href="developer-tool.html">Replay an approval race <span aria-hidden="true">→</span></a></li><li><a href="developer-tool.html">Build a CSV test pack <span aria-hidden="true">→</span></a></li><li><a href="developer-tool.html">Compare SQL results <span aria-hidden="true">→</span></a></li></ul>
+            </div>
+          </div>
+          <article class="kw-card kw-card--work">
+            <div class="kw-card__meta"><span class="kw-eyebrow">Hope Center</span><span class="kw-evidence kw-evidence--tested">Runnable demo</span></div>
+            <h3 class="kw-card__title"><a class="kw-card__link" href="case-study.html">Project, donor and funding tracking</a></h3>
+            <p class="kw-muted">The first shared system for projects, donors, indicators and funding. It replaced spreadsheets, email and verbal handoffs.</p>
+            <dl class="kw-ownership"><div><dt>My role</dt><dd>Primary architect</dd></div><div><dt>Ownership</dt><dd>≈80% of the build</dd></div><div><dt>Used by</dt><dd>~20 people, 5 teams</dd></div></dl>
+            <div class="kw-card__foot"><span class="kw-tag">Laravel</span><span class="kw-tag">Livewire</span><span class="kw-tag">MySQL</span></div>
+          </article>
+          <dl class="kw-facts">
+            <div><dt>Available</dt><dd>Remote from February 2027</dd></div>
+            <div><dt>Relocation</dt><dd>Germany, late 2027 or early 2028</dd></div>
+            <div><dt>Languages</dt><dd>Arabic native · English C1 · German A1.2</dd></div>
+          </dl>
+        </section>
+
+        <!-- Page header, crumbs, tabs, seg -->
+        <section id="nav" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="nav-h">
+          <h2 id="nav-h">Page header, breadcrumbs, tabs and segmented control</h2>
+          <p class="kw-rule">A page header has an optional mono eyebrow with the section name, the title, one lead sentence and an optional action cluster. Breadcrumbs appear on T4 and T5 pages, with the current page unlinked.</p>
+          <div class="kw-well">
+            <div class="kw-pagehead" style="padding-block: 0">
+              <p class="kw-eyebrow">Toolbox · Developer tools</p>
+              <p class="kw-display" style="font-size: var(--kw-text-3xl); line-height: 1; letter-spacing: -0.03em">Replay an approval race</p>
+              <p class="kw-lead">See which request wins and what the database keeps.</p>
+            </div>
+            <nav class="kw-crumbs" aria-label="Example breadcrumb"><ol><li><a href="toolbox.html">Toolbox</a></li><li><a href="toolbox.html">Developer tools</a></li><li aria-current="page">Request trace</li></ol></nav>
+            <div>
+              <div class="kw-tabs" role="tablist" aria-label="Example tabs">
+                <button role="tab" id="st-1" aria-controls="sp-1" aria-selected="true" tabindex="0">Alpine</button>
+                <button role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">React</button>
+                <button role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">Livewire</button>
+              </div>
+              <p id="sp-1" role="tabpanel" aria-labelledby="st-1" class="kw-small" style="padding-block-start: var(--kw-s3)">Tabs use arrow keys. The active tab has <code>ink</code> text and a 3px marker underline.</p>
+              <p id="sp-2" role="tabpanel" aria-labelledby="st-2" class="kw-small" style="padding-block-start: var(--kw-s3)" hidden>The React panel.</p>
+              <p id="sp-3" role="tabpanel" aria-labelledby="st-3" class="kw-small" style="padding-block-start: var(--kw-s3)" hidden>The Livewire panel.</p>
+            </div>
+            <div class="kw-cluster">
+              <div class="kw-seg" role="group" aria-label="Example language"><button type="button" aria-pressed="true">English</button><button type="button" aria-pressed="false">Deutsch</button></div>
+              <span class="kw-small">For 2–4 mutually exclusive view options.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Forms and search -->
+        <section id="forms" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="forms-h">
+          <h2 id="forms-h">Form fields and search</h2>
+          <p class="kw-rule">Label above, helper below, error below in <code>fail</code> with an icon. Placeholders are never labels.</p>
+          <div class="kw-well">
+            <div class="kw-cards" style="--min: 14rem">
+              <div class="kw-field"><label for="f-1">Draft name</label><input class="kw-input" id="f-1"></div>
+              <div class="kw-field"><label for="f-2">Recipient</label><input class="kw-input" id="f-2" aria-describedby="f-2-h" value="The volunteer team"><p class="kw-field__help" id="f-2-h">Who will read this?</p></div>
+              <div class="kw-field"><label for="f-3">Time available (minutes)</label><input class="kw-input" id="f-3" aria-invalid="true" aria-describedby="f-3-e" value="600"><p class="kw-field__error" id="f-3-e"><span aria-hidden="true">⚠</span> Enter 480 minutes or fewer.</p></div>
+              <div class="kw-field"><label for="f-4">Tone</label><select class="kw-select" id="f-4"><option>Neutral</option><option>Friendly</option></select></div>
+            </div>
+            <label class="kw-check"><input type="checkbox" checked> Indoor stops only</label>
+            <div class="kw-cluster">
+              <button class="kw-search" type="button" data-open-palette aria-haspopup="dialog"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="kw-search__label">Search</span><kbd>Ctrl K</kbd><span class="kw-sr">Open the search palette</span></button>
+              <span class="kw-small">Opens the command palette, a 640px dialog with grouped results.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Code, frame, table -->
+        <section id="code" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="code-h">
+          <h2 id="code-h">Code block, preview frame and table</h2>
+          <p class="kw-rule">Code sits on <code>sunken</code> with a filename bar and a copy button. Tables use <code>sm</code> text, right-aligned mono numbers and their own <code>.kw-scroll</code> wrapper.</p>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>app/ApproveRequest.php</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#sys-code">Copy</button></div>
+<pre id="sys-code"><code>$updated = DB::<span class="f">table</span>(<span class="s">'approval_requests'</span>)
+    -&gt;<span class="f">where</span>(<span class="s">'state'</span>, <span class="s">'in_review'</span>)
+    -&gt;<span class="f">where</span>(<span class="s">'version'</span>, $expectedVersion)   <span class="c">// one writer wins</span>
+    -&gt;<span class="f">update</span>([<span class="s">'state'</span> =&gt; <span class="s">'approved'</span>, <span class="s">'version'</span> =&gt; $expectedVersion + <span class="k">1</span>]);</code></pre>
+          </div>
+          <div class="kw-frame">
+            <div class="kw-frame__bar">
+              <span class="kw-small kw-mono">Preview · lifecycle stepper</span>
+              <div class="kw-cluster" style="--space: var(--kw-s2)">
+                <div class="kw-seg" role="group" aria-label="Viewport"><button type="button" aria-pressed="true">Desktop</button><button type="button" aria-pressed="false">Phone</button></div>
+                <div class="kw-seg" role="group" aria-label="Direction"><button type="button" aria-pressed="true">LTR</button><button type="button" aria-pressed="false">RTL</button></div>
+              </div>
+            </div>
+            <div class="kw-frame__stage"><span class="kw-pill kw-pill--wait">Manager review</span></div>
+          </div>
+          <div class="kw-scroll">
+            <table class="kw-table">
+              <thead><tr><th scope="col">Site</th><th scope="col" class="num">Retained</th><th scope="col" class="num">Participants</th><th scope="col" class="num">Rate</th></tr></thead>
+              <tbody>
+                <tr><td>North Hub</td><td class="num">52</td><td class="num">70</td><td class="num">74.3%</td></tr>
+                <tr><td>Harbor Point</td><td class="num">9</td><td class="num">20</td><td class="num">45.0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="kw-evidence kw-evidence--synthetic">Synthetic figures</span>
+        </section>
+
+        <!-- Feedback -->
+        <section id="feedback" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="feedback-h">
+          <h2 id="feedback-h">Callouts, empty state and toast</h2>
+          <p class="kw-rule">A callout starts with a bold one-line summary. Empty states say what’s missing and offer an action. A toast uses the same verb as the action and leaves after 4 seconds.</p>
+          <div class="kw-cards" style="--min: 16rem">
+            <div class="kw-callout"><strong>Drafts stay in this browser</strong><span class="kw-small">Download the Markdown to keep a copy elsewhere.</span></div>
+            <div class="kw-callout kw-callout--pass"><strong>1 approval · 1 audit event</strong><span class="kw-small">Read from the database after both requests.</span></div>
+            <div class="kw-callout kw-callout--wait"><strong>Still to add</strong><span class="kw-small">The prompt will ask about Purpose or mark it unknown.</span></div>
+            <div class="kw-callout kw-callout--fail"><strong>The file couldn’t be imported</strong><span class="kw-small">It is over the 4 MiB limit. Split it and try again.</span></div>
+          </div>
+          <div class="kw-empty"><strong>No kits match “pdf”.</strong><span>Try another word or clear the filters.</span><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Clear filters</button></div>
+          <div class="kw-cluster"><button class="kw-btn kw-btn--secondary" type="button" data-toast="Copied">Copy and show a toast</button></div>
+        </section>
+
+        <!-- Tracks -->
+        <section id="tracks" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="tracks-h">
+          <h2 id="tracks-h">Status tracks</h2>
+          <p class="kw-rule">Only for real sequences. Completed steps show <code>ink</code>, the current step <code>marker</code>, and upcoming steps <code>line-strong</code>.</p>
+          <div class="kw-well">
+            <ol class="kw-track" aria-label="Leave approval steps">
+              <li data-state="done"><strong>Submitted</strong><span>09:14</span></li>
+              <li data-state="done"><strong>Manager</strong><span>09:14</span></li>
+              <li data-state="current"><strong>HR</strong><span>Now</span></li>
+              <li data-state="todo"><strong>Approved</strong></li>
+            </ol>
+            <ol class="kw-track kw-track--vertical" aria-label="Timesheet close steps">
+              <li data-state="done"><strong>Resolve missing punches</strong><span>2 exceptions</span></li>
+              <li data-state="current"><strong>Confirm as employee</strong><span>Waiting</span></li>
+              <li data-state="todo"><strong>Approve as a different manager</strong></li>
+              <li data-state="todo"><strong>Lock the month as HR</strong></li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Highlighter -->
+        <section id="mark" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="mark-h">
+          <h2 id="mark-h">Highlighter mark</h2>
+          <p class="kw-rule">At most once per page, on the phrase that carries the page’s point. Never on buttons, large fills, card backgrounds, icons or charts.</p>
+          <div class="kw-cards" style="--min: 18rem">
+            <div class="kw-well">
+              <span class="kw-pill kw-pill--pass">Do</span>
+              <p class="kw-title-xl">I build the Laravel systems <span class="kw-mark" data-draw>operations teams</span> run on</p>
+              <p class="kw-small">One short key phrase, drawn once as it scrolls into view.</p>
+            </div>
+            <div class="kw-well">
+              <span class="kw-pill kw-pill--fail">Don’t</span>
+              <p class="kw-title-xl"><span class="kw-mark">I build Laravel systems</span> for <span class="kw-mark">operations teams</span></p>
+              <p class="kw-small">Several marks on one page, or a whole sentence marked, and the signal is lost. Never use marker yellow as a button or card fill.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- RTL -->
+        <section id="rtl" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="rtl-h">
+          <h2 id="rtl-h">Arabic and RTL</h2>
+          <p class="kw-rule">Any <code>lang="ar"</code> content uses IBM Plex Sans Arabic and sets <code>dir="rtl"</code>. Logical properties keep layouts correct without overrides.</p>
+          <div class="kw-well" lang="ar" dir="rtl">
+            <p class="kw-title-xl">أنشئ موجّهًا</p>
+            <p>ابدأ بمهمة. أضف ما يحتاج المساعد إلى معرفته، ثم حرِّر الموجّه وصدّره.</p>
+            <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">انسخ الموجّه</button><span class="kw-pill kw-pill--wait">مطلوب</span></div>
+          </div>
+        </section>
+
+        <!-- Motion -->
+        <section id="motion" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="motion-h">
+          <h2 id="motion-h">Motion</h2>
+          <p class="kw-rule">Fast 120ms for hover and press, base 200ms for menus and tabs, slow 320ms for panels and the palette, mark 700ms once. One easing curve, and reduced motion turns it all to 0ms.</p>
+          <div class="kw-well">
+            <div class="kw-stack" style="--space: var(--kw-s3)">
+              <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 7rem">fast · 120ms</span><span style="flex: 1; min-inline-size: 8rem; block-size: var(--kw-s2); background: var(--kw-sunken); border-radius: var(--kw-r-pill)"><span data-motion style="display: block; block-size: 100%; inline-size: 4%; background: var(--kw-ink); border-radius: var(--kw-r-pill); transition: inline-size var(--kw-fast) var(--kw-ease)"></span></span></div>
+              <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 7rem">base · 200ms</span><span style="flex: 1; min-inline-size: 8rem; block-size: var(--kw-s2); background: var(--kw-sunken); border-radius: var(--kw-r-pill)"><span data-motion style="display: block; block-size: 100%; inline-size: 4%; background: var(--kw-ink); border-radius: var(--kw-r-pill); transition: inline-size var(--kw-base) var(--kw-ease)"></span></span></div>
+              <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 7rem">slow · 320ms</span><span style="flex: 1; min-inline-size: 8rem; block-size: var(--kw-s2); background: var(--kw-sunken); border-radius: var(--kw-r-pill)"><span data-motion style="display: block; block-size: 100%; inline-size: 4%; background: var(--kw-ink); border-radius: var(--kw-r-pill); transition: inline-size var(--kw-slow) var(--kw-ease)"></span></span></div>
+              <div class="kw-cluster"><span class="kw-mono kw-small" style="inline-size: 7rem">mark · 700ms</span><span style="flex: 1; min-inline-size: 8rem; block-size: var(--kw-s2); background: var(--kw-sunken); border-radius: var(--kw-r-pill)"><span data-motion style="display: block; block-size: 100%; inline-size: 4%; background: var(--kw-ink); border-radius: var(--kw-r-pill); transition: inline-size var(--kw-mark-dur) var(--kw-ease)"></span></span></div>
+            </div>
+            <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-motion-play>Play the durations</button><span class="kw-small kw-mono">cubic-bezier(0.2, 0.8, 0.2, 1)</span></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  document.querySelectorAll('[data-toast]').forEach((b) => b.addEventListener('click', () => window.kwToast(b.dataset.toast)));
+  let on = false;
+  document.querySelector('[data-motion-play]').addEventListener('click', (e) => {
+    on = !on;
+    document.querySelectorAll('[data-motion]').forEach((bar) => (bar.style.inlineSize = on ? '100%' : '4%'));
+    e.currentTarget.textContent = on ? 'Reset the durations' : 'Play the durations';
+  });
+})();
+</script>
+</body>
+</html>

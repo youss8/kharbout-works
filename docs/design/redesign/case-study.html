@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR lifecycle platform — Kharbout Works</title>
+<meta name="description" content="Case study: the HR platform Youssef Kharbout co-built at Hope Center for contracts, leave and attendance. Decisions, the toughest problem and a leave quote you can try.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
+.kw-quote { inline-size: 100%; display: grid; gap: var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); padding: var(--kw-s4); }
+@media (min-width: 640px) { .kw-quote { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: var(--kw-s5); } }
+.kw-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--kw-s1); }
+.kw-cal__dow { font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--kw-ink-3); text-align: center; padding-block: var(--kw-s1); }
+.kw-cal button { min-block-size: 44px; min-inline-size: 0; padding: 0; border: 1px solid var(--kw-line); border-radius: var(--kw-r-sm); background: var(--kw-surface); color: var(--kw-ink); font: 500 var(--kw-text-sm)/1 var(--kw-font-mono); cursor: pointer; transition: background-color var(--kw-fast) var(--kw-ease), border-color var(--kw-fast) var(--kw-ease); }
+.kw-cal button:hover { border-color: var(--kw-ink); }
+.kw-cal button[data-kind="weekend"] { background: var(--kw-sunken); color: var(--kw-ink-3); }
+.kw-cal button[data-kind="holiday"] { background: var(--kw-wait-bg); color: var(--kw-wait); }
+.kw-cal button[aria-pressed="true"] { background: var(--kw-action); color: var(--kw-on-action); border-color: var(--kw-action); box-shadow: inset 0 -3px 0 var(--kw-marker); }
+.kw-cal button[aria-pressed="true"][data-kind] { background: var(--kw-surface); color: var(--kw-ink-2); border-color: var(--kw-ink); box-shadow: none; text-decoration: line-through; }
+.kw-callout[hidden], .kw-btn[hidden] { display: none; }
+.kw-cal button:disabled { cursor: not-allowed; opacity: 0.7; }
+</style>
+</head>
+<body data-section="work">
+<div data-kw-header></div>
+
+<main id="main">
+  <!-- T4 Detail · Header (M5: pinned, the body slides over it) -->
+  <div class="kw-pinwrap">
+  <div class="kw-pin">
+  <header class="kw-wrap kw-pagehead">
+    <nav class="kw-crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="work.html">Work</a></li>
+        <li aria-current="page">HR lifecycle platform</li>
+      </ol>
+    </nav>
+    <p class="kw-eyebrow">SYS-02 · Hope Center</p>
+    <h1>HR lifecycle platform</h1>
+    <p class="kw-lead">From employment terms to leave decisions and attendance. Hope Center managed contracts, employee records and leave requests on paper. This platform <span class="kw-mark" data-draw>brought those records and requests online</span>.</p>
+    <div class="kw-cluster">
+      <span class="kw-evidence kw-evidence--tested">Runnable demo</span>
+      <span class="kw-tag">Co-built · 3 developers</span>
+      <span class="kw-tag" data-reading-time="main article">8 min read</span>
+    </div>
+    <dl class="kw-ownership">
+      <div><dt>My role</dt><dd>HR core and UX contributor</dd></div>
+      <div><dt>Ownership</dt><dd>Core pre-RMS contributor, co-architect</dd></div>
+      <div><dt>Team</dt><dd>3 developers</dd></div>
+      <div><dt>Used by</dt><dd>5 HR staff, about 50 team members</dd></div>
+    </dl>
+    <div class="kw-cluster">
+      <a class="kw-btn kw-btn--primary" href="#leave-engine">Try the leave quote</a>
+      <a class="kw-btn kw-btn--secondary" href="#decisions">Read the decisions <span class="kw-arrow" aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+  </div>
+
+  <!-- Body with sticky contents -->
+  <div class="kw-sheet">
+  <div class="kw-wrap kw-with-aside" style="padding-block: var(--kw-s8)">
+    <nav class="kw-aside kw-noprint" aria-labelledby="toc-h">
+      <div class="kw-stack" style="--space: var(--kw-s3)">
+        <p class="kw-eyebrow" id="toc-h">On this page</p>
+        <ul role="list" class="kw-stack kw-small" style="--space: var(--kw-s2)">
+          <li><a href="#introduction">The problem</a></li>
+          <li><a href="#designed">What I designed</a></li>
+          <li><a href="#built">What I built</a></li>
+          <li><a href="#decisions">Decisions and why</a></li>
+          <li><a href="#toughest">Toughest problem</a></li>
+          <li><a href="#leave-engine">Workflow: leave approval</a></li>
+          <li><a href="#attendance-amend">Workflow: attendance and signed contracts</a></li>
+          <li><a href="#outcomes">Outcomes</a></li>
+          <li><a href="#stack">Stack and scale</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <article class="kw-stack" style="--space: var(--kw-s8)">
+      <section class="kw-stack" style="--space: var(--kw-s4)" id="introduction" aria-labelledby="introduction-h">
+        <h2 id="introduction-h">The problem</h2>
+        <div class="kw-prose">
+        <p>Contracts, employee records and leave requests lived on paper.</p>
+        <p>The platform follows employees from onboarding through changes in position, leave and attendance to offboarding. Branch and reporting line decide who can see a record and act on it. Signed PDFs use the same templates as the bilingual English and Arabic interface.</p>
+        <p>I co-designed the HR platform and developed workflows for contracts, leave and attendance with Laravel and Livewire, as one of three developers on the pre-RMS team.</p>
+      </div>
+      </section>
+
+      <section class="kw-stack" style="--space: var(--kw-s4)" id="designed" aria-labelledby="designed-h">
+        <h2 id="designed-h">What I designed</h2>
+        <div class="kw-prose">
+        <ul>
+          <li>Co-designed the employee lifecycle and the branch and reporting-line rules that determine who can see records and act on them.</li>
+          <li>Defined how leave moves from a quote to manager approval and HR review, and how attendance moves from exceptions to a locked month.</li>
+        </ul>
+      </div>
+      </section>
+
+      <section class="kw-stack" style="--space: var(--kw-s4)" id="built" aria-labelledby="built-h">
+        <h2 id="built-h">What I built</h2>
+        <div class="kw-prose">
+        <ul>
+          <li>Worked on employee profiles, organizational structure and contract amendments that preserve the terms originally signed.</li>
+          <li>Implemented leave pricing and balance changes, attendance exception handling, and the approval steps that precede overtime credit.</li>
+        </ul>
+      </div>
+      </section>
+
+      <section id="decisions" aria-labelledby="decisions-h" class="kw-stack" style="--space: var(--kw-s5)">
+        <div class="kw-stack" style="--space: var(--kw-s2)">
+          <h2 id="decisions-h">Decisions and why</h2>
+          <p class="kw-muted">Three choices shaped how HR could trust the numbers.</p>
+        </div>
+        <div class="kw-cards" style="--min: 15rem">
+          <div class="kw-card">
+            <h3>Use one quote from preview to approval</h3>
+            <p class="kw-small">Site calendars, holidays and working hours affect the charge. One pricing service supplies the preview and the reservation. Approval uses the quoted hours, so a visible balance can be reconciled with the request.</p>
+            <div class="kw-card__foot"><a href="#leave-engine">Try the leave quote <span class="kw-arrow" aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="kw-card">
+            <h3>Preserve signed terms through amendments</h3>
+            <p class="kw-small">Hours and terms change over time. Recording the original values when an amendment is applied lets HR reconstruct what was signed and compare it with the current contract.</p>
+            <div class="kw-card__foot"><a href="#attendance-amend">Open attendance and contracts <span class="kw-arrow" aria-hidden="true">↓</span></a></div>
+          </div>
+          <div class="kw-card">
+            <h3>Require a decision on missing punches</h3>
+            <p class="kw-small">A partial punch record leaves attendance unresolved. The month stays in draft until someone reviews the exceptions. Confirmation, manager approval and HR lock happen before overtime becomes leave credit.</p>
+            <div class="kw-card__foot"><a href="#attendance-amend">See the attendance review <span class="kw-arrow" aria-hidden="true">↓</span></a></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="kw-stack" style="--space: var(--kw-s4)" id="toughest" aria-labelledby="toughest-h">
+        <h2 id="toughest-h">Toughest problem: signed terms that survive change</h2>
+        <div class="kw-prose">
+        <p><strong>Signed contract terms remain reconstructible while working hours, pay tiers and leave balances change.</strong></p>
+        <p>The live contract holds the current terms. Each amendment stores an allow-listed before-and-after snapshot. Pay tiers stay outside that snapshot, in columns encrypted with a dedicated key. <code>asSigned()</code> rebuilds the originally signed terms from the first amendment's <code>before</code> values. Applying an amendment refuses to run if the live row has drifted, and a weekly job checks that the chain is continuous.</p>
+        <p>The leave balance depends on those terms. A single stateless <code>quote()</code> service powers the preview, validation, pending reservations, approval deductions and calendars. When daily hours change, an <code>amendment_offset</code> keeps the remaining days intact, and overtime credits stay isolated so a recalculation never wipes them.</p>
+        <p>Positions reference two managers: a direct line and a dotted technical line. That drives the org chart, manager visibility and leave authority when a manager is on leave, with about 133 <code>lockForUpdate</code> sites that always lock the request before the balance.</p>
+      </div>
+      </section>
+
+      <!-- Workflow 1: leave approval with embedded demo -->
+      <section id="leave-engine" aria-labelledby="leave-h" class="kw-stack" style="--space: var(--kw-s5)">
+        <div class="kw-stack" style="--space: var(--kw-s2)">
+          <p class="kw-eyebrow">Workflow 1</p>
+          <h2 id="leave-h">Leave approval</h2>
+          <p class="kw-muted kw-prose">Price a request, then act as the manager and HR. Pick a start and end day. The quote skips the Friday and Saturday site weekend and the site holiday, and the approval uses exactly the hours quoted.</p>
+        </div>
+
+        <div class="kw-frame">
+          <div class="kw-frame__bar">
+            <span class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-eyebrow">Leave quote · March 2027</span><span class="kw-evidence kw-evidence--synthetic">Synthetic data</span></span>
+            <div class="kw-seg" role="group" aria-label="Part of day" data-part>
+              <button type="button" aria-pressed="true" data-value="8">Full day</button>
+              <button type="button" aria-pressed="false" data-value="4">Morning</button>
+              <button type="button" aria-pressed="false" data-value="4">Afternoon</button>
+            </div>
+          </div>
+          <div class="kw-frame__stage">
+            <div class="kw-quote">
+              <div class="kw-stack" style="--space: var(--kw-s3)">
+                <p class="kw-small" id="cal-help">Choose the first day, then the last day. Weekend and holiday days are shown but not charged.</p>
+                <div class="kw-cal" role="group" aria-label="March 2027" aria-describedby="cal-help" data-cal></div>
+                <div class="kw-cluster kw-small" style="--space: var(--kw-s3)">
+                  <span class="kw-tag">Fri–Sat weekend</span>
+                  <span class="kw-pill kw-pill--wait">4 Mar site holiday</span>
+                </div>
+              </div>
+
+              <div class="kw-stack" style="--space: var(--kw-s4)">
+                <div class="kw-card__meta">
+                  <strong data-range>3–7 March</strong>
+                  <span class="kw-pill kw-pill--info" data-status>Quote</span>
+                </div>
+                <dl class="kw-stack" style="--space: var(--kw-s2)">
+                  <div class="kw-approval__row"><dt>Days in range</dt><dd class="kw-mono" data-days>5</dd></div>
+                  <div class="kw-approval__row"><dt>Working days charged</dt><dd class="kw-mono" data-work>2</dd></div>
+                  <div class="kw-approval__row"><dt>Hours charged</dt><dd class="kw-mono" data-hours>16 h</dd></div>
+                  <div class="kw-approval__row"><dt>Balance before</dt><dd class="kw-mono">96 h</dd></div>
+                  <div class="kw-approval__row"><dt data-after-label>Balance after</dt><dd class="kw-mono" data-after>80 h</dd></div>
+                </dl>
+                <div class="kw-stack" style="--space: var(--kw-s2)">
+                  <p class="kw-eyebrow">Not charged</p>
+                  <div class="kw-cluster" style="--space: var(--kw-s2)" data-excluded></div>
+                </div>
+                <div class="kw-callout kw-callout--fail" data-over hidden>
+                  <strong>Not enough leave balance</strong>
+                  <span class="kw-small">This request needs more hours than the 96 h available. Choose fewer days or a half day.</span>
+                </div>
+
+                <ol class="kw-track" aria-label="Approval steps" data-track>
+                  <li data-state="current"><strong>Quote</strong></li>
+                  <li data-state="todo"><strong>Manager</strong></li>
+                  <li data-state="todo"><strong>HR review</strong></li>
+                  <li data-state="todo"><strong>Approved</strong></li>
+                </ol>
+                <div class="kw-cluster">
+                  <button class="kw-btn kw-btn--secondary" type="button" data-next>Send to manager</button>
+                  <button class="kw-btn kw-btn--ghost" type="button" data-reset hidden>Start a new request</button>
+                </div>
+                <p class="kw-sr" aria-live="polite" data-live></p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="kw-small">Synthetic rules: 8 working hours a day, a 96-hour starting balance and one site holiday. Once the request is sent, the quote is locked, and approval deducts those hours.</p>
+      </section>
+
+      <!-- Workflow 2: attendance & signed contracts -->
+      <section id="attendance-amend" aria-labelledby="att-h" class="kw-stack" style="--space: var(--kw-s5)">
+        <div class="kw-stack" style="--space: var(--kw-s2)">
+          <p class="kw-eyebrow">Workflow 2</p>
+          <h2 id="att-h">Attendance and signed contracts</h2>
+          <p class="kw-muted kw-prose">Resolve missing punches, then compare current terms with signed terms. A day with no punch or one punch needs a human decision. Until then the month carries a draft watermark and cannot move on.</p>
+        </div>
+        <div class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Attendance month</span><span class="kw-evidence kw-evidence--tested">Runnable demo</span></div>
+          <ol class="kw-track kw-track--vertical" aria-label="Attendance month steps">
+            <li data-state="current"><strong>Draft</strong><span>exceptions open</span></li>
+            <li data-state="todo"><strong>Confirm</strong><span>employee</span></li>
+            <li data-state="todo"><strong>Approve</strong><span>manager</span></li>
+            <li data-state="todo"><strong>Lock</strong><span>HR</span></li>
+            <li data-state="todo"><strong>Overtime credit</strong><span>to leave</span></li>
+          </ol>
+          <p class="kw-small">In the full demo, resolve 3 November as worked full and 9 November as a half day. Employee confirmation becomes available once both exceptions are resolved. The signed-contract view compares the current terms with the terms rebuilt by <code>asSigned()</code>.</p>
+          <div class="kw-card__foot"><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Try the attendance review <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </section>
+
+      <!-- Stack & scale -->
+      <section id="outcomes" aria-labelledby="outcomes-h" class="kw-stack" style="--space: var(--kw-s5)">
+        <h2 id="outcomes-h">Outcomes</h2>
+        <p class="kw-outcome">Five HR staff and about 50 team members used the platform as contracts, records and leave moved off paper.</p>
+        <div class="kw-cards" style="--min: 15rem">
+          <div class="kw-stack" style="--space: var(--kw-s2)"><h3>Records off paper</h3><p class="kw-muted">Contracts, employee records and leave requests live in one platform instead of paper files.</p></div>
+          <div class="kw-stack" style="--space: var(--kw-s2)"><h3>Balances people can check</h3><p class="kw-muted">One pricing service powers the preview, the reservation and the approval, so every balance on screen reconciles with the request behind it.</p></div>
+          <div class="kw-stack" style="--space: var(--kw-s2)"><h3>Contracts that stay auditable</h3><p class="kw-muted">Amendments keep the originally signed terms, and <code>asSigned()</code> rebuilds them at any time.</p></div>
+        </div>
+        <figure class="kw-screen" style="--focus: 32%; --ratio: 16 / 9">
+          <div class="kw-screen__bar" aria-hidden="true"><span class="kw-screen__dots"><i></i><i></i><i></i></span><span class="kw-screen__url">kharbout-works / systems / leave-desk</span></div>
+          <img src="media/leave-engine.jpg" alt="The leave desk demo: leave balances, the request composer with a day-by-day quote, and the decision timeline" loading="lazy" decoding="async">
+          <figcaption>The leave desk demo, with synthetic data. The quote skips the weekend and the holiday, and approval uses exactly the quoted hours.</figcaption>
+        </figure>
+      </section>
+
+      <section id="stack" aria-labelledby="stack-h" class="kw-stack" style="--space: var(--kw-s5)">
+        <div class="kw-stack" style="--space: var(--kw-s2)">
+          <h2 id="stack-h">Stack and scale</h2>
+          <p class="kw-muted kw-prose">A server-driven TALL stack with Form objects and single-purpose services such as <code>LeaveRequestPricing</code>, <code>LeaveDecisionAuthority</code>, <code>ContractAmendmentService</code> and <code>MonthWorkflow</code>.</p>
+        </div>
+        <div class="kw-cluster" style="--space: var(--kw-s2)">
+          <span class="kw-tag">PHP 8.5</span><span class="kw-tag">Laravel 13</span><span class="kw-tag">Livewire 4</span><span class="kw-tag">Alpine.js</span><span class="kw-tag">MySQL</span><span class="kw-tag">Tailwind CSS v4</span><span class="kw-tag">Laravel Reverb</span><span class="kw-tag">Spatie Permission</span><span class="kw-tag">PHPUnit 12</span>
+        </div>
+        <div class="kw-scroll">
+          <table class="kw-table">
+            <caption class="kw-sr">Codebase scale audit, counts from the full three-developer repository</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col" class="num">Count</th></tr></thead>
+            <tbody>
+              <tr><td>Tables</td><td class="num">136</td></tr>
+              <tr><td>Eloquent models</td><td class="num">123</td></tr>
+              <tr><td>Livewire classes (+16 Form objects, 18 Concerns)</td><td class="num">271</td></tr>
+              <tr><td>Service classes</td><td class="num">199</td></tr>
+              <tr><td>Policies</td><td class="num">29</td></tr>
+              <tr><td><code>lockForUpdate</code> concurrency sites</td><td class="num">~133</td></tr>
+              <tr><td>Test files</td><td class="num">293</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="kw-small">Counts from the full three-developer repository, not my share of it.</p>
+      </section>
+    </article>
+  </div>
+  </div>
+  </div>
+
+  <!-- Related -->
+  <section class="kw-section" aria-labelledby="next-h">
+    <div class="kw-wrap">
+      <div class="kw-sechead"><div><p class="kw-eyebrow">Next case study</p><h2 id="next-h">Keep reading</h2></div></div>
+      <div class="kw-cards" style="--min: 20rem">
+        <article class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">SYS-03 · Hope Center</span><span class="kw-evidence kw-evidence--tested">Runnable demo</span></div>
+          <h3 class="kw-card__title"><a class="kw-card__link" href="case-study.html">Project, donor and funding tracking</a></h3>
+          <p class="kw-card__text">Funding, delivery and performance in one results framework. Lead full-stack developer, ≈80% of core features and UX (estimated).</p>
+          <div class="kw-card__foot"><span class="kw-tag">Laravel</span><span class="kw-tag">Livewire</span><span class="kw-tag">MySQL</span></div>
+        </article>
+        <article class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">SYS-01 · Prototype</span><span class="kw-pill kw-pill--wait">Held from live fleet rollout</span></div>
+          <h3 class="kw-card__title"><a class="kw-card__link" href="case-study.html">IT operations and asset helpdesk</a></h3>
+          <p class="kw-card__text">Service requests, equipment and custody. 100% solo architecture and build, architecture-verified and test-covered.</p>
+          <div class="kw-card__foot"><span class="kw-tag">TypeScript</span><span class="kw-tag">React 19</span><span class="kw-tag">PostgreSQL</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+/* Leave quote demo. Synthetic: March 2027, Fri–Sat weekend, 4 March site holiday, 8 h days, 96 h balance. */
+(() => {
+  const cal = document.querySelector('[data-cal]');
+  const q = (s) => document.querySelector(s);
+  const BAL = 96, HOLIDAY = 4, MONTH = 'March';
+  const names = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  const kindOf = (d) => { const w = (d - 1) % 7; return d === HOLIDAY ? 'holiday' : (w === 4 || w === 5) ? 'weekend' : ''; };
+  let start = 3, end = 7, picking = false, perDay = 8, step = 0;
+
+  cal.innerHTML = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((d) => `<span class="kw-cal__dow" aria-hidden="true">${d}</span>`).join('') +
+    Array.from({ length: 31 }, (_, i) => {
+      const d = i + 1, k = kindOf(d);
+      const label = `${names[i % 7]} ${d} ${MONTH}${k === 'holiday' ? ', site holiday' : k === 'weekend' ? ', weekend' : ''}`;
+      return `<button type="button" data-day="${d}"${k ? ` data-kind="${k}"` : ''} aria-label="${label}">${d}</button>`;
+    }).join('');
+
+  const steps = [...q('[data-track]').children];
+  const labels = ['Send to manager', 'Approve as manager', 'Approve as HR'];
+  const status = [['info', 'Quote'], ['wait', 'Waiting for manager'], ['wait', 'Waiting for HR'], ['pass', 'Approved']];
+
+  const render = () => {
+    let work = 0; const excluded = [];
+    cal.querySelectorAll('button').forEach((b) => {
+      const d = +b.dataset.day, inRange = d >= start && d <= end;
+      b.setAttribute('aria-pressed', String(inRange));
+      b.disabled = step > 0;
+      if (inRange) { const k = kindOf(d); k ? excluded.push(`${names[(d - 1) % 7].slice(0, 3)} ${d} Mar · ${k === 'holiday' ? 'holiday' : 'weekend'}`) : work++; }
+    });
+    const hours = work * perDay, after = BAL - hours, over = after < 0;
+    q('[data-range]').textContent = start === end ? `${start} March` : `${start}–${end} March`;
+    q('[data-days]').textContent = end - start + 1;
+    q('[data-work]').textContent = work;
+    q('[data-hours]').textContent = `${hours} h`;
+    q('[data-after]').textContent = `${after} h`;
+    q('[data-after-label]').textContent = step === 0 ? 'Balance after' : step === 3 ? 'Balance after deduction' : 'Balance after (reserved)';
+    q('[data-excluded]').innerHTML = excluded.length ? excluded.map((e) => `<span class="kw-tag">${e}</span>`).join('') : '<span class="kw-small">No days skipped</span>';
+    q('[data-over]').hidden = !over;
+    const [tone, text] = status[step];
+    const pill = q('[data-status]'); pill.className = `kw-pill kw-pill--${tone}`; pill.textContent = text;
+    steps.forEach((li, n) => (li.dataset.state = n < step ? 'done' : n === step ? 'current' : 'todo'));
+    const next = q('[data-next]');
+    next.hidden = step === 3;
+    next.textContent = labels[step] || '';
+    next.disabled = over || hours === 0;
+    q('[data-reset]').hidden = step === 0;
+    q('[data-live]').textContent = `${hours} hours charged, ${after} hours left. Status: ${text}.`;
+    document.querySelectorAll('[data-part] button').forEach((b) => (b.disabled = step > 0));
+  };
+
+  cal.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || step > 0) return;
+    const d = +b.dataset.day;
+    if (!picking) { start = end = d; picking = true; }
+    else { if (d < start) { end = start; start = d; } else end = d; picking = false; }
+    render();
+  });
+  q('[data-part]').addEventListener('kw-change', (e) => { perDay = +e.detail; render(); });
+  q('[data-next]').addEventListener('click', () => { if (step < 3) step++; render(); });
+  q('[data-reset]').addEventListener('click', () => { step = 0; render(); });
+  render();
+})();
+</script>
+</body>
+</html>

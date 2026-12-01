@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifecycle stepper and status gate — Kharbout Works</title>
+<meta name="description" content="Vault kit 13: move a proposal through seven stages with explicit transition requirements and version checks, in Alpine, React and Livewire.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
+.kw-gate { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kw-s4); }
+.kw-gate__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: var(--kw-s3); }
+.kw-gate__track { overflow-x: auto; padding-block: var(--kw-s2); }
+.kw-gate__track .kw-track { min-inline-size: 38rem; }
+.kw-gate__panel { display: grid; gap: var(--kw-s4); padding: var(--kw-s4); border: 1px solid var(--kw-line-strong); border-radius: var(--kw-r-md); background: var(--kw-paper); }
+.kw-gate__reqs { display: grid; gap: var(--kw-s1); font-size: var(--kw-text-sm); font-weight: 600; color: var(--kw-fail); }
+.kw-gate__reqs li::before { content: "✕ "; }
+.kw-gate__reqs li[data-ok] { color: var(--kw-pass); }
+.kw-gate__reqs li[data-ok]::before { content: "✓ "; }
+</style>
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+<div class="kw-wrap">
+    <header class="kw-pagehead">
+      <nav class="kw-crumbs" aria-label="Breadcrumb"><ol><li><a href="toolbox.html">Toolbox</a></li><li><a href="vault.html">Vault</a></li><li aria-current="page">Kit 13</li></ol></nav>
+      <p class="kw-eyebrow">Kit 13 · T3 Workflows · Workflows and state</p>
+      <h1>Lifecycle stepper and status gate</h1>
+      <p class="kw-lead">Move a proposal through seven stages with explicit transition requirements and version checks.</p>
+      <div class="kw-cluster">
+        <span class="kw-evidence kw-evidence--tested">Tested</span>
+        <span class="kw-tag">Observed in codebase</span>
+        <span class="kw-tag">Project Tracking · SYS-03</span>
+        <span class="kw-small">Source entries <span class="kw-mono">PT-29 · PT-30</span></span>
+      </div>
+      <div class="kw-cluster">
+        <button class="kw-btn kw-btn--primary" type="button" data-copy="#src-php">Copy the Livewire component</button>
+        <a class="kw-btn kw-btn--secondary" href="#">Run it in the Laravel app <span class="kw-arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <div class="kw-with-aside kw-with-aside--end">
+      <div class="kw-stack" style="--space: var(--kw-s8)">
+        <section class="kw-stack" id="preview" aria-labelledby="preview-h" style="--space: var(--kw-s4)">
+          <h2 id="preview-h">Try the status gate</h2>
+          <p class="kw-muted kw-prose">The proposal starts in Review. Approval needs a signed funding agreement, confirmed budget and dates, and a reason. A concurrent edit blocks the transition until you reload.</p>
+          <div class="kw-frame">
+            <div class="kw-frame__bar" role="toolbar" aria-label="Preview controls">
+              <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-eyebrow" id="seg-viewport">Viewport</span><div class="kw-seg" role="group" aria-labelledby="seg-viewport" data-seg="viewport"><button type="button" data-value="phone" aria-pressed="false">Phone</button><button type="button" data-value="tablet" aria-pressed="false">Tablet</button><button type="button" data-value="desktop" aria-pressed="true">Desktop</button></div></div>
+              <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-eyebrow" id="seg-theme">Theme</span><div class="kw-seg" role="group" aria-labelledby="seg-theme" data-seg="theme"><button type="button" data-value="light" aria-pressed="true">Light</button><button type="button" data-value="dark" aria-pressed="false">Dark</button></div></div>
+              <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-eyebrow" id="seg-dir">Direction</span><div class="kw-seg" role="group" aria-labelledby="seg-dir" data-seg="dir"><button type="button" data-value="ltr" aria-pressed="true">LTR</button><button type="button" data-value="rtl" aria-pressed="false">RTL</button></div></div>
+              <label class="kw-check"><input type="checkbox" data-gray> Grayscale</label>
+              <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-eyebrow" id="seg-impl">Build</span><div class="kw-seg" role="group" aria-labelledby="seg-impl" data-seg="impl"><button type="button" data-value="livewire" aria-pressed="true">Livewire</button><button type="button" data-value="alpine" aria-pressed="false">Alpine</button><button type="button" data-value="react" aria-pressed="false">React</button></div></div>
+            </div>
+            <div class="kw-frame__stage">
+              <div class="kw-device" data-device data-viewport="desktop" dir="ltr">
+                <section class="kw-gate" aria-labelledby="gate-h">
+                  <div class="kw-gate__head">
+                    <div><p class="kw-eyebrow">Proposal lifecycle</p><h3 id="gate-h">Proposal</h3></div>
+                    <div class="kw-cluster" style="--space: var(--kw-s2)"><span class="kw-pill kw-pill--wait" data-pill>Review</span><span class="kw-mono kw-small" data-version>v1</span></div>
+                  </div>
+                  <div class="kw-gate__track" tabindex="0" aria-label="Proposal lifecycle, scrollable">
+                    <ol class="kw-track" aria-label="Proposal lifecycle" data-track>
+                      <li data-step="Brief"><strong>Brief</strong><span></span></li>
+                      <li data-step="Draft"><strong>Draft</strong><span></span></li>
+                      <li data-step="Review"><strong>Review</strong><span></span></li>
+                      <li data-step="Approved"><strong>Approved</strong><span></span></li>
+                      <li data-step="Mobilized"><strong>Mobilized</strong><span></span></li>
+                      <li data-step="Active"><strong>Active</strong><span></span></li>
+                      <li data-step="Complete"><strong>Complete</strong><span></span></li>
+                    </ol>
+                  </div>
+                  <div class="kw-cluster">
+                    <label class="kw-check"><input type="checkbox" data-held> On hold</label>
+                    <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-begin aria-expanded="false" aria-controls="gate-panel">Change status</button>
+                  </div>
+                  <div class="kw-gate__panel" id="gate-panel" hidden>
+                    <div class="kw-field">
+                      <label for="gate-target">Next status</label>
+                      <select class="kw-select" id="gate-target" data-target></select>
+                    </div>
+                    <div class="kw-stack" style="--space: 0" data-approval-reqs>
+                      <label class="kw-check"><input type="checkbox" data-signed> Signed funding agreement</label>
+                      <label class="kw-check"><input type="checkbox" data-budget> Budget and dates confirmed</label>
+                    </div>
+                    <div class="kw-field">
+                      <label for="gate-reason">Reason</label>
+                      <textarea class="kw-textarea" id="gate-reason" data-reason aria-describedby="gate-reason-help"></textarea>
+                      <p class="kw-field__help" id="gate-reason-help">At least 10 characters. It is stored on the status_changed event.</p>
+                    </div>
+                    <div class="kw-cluster" style="--space: var(--kw-s2)">
+                      <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-concurrent>Simulate concurrent edit</button>
+                      <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-reload hidden>Reload latest version</button>
+                    </div>
+                    <ul class="kw-gate__reqs" role="list" aria-live="polite" aria-label="Unmet requirements" data-errors></ul>
+                    <div class="kw-cluster" style="--space: var(--kw-s2)">
+                      <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-cancel>Cancel</button>
+                      <button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-apply>Apply transition</button>
+                    </div>
+                  </div>
+                  <p role="status" class="kw-small" data-notice></p>
+                  <p class="kw-small"><span class="kw-evidence kw-evidence--synthetic">Synthetic</span> Fictional proposal and dates from the kit's model.</p>
+                </section>
+              </div>
+            </div>
+            <div class="kw-statusbar">
+              <span data-impl-note>Showing the Livewire build: App\Livewire\StatusGateLifecycle</span>
+              <span data-event>No transition yet</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="kw-stack" id="try" aria-labelledby="try-h" style="--space: var(--kw-s4)">
+          <h2 id="try-h">What to check</h2>
+          <ul class="kw-prose">
+            <li><strong>Review the funding and reason requirements.</strong> Choose Approved and watch each unmet requirement disappear as you satisfy it.</li>
+            <li><strong>Change a record while its transition is open.</strong> Select Simulate concurrent edit. The gate refuses until you reload the latest version.</li>
+            <li><strong>Reject and return.</strong> From Review, choose Rejected. The only legal next step is back to Draft.</li>
+          </ul>
+        </section>
+
+        <section class="kw-stack" id="source" aria-labelledby="source-h" style="--space: var(--kw-s4)">
+          <h2 id="source-h">Source for each stack</h2>
+          <p class="kw-muted kw-prose">These are the kit's published files, unchanged. Each build reads the same transition routes and requirements.</p>
+          <div class="kw-tabs" role="tablist" aria-label="Implementation">
+            <button role="tab" id="tab-livewire" aria-controls="panel-livewire" aria-selected="true" tabindex="0" type="button">Livewire</button>
+            <button role="tab" id="tab-alpine" aria-controls="panel-alpine" aria-selected="false" tabindex="-1" type="button">Alpine</button>
+            <button role="tab" id="tab-react" aria-controls="panel-react" aria-selected="false" tabindex="-1" type="button">React</button>
+            <button role="tab" id="tab-styles" aria-controls="panel-styles" aria-selected="false" tabindex="-1" type="button">Styles</button>
+          </div>
+          <div class="kw-stack" role="tabpanel" id="panel-livewire" aria-labelledby="tab-livewire">
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>app/Livewire/StatusGateLifecycle.php</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-php" aria-label="Copy app/Livewire/StatusGateLifecycle.php">Copy</button></div>
+<pre id="src-php" tabindex="0"><code>&lt;?php
+
+namespace App\Livewire;
+
+use Livewire\Attributes\Locked;
+use Livewire\Component;
+
+class StatusGateLifecycle extends Component
+{
+    private const ROUTES = ['Brief' =&gt; ['Draft'], 'Draft' =&gt; ['Review'], 'Review' =&gt; ['Approved', 'Rejected', 'Draft'], 'Rejected' =&gt; ['Draft'], 'Approved' =&gt; ['Mobilized'], 'Mobilized' =&gt; ['Active'], 'Active' =&gt; ['Complete'], 'Complete' =&gt; []];
+
+    #[Locked]
+    public string $current = 'Review';
+
+    #[Locked]
+    public int $version = 1;
+
+    #[Locked]
+    public int $expected = 1;
+
+    #[Locked]
+    public string $statusExpectedFrom = 'Review';
+
+    #[Locked]
+    public array $dates = ['Brief' =&gt; '2026-01-12', 'Draft' =&gt; '2026-01-20', 'Review' =&gt; '2026-02-03'];
+
+    #[Locked]
+    public ?array $transitionEvent = null;
+
+    public bool $held = false;
+
+    public bool $signed = false;
+
+    public bool $budget = false;
+
+    public bool $editing = false;
+
+    public string $reason = '';
+
+    public string $target = 'Approved';
+
+    public string $notice = '';
+
+    public function begin(): void
+    {
+        $this-&gt;expected = $this-&gt;version;
+        $this-&gt;target = self::ROUTES[$this-&gt;current][0] ?? $this-&gt;current;
+        $this-&gt;reason = '';
+        $this-&gt;statusExpectedFrom = $this-&gt;current;
+        $this-&gt;signed = false;
+        $this-&gt;budget = false;
+        $this-&gt;editing = true;
+    }
+
+    public function concurrentEdit(): void
+    {
+        $this-&gt;version++;
+    }
+
+    public function reloadVersion(): void
+    {
+        $this-&gt;expected = $this-&gt;version;
+    }
+
+    private function requirements(): array
+    {
+        return array_filter([
+            $this-&gt;version !== $this-&gt;expected || $this-&gt;statusExpectedFrom !== $this-&gt;current ? 'Record changed. Reload the latest version.' : null,
+            ! in_array($this-&gt;target, self::ROUTES[$this-&gt;current], true) ? 'Transition unavailable.' : null,
+            $this-&gt;held ? 'Release the hold.' : null,
+            $this-&gt;target === 'Approved' &amp;&amp; ! $this-&gt;signed ? 'Attach a signed funding agreement.' : null,
+            $this-&gt;target === 'Approved' &amp;&amp; ! $this-&gt;budget ? 'Confirm budget and dates.' : null,
+            mb_strlen(trim($this-&gt;reason)) &lt; 10 ? 'Enter a reason of at least 10 characters.' : null,
+        ]);
+    }
+
+    public function changeStatus(): void
+    {
+        if (! $this-&gt;editing || $this-&gt;requirements()) {
+            return;
+        }
+        $from = $this-&gt;current;
+        $reason = trim($this-&gt;reason);
+        $this-&gt;current = $this-&gt;target;
+        $this-&gt;dates[$this-&gt;current] = '2026-02-04';
+        $this-&gt;version++;
+        $this-&gt;transitionEvent = [
+            'type' =&gt; 'status_changed',
+            'from' =&gt; $from,
+            'to' =&gt; $this-&gt;current,
+            'version' =&gt; $this-&gt;version,
+            'reason' =&gt; $reason,
+        ];
+        $this-&gt;editing = false;
+        $this-&gt;notice = &quot;Moved to {$this-&gt;current} · &quot;.$reason;
+    }
+
+    public function render()
+    {
+        $stops = ['Brief', 'Draft', $this-&gt;current === 'Rejected' ? 'Rejected' : 'Review', 'Approved', 'Mobilized', 'Active', 'Complete'];
+        $index = array_search($this-&gt;current, $stops, true);
+        $steps = [];
+        foreach ($stops as $i =&gt; $label) {
+            $active = $label === $this-&gt;current;
+            $state = $label === 'Rejected' ? 'rejected' : ($active ? 'current' : ($i &lt; $index ? 'past' : 'ahead'));
+            $glyph = ['rejected' =&gt; '■', 'current' =&gt; '●', 'past' =&gt; '✓', 'ahead' =&gt; '○'][$state];
+            $date = $i &lt;= $index ? ($this-&gt;dates[$label] ?? null) : null;
+            $steps[] = compact('label', 'state', 'active', 'glyph', 'date');
+        }
+
+        return view('livewire.status-gate-lifecycle', ['steps' =&gt; $steps, 'legal' =&gt; self::ROUTES[$this-&gt;current], 'requirements' =&gt; $this-&gt;requirements()]);
+    }
+}</code></pre>
+          </div>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>resources/views/livewire/status-gate-lifecycle.blade.php</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-blade" aria-label="Copy resources/views/livewire/status-gate-lifecycle.blade.php">Copy</button></div>
+<pre id="src-blade" tabindex="0"><code>&lt;section class=&quot;kit-panel&quot; x-data&gt;
+&lt;ol class=&quot;flex gap-2 overflow-auto&quot; aria-label=&quot;Proposal lifecycle&quot; x-effect=&quot;$wire.current; $nextTick(() =&gt; {const step=$el.querySelector('[aria-current=step]'); if(step) $el.scrollBy({left:step.getBoundingClientRect().x+step.clientWidth/2-$el.getBoundingClientRect().x-$el.clientWidth/2})})&quot;&gt;
+@foreach($steps as $step)
+&lt;li data-step-state=&quot;{{ $step['state'] }}&quot; @if($step['active']) aria-current=&quot;step&quot; @endif&gt;
+    &lt;span&gt;{{ $step['glyph'] }} {{ $step['label'] }}&lt;/span&gt;
+    @if($held &amp;&amp; $step['active'])&lt;span class=&quot;status-badge dashed&quot;&gt;◐ On hold&lt;/span&gt;@endif
+    @if($step['date'])&lt;small&gt;&lt;time datetime=&quot;{{ $step['date'] }}&quot;&gt;&lt;bdi&gt;{{ $step['date'] }}&lt;/bdi&gt;&lt;/time&gt;&lt;/small&gt;@endif
+&lt;/li&gt;
+@endforeach
+&lt;/ol&gt;
+&lt;label&gt;&lt;input type=&quot;checkbox&quot; wire:model.live=&quot;held&quot;&gt;On hold&lt;/label&gt;&lt;button wire:click=&quot;begin&quot; @disabled(!$legal)&gt;Change status&lt;/button&gt;
+@if($editing)&lt;dialog aria-label=&quot;Transition requirements&quot; wire:ignore.self x-init=&quot;$el.showModal()&quot; x-on:cancel.prevent=&quot;$wire.$set('editing', false)&quot;&gt;&lt;label&gt;Next status&lt;select wire:model.live=&quot;target&quot;&gt;@foreach($legal as $s)&lt;option&gt;{{ $s }}&lt;/option&gt;@endforeach&lt;/select&gt;&lt;/label&gt;
+@if($target==='Approved')&lt;label&gt;&lt;input type=&quot;checkbox&quot; wire:model.live=&quot;signed&quot;&gt;Signed funding agreement&lt;/label&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; wire:model.live=&quot;budget&quot;&gt;Budget and dates confirmed&lt;/label&gt;@endif
+&lt;label&gt;Reason&lt;textarea wire:model.live.debounce.150ms=&quot;reason&quot;&gt;&lt;/textarea&gt;&lt;/label&gt;&lt;button wire:click=&quot;concurrentEdit&quot;&gt;Simulate concurrent edit&lt;/button&gt;@if($version!==$expected)&lt;button wire:click=&quot;reloadVersion&quot;&gt;Reload latest version&lt;/button&gt;@endif
+&lt;ul&gt;@foreach($requirements as $message)&lt;li&gt;{{ $message }}&lt;/li&gt;@endforeach&lt;/ul&gt;&lt;button wire:click=&quot;$set('editing',false)&quot; autofocus&gt;Cancel&lt;/button&gt;&lt;button wire:click=&quot;changeStatus&quot; @disabled($requirements)&gt;Apply transition&lt;/button&gt;&lt;/dialog&gt;@endif&lt;p role=&quot;status&quot;&gt;{{ $notice }}&lt;/p&gt;&lt;/section&gt;</code></pre>
+          </div>
+          </div>
+          <div class="kw-stack" role="tabpanel" id="panel-alpine" aria-labelledby="tab-alpine" hidden>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>alpine.html</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-alpine" aria-label="Copy alpine.html">Copy</button></div>
+<pre id="src-alpine" tabindex="0"><code>&lt;section class=&quot;kit-panel&quot; x-data=&quot;vaultKit&quot;&gt;
+    &lt;ol
+        class=&quot;flex gap-2 overflow-x-auto&quot;
+        aria-label=&quot;Proposal lifecycle&quot;
+        x-ref=&quot;track&quot;
+        x-effect=&quot;current; $nextTick(()=&gt;center($refs.track))&quot;
+    &gt;
+        &lt;template x-for=&quot;step in stepViews&quot; :key=&quot;step.label&quot;
+            &gt;&lt;li :data-step-state=&quot;step.state&quot; :aria-current=&quot;step.active?'step':null&quot;&gt;
+                &lt;span x-text=&quot;step.glyph+' '+step.label&quot;&gt;&lt;/span&gt;
+                &lt;template x-if=&quot;step.active &amp;&amp; held&quot;
+                    &gt;&lt;span class=&quot;status-badge dashed&quot;&gt;◐ On hold&lt;/span&gt;&lt;/template
+                &gt;
+                &lt;template x-if=&quot;step.date&quot;
+                    &gt;&lt;small
+                        &gt;&lt;time :datetime=&quot;step.date&quot;&gt;&lt;bdi x-text=&quot;step.date&quot;&gt;&lt;/bdi&gt;&lt;/time&gt;&lt;/small
+                &gt;&lt;/template&gt;&lt;/li
+        &gt;&lt;/template&gt;
+    &lt;/ol&gt;
+    &lt;div class=&quot;kit-row&quot;&gt;
+        &lt;label&gt;&lt;input type=&quot;checkbox&quot; x-model=&quot;held&quot; /&gt; On hold&lt;/label
+        &gt;&lt;button :disabled=&quot;!legal.length&quot; @click=&quot;begin();$refs.modal.showModal()&quot;&gt;
+            Change status
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;p role=&quot;status&quot; x-text=&quot;notice&quot;&gt;&lt;/p&gt;
+    &lt;dialog class=&quot;kit-panel&quot; x-ref=&quot;modal&quot; aria-label=&quot;Transition requirements&quot;&gt;
+        &lt;label
+            &gt;Next status&lt;select x-model=&quot;target&quot;&gt;
+                &lt;template x-for=&quot;s in legal&quot;
+                    &gt;&lt;option x-text=&quot;s&quot; :value=&quot;s&quot;&gt;&lt;/option
+                &gt;&lt;/template&gt;&lt;/select
+        &gt;&lt;/label&gt;
+        &lt;div x-show=&quot;target==='Approved'&quot;&gt;
+            &lt;label&gt;&lt;input type=&quot;checkbox&quot; x-model=&quot;signed&quot; /&gt; Signed funding agreement&lt;/label
+            &gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; x-model=&quot;budget&quot; /&gt; Budget and dates confirmed&lt;/label&gt;
+        &lt;/div&gt;
+        &lt;label&gt;Reason&lt;textarea x-model=&quot;reason&quot;&gt;&lt;/textarea&gt;&lt;/label
+        &gt;&lt;button @click=&quot;version++&quot;&gt;Simulate concurrent edit&lt;/button
+        &gt;&lt;button x-show=&quot;version!==expected&quot; @click=&quot;expected=version&quot;&gt;
+            Reload latest version
+        &lt;/button&gt;
+        &lt;ul role=&quot;status&quot;&gt;
+            &lt;template x-for=&quot;message in errors&quot;&gt;&lt;li x-text=&quot;message&quot;&gt;&lt;/li&gt;&lt;/template&gt;
+        &lt;/ul&gt;
+        &lt;div class=&quot;kit-row&quot;&gt;
+            &lt;button autofocus @click=&quot;$refs.modal.close()&quot;&gt;Cancel&lt;/button
+            &gt;&lt;button :disabled=&quot;errors.length&gt;0&quot; @click=&quot;if(apply()) $refs.modal.close()&quot;&gt;
+                Apply transition
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/dialog&gt;
+&lt;/section&gt;</code></pre>
+          </div>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>model.ts</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-model" aria-label="Copy model.ts">Copy</button></div>
+<pre id="src-model" tabindex="0"><code>export const stops = [
+    'Brief',
+    'Draft',
+    'Review',
+    'Approved',
+    'Mobilized',
+    'Active',
+    'Complete',
+] as const;
+export type Stage = (typeof stops)[number] | 'Rejected';
+interface TransitionEvent {
+    type: 'status_changed';
+    from: Stage;
+    to: Stage;
+    version: number;
+    reason: string;
+}
+const routes: Record&lt;Stage, readonly Stage[]&gt; = {
+    Brief: ['Draft'],
+    Draft: ['Review'],
+    Review: ['Approved', 'Rejected', 'Draft'],
+    Rejected: ['Draft'],
+    Approved: ['Mobilized'],
+    Mobilized: ['Active'],
+    Active: ['Complete'],
+    Complete: [],
+};
+export function centerStep(track: HTMLElement) {
+    const active = track.querySelector&lt;HTMLElement&gt;('[aria-current=step]');
+    if (active)
+        track.scrollBy({
+            left:
+                active.getBoundingClientRect().x +
+                active.offsetWidth / 2 -
+                track.getBoundingClientRect().x -
+                track.clientWidth / 2,
+            behavior: 'instant',
+        });
+}
+export default function createModel() {
+    return {
+        get stops(): readonly Stage[] {
+            return stops.map((s) =&gt;
+                s === 'Review' &amp;&amp; this.current === 'Rejected' ? 'Rejected' : s,
+            );
+        },
+        current: 'Review' as Stage,
+        held: false,
+        dates: { Brief: '2026-01-12', Draft: '2026-01-20', Review: '2026-02-03' } as Partial&lt;
+            Record&lt;Stage, string&gt;
+        &gt;,
+        expectedFrom: 'Review' as Stage,
+        get stepViews() {
+            const currentIndex = this.stops.indexOf(this.current);
+            return this.stops.map((label, i) =&gt; {
+                const state =
+                    label === 'Rejected'
+                        ? 'rejected'
+                        : i === currentIndex
+                          ? 'current'
+                          : i &lt; currentIndex
+                            ? 'past'
+                            : 'ahead';
+                return {
+                    label,
+                    state,
+                    active: label === this.current,
+                    date: i &lt;= currentIndex ? this.dates[label] : undefined,
+                    glyph: { rejected: '■', current: '●', past: '✓', ahead: '○' }[state],
+                };
+            });
+        },
+        version: 1,
+        expected: 1,
+        target: 'Approved' as Stage,
+        reason: '',
+        signed: false,
+        budget: false,
+        notice: '',
+        transitionEvent: null as TransitionEvent | null,
+        get legal() {
+            return routes[this.current];
+        },
+        begin() {
+            this.expected = this.version;
+            this.expectedFrom = this.current;
+            this.signed = false;
+            this.budget = false;
+            this.target = this.legal[0] ?? this.current;
+            this.reason = '';
+            this.notice = '';
+        },
+        get errors() {
+            const errors: string[] = [];
+            if (this.version !== this.expected || this.current !== this.expectedFrom)
+                errors.push('Record changed. Reload the latest version.');
+            if (!this.legal.includes(this.target)) errors.push('Transition unavailable.');
+            if (this.held) errors.push('Release the hold.');
+            if (this.target === 'Approved' &amp;&amp; !this.signed)
+                errors.push('Attach a signed funding agreement.');
+            if (this.target === 'Approved' &amp;&amp; !this.budget)
+                errors.push('Confirm budget and dates.');
+            if (this.reason.trim().length &lt; 10)
+                errors.push('Enter a reason of at least 10 characters.');
+            return errors;
+        },
+        apply() {
+            if (this.errors.length) return false;
+            const from = this.current;
+            const reason = this.reason.trim();
+            this.current = this.target;
+            this.dates = { ...this.dates, [this.current]: '2026-02-04' };
+            this.version++;
+            this.transitionEvent = {
+                type: 'status_changed',
+                from,
+                to: this.current,
+                version: this.version,
+                reason,
+            };
+            this.notice = 'Moved to ' + this.current + ' · ' + reason;
+            return true;
+        },
+        center: centerStep,
+    };
+}</code></pre>
+          </div>
+          </div>
+          <div class="kw-stack" role="tabpanel" id="panel-react" aria-labelledby="tab-react" hidden>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>Example.tsx</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-react" aria-label="Copy Example.tsx">Copy</button></div>
+<pre id="src-react" tabindex="0"><code>import { useEffect, useRef, useState } from 'react';
+import createModel, { centerStep, type Stage } from './model';
+export default function Example() {
+    const [m] = useState(createModel),
+        [, set] = useState(0);
+    const update = (fn: () =&gt; void) =&gt; {
+        fn();
+        set((n) =&gt; n + 1);
+    };
+    const modal = useRef&lt;HTMLDialogElement&gt;(null),
+        track = useRef&lt;HTMLOListElement&gt;(null);
+    useEffect(() =&gt; {
+        if (track.current) centerStep(track.current);
+    }, [m.current]);
+    return (
+        &lt;section className=&quot;kit-panel&quot;&gt;
+            &lt;ol className=&quot;flex gap-2 overflow-x-auto&quot; aria-label=&quot;Proposal lifecycle&quot; ref={track}&gt;
+                {m.stepViews.map((step) =&gt; (
+                    &lt;li
+                        key={step.label}
+                        data-step-state={step.state}
+                        aria-current={step.active ? 'step' : undefined}
+                    &gt;
+                        &lt;span&gt;
+                            {step.glyph} {step.label}
+                        &lt;/span&gt;
+                        {step.active &amp;&amp; m.held &amp;&amp; (
+                            &lt;span className=&quot;status-badge dashed&quot;&gt;◐ On hold&lt;/span&gt;
+                        )}
+                        {step.date &amp;&amp; (
+                            &lt;small&gt;
+                                &lt;time dateTime={step.date}&gt;
+                                    &lt;bdi&gt;{step.date}&lt;/bdi&gt;
+                                &lt;/time&gt;
+                            &lt;/small&gt;
+                        )}
+                    &lt;/li&gt;
+                ))}
+            &lt;/ol&gt;
+            &lt;div className=&quot;kit-row&quot;&gt;
+                &lt;label&gt;
+                    &lt;input
+                        type=&quot;checkbox&quot;
+                        checked={m.held}
+                        onChange={(e) =&gt;
+                            update(() =&gt; {
+                                m.held = e.target.checked;
+                            })
+                        }
+                    /&gt;{' '}
+                    On hold
+                &lt;/label&gt;
+                &lt;button
+                    disabled={!m.legal.length}
+                    onClick={() =&gt; {
+                        update(() =&gt; m.begin());
+                        modal.current?.showModal();
+                    }}
+                &gt;
+                    Change status
+                &lt;/button&gt;
+            &lt;/div&gt;
+            &lt;p role=&quot;status&quot;&gt;{m.notice}&lt;/p&gt;
+            &lt;dialog ref={modal} className=&quot;kit-panel&quot; aria-label=&quot;Transition requirements&quot;&gt;
+                &lt;label&gt;
+                    Next status
+                    &lt;select
+                        value={m.target}
+                        onChange={(e) =&gt;
+                            update(() =&gt; {
+                                m.target = e.target.value as Stage;
+                            })
+                        }
+                    &gt;
+                        {m.legal.map((s) =&gt; (
+                            &lt;option key={s}&gt;{s}&lt;/option&gt;
+                        ))}
+                    &lt;/select&gt;
+                &lt;/label&gt;
+                {m.target === 'Approved' &amp;&amp; (
+                    &lt;&gt;
+                        &lt;label&gt;
+                            &lt;input
+                                type=&quot;checkbox&quot;
+                                checked={m.signed}
+                                onChange={(e) =&gt;
+                                    update(() =&gt; {
+                                        m.signed = e.target.checked;
+                                    })
+                                }
+                            /&gt;{' '}
+                            Signed funding agreement
+                        &lt;/label&gt;
+                        &lt;label&gt;
+                            &lt;input
+                                type=&quot;checkbox&quot;
+                                checked={m.budget}
+                                onChange={(e) =&gt;
+                                    update(() =&gt; {
+                                        m.budget = e.target.checked;
+                                    })
+                                }
+                            /&gt;{' '}
+                            Budget and dates confirmed
+                        &lt;/label&gt;
+                    &lt;/&gt;
+                )}
+                &lt;label&gt;
+                    Reason
+                    &lt;textarea
+                        value={m.reason}
+                        onChange={(e) =&gt;
+                            update(() =&gt; {
+                                m.reason = e.target.value;
+                            })
+                        }
+                    /&gt;
+                &lt;/label&gt;
+                &lt;button
+                    onClick={() =&gt;
+                        update(() =&gt; {
+                            m.version++;
+                        })
+                    }
+                &gt;
+                    Simulate concurrent edit
+                &lt;/button&gt;
+                {m.version !== m.expected &amp;&amp; (
+                    &lt;button
+                        onClick={() =&gt;
+                            update(() =&gt; {
+                                m.expected = m.version;
+                            })
+                        }
+                    &gt;
+                        Reload latest version
+                    &lt;/button&gt;
+                )}
+                &lt;ul role=&quot;status&quot;&gt;
+                    {m.errors.map((err) =&gt; (
+                        &lt;li key={err}&gt;{err}&lt;/li&gt;
+                    ))}
+                &lt;/ul&gt;
+                &lt;div className=&quot;kit-row&quot;&gt;
+                    &lt;button autoFocus onClick={() =&gt; modal.current?.close()}&gt;
+                        Cancel
+                    &lt;/button&gt;
+                    &lt;button
+                        disabled={!!m.errors.length}
+                        onClick={() =&gt;
+                            update(() =&gt; {
+                                if (m.apply()) modal.current?.close();
+                            })
+                        }
+                    &gt;
+                        Apply transition
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/dialog&gt;
+        &lt;/section&gt;
+    );
+}</code></pre>
+          </div>
+          <p class="kw-small">The React example imports <code>createModel</code> and <code>centerStep</code> from <code>model.ts</code>, shown in the Alpine tab.</p>
+          </div>
+          <div class="kw-stack" role="tabpanel" id="panel-styles" aria-labelledby="tab-styles" hidden>
+          <div class="kw-code">
+            <div class="kw-code__bar"><span>style.css</span><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-copy="#src-css" aria-label="Copy style.css">Copy</button></div>
+<pre id="src-css" tabindex="0"><code>[data-step-state] {
+    flex: 0 0 auto;
+    display: grid;
+    align-content: start;
+    gap: 0.25rem;
+    padding: 0.4rem 0.55rem;
+    border: 1px solid var(--border-strong);
+}
+[data-step-state='past'] {
+    background: var(--bg-subtle);
+}
+[data-step-state='current'] {
+    border: 2px solid var(--accent-primary);
+    font-weight: 700;
+}
+[data-step-state='rejected'] {
+    border-style: dashed;
+    color: var(--status-crit);
+}
+[data-step-state] small {
+    color: var(--ink-secondary);
+    font-weight: 400;
+}</code></pre>
+          </div>
+          </div>
+        </section>
+
+        <section class="kw-stack" id="install" aria-labelledby="install-h" style="--space: var(--kw-s4)">
+          <h2 id="install-h">Reuse this kit</h2>
+          <ol class="kw-prose">
+            <li>Open the tab for your stack and copy each labelled file into the matching path.</li>
+            <li>Compile the shared styles with Tailwind v4.</li>
+            <li>For Alpine, register the default model factory as <code>vaultKit</code> before starting Alpine. For React, render the exported component. For Livewire, pair <code>App\Livewire\StatusGateLifecycle</code> with <code>resources/views/livewire/status-gate-lifecycle.blade.php</code>.</li>
+            <li>Install the dependency versions recorded in <code>package.json</code>.</li>
+          </ol>
+        </section>
+      </div>
+
+      <aside class="kw-aside kw-stack" aria-label="About this kit" style="--space: var(--kw-s5)">
+        <nav class="kw-stack" aria-labelledby="toc-h" style="--space: var(--kw-s2)">
+          <p class="kw-eyebrow" id="toc-h">On this page</p>
+          <ul class="kw-stack" role="list" style="--space: var(--kw-s2)">
+            <li><a href="#preview">Try the status gate</a></li>
+            <li><a href="#try">What to check</a></li>
+            <li><a href="#source">Source for each stack</a></li>
+            <li><a href="#install">Reuse this kit</a></li>
+            <li><a href="#related">Related kits</a></li>
+          </ul>
+        </nav>
+        <dl class="kw-facts">
+          <div><dt>Tier</dt><dd>T3 · Workflows</dd></div>
+          <div><dt>Source system</dt><dd>Project Tracking</dd></div>
+          <div><dt>Cited IDs</dt><dd class="kw-mono">PT-29 · PT-30</dd></div>
+          <div><dt>Provenance</dt><dd>Observed in codebase</dd></div>
+          <div><dt>Stacks</dt><dd>Alpine · React · Livewire 4</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+
+  <section class="kw-section" id="related" aria-labelledby="related-h">
+    <div class="kw-wrap">
+      <div class="kw-sechead"><div><p class="kw-eyebrow">Related kits</p><h2 id="related-h">Other workflow kits</h2></div><a class="kw-btn kw-btn--ghost" href="vault.html">All 20 kits <span class="kw-arrow" aria-hidden="true">→</span></a></div>
+      <ul class="kw-cards" role="list" style="--min: 18rem">
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Kit 14 · T3</span><span class="kw-evidence kw-evidence--tested">Tested</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Needs-action digest and versioned inbox</a></h3><p class="kw-card__text">A failed digest source stays visible as an incomplete report. Versioned decisions support keyboard triage and undo.</p><p class="kw-small kw-mono">IT-18 · HR-19 · PT-23</p></li>
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Kit 08 · T2</span><span class="kw-evidence kw-evidence--tested">Tested</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Guarded edits and confirmations</a></h3><p class="kw-card__text">Compare normalized inputs, protect unsaved changes and require an explicit reset.</p><p class="kw-small kw-mono">PT-19 · PT-21 · IT-11 · HR-09 · HR-10</p></li>
+        <li class="kw-card"><div class="kw-card__meta"><span class="kw-eyebrow">Kit 16 · T3</span><span class="kw-evidence kw-evidence--tested">Tested</span></div><h3 class="kw-card__title kw-card__title--sm"><a class="kw-card__link" href="#">Signed terms and dual-line org chart</a></h3><p class="kw-card__text">Reconstruct signed terms and inspect direct and technical reporting lines.</p><p class="kw-small kw-mono">HR-20 · HR-21</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  /* Same routes and requirement messages as the kit's model.ts and Example.php. */
+  const routes = { Brief: ['Draft'], Draft: ['Review'], Review: ['Approved', 'Rejected', 'Draft'], Rejected: ['Draft'], Approved: ['Mobilized'], Mobilized: ['Active'], Active: ['Complete'], Complete: [] };
+  const stops = ["Brief","Draft","Review","Approved","Mobilized","Active","Complete"];
+  const m = { current: 'Review', expectedFrom: 'Review', version: 1, expected: 1, held: false, signed: false, budget: false, target: 'Approved', reason: '', editing: false,
+    dates: { Brief: '2026-01-12', Draft: '2026-01-20', Review: '2026-02-03' } };
+  const $ = (s) => document.querySelector(s);
+  const track = [...document.querySelectorAll('[data-track] li')];
+  const panel = $('#gate-panel'), begin = $('[data-begin]'), target = $('[data-target]'), reason = $('[data-reason]');
+  const errorsEl = $('[data-errors]'), applyBtn = $('[data-apply]'), reload = $('[data-reload]');
+  const errors = () => {
+    const legal = routes[m.current];
+    return [
+      [m.version !== m.expected || m.current !== m.expectedFrom, 'Record changed. Reload the latest version.'],
+      [!legal.includes(m.target), 'Transition unavailable.'],
+      [m.held, 'Release the hold.'],
+      [m.target === 'Approved' && !m.signed, 'Attach a signed funding agreement.'],
+      [m.target === 'Approved' && !m.budget, 'Confirm budget and dates.'],
+      [m.reason.trim().length < 10, 'Enter a reason of at least 10 characters.'],
+    ].filter(([bad]) => bad).map(([, msg]) => msg);
+  };
+  const render = () => {
+    const list = stops.map((s) => (s === 'Review' && m.current === 'Rejected' ? 'Rejected' : s));
+    const idx = list.indexOf(m.current);
+    track.forEach((li, i) => {
+      const label = list[i];
+      li.querySelector('strong').textContent = label;
+      li.dataset.state = label === 'Rejected' ? 'rejected' : i === idx ? 'current' : i < idx ? 'done' : 'todo';
+      if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('span').textContent = i === idx && m.held ? 'On hold' : (i <= idx && m.dates[label]) || '';
+    });
+    const pill = $('[data-pill]');
+    pill.textContent = m.current + (m.held ? ' · on hold' : '');
+    pill.className = 'kw-pill kw-pill--' + (m.current === 'Rejected' ? 'fail' : ['Approved', 'Mobilized', 'Active', 'Complete'].includes(m.current) ? 'pass' : 'wait');
+    $('[data-version]').textContent = 'v' + m.version;
+    begin.disabled = !routes[m.current].length;
+    panel.hidden = !m.editing;
+    begin.setAttribute('aria-expanded', String(m.editing));
+    $('[data-approval-reqs]').hidden = m.target !== 'Approved';
+    reload.hidden = m.version === m.expected;
+    const errs = errors();
+    errorsEl.innerHTML = errs.length ? errs.map((e) => '<li>' + e + '</li>').join('') : '<li data-ok>All requirements met</li>';
+    applyBtn.disabled = errs.length > 0;
+  };
+  begin.addEventListener('click', () => {
+    Object.assign(m, { expected: m.version, expectedFrom: m.current, signed: false, budget: false, reason: '', editing: true });
+    m.target = routes[m.current][0] || m.current;
+    target.innerHTML = routes[m.current].map((s) => '<option>' + s + '</option>').join('');
+    target.value = m.target; reason.value = '';
+    $('[data-signed]').checked = false; $('[data-budget]').checked = false;
+    render(); target.focus();
+  });
+  $('[data-held]').addEventListener('change', (e) => { m.held = e.target.checked; render(); });
+  target.addEventListener('change', () => { m.target = target.value; render(); });
+  reason.addEventListener('input', () => { m.reason = reason.value; render(); });
+  $('[data-signed]').addEventListener('change', (e) => { m.signed = e.target.checked; render(); });
+  $('[data-budget]').addEventListener('change', (e) => { m.budget = e.target.checked; render(); });
+  $('[data-concurrent]').addEventListener('click', () => { m.version++; render(); });
+  reload.addEventListener('click', () => { m.expected = m.version; render(); });
+  $('[data-cancel]').addEventListener('click', () => { m.editing = false; render(); begin.focus(); });
+  applyBtn.addEventListener('click', () => {
+    if (errors().length) return;
+    const from = m.current, why = m.reason.trim();
+    m.current = m.target; m.dates[m.current] = '2026-02-04'; m.version++; m.editing = false;
+    $('[data-notice]').textContent = 'Moved to ' + m.current + ' · ' + why;
+    $('[data-event]').textContent = 'status_changed · ' + from + ' → ' + m.current + ' · v' + m.version;
+    render(); begin.focus();
+  });
+  render();
+
+  /* Preview toolbar */
+  const device = $('[data-device]');
+  const html = document.documentElement;
+  const theme = () => html.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  const syncTheme = () => document.querySelectorAll('[data-seg="theme"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === theme())));
+  syncTheme();
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => setTimeout(syncTheme)));
+  const notes = { livewire: 'Showing the Livewire build: App\\Livewire\\StatusGateLifecycle', alpine: 'Showing the Alpine build: x-data="vaultKit"', react: 'Showing the React build: Example.tsx' };
+  document.addEventListener('kw-change', (e) => {
+    const key = e.target.dataset.seg, v = e.detail;
+    if (key === 'viewport') device.dataset.viewport = v;
+    if (key === 'dir') device.setAttribute('dir', v);
+    if (key === 'theme') {
+      html.dataset.theme = v;
+      try { localStorage.setItem('kw-theme', v); } catch {}
+      document.querySelectorAll('[data-theme-label]').forEach((el) => (el.textContent = v === 'dark' ? 'Light theme' : 'Dark theme'));
+    }
+    if (key === 'impl') { $('[data-impl-note]').textContent = notes[v]; document.getElementById('tab-' + v).click(); }
+  });
+  $('[data-gray]').addEventListener('change', (e) => device.toggleAttribute('data-gray', e.target.checked));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt Builder — Kharbout Works</title>
+<meta name="description" content="Start with a task or a workflow, add what the assistant needs to know, then edit and export your prompt. Drafts save on this device. Sign-in, sharing and AI runs are optional.">
+<link rel="stylesheet" href="kw.css">
+</head>
+<body data-section="toolbox">
+<div data-kw-header></div>
+
+<main id="main">
+  <div class="kw-wrap kw-wrap--wide">
+    <!-- T5 Workspace · compact header -->
+    <header class="kw-pagehead kw-pagehead--compact">
+      <nav class="kw-crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="toolbox.html">Toolbox</a></li>
+          <li><a href="ai-kit.html">AI workflows</a></li>
+          <li aria-current="page">Prompt Builder</li>
+        </ol>
+      </nav>
+      <h1>Build a prompt</h1>
+      <p class="kw-muted">Start with a task. Add what the assistant needs to know, then edit and export your prompt.</p>
+      <div class="kw-cluster">
+        <span class="kw-evidence kw-evidence--recorded">Benchmark recorded</span>
+        <span class="kw-small">Works without an account. Drafts stay in this browser.</span>
+        <a class="kw-small" href="#bench">How the prompts scored</a>
+      </div>
+    </header>
+
+    <div class="kw-workspace">
+      <!-- Toolbar -->
+      <div class="kw-toolbar" role="toolbar" aria-label="Prompt tools">
+        <div class="kw-seg" role="group" aria-label="Starting point" data-start-seg>
+          <button type="button" data-value="scratch" aria-pressed="false">Start from scratch</button>
+          <button type="button" data-value="workflow" aria-pressed="true">Start from a workflow</button>
+        </div>
+        <span class="kw-toolbar__sep" aria-hidden="true"></span>
+        <div class="kw-seg" role="group" aria-label="Prompt variant" data-variant-seg>
+          <button type="button" data-value="concise" aria-pressed="true">Concise</button>
+          <button type="button" data-value="detailed" aria-pressed="false">Detailed</button>
+        </div>
+        <span class="kw-toolbar__sep" aria-hidden="true"></span>
+        <button class="kw-btn kw-btn--primary kw-btn--sm" type="button" data-copy="#pb-out">Copy prompt</button>
+        <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-download>Download Markdown (.md) <span class="kw-arrow" aria-hidden="true">↓</span></button>
+        <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-save>Save draft on this device</button>
+      </div>
+
+      <div class="kw-panes" style="--panes: minmax(0, 5fr) minmax(0, 7fr)">
+        <!-- Input pane -->
+        <section class="kw-pane" aria-labelledby="in-h">
+          <div class="kw-pane__head"><h2 id="in-h">Sections and variables</h2><button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-example>Load example</button></div>
+          <div class="kw-pane__body">
+            <div class="kw-field" data-workflow-field>
+              <label for="pb-workflow">Workflow</label>
+              <select class="kw-select" id="pb-workflow">
+                <optgroup label="Everyday">
+                  <option value="draft-email" selected>Draft an email</option>
+                  <option value="summarize-notes">Summarize notes</option>
+                  <option value="study-plan">Plan a study schedule</option>
+                  <option value="meeting-follow-up">Write a meeting follow-up</option>
+                </optgroup>
+                <optgroup label="Engineering &amp; operations">
+                  <option value="bug-to-spec">Turn a bug report into a spec</option>
+                  <option value="review-pull-request">Review a pull request</option>
+                  <option value="implementation-brief">Write an implementation brief</option>
+                  <option value="handover">Write a handover</option>
+                </optgroup>
+              </select>
+              <p class="kw-field__help" data-workflow-desc>Write an email with a clear purpose and next step.</p>
+            </div>
+            <div class="kw-stack" data-fields></div>
+            <details class="kw-stack">
+              <summary><strong>Response preferences</strong></summary>
+              <div class="kw-stack" style="padding-block-start: var(--kw-s3)">
+                <div class="kw-field">
+                  <label for="pb-audience">Audience</label>
+                  <input class="kw-input" id="pb-audience" data-pref="audience" autocomplete="off">
+                  <p class="kw-field__help">Optional. Who the answer is written for.</p>
+                </div>
+                <div class="kw-field">
+                  <label for="pb-tone">Tone</label>
+                  <select class="kw-select" id="pb-tone" data-pref="tone"><option>Neutral</option><option>Friendly</option></select>
+                </div>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <!-- Result pane -->
+        <section class="kw-pane" aria-labelledby="out-h">
+          <div class="kw-pane__head">
+            <h2 id="out-h">Compiled prompt</h2>
+            <div class="kw-cluster" style="--space: var(--kw-s2)">
+              <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-edit aria-pressed="false">Edit prompt</button>
+              <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-regen hidden>Regenerate from answers</button>
+            </div>
+          </div>
+          <div class="kw-pane__body">
+            <div class="kw-callout kw-callout--wait" data-missing>
+              <strong>Still to add</strong>
+              <span class="kw-small" data-missing-list></span>
+              <span class="kw-small">The prompt will ask about these details or mark them as unknown.</span>
+            </div>
+            <div class="kw-callout" data-edited hidden>
+              <strong>This version uses your edits</strong>
+              <span class="kw-small">Regenerate to apply the current form answers.</span>
+            </div>
+            <div class="kw-code kw-code--wrap">
+              <div class="kw-code__bar"><span data-filename>draft-email-concise.md</span><span class="kw-mono kw-small" data-chars>0 characters</span></div>
+              <pre id="pb-out" tabindex="0" aria-label="Compiled prompt" aria-live="polite"><code></code></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="kw-statusbar" role="status">
+        <span data-sb-workflow>draft-email</span>
+        <span data-sb-variant>concise</span>
+        <span data-sb-fields>3 fields · 2 missing</span>
+        <span data-sb-saved>Not saved yet</span>
+      </div>
+    </div>
+
+    <!-- Optional cloud features -->
+    <section class="kw-section" aria-labelledby="opt-h" style="padding-block: var(--kw-s7)">
+      <div class="kw-sechead">
+        <div>
+          <p class="kw-eyebrow">Optional</p>
+          <h2 id="opt-h">Sign in only when you need more</h2>
+          <p>Everything above works without an account. These features need an email sign-in code and are off until you choose them.</p>
+        </div>
+      </div>
+      <div class="kw-cards" style="--min: 20rem">
+        <article class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Cloud library</span><span class="kw-pill kw-pill--info">Optional</span></div>
+          <h3 class="kw-card__title kw-card__title--sm">Save drafts to the cloud</h3>
+          <p class="kw-muted">Sign in with an emailed code. Keep version history, and share folders with owner, editor and viewer roles.</p>
+          <div class="kw-card__foot"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Send sign-in code</button></div>
+        </article>
+        <article class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">Sharing</span><span class="kw-pill kw-pill--info">Optional</span></div>
+          <h3 class="kw-card__title kw-card__title--sm">Share a read-only snapshot</h3>
+          <p class="kw-muted">The link holds only the title and the prompt. It expires after seven days, and you can revoke it sooner.</p>
+          <div class="kw-card__foot"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Create read-only link</button></div>
+        </article>
+        <article class="kw-card">
+          <div class="kw-card__meta"><span class="kw-eyebrow">AI workbench</span><span class="kw-pill kw-pill--info">Optional</span></div>
+          <h3 class="kw-card__title kw-card__title--sm">Run and compare answers</h3>
+          <p class="kw-muted">Run the current prompt on GPT-5.4 mini after you confirm the transfer. Ten calls per verified account each day.</p>
+          <div class="kw-card__foot"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">Run current prompt</button></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recorded benchmark -->
+    <section aria-labelledby="bench-h" id="bench" class="kw-stack" style="--space: var(--kw-s4); padding-block-end: var(--kw-s7)">
+      <div class="kw-cluster"><h2 id="bench-h" class="kw-title-xl">Recorded benchmark, 25 November 2026</h2><span class="kw-evidence kw-evidence--recorded">Recorded</span></div>
+      <p class="kw-muted kw-prose">For each of eight fixtures, a plain request and the builder prompt went to the same assistant with the same facts. Scores are checks met in a single run with the detailed variant.</p>
+      <div class="kw-scroll">
+        <table class="kw-table">
+          <thead><tr><th scope="col">Profile and model</th><th scope="col">Language</th><th scope="col" class="num">Completed pairs</th><th scope="col" class="num">Plain request</th><th scope="col" class="num">Builder prompt</th></tr></thead>
+          <tbody>
+            <tr><td>Codex · GPT-5.6 Sol</td><td>English</td><td class="num">8 of 8</td><td class="num">47 / 49</td><td class="num">49 / 49</td></tr>
+            <tr><td>Qwen · Qwen3 8B via Ollama</td><td>English</td><td class="num">8 of 8</td><td class="num">40 / 49</td><td class="num">46 / 49</td></tr>
+            <tr><td>Claude Code · Claude Haiku 4.5</td><td>English</td><td class="num">2 of 8</td><td class="num">12 / 12</td><td class="num">11 / 12</td></tr>
+            <tr><td>Codex · GPT-5.6 Sol</td><td>Arabic</td><td class="num">8 of 8</td><td class="num">39 / 49</td><td class="num">49 / 49</td></tr>
+            <tr><td>Qwen · Qwen3 8B via Ollama</td><td>Arabic</td><td class="num">8 of 8</td><td class="num">39 / 49</td><td class="num">36 / 49</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div data-kw-footer></div>
+<script src="kw.js"></script>
+<script>
+(() => {
+  const f = (key, label, hint, example, required = true) => ({ key, label, hint, example, required });
+  const recipient = f('RECIPIENT', 'Recipient', 'Who will read this?', 'The volunteer team');
+  const notes = f('NOTES', 'Source notes', 'Paste the notes the answer should use.', 'The team agreed to move the workshop to Thursday. Lina will confirm the room. No deadline was set.');
+  const W = {
+    blank: { group: 'internal', desc: 'Build a prompt for a task of your own.', instruction: 'Complete the task using the supplied context and requirements.',
+      fields: [f('TASK', 'Task', 'What should the assistant do?', 'Draft a checklist for hosting a workshop.'), f('CONTEXT', 'Context', 'What information should it use?', 'Twenty people will attend in person.', false), f('CONSTRAINTS', 'Constraints', 'What limits must the answer respect?', 'Keep the checklist to one page.', false)],
+      checks: ['Preserve the supplied facts', 'Flag unknowns clearly'] },
+    'draft-email': { desc: 'Write an email with a clear purpose and next step.', instruction: 'Draft a subject line and an email that makes the requested action clear. Use the supplied facts.',
+      fields: [recipient, f('GOAL', 'Purpose', 'What should the email achieve?', 'Ask volunteers to confirm whether they can attend Thursday.'), f('DETAILS', 'Details to include', 'Add any date, location, or constraint you know.', 'Please reply by Tuesday evening.', false)],
+      checks: ['Supply a relevant subject line', 'State the requested action and any confirmed deadline'] },
+    'summarize-notes': { desc: 'Extract the key points and retain uncertainty.', instruction: 'Summarize the source notes. Identify the main points and distinguish outcomes from open questions.',
+      fields: [notes, f('FOCUS', 'What to focus on', 'Name a theme or question that matters to the reader.', 'Highlight changes to the schedule.', false)],
+      checks: ['Preserve the supplied facts', 'Identify the main points without losing open questions'] },
+    'study-plan': { desc: 'Turn a goal and available time into a study plan.', instruction: 'Create a study schedule that fits the available time. Include practice, review, and a way to check progress.',
+      fields: [f('GOAL', 'Learning goal', 'What should you be able to do by the end?', 'Solve basic probability questions independently.'), f('TIME', 'Time available', 'Give the number of days and time per session.', 'Four evenings with 30 minutes each.'), f('LEVEL', 'Starting point', 'What do you already know?', 'I can work with fractions and percentages.', false)],
+      checks: ['Fit the schedule into the time provided', 'Include observable progress checks'] },
+    'meeting-follow-up': { desc: 'Put decisions and action items into a follow-up email.', instruction: 'Write a follow-up email with the decisions, open questions, and action items. Include owners and dates where supplied, and mark the others as unknown.',
+      fields: [notes, { ...recipient, required: false }], checks: ['Keep decisions and open questions distinct', 'Preserve confirmed owners and due dates'] },
+    'bug-to-spec': { desc: 'Turn a functional bug report into a reproducible issue.', instruction: 'Write an issue title, reproduction steps, observed and expected behavior, open questions, and acceptance checks. Mark inferred steps and separate confirmed facts from hypotheses.',
+      fields: [f('OBSERVED', 'Observed behavior', 'Describe what happened and where.', 'After clearing a status filter, the catalogue stays empty.'), f('EXPECTED', 'Expected behavior', 'Describe what the user should see instead.', 'Clearing the filter should restore the full list.'), f('STEPS', 'Confirmed steps', 'What did you actually verify?', 'Open the catalogue, select Open, then use Clear filters.', false), f('ENVIRONMENT', 'Environment', 'Include device, version, or uncertainty if relevant.', 'Seen in a desktop browser. Fresh page load is unverified.', false)],
+      checks: ['State observed and expected behavior', 'Separate verified and inferred steps', 'Give testable acceptance criteria'] },
+    'review-pull-request': { desc: 'Request an evidence-based review of a change.', instruction: 'Review the change for correctness and regressions. Cite supplied evidence. When given only a summary, ask review questions and identify the evidence needed for findings.',
+      fields: [f('GOAL', 'Intended change', 'Describe the behavior the change should deliver.', 'Restore focus to the search button when the dialog closes.'), f('DIFF', 'Diff or summary', 'Paste the relevant diff or describe what changed.', 'Summary only: closeDialog now calls focus() on the search button.'), f('CONCERNS', 'Areas to check', 'Add specific behaviors or known risks.', 'Keyboard dismissal and navigation away from the page.', false)],
+      checks: ['Tie findings to the supplied evidence', 'Identify regression risks and specific checks'] },
+    'implementation-brief': { desc: 'Define a scoped change with checks and open decisions.', instruction: 'Write an implementation brief with scope, approach, implementation steps, open questions, and acceptance checks. Label assumptions and identify evidence to consult before changing code.',
+      fields: [f('GOAL', 'Goal', 'Describe the user-visible outcome.', 'Restore catalogue results when the status filter is cleared.'), f('CONTEXT', 'Confirmed context', 'Include facts the next step can rely on.', 'Clearing the Open filter leaves an empty list until reload.', false), f('CONSTRAINTS', 'Constraints', 'Describe what the implementation must respect.', 'Reuse the existing filter controls and preserve keyboard focus.', false)],
+      checks: ['State the intended outcome and bounded scope', 'Provide implementation and verification steps'] },
+    handover: { desc: 'Prepare a handover with status, owners, and next steps.', instruction: 'Draft a handover with the current state, next actions, known owners, blockers, and open decisions. Mark missing owners or dates as unknown.',
+      fields: [recipient, f('STATUS', 'Current state', 'What is complete and what remains open?', 'The draft schedule is ready. The room has yet to be confirmed.'), f('NEXT', 'Next action', 'Give the next step and owner if known.', 'Lina will ask facilities to confirm the room.'), f('BLOCKERS', 'Blockers or references', 'Include any known dependency or useful reference.', 'The room booking is still pending.', false)],
+      checks: ['Identify the next action and its owner', 'Flag unknowns clearly'] },
+  };
+
+  const $ = (s) => document.querySelector(s);
+  const out = $('#pb-out code');
+  const pre = $('#pb-out');
+  const fieldsEl = $('[data-fields]');
+  let mode = 'workflow';
+  let id = 'draft-email';
+  let variant = 'concise';
+  let values = { RECIPIENT: 'The volunteer team' };
+  let edited = null;
+
+  const renderFields = () => {
+    const wf = W[id];
+    $('[data-workflow-desc]').textContent = wf.desc;
+    fieldsEl.innerHTML = '';
+    wf.fields.forEach((fd) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'kw-field';
+      const fid = 'pb-' + fd.key.toLowerCase();
+      const long = ['NOTES', 'DIFF', 'STATUS', 'OBSERVED'].includes(fd.key);
+      wrap.innerHTML = `<label for="${fid}"></label>${long ? `<textarea class="kw-textarea" id="${fid}" aria-describedby="${fid}-h"></textarea>` : `<input class="kw-input" id="${fid}" aria-describedby="${fid}-h" autocomplete="off">`}<p class="kw-field__help" id="${fid}-h"></p>`;
+      wrap.querySelector('label').textContent = fd.label + (fd.required ? '' : ' (optional)');
+      wrap.querySelector('p').textContent = fd.hint + '  {{' + fd.key + '}}';
+      const input = wrap.querySelector('input, textarea');
+      input.value = values[fd.key] || '';
+      input.addEventListener('input', () => { values[fd.key] = input.value; compile(); });
+      fieldsEl.append(wrap);
+    });
+  };
+
+  const compile = () => {
+    const wf = W[id];
+    const filled = wf.fields.filter((fd) => (values[fd.key] || '').trim());
+    const missing = wf.fields.filter((fd) => fd.required && !(values[fd.key] || '').trim());
+    const audience = $('#pb-audience').value.trim();
+    const req = [
+      'Write the response in English.',
+      variant === 'concise' ? 'Keep the response concise.' : 'Give a detailed, structured response.',
+      'Use the supplied context as source material. Flag any assumptions.',
+      audience ? 'Audience: ' + audience : '',
+      'Tone: ' + $('#pb-tone').value,
+      missing.length ? 'Ask a focused question or mark as unknown: ' + missing.map((m) => m.label).join(', ') + '.' : '',
+      ...(variant === 'detailed' ? wf.checks.map((c) => c + '.') : []),
+    ].filter(Boolean).map((l) => '- ' + l).join('\n');
+    const ctx = filled.map((fd) => `### ${fd.label}\n${values[fd.key].trim()}`).join('\n\n');
+    const text = ['## Task\n' + wf.instruction, ctx ? '## Provided context\n' + ctx : '', '## Response requirements\n' + req].filter(Boolean).join('\n\n');
+    if (edited === null) out.textContent = text;
+    $('[data-missing]').hidden = !missing.length;
+    $('[data-missing-list]').textContent = missing.map((m) => m.label).join(', ');
+    $('[data-chars]').textContent = out.textContent.length + ' characters';
+    $('[data-filename]').textContent = `${id}-${variant}.md`;
+    $('[data-sb-workflow]').textContent = mode === 'scratch' ? 'blank prompt' : id;
+    $('[data-sb-variant]').textContent = variant;
+    $('[data-sb-fields]').textContent = `${wf.fields.length} fields · ${missing.length} missing`;
+  };
+
+  const setWorkflow = (next) => { id = next; values = {}; edited = null; setEditing(false); renderFields(); compile(); };
+  $('#pb-workflow').addEventListener('change', (e) => setWorkflow(e.target.value));
+  $('[data-start-seg]').addEventListener('kw-change', (e) => {
+    mode = e.detail;
+    $('[data-workflow-field]').hidden = mode === 'scratch';
+    setWorkflow(mode === 'scratch' ? 'blank' : $('#pb-workflow').value);
+  });
+  $('[data-variant-seg]').addEventListener('kw-change', (e) => { variant = e.detail; compile(); });
+  document.querySelectorAll('[data-pref]').forEach((p) => p.addEventListener('input', compile));
+  $('[data-example]').addEventListener('click', () => {
+    W[id].fields.forEach((fd) => (values[fd.key] = fd.example));
+    edited = null; setEditing(false); renderFields(); compile(); window.kwToast('Example loaded');
+  });
+
+  const editBtn = $('[data-edit]');
+  const setEditing = (on) => {
+    pre.contentEditable = on ? 'true' : 'false';
+    editBtn.setAttribute('aria-pressed', String(on));
+    editBtn.textContent = on ? 'Done editing' : 'Edit prompt';
+    $('[data-regen]').hidden = edited === null && !on;
+    $('[data-edited]').hidden = edited === null;
+    if (on) pre.focus();
+  };
+  editBtn.addEventListener('click', () => setEditing(pre.contentEditable !== 'true'));
+  pre.addEventListener('input', () => { edited = pre.innerText; $('[data-edited]').hidden = false; $('[data-chars]').textContent = edited.length + ' characters'; });
+  $('[data-regen]').addEventListener('click', () => { edited = null; setEditing(false); compile(); });
+
+  $('[data-download]').addEventListener('click', () => {
+    const blob = new Blob([pre.innerText], { type: 'text/markdown' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = `${id}-${variant}.md`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    window.kwToast('Downloaded');
+  });
+  $('[data-save]').addEventListener('click', () => {
+    const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    try { localStorage.setItem('kw-prompt-draft', JSON.stringify({ id, variant, values, edited })); $('[data-sb-saved]').textContent = 'Saved on this device at ' + time; window.kwToast('Saved'); }
+    catch { $('[data-sb-saved]').textContent = 'Storage unavailable. Download the Markdown to keep it.'; window.kwToast('Could not save. Download the Markdown instead'); }
+  });
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('kw-prompt-draft') || 'null');
+    if (saved && W[saved.id] && saved.id !== 'blank') { id = saved.id; values = saved.values || {}; $('#pb-workflow').value = id; $('[data-sb-saved]').textContent = 'Draft restored from this device'; }
+  } catch {}
+  renderFields();
+  compile();
+})();
+</script>
+</body>
+</html>
