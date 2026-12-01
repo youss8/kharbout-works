@@ -1,10 +1,8 @@
 ---
-import { ArrowLeft, ArrowUpRight, Clipboard, Download } from 'lucide-react';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import { evidenceLabels, skillGuides, skillPath } from '../../data/claude-skills';
 import { adapterName } from '../../lib/claude-skill-exports';
-import '../../styles/workbench.css';
-import '../../styles/resource-workspaces.css';
+import '../../styles/kw/pages/t9b.css';
 
 export function getStaticPaths() {
     return skillGuides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
@@ -16,6 +14,7 @@ const aliases = guide.aliases.filter((alias) => alias.toLowerCase() !== guide.na
 const listing = guide.listing;
 const downloadRoot = '/claude-code-skills/download/' + guide.slug + '/';
 const folder = adapterName(guide.slug);
+const run = guide.exampleRun;
 const evidenceGroups = guide.compatibility.reduce(
     (groups, host) => {
         const sameEvidence = groups.find(
@@ -46,120 +45,196 @@ const sources = [...new Set([guide.source, ...(guide.upstream ? [guide.upstream]
         return { href, label };
     },
 );
+const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).join(' · ');
 ---
 
 <BaseLayout title={guide.name + ' · Claude Code skills'} description={guide.description}>
-    <div class="page-shell guide resource-shell">
-        <nav aria-label="Breadcrumb" class="breadcrumbs">
-            <a href="/claude-code-skills/" data-directory-return>
-                <ArrowLeft className="directional-icon" size={15} aria-hidden="true" />
-                <span>Claude Code skills</span>
-            </a>
-            <span aria-hidden="true">/</span>
-            <a href={topicPath}>{guide.category}</a>
-        </nav>
-        <header class="page-heading">
-            <p class="section-id">{guide.kind}</p>
-            <h1>{guide.name}</h1>
-            <p>{guide.description}</p>
-            <nav class="guide-nav" aria-label="In this guide">
-                <a href="#agent-support">Agent compatibility</a>
-                <a href="#example-prompt">Example prompt</a>
-                <a href="#example-status">Example status</a>
-                <a href="#downloads">
-                    <Download size={15} aria-hidden="true" /> Downloads
-                </a>
+    <div class="kw-wrap kw-t9b-page kw-skill">
+        <header class="kw-pagehead">
+            <nav class="kw-crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li><a href="/workbench/">Toolbox</a></li>
+                    <li>
+                        <a href="/claude-code-skills/" data-directory-return>
+                            <span>Claude Code skills</span>
+                        </a>
+                    </li>
+                    <li><a href={topicPath}>{guide.category}</a></li>
+                    <li aria-current="page">{guide.name}</li>
+                </ol>
             </nav>
+            <p class="kw-eyebrow">{eyebrow}</p>
+            <h1>{guide.name}</h1>
+            <p class="kw-lead">{guide.description}</p>
+            <div class="kw-cluster">
+                {run ? (
+                    <>
+                        <span class="kw-evidence kw-evidence--tested">Tested</span>
+                        <span class="kw-small">
+                            Example passed in {run.agent} {run.version} on{' '}
+                            <time datetime={run.date}>{run.date}</time>
+                        </span>
+                    </>
+                ) : (
+                    <>
+                        <span class="kw-evidence kw-evidence--planned">Planned</span>
+                        <span class="kw-small">
+                            The example prompt has not run in its intended assistant yet.
+                        </span>
+                    </>
+                )}
+            </div>
+            <div class="kw-cluster">
+                <a
+                    class="kw-btn kw-btn--primary"
+                    href={downloadRoot + guide.slug + '.zip'}
+                    download={'guide-' + guide.slug + '.zip'}
+                >
+                    Download the guide (ZIP) <span class="kw-arrow" aria-hidden="true">↓</span>
+                </a>
+                <a class="kw-btn kw-btn--secondary" href="#install">Install it in your project</a>
+            </div>
         </header>
-        <div class="guide-layout">
-            <article aria-label={'Using ' + guide.name}>
-                <section>
+
+        <div class="kw-with-aside kw-with-aside--end kw-skill__layout">
+            <article
+                class="kw-stack kw-skill__main"
+                aria-label={'Using ' + guide.name}
+                style="--space: var(--kw-s7)"
+            >
+                <section class="kw-stack" id="inputs" style="--space: var(--kw-s3)">
                     <h2>What you need</h2>
-                    <p>{guide.requirements}</p>
-                    <a class="setup-link" href="#publisher">
-                        Find setup instructions
-                    </a>
+                    <p class="kw-prose">{guide.requirements}</p>
+                    <a class="kw-small" href="#publisher">Find setup instructions</a>
                 </section>
-                <section>
+                <section class="kw-stack" id="usage" style="--space: var(--kw-s3)">
                     <h2>How to use it</h2>
-                    <ol>
+                    <ol class="kw-prose kw-skill__steps">
                         {guide.steps.map((step) => (
                             <li>{step}</li>
                         ))}
                     </ol>
                 </section>
-                <section class="example">
-                    <h2 id="example-prompt" tabindex="-1">
-                        Example prompt
-                    </h2>
-                    <blockquote id="prompt" tabindex="-1">
-                        {guide.example}
-                    </blockquote>
-                    <button type="button" id="copy" hidden>
-                        <Clipboard size={15} aria-hidden="true" />
-                        Copy example
-                    </button>
-                    <span role="status" id="copy-status"></span>
+                <section class="kw-stack" style="--space: var(--kw-s4)">
+                    <h2 id="example-prompt" tabindex="-1">Example prompt</h2>
+                    <div class="kw-code">
+                        <div class="kw-code__bar">
+                            <span>Prompt to paste</span>
+                            <span class="kw-cluster" style="--space: var(--kw-s2)">
+                                <span role="status" id="copy-status" class="kw-skill__status"></span>
+                                <button
+                                    type="button"
+                                    class="kw-btn kw-btn--ghost kw-btn--sm"
+                                    id="copy"
+                                    hidden
+                                >
+                                    Copy example
+                                </button>
+                            </span>
+                        </div>
+                        <blockquote id="prompt" class="kw-skill__prompt" tabindex="-1">
+                            {guide.example}
+                        </blockquote>
+                    </div>
                 </section>
-                <section>
+                <section class="kw-callout kw-skill__check">
                     <h2>Check the result</h2>
                     <p>{guide.check}</p>
                 </section>
-                <section aria-labelledby="agent-support">
+                <section class="kw-stack" aria-labelledby="agent-support" style="--space: var(--kw-s4)">
                     <h2 id="agent-support">Agent compatibility</h2>
-                    {guide.exampleRun && (
-                        <a class="tested-link" href="#example-status">
-                            Example passed in {guide.exampleRun.agent} {guide.exampleRun.version} ·
-                            View the result
-                        </a>
+                    {run && (
+                        <p>
+                            <a href="#example-status">
+                                Example passed in {run.agent} {run.version} · View the result
+                            </a>
+                        </p>
                     )}
-                    <ul class="agent-list">
-                        {evidenceGroups.map((group) => (
-                            <li>
-                                <strong>{group.agents.join(' · ')}</strong>
-                                <a href={group.source}>
-                                    {evidenceLabels[group.level]}
-                                    <ArrowUpRight size={13} aria-hidden="true" />
-                                </a>
-                            </li>
-                        ))}
-                    </ul>
+                    <div class="kw-scroll">
+                        <table class="kw-table">
+                            <caption class="kw-sr">
+                                Agents that can use {guide.name}, and the evidence for each
+                            </caption>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Agent</th>
+                                    <th scope="col">Evidence</th>
+                                    <th scope="col">Source</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {evidenceGroups.map((group) => (
+                                    <tr>
+                                        <th scope="row">{group.agents.join(' · ')}</th>
+                                        <td>
+                                            {group.level === 'verified' ? (
+                                                <span class="kw-evidence kw-evidence--tested">
+                                                    {evidenceLabels[group.level]}
+                                                </span>
+                                            ) : group.level === 'guide' ? (
+                                                <span class="kw-evidence kw-evidence--guide">
+                                                    {evidenceLabels[group.level]}
+                                                </span>
+                                            ) : (
+                                                evidenceLabels[group.level]
+                                            )}
+                                        </td>
+                                        <td>
+                                            <a href={group.source}>
+                                                {new URL(group.source).hostname}
+                                                <span aria-hidden="true">↗</span>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
                     {guide.formatFile && (
-                        <p class="scope">
+                        <p class="kw-small">
                             The standard-format assessment covers the{' '}
                             <a href={guide.formatFile}>CollectiveBrain edition of this skill</a>.
                         </p>
                     )}
-                    {guide.compatibilityNote && <p class="scope">{guide.compatibilityNote}</p>}
-                    <p class="scope">
+                    {guide.compatibilityNote && <p class="kw-small">{guide.compatibilityNote}</p>}
+                    <p class="kw-small">
                         Publisher and directory labels identify who lists the original skill.
                         Standard format means the agent reads this type of skill file. Guide only
                         applies to the downloadable instructions. The example status records whether
                         the full workflow has been tested.
                     </p>
                 </section>
-                <section class="downloads" aria-labelledby="downloads">
+                <section class="kw-stack downloads" aria-labelledby="downloads" style="--space: var(--kw-s4)">
                     <h2 id="downloads">Download this guide</h2>
-                    <p>
+                    <p class="kw-muted">
                         The ZIP contains this site’s instructions and guide data. You can also
                         download either file separately.
                     </p>
-                    <div class="file-links">
+                    <div class="kw-cluster" style="--space: var(--kw-s2)">
                         <a
+                            class="kw-btn kw-btn--secondary kw-btn--sm"
                             href={downloadRoot + guide.slug + '.zip'}
                             download={'guide-' + guide.slug + '.zip'}
                         >
-                            <Download size={15} aria-hidden="true" /> Guide ZIP
+                            Guide ZIP <span class="kw-arrow" aria-hidden="true">↓</span>
                         </a>
-                        <a href={downloadRoot + 'SKILL.md'} download="SKILL.md">
-                            SKILL.md
+                        <a
+                            class="kw-btn kw-btn--secondary kw-btn--sm"
+                            href={downloadRoot + 'SKILL.md'}
+                            download="SKILL.md"
+                        >
+                            SKILL.md <span class="kw-arrow" aria-hidden="true">↓</span>
                         </a>
-                        <a href={downloadRoot + 'guide.json'} download="guide.json">
-                            Guide JSON
+                        <a
+                            class="kw-btn kw-btn--secondary kw-btn--sm"
+                            href={downloadRoot + 'guide.json'}
+                            download="guide.json"
+                        >
+                            Guide JSON <span class="kw-arrow" aria-hidden="true">↓</span>
                         </a>
                     </div>
                     {guide.discovery && (
-                        <p class="discovery">
+                        <p class="discovery kw-callout kw-callout--pass">
                             <strong>Guide discovery verified.</strong>{' '}
                             {Object.entries(guide.discovery.hosts)
                                 .map(([agent, version]) => agent + ' ' + version)
@@ -168,158 +243,179 @@ const sources = [...new Set([guide.source, ...(guide.upstream ? [guide.upstream]
                             <time datetime={guide.discovery.date}>{guide.discovery.date}</time>.
                         </p>
                     )}
-                    <details>
-                        <summary>Use this download in Codex or Claude Code</summary>
-                        <p>
-                            Extract the ZIP. Place its <code>{folder}/</code> folder inside{' '}
-                            <code>.agents/skills/</code> for Codex or <code>.claude/skills/</code>{' '}
-                            for Claude Code in your project. If you downloaded Markdown alone,
-                            create that folder and save the file as <code>SKILL.md</code>.
-                        </p>
-                        <p>
-                            In Codex, select <code>{'$' + folder}</code>. In Claude Code, type{' '}
-                            <code>{'/' + folder}</code>. Supply the inputs listed above and try the
-                            example prompt. Install any required publisher tools separately.
-                        </p>
-                    </details>
+                    <h3 id="install">Install it in your project</h3>
+                    <ol class="kw-prose kw-skill__steps">
+                        <li>Extract the ZIP.</li>
+                        <li>
+                            Place its <code>{folder}/</code> folder inside{' '}
+                            <code>.claude/skills/</code> for Claude Code or{' '}
+                            <code>.agents/skills/</code> for Codex. If you downloaded the Markdown
+                            file alone, create that folder and save the file as{' '}
+                            <code>SKILL.md</code>.
+                        </li>
+                        <li>
+                            In Claude Code, type <code>{'/' + folder}</code>. In Codex, select{' '}
+                            <code>{'$' + folder}</code>.
+                        </li>
+                        <li>
+                            Supply the inputs listed above and try the example prompt. Install any
+                            required publisher tools separately.
+                        </li>
+                    </ol>
+                    <div class="kw-code">
+                        <div class="kw-code__bar"><span>Folder layout</span></div>
+                        <pre class="kw-wrap-text"><code>{'.claude/skills/' + folder + '/SKILL.md   # Claude Code\n.agents/skills/' + folder + '/SKILL.md   # Codex'}</code></pre>
+                    </div>
                     <h3 id="publisher">Publisher files &amp; setup</h3>
-                    {guide.delivery.note && <p>{guide.delivery.note}</p>}
-                    <div class="publisher-links">
-                        <a href={guide.delivery.url}>
-                            {guide.delivery.label}
-                            <ArrowUpRight size={14} aria-hidden="true" />
+                    {guide.delivery.note && <p class="kw-muted">{guide.delivery.note}</p>}
+                    <div class="kw-cluster publisher-links" style="--space: var(--kw-s2)">
+                        <a class="kw-btn kw-btn--ghost kw-btn--sm" href={guide.delivery.url}>
+                            {guide.delivery.label} <span class="kw-arrow" aria-hidden="true">↗</span>
                         </a>
                         {guide.delivery.packageUrl && (
-                            <a href={guide.delivery.packageUrl}>
-                                {guide.delivery.packageLabel}
-                                <ArrowUpRight size={14} aria-hidden="true" />
+                            <a class="kw-btn kw-btn--ghost kw-btn--sm" href={guide.delivery.packageUrl}>
+                                {guide.delivery.packageLabel}{' '}
+                                <span class="kw-arrow" aria-hidden="true">↗</span>
                             </a>
                         )}
                         {guide.delivery.repositoryZip && (
-                            <a href={guide.delivery.repositoryZip}>
-                                Download full publisher repository (.zip)
-                                <ArrowUpRight size={14} aria-hidden="true" />
+                            <a
+                                class="kw-btn kw-btn--ghost kw-btn--sm"
+                                href={guide.delivery.repositoryZip}
+                            >
+                                Download full publisher repository (.zip){' '}
+                                <span class="kw-arrow" aria-hidden="true">↗</span>
                             </a>
                         )}
                     </div>
                 </section>
             </article>
-            <aside aria-label="Guide details">
-                <h2 id="example-status">Example status</h2>
-                {guide.exampleRun ? (
-                    <>
-                        <p>
-                            <strong>
-                                Passed in {guide.exampleRun.agent} {guide.exampleRun.version}.
-                            </strong>{' '}
-                            Checked{' '}
-                            <time datetime={guide.exampleRun.date}>{guide.exampleRun.date}</time>.
-                        </p>
-                        <p>{guide.exampleRun.result}</p>
-                        <details class="observed">
-                            <summary>See the actual output</summary>
-                            <ul>
-                                {guide.exampleRun.messages.map((message) => (
-                                    <li>{message}</li>
+            <aside class="kw-stack kw-skill__aside" aria-label="Guide details">
+                <nav class="kw-toc" aria-label="In this guide">
+                    <p class="kw-eyebrow">In this guide</p>
+                    <ol>
+                        <li><a href="#inputs">What you need</a></li>
+                        <li><a href="#usage">How to use it</a></li>
+                        <li><a href="#example-prompt">Example prompt</a></li>
+                        <li><a href="#example-status">Example status</a></li>
+                        <li><a href="#agent-support">Agent compatibility</a></li>
+                        <li><a href="#downloads">Downloads</a></li>
+                        <li><a href="#install">Install it</a></li>
+                    </ol>
+                </nav>
+                <div class="kw-stack kw-skill__panel">
+                    <h2 id="example-status">Example status</h2>
+                    {run ? (
+                        <div class="kw-callout kw-callout--pass">
+                            <p>
+                                <strong>
+                                    Passed in {run.agent} {run.version}.
+                                </strong>{' '}
+                                Checked <time datetime={run.date}>{run.date}</time>.
+                            </p>
+                            <p>{run.result}</p>
+                            <details class="observed kw-t9b-details">
+                                <summary>See the actual output</summary>
+                                <ul class="kw-skill__output" role="list">
+                                    {run.messages.map((message) => (
+                                        <li>{message}</li>
+                                    ))}
+                                </ul>
+                                <a href={run.source}>
+                                    Tested skill file <span aria-hidden="true">↗</span>
+                                </a>
+                            </details>
+                        </div>
+                    ) : (
+                        <div class="kw-callout kw-callout--wait">
+                            <p>
+                                <strong>Planned.</strong> A complete run of this prompt in its
+                                intended assistant is pending.
+                            </p>
+                        </div>
+                    )}
+                    {guide.toolCheck && (
+                        <section class="kw-stack" aria-label="Tool verification" style="--space: var(--kw-s2)">
+                            <h2>Tool verification</h2>
+                            <p class="kw-small">{guide.toolCheck.result}</p>
+                            <p class="kw-small">
+                                Checked{' '}
+                                <time datetime={guide.toolCheck.date}>{guide.toolCheck.date}</time>
+                            </p>
+                        </section>
+                    )}
+                    {aliases.length > 0 && (
+                        <>
+                            <h2>Also listed as</h2>
+                            <p class="kw-small kw-mono">{aliases.join(' · ')}</p>
+                        </>
+                    )}
+                    <h2 id="guide-sources">Sources &amp; setup</h2>
+                    <ul class="kw-skill__links" role="list">
+                        {sources.map(({ href, label }) => (
+                            <li>
+                                <a href={href}>
+                                    {label} <span aria-hidden="true">↗</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {listing && (
+                        <>
+                            <h2>CollectiveBrain listing details</h2>
+                            <dl class="kw-skill__facts">
+                                {listing.author && (
+                                    <>
+                                        <dt>Credited to</dt>
+                                        <dd>{listing.author}</dd>
+                                    </>
+                                )}
+                                {listing.platforms && (
+                                    <>
+                                        <dt>Listed for</dt>
+                                        <dd>{listing.platforms.join(' · ')}</dd>
+                                    </>
+                                )}
+                                {listing.level && (
+                                    <>
+                                        <dt>Level</dt>
+                                        <dd>{listing.level}</dd>
+                                    </>
+                                )}
+                                {listing.version && (
+                                    <>
+                                        <dt>Version</dt>
+                                        <dd>{listing.version}</dd>
+                                    </>
+                                )}
+                                {listing.updated && (
+                                    <>
+                                        <dt>Updated</dt>
+                                        <dd>
+                                            <time datetime={listing.updated}>{listing.updated}</time>
+                                        </dd>
+                                    </>
+                                )}
+                            </dl>
+                        </>
+                    )}
+                    {related.length > 0 && (
+                        <>
+                            <h2>Related guides</h2>
+                            <ul class="kw-skill__links" role="list">
+                                {related.map((item) => (
+                                    <li>
+                                        <a href={skillPath(item.slug)}>{item.name}</a>
+                                    </li>
                                 ))}
                             </ul>
-                            <a href={guide.exampleRun.source}>
-                                Tested skill file
-                                <ArrowUpRight size={13} aria-hidden="true" />
-                            </a>
-                        </details>
-                    </>
-                ) : (
-                    <p>
-                        <strong>Planned.</strong> A complete run of this prompt in its intended
-                        assistant is pending.
-                    </p>
-                )}
-                {guide.toolCheck && (
-                    <section aria-label="Tool verification">
-                        <h2>Tool verification</h2>
-                        <p>{guide.toolCheck.result}</p>
-                        <p class="verified-date">
-                            Checked{' '}
-                            <time datetime={guide.toolCheck.date}>{guide.toolCheck.date}</time>
-                        </p>
-                    </section>
-                )}
-                {aliases.length > 0 && (
-                    <>
-                        <h2>Also listed as</h2>
-                        <p>{aliases.join(' · ')}</p>
-                    </>
-                )}
-                <h2 id="guide-sources">Sources &amp; setup</h2>
-                <ul>
-                    {sources.map(({ href, label }) => (
-                        <li>
-                            <a href={href}>
-                                {label}
-                                <ArrowUpRight
-                                    className="directional-icon"
-                                    size={14}
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </li>
-                    ))}
-                </ul>
-                {listing && (
-                    <>
-                        <h2>CollectiveBrain listing details</h2>
-                        <dl>
-                            {listing.author && (
-                                <>
-                                    <dt>Credited to</dt>
-                                    <dd>{listing.author}</dd>
-                                </>
-                            )}
-                            {listing.platforms && (
-                                <>
-                                    <dt>Listed for</dt>
-                                    <dd>{listing.platforms.join(' · ')}</dd>
-                                </>
-                            )}
-                            {listing.level && (
-                                <>
-                                    <dt>Level</dt>
-                                    <dd>{listing.level}</dd>
-                                </>
-                            )}
-                            {listing.version && (
-                                <>
-                                    <dt>Version</dt>
-                                    <dd>{listing.version}</dd>
-                                </>
-                            )}
-                            {listing.updated && (
-                                <>
-                                    <dt>Updated</dt>
-                                    <dd>
-                                        <time datetime={listing.updated}>{listing.updated}</time>
-                                    </dd>
-                                </>
-                            )}
-                        </dl>
-                    </>
-                )}
-                {related.length > 0 && (
-                    <>
-                        <h2>Related guides</h2>
-                        <ul>
-                            {related.map((item) => (
-                                <li>
-                                    <a href={skillPath(item.slug)}>{item.name}</a>
-                                </li>
-                            ))}
-                        </ul>
-                    </>
-                )}
-                <a class="back" href={topicPath}>
-                    Browse {guide.category.toLowerCase()} guides
-                </a>
+                        </>
+                    )}
+                    <a class="kw-btn kw-btn--ghost kw-btn--sm" href={topicPath}>
+                        Browse {guide.category.toLowerCase()} guides
+                        <span class="kw-arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
             </aside>
         </div>
     </div>
@@ -356,244 +452,3 @@ const sources = [...new Set([guide.source, ...(guide.upstream ? [guide.upstream]
         }
     });
 </script>
-<style>
-    .guide {
-        max-width: 1200px;
-    }
-    .guide :is(h2, h3)[id] {
-        scroll-margin-block-start: 6rem;
-    }
-    .breadcrumbs,
-    .breadcrumbs a,
-    aside a,
-    #copy {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-    }
-    .breadcrumbs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.55rem;
-        margin-block-end: clamp(1.6rem, 4vw, 3rem);
-        font-size: 0.85rem;
-    }
-    .breadcrumbs,
-    aside p,
-    article p,
-    article li {
-        color: var(--ink-secondary);
-    }
-    a {
-        color: var(--accent-primary);
-        text-decoration: underline;
-        text-underline-offset: 0.2em;
-    }
-    .page-heading {
-        margin-block-end: 2rem;
-    }
-    .page-heading h1 {
-        font-size: clamp(2.1rem, 5vw, 4.25rem);
-        overflow-wrap: anywhere;
-    }
-    .guide-nav,
-    .file-links,
-    .publisher-links {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.6rem 1rem;
-        margin-block: 0.7rem;
-    }
-    .guide-nav a,
-    .file-links a,
-    .publisher-links a,
-    .agent-list a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.3rem;
-        font-size: 0.86rem;
-    }
-    .agent-list {
-        list-style: none;
-        padding: 0;
-    }
-    .agent-list li {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 0.3rem 1rem;
-        padding: 0.5rem 0;
-        margin: 0;
-        border-block-end: 1px solid var(--border-hairline);
-    }
-    .agent-list strong {
-        color: var(--ink-primary);
-        font-size: 0.94rem;
-    }
-    .scope,
-    .downloads details p {
-        margin-block-start: 0.6rem;
-        font-size: 0.84rem;
-    }
-    .tested-link {
-        display: inline-block;
-        margin-block-end: 0.45rem;
-        font-size: 0.88rem;
-        font-weight: 700;
-    }
-    .observed {
-        margin-block: 0.45rem;
-    }
-    .observed summary {
-        cursor: pointer;
-        font-size: 0.85rem;
-    }
-    .observed ul {
-        font-size: 0.85rem;
-        list-style: disc;
-        padding-inline-start: 1.3rem;
-        margin-block: 0.45rem;
-    }
-    .downloads {
-        padding: clamp(1rem, 2.8vw, 1.75rem);
-        background: var(--bg-subtle);
-        border-block-start: 2px solid var(--accent-primary);
-    }
-    .downloads h3 {
-        margin-block: 1.25rem 0.35rem;
-        font-size: 1rem;
-    }
-    .discovery {
-        padding-inline-start: 0.65rem;
-        border-inline-start: 2px solid var(--accent-primary);
-        margin-block: 0.8rem;
-        font-size: 0.85rem;
-    }
-    .downloads summary {
-        cursor: pointer;
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-    .downloads code {
-        overflow-wrap: anywhere;
-    }
-    .file-links a {
-        padding: 0.45rem 0.72rem;
-        background: var(--bg-surface);
-        border: 1px solid var(--border-strong);
-        border-radius: 3px;
-    }
-    .guide-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr);
-        align-items: start;
-        gap: clamp(1.4rem, 4.5vw, 4.5rem);
-    }
-    article {
-        display: grid;
-        gap: 1.5rem;
-    }
-    article h2 {
-        margin-block-end: 0.6rem;
-        font-size: clamp(1.2rem, 2vw, 1.55rem);
-    }
-    article p,
-    article li,
-    blockquote {
-        line-height: 1.7;
-    }
-    ol {
-        list-style: decimal;
-        padding-inline-start: 1.6rem;
-    }
-    li + li {
-        margin-block-start: 0.45rem;
-    }
-    ol li {
-        padding-inline-start: 0.25rem;
-    }
-    ol li::marker {
-        font-family: var(--font-mono);
-        color: var(--accent-primary);
-    }
-    .example {
-        padding: clamp(1rem, 2.8vw, 1.75rem);
-        border: 1px solid var(--border-hairline);
-        border-inline-start: 3px solid var(--accent-primary);
-        background: var(--bg-surface);
-    }
-    blockquote {
-        white-space: pre-wrap;
-        overflow-wrap: anywhere;
-        margin: 0;
-    }
-    #copy {
-        margin-block-start: 1rem;
-        padding: 0.4rem 0.65rem;
-        border: 1px solid var(--border-strong);
-        border-radius: 3px;
-        font-size: 0.82rem;
-        font-weight: 600;
-    }
-    #copy:hover {
-        color: var(--accent-primary);
-        border-color: var(--accent-primary);
-    }
-    #copy-status {
-        margin-inline-start: 0.4rem;
-        font-size: 0.78rem;
-    }
-    aside {
-        padding: 1.15rem 1.25rem;
-        background: var(--bg-subtle);
-        border-block-start: 2px solid var(--accent-primary);
-    }
-    aside h2 {
-        font-size: 0.88rem;
-        margin-block: 1rem 0.35rem;
-    }
-    aside h2:first-child {
-        margin-top: 0;
-    }
-    aside p,
-    aside a {
-        font-size: 0.85rem;
-        overflow-wrap: anywhere;
-    }
-    aside ul {
-        list-style: none;
-        padding: 0;
-    }
-    aside dl {
-        display: grid;
-        grid-template-columns: max-content minmax(0, 1fr);
-        gap: 0.3rem 0.75rem;
-        font-size: 0.82rem;
-    }
-    aside dt {
-        color: var(--ink-secondary);
-    }
-    aside dd {
-        overflow-wrap: anywhere;
-    }
-    aside .verified-date {
-        margin-block-start: 0.35rem;
-        font-size: 0.75rem;
-    }
-    .setup-link {
-        display: inline-flex;
-        align-items: center;
-        min-height: 2.1rem;
-        font-size: 0.82rem;
-    }
-    .back {
-        margin-block-start: 1.25rem;
-    }
-    @media (max-width: 740px) {
-        .guide-layout {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-</style>

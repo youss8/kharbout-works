@@ -24,6 +24,9 @@ test('directory cards and shared search index include every catalogue record', a
     await page.goto(directory);
     await expect(page.getByRole('heading', { level: 3 })).toHaveCount(guides.length);
     await expect(page.locator('[data-group] li').filter({ has: page.locator('.agent-tag', { hasText: /^Codex · / }) })).toHaveCount(guides.length);
+    // Evidence tags are honest: only a recorded example run earns Tested.
+    await expect(page.locator('[data-group] li .kw-evidence', { hasText: /^Tested$/ })).toHaveCount(guides.filter(guide => guide.exampleRun).length);
+    await expect(page.locator('[data-group] li .kw-evidence', { hasText: /^Planned$/ })).toHaveCount(guides.filter(guide => !guide.exampleRun).length);
     for (const { id, guides: group } of categories) {
         const section = page.locator('[data-group="' + id + '"]');
         const category = await section.getByRole('heading', { level: 2 }).innerText();
@@ -75,8 +78,9 @@ for (const { id, guides: group } of categories) {
                 const response = await page.goto(pathFor(guide.slug));
                 expect(response.status()).toBe(200);
                 await expect(page.getByRole('heading', { level: 1 })).toHaveText(guide.name);
-                await expect(page.locator('header.page-heading')).toContainText(guide.description);
-                await expect(page.locator('header.page-heading')).toContainText(guide.kind);
+                await expect(page.locator('header.kw-pagehead')).toContainText(guide.description);
+                await expect(page.locator('header.kw-pagehead')).toContainText(guide.kind);
+                await expect(page.locator('header.kw-pagehead .kw-evidence')).toHaveText(guide.exampleRun ? 'Tested' : 'Planned');
                 const article = page.getByRole('article', { name: 'Using ' + guide.name });
                 const section = title => article.locator('section').filter({
                     has: page.getByRole('heading', { name: title, exact: true }),
