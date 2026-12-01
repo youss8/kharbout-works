@@ -2,10 +2,6 @@
    Page-level additions to the Marked Up components. Tokens and kw- names only. */
 
 /* ---------- Catalogue (T3) ---------- */
-.kw-vault__tools {
-    display: grid;
-    gap: var(--kw-s4);
-}
 .kw-vault__query {
     display: flex;
     flex-wrap: wrap;
@@ -119,9 +115,6 @@ vault-code-tabs [data-source][data-loading]::before {
 }
 .kw-copybar {
     min-block-size: 36px;
-}
-.kw-copybar [role='status']:empty {
-    display: none;
 }
 
 /* Preview frame (PreviewFrame) */
