@@ -34,6 +34,14 @@ test('the reusable approval desk blocks invalid actions and records successful r
 }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/vault/recipes/approval-workflow/');
+    const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+    await expect(crumbs.getByRole('link', { name: 'Vault', exact: true })).toHaveAttribute('href', '/vault/');
+    // The starter ships three passing smoke tests; the Alpine and Livewire variants are not built yet.
+    await expect(page.locator('main .kw-evidence--tested').first()).toHaveText('Tested');
+    await expect(page.locator('main .kw-evidence--planned')).toHaveText('Planned');
+    await expect(
+        page.getByRole('link', { name: /^Download the React starter/ }),
+    ).toHaveAttribute('href', '/vault/recipes/approval-workflow.zip');
     const desk = page.getByRole('region', { name: 'Approval workflow demo' });
     await expect(page.locator('.approval-recipe')).not.toHaveAttribute('inert', '');
 

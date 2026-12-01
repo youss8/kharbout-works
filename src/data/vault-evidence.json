@@ -1,0 +1,22 @@
+{
+    "status-tone-vocabulary": "tests/workbench/vault-primitives.spec.mjs",
+    "two-band-progress-sla": "tests/workbench/vault-primitives.spec.mjs",
+    "currency-guard-balance": "tests/workbench/vault-primitives.spec.mjs",
+    "zero-safe-signal-tiles": "tests/workbench/vault-primitives.spec.mjs",
+    "redacted-pay-day-state": "tests/workbench/vault-primitives.spec.mjs",
+    "shared-options-popover": "tests/workbench/vault-controls.spec.mjs",
+    "saved-views-sticky-filters": "tests/workbench/vault-controls.spec.mjs",
+    "guarded-modals-dirty-close": "tests/workbench/vault-controls.spec.mjs",
+    "failure-honest-boundaries": "tests/workbench/vault-controls.spec.mjs",
+    "office-pdf-preview": "tests/workbench/vault-controls.spec.mjs",
+    "fail-closed-role-drawer": "tests/workbench/vault-controls.spec.mjs",
+    "bilingual-ask-palette": "tests/workbench/vault-tier3.spec.mjs",
+    "status-gate-lifecycle": "tests/workbench/vault-tier3.spec.mjs",
+    "needs-action-inbox": "tests/workbench/vault-tier3.spec.mjs",
+    "spreadsheet-importer-register": "tests/workbench/vault-tier3.spec.mjs",
+    "amendment-diff-org-chart": "tests/workbench/vault-tier3.spec.mjs",
+    "flush-row-desk-grid": "tests/workbench/vault-tier4.spec.mjs",
+    "html-svg-sankey-flow": "tests/workbench/vault-tier4.spec.mjs",
+    "patch-panel-estate-strip": "tests/workbench/vault-tier4.spec.mjs",
+    "gantt-and-timesheet-machines": "tests/workbench/vault-tier4.spec.mjs"
+}

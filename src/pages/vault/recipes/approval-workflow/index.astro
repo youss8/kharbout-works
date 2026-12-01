@@ -1,138 +1,205 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../../../components/layout/BaseLayout.astro';
 import ApprovalDesk from '../../../../../kit/workflows/approval-workflow/ApprovalDesk.jsx';
+import { kitEvidence, kitNumber, tierLabels } from '../../../../lib/vault-catalogue';
 import '../../../../../kit/workflows/approval-workflow/style.css';
-import '../../../../styles/workbench.css';
+import '../../../../styles/kw/pages/t9a.css';
+
+// The three Vault kits this recipe joins, in the order the desk uses them.
+const patterns = ['status-gate-lifecycle', 'fail-closed-role-drawer', 'needs-action-inbox'];
+const vault = await getCollection('vault');
+const kits = vault
+    .filter((item) => patterns.includes(item.id))
+    .sort((a, b) => patterns.indexOf(a.id) - patterns.indexOf(b.id));
+const kitCount = vault.length;
+const sections = [
+    ['try', 'Try the approval desk'],
+    ['run-locally', 'Run it locally'],
+    ['included', 'What’s included'],
+    ['related', 'Kits in this recipe'],
+];
 ---
 
 <BaseLayout
     title="Build an approval workflow"
     description="Run an approval workflow with a React status gate, scoped inbox and audit history. Download the tested starter and its permission matrix."
 >
-    <div class="page-shell recipe-page">
-        <header class="page-heading recipe-heading">
-            <a class="back-link" href="/vault/">
-                ← Component Vault
-            </a>
+    <div class="kw-wrap">
+        <header class="kw-pagehead">
+            <nav class="kw-crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
+                    <li>
+                        <a href="/vault/">Vault</a>
+                    </li>
+                    <li aria-current="page">Approval workflow recipe</li>
+                </ol>
+            </nav>
+            <p class="kw-eyebrow">Vault recipe · React starter</p>
             <h1>Build an approval workflow</h1>
-            <p>
+            <p class="kw-lead">
                 Approve a request, try to approve your own, or switch branches. The status gate,
                 scoped inbox and audit history run from one permission matrix.
             </p>
-            <div class="recipe-links">
-                <a class="download" href="/vault/recipes/approval-workflow.zip" download>
-                    Download React starter (.zip)
+            <div class="kw-cluster" style="--space: var(--kw-s2)">
+                <span class="kw-evidence kw-evidence--tested">Tested</span>
+                <span class="kw-small">
+                    The starter ships three smoke tests, and the site’s browser suite runs them on
+                    the download.
+                </span>
+            </div>
+            <div class="kw-cluster">
+                <a
+                    class="kw-btn kw-btn--primary"
+                    href="/vault/recipes/approval-workflow.zip"
+                    download
+                >
+                    Download the React starter (.zip){' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        ↓
+                    </span>
                 </a>
-                <a href="#run-locally">Run it locally</a>
+                <a class="kw-btn kw-btn--secondary" href="#run-locally">
+                    Run it locally
+                </a>
             </div>
         </header>
 
-        <ApprovalDesk client:load />
-        <noscript>
-            <p>
-                Enable JavaScript to try the approval desk. The source download and setup
-                instructions are available below.
-            </p>
-        </noscript>
+        <div class="kw-with-aside kw-with-aside--end">
+            <div class="kw-stack" style="--space: var(--kw-s8)">
+                <section class="kw-stack" id="try" aria-labelledby="try-heading">
+                    <h2 id="try-heading">Try the approval desk</h2>
+                    <p class="kw-muted kw-prose">
+                        Act as a reviewer or an author. Each action passes through the same scope
+                        checks and transition rules that the download uses.
+                    </p>
+                    <ApprovalDesk client:load />
+                    <noscript>
+                        <p class="kw-callout kw-callout--wait">
+                            <strong>The approval desk needs JavaScript</strong>
+                            The source download and setup instructions below still work.
+                        </p>
+                    </noscript>
+                    <p class="kw-small">
+                        <span class="kw-evidence kw-evidence--synthetic">Synthetic</span> Fictional
+                        actors and requests, simulated in memory. They reset when the page reloads.
+                    </p>
+                </section>
 
-        <section class="recipe-setup" id="run-locally" aria-labelledby="setup-heading">
-            <div>
-                <h2 id="setup-heading">Run it locally</h2>
-                <p>
-                    Extract the ZIP into an empty folder. With Node.js 24 and npm, run these
-                    commands in the extracted project. Open the address printed by Vite.
-                </p>
-                <pre><code>npm ci<br />npm test<br />npm run dev</code></pre>
+                <section class="kw-stack" id="run-locally" aria-labelledby="setup-heading">
+                    <h2 id="setup-heading">Run it locally</h2>
+                    <p class="kw-prose">
+                        Extract the ZIP into an empty folder. With Node.js 24 and npm, run these
+                        commands in the extracted project. Open the address printed by Vite.
+                    </p>
+                    <div class="kw-code">
+                        <div class="kw-code__bar">
+                            <span>Terminal</span>
+                        </div>
+                        <pre><code>npm ci
+npm test
+npm run dev</code></pre>
+                    </div>
+                </section>
+
+                <section class="kw-stack" id="included" aria-labelledby="included-heading">
+                    <h2 id="included-heading">What’s included</h2>
+                    <ul class="kw-bullets kw-prose">
+                        <li>React source, a locked dependency list and an MIT license.</li>
+                        <li>A fictional request fixture and its JSON permission matrix.</li>
+                        <li>Smoke tests for scoped access, approval rules and audit history.</li>
+                        <li>
+                            Alpine and Livewire recipe variants{' '}
+                            <span class="kw-evidence kw-evidence--planned">Planned</span>
+                        </li>
+                    </ul>
+                    <p class="kw-muted kw-prose">
+                        The preview simulates actors and requests in memory. The README shows where
+                        to enforce those rules in a connected application.
+                    </p>
+                </section>
             </div>
-            <div>
-                <h2>What’s included</h2>
-                <ul>
-                    <li>React source, a locked dependency list and an MIT license.</li>
-                    <li>A fictional request fixture and its JSON permission matrix.</li>
-                    <li>Smoke tests for scoped access, approval rules, and audit history.</li>
-                    <li>
-                        Alpine and Livewire recipe variants · <strong>Planned</strong>
-                    </li>
-                </ul>
-                <p>
-                    The preview simulates actors and requests in memory. The README identifies where
-                    to enforce those rules in a connected application.
-                </p>
-                <p class="recipe-patterns">
-                    Explore the <a href="/vault/#status-gate-lifecycle">status gate</a>,
-                    <a href="/vault/#fail-closed-role-drawer">role drawer</a> and
-                    <a href="/vault/#needs-action-inbox">needs-action inbox</a> in the Vault.
-                </p>
-            </div>
-        </section>
+
+            <aside
+                class="kw-aside kw-stack"
+                aria-label="About this recipe"
+                style="--space: var(--kw-s5)"
+            >
+                <nav class="kw-stack" aria-labelledby="recipe-toc" style="--space: var(--kw-s2)">
+                    <p class="kw-eyebrow" id="recipe-toc">
+                        On this page
+                    </p>
+                    <ol>
+                        {sections.map(([id, label]) => (
+                            <li>
+                                <a href={'#' + id}>{label}</a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+                <dl class="kw-facts">
+                    <div>
+                        <dt>Stack</dt>
+                        <dd>React 19 and Vite</dd>
+                    </div>
+                    <div>
+                        <dt>Runs on</dt>
+                        <dd>Node.js 24 or later</dd>
+                    </div>
+                    <div>
+                        <dt>Smoke tests</dt>
+                        <dd class="kw-mono">smoke.test.mjs</dd>
+                    </div>
+                    <div>
+                        <dt>License</dt>
+                        <dd>MIT</dd>
+                    </div>
+                </dl>
+            </aside>
+        </div>
     </div>
-</BaseLayout>
 
-<style>
-    .recipe-page {
-        max-width: 78rem;
-    }
-    .recipe-heading p,
-    .recipe-setup p {
-        color: var(--ink-secondary);
-        max-inline-size: 65ch;
-    }
-    .recipe-page a {
-        color: var(--accent-primary);
-        text-decoration: underline;
-        text-underline-offset: 0.18em;
-    }
-    .back-link {
-        font-size: 0.9rem;
-        font-weight: 600;
-    }
-    .recipe-links {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.65rem 1rem;
-        margin-block-start: 1rem;
-    }
-    .recipe-links .download {
-        background: var(--accent-primary);
-        color: var(--bg-surface);
-        text-decoration: none;
-        padding: 0.65rem 0.85rem;
-        font-weight: 650;
-    }
-    .recipe-links .download:hover {
-        background: var(--accent-hover);
-    }
-    .recipe-setup {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1.75rem;
-        margin-block-start: 2rem;
-        scroll-margin-block-start: 5rem;
-    }
-    .recipe-setup h2 {
-        font: 650 clamp(1.3rem, 3vw, 1.9rem)/1.2 var(--font-display);
-        margin-block-end: 0.7rem;
-    }
-    .recipe-setup ul {
-        list-style: disc;
-        padding-inline-start: 1.2rem;
-        margin-block-end: 0.75rem;
-    }
-    .recipe-setup li + li {
-        margin-block-start: 0.35rem;
-    }
-    .recipe-patterns {
-        margin-block-start: 0.65rem;
-    }
-    .recipe-setup pre {
-        background: var(--bg-subtle);
-        padding: 0.8rem 1rem;
-        margin-block-start: 0.8rem;
-    }
-    @media (max-width: 43rem) {
-        .recipe-setup {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
+    <section class="kw-section" id="related" aria-labelledby="related-heading">
+        <div class="kw-wrap">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow">Related kits</p>
+                    <h2 id="related-heading">Kits in this recipe</h2>
+                </div>
+                <a class="kw-btn kw-btn--ghost" href="/vault/">
+                    All {kitCount} kits{' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        →
+                    </span>
+                </a>
+            </div>
+            <ul class="kw-cards" role="list">
+                {kits.map((item) => {
+                    const evidence = kitEvidence(item.id);
+                    return (
+                        <li class="kw-card">
+                            <div class="kw-card__meta">
+                                <span class="kw-eyebrow">
+                                    {kitNumber(item.data.order)} · {tierLabels[item.data.tier]}
+                                </span>
+                                <span class={'kw-evidence kw-evidence--' + evidence.modifier}>
+                                    {evidence.label}
+                                </span>
+                            </div>
+                            <h3 class="kw-card__title kw-card__title--sm">
+                                <a class="kw-card__link" href={'/vault/#' + item.id}>
+                                    {item.data.title}
+                                </a>
+                            </h3>
+                            <p class="kw-card__text">{item.data.summary}</p>
+                            <p class="kw-small kw-mono">{item.data.sourceIds.join(' · ')}</p>
+                        </li>
+                    );
+                })}
+            </ul>
+        </div>
+    </section>
+</BaseLayout>

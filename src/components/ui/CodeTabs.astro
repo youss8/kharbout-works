@@ -1,20 +1,16 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PreviewFrame from './PreviewFrame.astro';
+import '../../styles/kw/pages/t9a.css';
 interface Props {
     item: CollectionEntry<'vault'>;
 }
 const { item } = Astro.props;
-const labels = [
-    'Live Preview',
-    'Tailwind v4 + Alpine.js',
-    'React 19 + TypeScript',
-    'Laravel 13 + Livewire 4 [PHP + Blade]',
-];
+const labels = ['Live preview', 'Alpine', 'React', 'Livewire'];
 ---
 
 <vault-code-tabs data-engine={item.data.previewEngine}>
-    <div class="code-tabs" role="tablist" aria-label={item.data.title + ' example source'}>
+    <div class="kw-tabs" role="tablist" aria-label={item.data.title + ' example source'}>
         {labels.map((label, i) => (
             <button
                 type="button"
@@ -28,11 +24,21 @@ const labels = [
             </button>
         ))}
     </div>
+    <div class="kw-cluster kw-copybar" style="--space: var(--kw-s3)">
+        <button type="button" class="copy-source kw-btn kw-btn--secondary kw-btn--sm">
+            Copy source
+        </button>
+        <span class="feedback kw-small" role="status"></span>
+    </div>
+    <label class="manual-copy kw-field" hidden>
+        Source to copy<textarea class="kw-textarea" readonly rows="6"></textarea>
+    </label>
     <div role="tabpanel" id={item.id + '-panel-0'} aria-labelledby={item.id + '-tab-0'}>
         <PreviewFrame slug={item.id} title={item.data.title} engine={item.data.previewEngine} />
     </div>
     {['alpine', 'react', 'livewire'].map((stack, i) => (
         <div
+            class="kw-stack"
             role="tabpanel"
             hidden
             id={item.id + '-panel-' + (i + 1)}
@@ -40,13 +46,6 @@ const labels = [
             data-source={'/vault/source/' + item.id + '/' + stack + '/'}
         ></div>
     ))}
-    <button type="button" class="copy-source">
-        Copy source
-    </button>
-    <span class="feedback" role="status"></span>
-    <label class="manual-copy" hidden>
-        Source to copy<textarea readonly rows="6"></textarea>
-    </label>
 </vault-code-tabs>
 <script>
     import { bindSourceCopy } from '../vault/copy-source';
@@ -83,15 +82,18 @@ const labels = [
                         cache.delete(panel);
                         panel.replaceChildren();
                         const error = document.createElement('div');
-                        error.className = 'error-card';
+                        error.className = 'kw-callout kw-callout--fail';
                         error.setAttribute('role', 'alert');
-                        error.textContent = 'The source files could not load. ';
+                        const summary = document.createElement('strong');
+                        summary.textContent = 'The source files could not load.';
                         const retry = document.createElement('button');
+                        retry.type = 'button';
+                        retry.className = 'kw-btn kw-btn--secondary kw-btn--sm';
                         retry.textContent = 'Retry';
                         retry.onclick = () => {
                             void load(panel);
                         };
-                        error.append(retry);
+                        error.append(summary, retry);
                         panel.append(error);
                     })
                     .finally(() => {
@@ -154,59 +156,3 @@ const labels = [
     }
     customElements.define('vault-code-tabs', VaultCodeTabs);
 </script>
-<style>
-    vault-code-tabs {
-        display: block;
-        margin-block-start: 1.2rem;
-        min-inline-size: 0;
-    }
-    .code-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.25rem;
-        border-block: 1px solid var(--border-hairline);
-        padding-block: 0.45rem;
-        margin-block-end: 0.8rem;
-    }
-    button {
-        padding: 0.45rem 0.5rem;
-        border-radius: 3px;
-        font-size: 0.82rem;
-        font-weight: 600;
-    }
-    [role='tab'][aria-selected='true'] {
-        color: var(--accent-primary);
-        background: var(--accent-tint);
-    }
-    .copy-source {
-        margin-block-start: 0.6rem;
-        border: 1px solid var(--border-strong);
-    }
-    .feedback {
-        margin-inline-start: 0.5rem;
-        font-size: 0.8rem;
-    }
-    textarea {
-        inline-size: 100%;
-    }
-    vault-code-tabs :global(.file-label) {
-        font: 0.75rem var(--font-mono);
-        margin-block: 0.85rem 0.3rem;
-        overflow-wrap: anywhere;
-    }
-    vault-code-tabs :global([data-copy-file]),
-    vault-code-tabs :global(a[download]) {
-        color: var(--accent-primary);
-        text-decoration: underline;
-        font-size: 0.8rem;
-    }
-    vault-code-tabs :global(pre.astro-code) {
-        border: 1px solid var(--border-hairline);
-        font-size: 0.8rem;
-        line-height: 1.55;
-        padding: 1rem;
-        max-block-size: 32rem;
-        overflow: auto;
-        tab-size: 2;
-    }
-</style>

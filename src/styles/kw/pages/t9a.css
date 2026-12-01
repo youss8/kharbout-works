@@ -1,0 +1,257 @@
+/* Task 9a · Vault catalogue, kit detail, kit source and approval recipe.
+   Page-level additions to the Marked Up components. Tokens and kw- names only. */
+
+/* ---------- Catalogue (T3) ---------- */
+.kw-vault__tools {
+    display: grid;
+    gap: var(--kw-s4);
+}
+.kw-vault__query {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kw-s3);
+}
+.kw-vault__query > .kw-field {
+    flex: 1 1 18rem;
+    min-inline-size: 0;
+}
+.kw-vault__count:empty {
+    display: none;
+}
+.kw-vault__count {
+    font-family: var(--kw-font-mono);
+    font-weight: 400;
+}
+.kw-vault__refine {
+    display: grid;
+    gap: var(--kw-s4);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid var(--kw-line);
+}
+.kw-vault__results strong {
+    color: var(--kw-ink);
+}
+
+/* Without scripts every kit is listed and the addressed kit opens beneath the catalogue. */
+component-vault {
+    display: block;
+}
+component-vault:not([data-enhanced]) [data-kit-detail] article:not(:target) {
+    display: none;
+}
+component-vault:not([data-enhanced]) [data-kit-detail]:not(:has(article:target)) [data-browse] {
+    display: none;
+}
+component-vault:not([data-enhanced]) [data-kit-detail] {
+    margin-block-start: var(--kw-s7);
+}
+component-vault[data-enhanced] [data-static-source] {
+    display: none;
+}
+
+/* A kit is open: the page header steps back so the kit reads as the page. */
+component-vault[data-view='kit'] .kw-pagehead {
+    padding-block: var(--kw-s5) var(--kw-s3);
+    gap: var(--kw-s2);
+}
+component-vault[data-view='kit'] .kw-pagehead h1 {
+    font-size: var(--kw-text-xl);
+    max-width: none;
+}
+component-vault[data-view='kit'] .kw-pagehead > :not(h1, .kw-crumbs) {
+    display: none;
+}
+
+/* ---------- Kit detail (T4 inside the catalogue) ---------- */
+[data-kit-detail] {
+    display: grid;
+    gap: var(--kw-s4);
+    scroll-margin-block-start: calc(72px + var(--kw-s4));
+}
+[data-kit-detail] > [data-browse] {
+    justify-self: start;
+}
+.kw-kit {
+    display: grid;
+    gap: var(--kw-s6);
+    scroll-margin-block-start: calc(72px + var(--kw-s4));
+}
+.kw-kit:focus-visible {
+    box-shadow: none;
+    outline-offset: var(--kw-s2);
+}
+.kw-kit__head {
+    display: grid;
+    gap: var(--kw-s3);
+    padding-block-end: var(--kw-s5);
+    border-block-end: 1px solid var(--kw-line);
+}
+.kw-kit__head h2 {
+    font-size: var(--kw-text-2xl);
+    max-width: 24ch;
+}
+.kw-kit .kw-facts {
+    grid-template-columns: minmax(0, 1fr);
+}
+.kw-kit .kw-facts dd {
+    font-size: var(--kw-text-sm);
+    overflow-wrap: anywhere;
+}
+.kw-kit .kw-facts dd ul {
+    font-weight: 400;
+}
+
+/* Tabs, copy and source panels (CodeTabs) */
+vault-code-tabs {
+    display: grid;
+    gap: var(--kw-s4);
+    min-inline-size: 0;
+}
+vault-code-tabs [role='tabpanel'] {
+    min-inline-size: 0;
+}
+vault-code-tabs [data-source][data-loading]::before {
+    content: 'Loading source files…';
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+}
+.kw-copybar {
+    min-block-size: 36px;
+}
+.kw-copybar [role='status']:empty {
+    display: none;
+}
+
+/* Preview frame (PreviewFrame) */
+.kw-preview {
+    display: block;
+}
+.kw-preview .kw-frame__bar {
+    gap: var(--kw-s3);
+}
+.kw-preview .kw-frame__stage {
+    padding: var(--kw-s3);
+    place-items: start center;
+    grid-template-columns: minmax(0, 1fr);
+    min-block-size: 0;
+}
+.kw-preview iframe {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    block-size: 320px;
+    margin-inline: auto;
+    border: 0;
+    border-radius: var(--kw-r-md);
+    background: var(--kw-surface);
+    outline: 1px solid var(--kw-line-strong);
+}
+.kw-preview__engine {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kw-s2);
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kw-ink-2);
+}
+.kw-preview__engine .kw-select {
+    inline-size: auto;
+    min-block-size: 36px;
+    padding-block: var(--kw-s1);
+    font: 600 var(--kw-text-sm)/1.2 var(--kw-font-body);
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--kw-ink);
+}
+@media (min-width: 640px) {
+    .kw-preview .kw-frame__stage {
+        padding: var(--kw-s5);
+    }
+}
+
+/* ---------- Source files (shared by the source pages and the kit tabs) ---------- */
+.kw-source-file {
+    scroll-margin-block-start: calc(72px + var(--kw-s4));
+}
+.kw-source-file .kw-code__bar {
+    min-block-size: 48px;
+}
+.kw-source-file .kw-code__bar .kw-btn {
+    font-family: var(--kw-font-body);
+}
+.kw-source-file pre.astro-code {
+    margin: 0;
+}
+.kw-code__meta {
+    padding: var(--kw-s2) var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
+}
+.kw-source-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s2);
+}
+
+/* ---------- Kit source page (T4) ---------- */
+.kw-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s1);
+    margin-block-end: var(--kw-s5);
+    border-block-end: 1px solid var(--kw-line);
+}
+.kw-switch a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: var(--kw-s4);
+    color: var(--kw-ink-2);
+    font-weight: 600;
+    text-decoration: none;
+}
+.kw-switch a:hover {
+    color: var(--kw-ink);
+}
+.kw-switch a[aria-current='page'] {
+    color: var(--kw-ink);
+}
+.kw-switch a[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--kw-s3);
+    bottom: -1px;
+    block-size: 3px;
+    border-radius: 2px 2px 0 0;
+    background: var(--kw-marker);
+    box-shadow: 0 1px 0 var(--kw-ink);
+}
+.kw-source-outline a {
+    overflow-wrap: anywhere;
+    font-family: var(--kw-font-mono);
+}
+.kw-source-outline h2 {
+    margin-block-end: var(--kw-s2);
+}
+@media (max-width: 1023px) {
+    .kw-source-outline ol {
+        max-block-size: 12rem;
+        overflow: auto;
+    }
+}
+
+/* ---------- Approval recipe (T4) ---------- */
+.kw-bullets {
+    list-style: disc;
+    padding-inline-start: 1.25em;
+}
+.kw-bullets li + li {
+    margin-block-start: var(--kw-s2);
+}
+.kw-bullets li::marker {
+    color: var(--kw-ink-3);
+}
