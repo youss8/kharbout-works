@@ -9,10 +9,13 @@ test.describe('vault without client scripts', () => {
     test.use({ javaScriptEnabled: false });
     test('all twenty register links reach visible descriptions and source', async ({ page }) => {
         await page.goto('/vault/');
-        const links = page.getByRole('navigation', { name: 'Component patterns' }).getByRole('link');
+        const gallery = page.getByRole('navigation', { name: 'Component patterns' });
+        const links = gallery.getByRole('link');
         await expect(links).toHaveCount(items.length);
+        // Every kit has behaviour tests in both engines (src/data/vault-evidence.json), so each card says Tested.
+        await expect(gallery.locator('.kw-card .kw-evidence--tested')).toHaveCount(items.length);
         for (const item of items) {
-            await page.locator('.kit-gallery [href="#' + item.id + '"]').click();
+            await gallery.locator('[href="#' + item.id + '"]').click();
             await expect(page).toHaveURL(new RegExp('#' + item.id + '$'));
             const article = page.locator('#' + item.id);
             await expect(article.getByRole('heading', { name: item.title })).toBeVisible();
@@ -25,6 +28,9 @@ test('standalone kit source has a title and copies one complete file', async ({ 
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/vault/source/status-tone-vocabulary/alpine/');
     await expect(page).toHaveTitle(/Alpine source/);
+    const crumbs = page.getByRole('navigation', { name: 'Breadcrumb' });
+    await expect(crumbs.getByRole('link', { name: 'Vault', exact: true })).toHaveAttribute('href', '/vault/');
+    await expect(crumbs.getByRole('link', { name: items[0].title })).toHaveAttribute('href', '/vault/#status-tone-vocabulary');
     const file = page.locator('.source-file').first();
     const original = await file.locator('pre code').textContent();
     await file.getByRole('button', { name: 'Copy file' }).press('Enter');
@@ -164,9 +170,12 @@ test('vault filters and empty state work at 375 pixels', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/vault/');
     const nav = page.getByRole('navigation', { name: 'Component patterns' });
+    const results = page.locator('.kw-results [role="status"]');
     await expect(nav.getByRole('link')).toHaveCount(20);
-    await page.getByRole('button',{name:'T2 Controls & Guards'}).click();
+    await expect(results).toContainText('20 kits');
+    await page.getByRole('button',{name:'T2 Controls and guards'}).click();
     await expect(nav.getByRole('link')).toHaveCount(6);
+    await expect(results).toContainText('6 of 20 kits');
     await page.getByRole('button', { name: 'Filters', exact: true }).press('Enter');
     await page.getByLabel('Source system').selectOption('SYS-03');
     await expect(nav.getByRole('link')).toHaveCount(items.filter(item=>item.tier===2 && item.sourceSystems.includes('SYS-03')).length);
@@ -180,6 +189,7 @@ test('vault filters and empty state work at 375 pixels', async ({ page }) => {
     await expect(nav.getByRole('link')).toHaveCount(items.filter(item => item.category === 'Forms & Guards').length);
     await page.getByRole('searchbox').fill('qqzzzz');
     await expect(nav.getByRole('link')).toHaveCount(0);
+    await expect(page.locator('.kw-empty')).toContainText('No kits match these filters');
     await page.getByRole('button', { name: 'Clear filters' }).click();
     await expect(nav.getByRole('link')).toHaveCount(20);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
@@ -212,7 +222,8 @@ for (const item of items) {
         await card.getByRole('button', { name: 'Desktop' }).click();
         await card.getByRole('button',{name:'Grayscale'}).click();
         await expect(card.locator('iframe')).toHaveCSS('filter','grayscale(1)');
-        await expect(card.getByText(item.provenance === 'observed' ? 'Observed in Codebase' : 'Observed + Clean-Room [spec]',{exact:true})).toBeVisible();
+        await expect(card.getByText(item.provenance === 'observed' ? 'Observed in codebase' : 'Observed with clean-room addition [spec]',{exact:true})).toBeVisible();
+        await expect(card.locator('.kw-evidence--tested')).toHaveText('Tested');
         const tabs = card.getByRole('tab');
         for (let index = 0; index < 4; index++) {
             await tabs.nth(index).click();

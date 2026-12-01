@@ -1,4 +1,5 @@
 ---
+import '../../styles/kw/pages/t9a.css';
 interface Props {
     slug: string;
     title: string;
@@ -9,43 +10,59 @@ const { slug, title, engine } = Astro.props;
 const sandbox = import.meta.env.DEV
     ? undefined
     : 'allow-scripts allow-forms allow-downloads allow-popups allow-modals';
+const groups = [
+    {
+        name: 'Viewport',
+        label: 'Preview viewport',
+        buttons: [
+            ['Desktop', { 'data-width': '100%' }],
+            ['Tablet', { 'data-width': '768px' }],
+            ['Mobile', { 'data-width': '375px' }],
+        ],
+    },
+    {
+        name: 'Theme',
+        label: 'Preview appearance',
+        buttons: [
+            ['Light', { 'data-appearance': 'light' }],
+            ['Dark', { 'data-appearance': 'dark' }],
+        ],
+    },
+    {
+        name: 'Direction',
+        label: 'Preview direction',
+        buttons: [
+            ['LTR', { 'data-direction': 'ltr' }],
+            ['RTL', { 'data-direction': 'rtl' }],
+        ],
+    },
+] as const;
 ---
 
-<vault-frame class="frame-box" data-slug={slug}>
-    <div class="frame-controls">
-        <div role="group" aria-label="Preview viewport">
-            {['Desktop', 'Tablet', 'Mobile'].map((size, i) => (
-                <button
-                    type="button"
-                    data-width={['100%', '768px', '375px'][i]}
-                    aria-pressed={i === 0 ? 'true' : 'false'}
-                >
-                    {size}
-                </button>
-            ))}
-        </div>
-        <div role="group" aria-label="Preview appearance">
-            <button data-appearance="light" aria-pressed="true">
-                Light
-            </button>
-            <button data-appearance="dark" aria-pressed="false">
-                Dark
-            </button>
-        </div>
-        <div role="group" aria-label="Preview direction">
-            <button data-direction="ltr" aria-pressed="true">
-                LTR
-            </button>
-            <button data-direction="rtl" aria-pressed="false">
-                RTL
+<vault-frame class="kw-frame kw-preview" data-slug={slug}>
+    <div class="kw-frame__bar">
+        {groups.map((group) => (
+            <div class="kw-cluster" style="--space: var(--kw-s2)">
+                <span class="kw-eyebrow" aria-hidden="true">
+                    {group.name}
+                </span>
+                <div class="kw-seg" role="group" aria-label={group.label}>
+                    {group.buttons.map(([label, data], i) => (
+                        <button type="button" {...data} aria-pressed={i === 0 ? 'true' : 'false'}>
+                            {label}
+                        </button>
+                    ))}
+                </div>
+            </div>
+        ))}
+        <div class="kw-seg">
+            <button type="button" data-grayscale aria-pressed="false">
+                Grayscale
             </button>
         </div>
-        <button type="button" data-grayscale aria-pressed="false">
-            Grayscale
-        </button>
-        <label>
+        <label class="kw-preview__engine">
             Preview implementation
-            <select data-engine-select>
+            <select class="kw-select" data-engine-select>
                 <option value="alpine" selected={engine === 'alpine'}>
                     Alpine.js
                 </option>
@@ -55,13 +72,17 @@ const sandbox = import.meta.env.DEV
             </select>
         </label>
     </div>
-    <div class="frame-canvas">
+    <div class="kw-frame__stage">
         <iframe
             title={title + ' live preview'}
             loading="lazy"
             sandbox={sandbox}
             data-src={'/vault/preview/' + slug + '/'}
         ></iframe>
+    </div>
+    <div class="kw-statusbar">
+        <span class="kw-evidence kw-evidence--synthetic">Synthetic</span>
+        <span>Fictional records from the kit’s model, run in an isolated frame</span>
     </div>
 </vault-frame>
 <script>
@@ -121,60 +142,3 @@ const sandbox = import.meta.env.DEV
     }
     customElements.define('vault-frame', VaultFrame);
 </script>
-<style>
-    .frame-box {
-        display: block;
-    }
-    .frame-controls {
-        display: flex;
-        align-items: center;
-        gap: 0.55rem 1rem;
-        flex-wrap: wrap;
-        padding: 0.65rem;
-        border: 1px solid var(--border-hairline);
-    }
-    .frame-controls div {
-        display: inline-flex;
-        flex-wrap: wrap;
-    }
-    .frame-controls label {
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-        font: 500 0.76rem var(--font-mono);
-    }
-    .frame-controls select {
-        padding: 0.32rem;
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-    }
-    .frame-controls button {
-        padding: 0.32rem 0.5rem;
-        color: var(--ink-secondary);
-        border: 1px solid var(--border-strong);
-        font: 500 0.76rem var(--font-mono);
-    }
-    .frame-controls button[aria-pressed='true'] {
-        color: var(--accent-primary);
-        background: var(--accent-tint);
-        border-color: var(--accent-primary);
-    }
-    .frame-canvas {
-        padding: clamp(0.3rem, 1.4vw, 1rem);
-        background: var(--bg-subtle);
-        border: 1px solid var(--border-hairline);
-        border-block-start: 0;
-    }
-    iframe {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: 320px;
-        background: var(--bg-surface);
-        margin-inline: auto;
-        border: 0;
-        outline: 1px solid var(--border-strong);
-        border-radius: 3px;
-    }
-</style>

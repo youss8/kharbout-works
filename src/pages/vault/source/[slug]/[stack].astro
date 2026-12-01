@@ -2,20 +2,22 @@
 import { getCollection } from 'astro:content';
 import { Code } from 'astro:components';
 import BaseLayout from '../../../../components/layout/BaseLayout.astro';
-import '../../../../styles/workbench.css';
-import '../../../../styles/resource-workspaces.css';
 import { sourceFiles, type Stack } from '../../../../lib/vault-sources';
+import { evidenceFor, kitNumber, kitTests, tierLabels } from '../../../../lib/vault-catalogue';
+import '../../../../styles/kw/pages/t9a.css';
 export async function getStaticPaths() {
     return (await getCollection('vault')).flatMap((item) =>
         ['alpine', 'react', 'livewire'].map((stack) => ({
             params: { slug: item.id, stack },
-            props: { title: item.data.title },
+            props: { kit: item.data },
         })),
     );
 }
 const { slug, stack } = Astro.params;
-const { title } = Astro.props;
-const stackName = { alpine: 'Alpine', react: 'React', livewire: 'Livewire' }[stack as Stack];
+const { kit } = Astro.props;
+const { title } = kit;
+const stackNames = { alpine: 'Alpine', react: 'React', livewire: 'Livewire' } as const;
+const stackName = stackNames[stack as Stack];
 const files = sourceFiles(slug!, stack as Stack);
 function laravelPath(file: (typeof files)[number]) {
     const name = file.path.split('/' + slug + '/')[1] ?? '';
@@ -37,18 +39,53 @@ const fixtures = import.meta.glob<string>('../../../../content/vault/*/sample.*'
     query: '?url&no-inline',
     import: 'default',
 });
+const downloads = Object.entries(fixtures).filter(([path]) => path.includes('/' + slug + '/'));
 const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } as const;
+// The behaviour specs drive the Alpine and React builds. CI mounts and updates every Livewire
+// build with tests/workbench/verify-livewire.php (tests/vault-evidence.test.mjs checks both).
+const proof = stack === 'livewire' ? 'tests/workbench/verify-livewire.php' : kitTests(slug!);
+const evidence = evidenceFor(proof);
 ---
 
-<BaseLayout title={title + ' · ' + stackName + ' source'}>
-    <div class="page-shell resource-shell source-workspace" data-source-reader>
-        <a href={'/vault/#' + slug}>Return to the kit</a>
-        <header class="page-heading">
+<BaseLayout
+    title={title + ' · ' + stackName + ' source'}
+    description={'Copy the ' + stackName + ' files for the ' + title + ' Vault kit. ' + kit.summary}
+>
+    <div class="kw-wrap" data-source-reader>
+        <header class="kw-pagehead kw-pagehead--compact">
+            <nav class="kw-crumbs" aria-label="Breadcrumb">
+                <ol>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
+                    <li>
+                        <a href="/vault/">Vault</a>
+                    </li>
+                    <li>
+                        <a href={'/vault/#' + slug}>{title}</a>
+                    </li>
+                    <li aria-current="page">{stackName} source</li>
+                </ol>
+            </nav>
+            <p class="kw-eyebrow">
+                {kitNumber(kit.order)} · {tierLabels[kit.tier]} · {files.length}
+                {files.length === 1 ? ' file' : ' files'}
+            </p>
             <h1>
                 {title} · {stackName} source
             </h1>
+            <div class="kw-cluster" style="--space: var(--kw-s2)">
+                <span class={'kw-evidence kw-evidence--' + evidence.modifier}>
+                    {evidence.label}
+                </span>
+                {proof && (
+                    <span class="kw-small">
+                        Behaviour tests: <code>{proof}</code>
+                    </span>
+                )}
+            </div>
         </header>
-        <nav class="source-switcher" aria-label="Kit implementation">
+        <nav class="kw-switch" aria-label="Kit implementation">
             <a
                 href={
                     '/vault/preview/' +
@@ -59,62 +96,87 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
             >
                 Live preview
             </a>
-            {Object.entries({ alpine: 'Alpine', react: 'React', livewire: 'Livewire' }).map(
-                ([id, label]) => (
-                    <a
-                        href={'/vault/source/' + slug + '/' + id + '/'}
-                        aria-current={stack === id ? 'page' : undefined}
-                    >
-                        {label} source
-                    </a>
-                ),
-            )}
+            {Object.entries(stackNames).map(([id, label]) => (
+                <a
+                    href={'/vault/source/' + slug + '/' + id + '/'}
+                    aria-current={stack === id ? 'page' : undefined}
+                >
+                    {label} source
+                </a>
+            ))}
         </nav>
-        <p class="feedback" role="status"></p>
-        <label class="manual-copy" hidden>
-            Source to copy<textarea readonly rows="6"></textarea>
+        <p class="feedback kw-small" role="status"></p>
+        <label class="manual-copy kw-field" hidden>
+            Source to copy<textarea class="kw-textarea" readonly rows="6"></textarea>
         </label>
-        <div class="source-layout">
-            <nav class="source-outline" aria-label="Files in this implementation">
-                <h2>
-                    Files <small>{files.length}</small>
-                </h2>
-                {files.map((file, index) => (
-                    <a href={'#' + slug + '-' + stack + '-file-' + (index + 1)}>
-                        {file.path.split('/' + slug + '/').pop() ?? file.path}
-                    </a>
-                ))}
-            </nav>
-            <div data-source-files>
+        <div class="kw-with-aside">
+            <aside class="kw-aside">
+                <nav
+                    class="kw-source-outline kw-stack"
+                    style="--space: var(--kw-s2)"
+                    aria-label="Files in this implementation"
+                >
+                    <h2 class="kw-eyebrow">Files · {files.length}</h2>
+                    <ol>
+                        {files.map((file, index) => (
+                            <li>
+                                <a href={'#' + slug + '-' + stack + '-file-' + (index + 1)}>
+                                    {file.path.split('/' + slug + '/').pop() ?? file.path}
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                </nav>
+            </aside>
+            <div class="kw-stack" data-source-files>
                 {stack === 'alpine' && (
-                    <p>
-                        Register the model with <code>Alpine.data('vaultKit', model)</code> before
-                        starting Alpine.
+                    <p class="kw-callout">
+                        <strong>Register the model before Alpine starts</strong>
+                        <span>
+                            Call <code>Alpine.data('vaultKit', model)</code> before starting Alpine.
+                        </span>
                     </p>
                 )}
                 {files.map((file, index) => (
-                    <section class="source-file" id={slug + '-' + stack + '-file-' + (index + 1)}>
-                        <p class="file-label">{file.path}</p>
+                    <section
+                        class="source-file kw-source-file kw-code"
+                        id={slug + '-' + stack + '-file-' + (index + 1)}
+                    >
+                        <div class="kw-code__bar">
+                            <span class="file-label">{file.path}</span>
+                            <button
+                                type="button"
+                                class="kw-btn kw-btn--ghost kw-btn--sm"
+                                hidden
+                                data-copy-file
+                            >
+                                Copy file<span class="kw-sr"> {file.path}</span>
+                            </button>
+                        </div>
                         {stack === 'livewire' && laravelPath(file) && (
-                            <p class="type-meta">
+                            <p class="kw-code__meta kw-small">
                                 Laravel path · <code>{laravelPath(file)}</code>
                             </p>
                         )}
-                        <button type="button" hidden data-copy-file>
-                            Copy file
-                        </button>
                         <Code code={file.code} lang={file.lang} themes={themes} />
                     </section>
                 ))}
-                {Object.entries(fixtures)
-                    .filter(([path]) => path.includes('/' + slug + '/'))
-                    .map(([path, url]) => (
-                        <p>
-                            <a href={url} download={path.split('/').pop()}>
-                                Download {path.split('/').pop()}
+                {downloads.length > 0 && (
+                    <div class="kw-source-downloads">
+                        {downloads.map(([path, url]) => (
+                            <a
+                                class="kw-btn kw-btn--secondary kw-btn--sm"
+                                href={url}
+                                download={path.split('/').pop()}
+                            >
+                                Download {path.split('/').pop()}{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    ↓
+                                </span>
                             </a>
-                        </p>
-                    ))}
+                        ))}
+                    </div>
+                )}
             </div>
         </div>
     </div>
@@ -127,24 +189,3 @@ const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-co
         button.hidden = false;
     });
 </script>
-<style>
-    .file-label {
-        margin-block: 1.4rem 0.25rem;
-        overflow-wrap: anywhere;
-        font-family: var(--font-mono);
-    }
-    [data-source-reader] :is(button, a) {
-        color: var(--accent-primary);
-        text-decoration: underline;
-    }
-    .manual-copy textarea {
-        display: block;
-        width: 100%;
-    }
-    [data-source-reader] :global(pre.astro-code) {
-        overflow: auto;
-        max-height: 32rem;
-        padding: 0.8rem;
-        font-size: 0.85rem;
-    }
-</style>
