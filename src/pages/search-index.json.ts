@@ -10,6 +10,7 @@ import { sandboxTitles } from '../data/sandbox-directory';
 import { skillGuides, skillPath } from '../data/claude-skills';
 import { promptBuilderEnabled } from '../lib/prompt-builder/release';
 import { builderPath, presets as promptPresets } from '../lib/prompt-builder/workflows';
+import { provenanceLabel, tierLabels } from '../lib/vault-catalogue';
 
 const pages = [
     [
@@ -24,8 +25,8 @@ const pages = [
     ],
     [
         '/systems/',
-        'Systems comparison',
-        'Compare ownership, scale, data models and access controls.',
+        'Work',
+        'Three case studies: what Youssef owned in each, with demos you can run.',
     ],
     [
         '/vault/',
@@ -117,7 +118,6 @@ const sourceAliases: Record<string, string[]> = {
     'SYS-03': ['PT', 'project tracking', 'تتبع المشاريع', 'مؤشرات الأداء'],
     'Cross-System': ['cross-system', 'مشترك بين الأنظمة'],
 };
-const tiers = ['Primitives', 'Controls & Guards', 'Workflows', 'Flagship Engines'];
 const sandboxKeywords: Record<string, string[]> = {
     'service-desk': [
         'SLA',
@@ -256,10 +256,8 @@ export const GET: APIRoute = async () => {
         }
     }
     for (const { id, data } of vault.sort((a, b) => a.data.order - b.data.order)) {
-        const provenance =
-            data.provenance === 'observed'
-                ? 'Observed in Codebase'
-                : 'Observed + Clean-Room [spec]';
+        // The Vault page's own labels, so search keywords match its copy.
+        const provenance = provenanceLabel(data.provenance);
         entries.push({
             group: 'assets',
             kind: 'Vault',
@@ -275,7 +273,7 @@ export const GET: APIRoute = async () => {
                 'T' + data.tier,
                 'tier ' + data.tier,
                 ...data.sourceIds,
-                tiers[data.tier - 1],
+                tierLabels[data.tier].replace(/^T\d /, ''),
                 data.category,
                 provenance,
                 data.provenance,
