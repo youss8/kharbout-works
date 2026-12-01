@@ -1,0 +1,25 @@
+---
+/*
+ * A real product screen in a browser frame. `url` is the text in the address bar, `focus` the
+ * vertical crop point and `ratio` an optional aspect ratio. The default slot, when given, is the caption.
+ * resources/views/components/kw/screen.blade.php renders the same markup for Laravel.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends Omit<HTMLAttributes<'figure'>, 'style'> {
+    src: string;
+    alt: string;
+    url: string;
+    focus?: string;
+    ratio?: string;
+    style?: string;
+}
+const { src, alt, url, focus = '50%', ratio, class: className, style, ...attrs } = Astro.props;
+const frame = `--focus: ${focus}${ratio ? `; --ratio: ${ratio}` : ''}`;
+---
+
+<figure class:list={['kw-screen', className]} style={style ? `${frame}; ${style}` : frame} {...attrs}>
+    <div class="kw-screen__bar" aria-hidden="true"><span class="kw-screen__dots"><i></i><i></i><i></i></span><span class="kw-screen__url">{url}</span></div>
+    <img src={src} alt={alt} loading="lazy" decoding="async" />
+    {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+</figure>

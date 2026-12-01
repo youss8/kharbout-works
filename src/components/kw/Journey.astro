@@ -1,0 +1,28 @@
+---
+/*
+ * The road so far (M7): on wide screens the stops slide sideways while the reader scrolls down
+ * (src/lib/kw/motion.ts). Slots: `head` (the section heading and its link) and the default slot
+ * for the li.kw-journey__stop items.
+ * resources/views/components/kw/journey.blade.php renders the same markup for Laravel.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'section'> {
+    headingId: string;
+}
+const { headingId, class: className, ...attrs } = Astro.props;
+---
+
+<section class:list={['kw-journey', className]} aria-labelledby={headingId} {...attrs}>
+    <div class="kw-journey__view">
+        <div class="kw-wrap">
+            <div class="kw-sechead" data-no-reveal>
+                <slot name="head" />
+            </div>
+        </div>
+        <div class="kw-journey__rail" aria-hidden="true"></div>
+        <ol class="kw-journey__track kw-wrap">
+            <slot />
+        </ol>
+    </div>
+</section>

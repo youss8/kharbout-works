@@ -1,0 +1,39 @@
+---
+/*
+ * Proof told line by line (M8): real code beside the steps that explain it. The step in view
+ * lights the lines named in its data-lines (src/lib/kw/motion.ts).
+ *
+ * `lines` holds raw source lines with their line numbers (readSourceLines() in
+ * src/lib/source-excerpt.ts, read while the site builds); highlightSourceLine() escapes and
+ * colours each one. Slots: `action` (the link in the code bar) and the default slot for the
+ * li.kw-story__step items.
+ *
+ * resources/views/components/kw/proof-story.blade.php renders the same markup for Laravel, plus
+ * the wire:ignore attributes that only Livewire reads.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { highlightSourceLine } from '../../lib/source-excerpt';
+
+interface Props extends HTMLAttributes<'div'> {
+    path: string;
+    lines?: ReadonlyArray<readonly [number, string]>;
+}
+const { path, lines = [], class: className, ...attrs } = Astro.props;
+// One string, so the gutter keeps its two spaces and nothing separates the lines, as in Blade.
+const code = lines
+    .map(
+        ([number, line]) =>
+            `<span class="kw-code__line" data-line="${number}"><span class="kw-code__gutter">${number}</span>  ${highlightSourceLine(line)}</span>`,
+    )
+    .join('');
+---
+
+<div class:list={['kw-story', className]} {...attrs}>
+    <div class="kw-code kw-story__code">
+        <div class="kw-code__bar"><span>{path}</span><slot name="action" /></div>
+        <pre><code set:html={code}></code></pre>
+    </div>
+    <ol class="kw-story__steps">
+        <slot />
+    </ol>
+</div>

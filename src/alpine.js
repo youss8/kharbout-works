@@ -21,6 +21,7 @@ async function start() {
             () => import('./components/lab/prototypes.js'),
         ],
         ['[x-data="promptBuilder"]', () => import('./lib/prompt-builder/workspace')],
+        ['[x-data="homeRace"]', () => import('./lib/home-race')],
     ];
     await Promise.all(
         features.map(async ([selector, load]) => {

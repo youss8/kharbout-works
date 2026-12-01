@@ -1,0 +1,16 @@
+---
+/*
+ * How far a claim has been checked. Kinds: tested, recorded, synthetic, planned.
+ * resources/views/components/kw/evidence.blade.php renders the same markup for Laravel.
+ * `de` is the German label for pages with body[data-i18n].
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'span'> {
+    kind?: 'tested' | 'recorded' | 'synthetic' | 'planned';
+    de?: string;
+}
+const { kind = 'tested', de, class: className, ...attrs } = Astro.props;
+---
+
+<span class:list={[`kw-evidence kw-evidence--${kind}`, className]} data-de={de} {...attrs}><slot /></span>
