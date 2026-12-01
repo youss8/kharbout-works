@@ -191,7 +191,7 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
   .kw-js .kw-reveal { opacity: 1; transform: none; }
   .kw-pin { position: static; }
   .kw-pin > *, .kw-stack-cards > *, .kw-hero2__card { transform: none !important; filter: none !important; opacity: 1 !important; }
-  .kw-stack-cards > * { position: static !important; }
+  .kw-stack-cards > * { position: relative !important; }
   .kw-js .kw-journey { block-size: auto !important; }
   .kw-js .kw-journey__view { position: static !important; block-size: auto !important; }
   .kw-js .kw-journey__track { grid-auto-flow: row !important; transform: none !important; padding-inline: 0 !important; }
