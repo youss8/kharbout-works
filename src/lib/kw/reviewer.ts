@@ -380,8 +380,9 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
 
     pen.addEventListener('click', () => setReviewing(pen.getAttribute('aria-pressed') !== 'true'));
     main?.addEventListener('mouseup', () => setTimeout(captureSelection, 0));
+    // Only when Shift itself is released, so typing two characters after a selection is not a mark.
     main?.addEventListener('keyup', (event) => {
-        if (event.shiftKey) captureSelection();
+        if (event.key === 'Shift') captureSelection();
     });
     let selectionTimer: ReturnType<typeof setTimeout> | undefined;
     doc.addEventListener('selectionchange', () => {
@@ -413,7 +414,10 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
     };
     notesButton.addEventListener('click', openNotes);
     scrim.addEventListener('click', closeNotes);
-    notes.addEventListener('keydown', (event) => {
+    // On the document, not the panel: removing a note re-renders the list, and focus may have
+    // fallen to <body> before it is moved back, so Escape and the Tab trap must still work.
+    doc.addEventListener('keydown', (event) => {
+        if (!notes.hasAttribute('data-open')) return;
         if (event.key === 'Escape') {
             closeNotes();
             return;
@@ -437,8 +441,13 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
         const remove = target.closest<HTMLElement>('[data-remove]');
         if (remove) {
             const id = remove.dataset.remove ?? '';
+            const index = [...notes.querySelectorAll('[data-remove]')].indexOf(remove);
             unwrap(doc, id);
             save(readMarks().filter((x) => x.id !== id));
+            // The list was rebuilt, so put focus on the next Remove button, or the close button
+            // once the list is empty.
+            const left = [...notes.querySelectorAll<HTMLElement>('[data-remove]')];
+            (left[Math.min(index, left.length - 1)] ?? notes.querySelector<HTMLElement>('[data-close-notes]'))?.focus();
         }
         if (target.closest('[data-copy-notes]')) {
             const done = () => toast(doc, t('Copied your notes', 'Notizen kopiert'));

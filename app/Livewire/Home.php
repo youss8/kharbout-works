@@ -65,6 +65,8 @@ final class Home extends Component
             'profile' => $profile,
             'source' => self::SOURCE,
             'sourceLines' => SourceExcerpt::lines(base_path(self::SOURCE), 13, 80),
+            // The prompt builder link, gated like src/pages/index.astro (src/lib/prompt-builder/release.ts).
+            'promptBuilder' => (bool) config('showcase.prompt_builder'),
             // The repository at the deployed commit, matching src/pages/index.astro.
             'approvalSource' => $profile['repoUrl'].'/blob/'.rawurlencode((string) config('workbench.source_ref')).'/kit/modules/approval-api',
         ])

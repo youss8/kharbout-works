@@ -6,7 +6,12 @@ import registerAsk from './components/layout/ask-palette';
 async function start() {
     registerAsk(Alpine);
     // Before the feature imports, so the header controls respond as soon as the page loads.
-    initKw({ email: home.email });
+    try {
+        initKw({ email: home.email });
+    } catch (error) {
+        // Alpine must still start, so a broken behaviour module never takes every feature down.
+        console.error('[kw] initKw failed:', error);
+    }
     const features = [
         [
             '[x-data="leaveDesk"], [x-data="attendanceDesk"]',

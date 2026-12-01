@@ -115,6 +115,44 @@ test('the home page tells the Marked Up story in one pass', async ({ page }) => 
     expect(errors).toEqual([]);
 });
 
+test('every internal link on the home page resolves', async ({ page, request }) => {
+    await page.goto('/');
+    const hrefs = await page
+        .locator('main a[href^="/"]')
+        .evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href').split('#')[0]))]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+        expect((await request.get(href)).ok(), href).toBe(true);
+    }
+});
+
+// At 420px the footer is taller than the viewport, so it must drop the sticky curtain.
+for (const height of [640, 420]) {
+    test(`at 1024x${height} the footer's first link scrolls into view`, async ({ page }) => {
+        await page.setViewportSize({ width: 1024, height });
+        await page.goto('/');
+        const first = page.locator('.kw-footer a[href]').first();
+        // The curtain reveals the footer at the end of the page, so read it from there.
+        await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        await first.scrollIntoViewIfNeeded();
+        await expect(first).toBeVisible();
+        await expect(first).toBeInViewport({ ratio: 1 });
+        // Not covered by the page sheet sliding over a sticky footer: a click would land on it.
+        const reachable = await first.evaluate((link) => {
+            const box = link.getBoundingClientRect();
+            return link.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        });
+        expect(reachable).toBe(true);
+        // The footer's top edge can be scrolled to; a sticky footer taller than the viewport pins
+        // its bottom instead and keeps its top above the screen.
+        const top = await page.locator('.kw-footer').evaluate((footer) => {
+            footer.scrollIntoView({ block: 'start' });
+            return footer.getBoundingClientRect().top;
+        });
+        expect(top).toBeGreaterThanOrEqual(-1);
+    });
+}
+
 test('each case file leads with its outcome and opens its case study', async ({ page }) => {
     await page.goto('/');
     const files = page.locator('#work .kw-casefile');

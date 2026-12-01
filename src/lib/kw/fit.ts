@@ -18,3 +18,24 @@ export function initFooterName(doc: Document): void {
     void doc.fonts?.ready.then(fit);
     addEventListener('resize', fit, { passive: true });
 }
+
+/**
+ * The curtain keeps the footer sticky at the bottom while the page slides off it. A footer taller
+ * than the viewport would hide its own top that way, so it drops the curtain (kw-footer--tall)
+ * until a resize makes it fit again.
+ */
+export function initFooterCurtain(doc: Document): void {
+    const footer = doc.querySelector<HTMLElement>('.kw-footer');
+    if (!footer) return;
+    let frame = 0;
+    const measure = () => {
+        frame = 0;
+        footer.classList.toggle('kw-footer--tall', footer.offsetHeight > innerHeight);
+    };
+    const schedule = () => {
+        if (!frame) frame = requestAnimationFrame(measure);
+    };
+    measure();
+    void doc.fonts?.ready.then(schedule);
+    addEventListener('resize', schedule, { passive: true });
+}

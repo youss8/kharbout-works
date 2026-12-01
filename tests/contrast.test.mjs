@@ -47,6 +47,14 @@ for (const [theme, selector] of Object.entries(themes)) {
     for (const fg of ['kw-ink', 'kw-ink-2'])
         for (const bg of ['kw-paper', 'kw-surface']) strongTextPairs.push([fg, bg]);
     textPairs.push(['kw-ink-3', 'kw-surface']);
+    textPairs.push(
+        ['kw-on-action', 'kw-action'],
+        ['kw-ink-3', 'kw-paper'],
+        ['kw-ink-3', 'kw-sunken'],
+        ['kw-ink-2', 'kw-sunken'],
+        ['kw-pass', 'kw-surface'],
+        ['kw-fail', 'kw-surface'],
+    );
     strongTextPairs.push(['kw-marker-ink', 'kw-marker']);
     for (const tone of ['pass', 'wait', 'fail', 'info'])
         textPairs.push(['kw-' + tone, 'kw-' + tone + '-bg']);

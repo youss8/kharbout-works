@@ -184,7 +184,10 @@ function initReveal(doc: Document, reduce: boolean): void {
         },
         { threshold: 0.6 },
     );
-    doc.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => counters.observe(el));
+    // Alpine components (the Vault kits) own their data-count values; leave those alone.
+    doc.querySelectorAll<HTMLElement>('[data-count]:not([x-data] [data-count]):not([x-data])').forEach((el) =>
+        counters.observe(el),
+    );
 }
 
 /** M11 progress bar and quiet header, plus M5 pins, M6 stacks and M7 journeys measured on scroll. */

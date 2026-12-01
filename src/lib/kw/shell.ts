@@ -78,8 +78,11 @@ export function initShell(doc: Document): void {
         true,
     );
 
-    compact.addEventListener('change', (event) => {
+    const onCompactChange = (event: MediaQueryListEvent) => {
         const menu = drawer();
         if (!event.matches && menu?.open) menu.close();
-    });
+    };
+    // Safari before 14 has only the deprecated addListener.
+    if (typeof compact.addEventListener === 'function') compact.addEventListener('change', onCompactChange);
+    else compact.addListener(onCompactChange);
 }

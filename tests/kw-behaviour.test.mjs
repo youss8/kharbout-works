@@ -7,6 +7,7 @@ import {
     notesToText,
     parseLineRanges,
     progressThrough,
+    runSafely,
     shouldCaptureSelection,
 } from '../src/lib/kw/pure.ts';
 
@@ -96,4 +97,25 @@ test('normalizePage treats slash and index.html variants as one page', () => {
     assert.equal(normalizePage('/cv/index.html'), '/cv');
     assert.equal(normalizePage('/'), '/');
     assert.equal(normalizePage('/index.html'), '/');
+});
+
+test('runSafely reports a throwing step and still runs the steps after it', () => {
+    const ran = [];
+    const reported = [];
+    const failed = runSafely(
+        [
+            ['first', () => ran.push('first')],
+            [
+                'broken',
+                () => {
+                    throw new Error('boom');
+                },
+            ],
+            ['last', () => ran.push('last')],
+        ],
+        (name, error) => reported.push([name, error.message]),
+    );
+    assert.deepEqual(ran, ['first', 'last']);
+    assert.deepEqual(failed, ['broken']);
+    assert.deepEqual(reported, [['broken', 'boom']]);
 });

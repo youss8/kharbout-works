@@ -20,4 +20,8 @@ Livewire.hook('morphed', ({ el }: { el: HTMLElement }) => {
 });
 
 Livewire.start();
-initKw({ email: home.email });
+try {
+    initKw({ email: home.email });
+} catch (error) {
+    console.error('[kw] initKw failed:', error);
+}

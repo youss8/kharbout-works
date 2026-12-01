@@ -128,6 +128,8 @@
 @media (min-width: 1024px) and (min-height: 640px) {
   .kw-curtain main { position: relative; z-index: 1; background: var(--kw-paper); padding-block-end: var(--kw-section); border-radius: 0 0 28px 28px; box-shadow: 0 40px 60px -50px color-mix(in srgb, var(--kw-ink) 45%, transparent); border-block-end: 1px solid var(--kw-line); }
   .kw-curtain .kw-footer { position: sticky; bottom: 0; z-index: 0; margin-block-start: 0; background: var(--kw-sunken); }
+  /* Taller than the viewport (set by fit.ts): sticky would hide its top, so it scrolls normally. */
+  .kw-curtain .kw-footer.kw-footer--tall { position: static; }
 }
 
 /* M13 · Reviewer mode. */

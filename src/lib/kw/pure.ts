@@ -40,6 +40,26 @@ export function notesToText(marks: Mark[]): string {
     return out;
 }
 
+/**
+ * Run each step in turn. A step that throws is reported once through `report` and skipped, so the
+ * steps after it still run. Returns the names of the steps that failed.
+ */
+export function runSafely(
+    steps: Array<[name: string, step: () => void]>,
+    report: (name: string, error: unknown) => void,
+): string[] {
+    const failed: string[] = [];
+    for (const [name, step] of steps) {
+        try {
+            step();
+        } catch (error) {
+            failed.push(name);
+            report(name, error);
+        }
+    }
+    return failed;
+}
+
 export function shouldCaptureSelection(text: string, inEditable: boolean): boolean {
     return !inEditable && text.length >= 2 && text.length <= 400;
 }

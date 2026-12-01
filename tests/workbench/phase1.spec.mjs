@@ -263,6 +263,30 @@ test('reviewer mode marks text only when switched on', async ({ page }) => {
     await expect(count).toHaveText('0');
 });
 
+test('removing a note with the keyboard keeps focus in the notes panel', async ({ page }) => {
+    await page.goto('/cv/');
+    const lead = page.getByRole('main').getByText('TALL Stack Developer', { exact: true });
+    const marks = page.locator('main .kw-mark--reader');
+    const notes = page.getByRole('button', { name: /^Notes/ });
+    const panel = page.getByRole('dialog', { name: 'What you marked' });
+    await page.getByRole('button', { name: /^Highlight/ }).click();
+    await lead.selectText();
+    await lead.dispatchEvent('mouseup');
+    await expect(marks).toHaveCount(1);
+
+    await notes.focus();
+    await page.keyboard.press('Enter');
+    await expect(panel).toBeVisible();
+    await panel.getByRole('button', { name: 'Remove this mark' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(marks).toHaveCount(0);
+    // The list is rebuilt; focus stays in the panel instead of falling to <body>.
+    await expect(panel.getByRole('button', { name: 'Close notes' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(notes).toBeFocused();
+});
+
 for (const format of ['international', 'dach']) {
     test(`CV exports a text-selectable A4 PDF in ${format} mode`, async ({ page }, testInfo) => {
         await page.goto('/cv/');
