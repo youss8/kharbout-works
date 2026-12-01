@@ -21,9 +21,6 @@
 
 .csv-pack-panel-header {
     padding-block: var(--kw-s3);
-}
-
-.csv-pack-panel-header {
     border-block-end: 1px solid var(--kw-line);
 }
 

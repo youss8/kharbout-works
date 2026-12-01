@@ -6,6 +6,7 @@
 }
 
 .sql-lab > * {
+    min-inline-size: 0;
     margin: 0;
 }
 
@@ -120,11 +121,12 @@
     border-block-start: 1px solid var(--kw-line);
 }
 
+/* list-item keeps the native disclosure marker, which display: flex would drop. */
 .sql-detail summary {
-    display: flex;
-    align-items: center;
+    display: list-item;
     inline-size: fit-content;
     min-block-size: 44px;
+    padding-block: var(--kw-s2);
     font-weight: 700;
     font-size: var(--kw-text-sm);
     cursor: pointer;
@@ -137,10 +139,6 @@
 
 .sql-detail > * + * {
     margin-block-start: var(--kw-s3);
-}
-
-.sql-lab > * {
-    min-inline-size: 0;
 }
 
 @media (max-width: 760px) {
