@@ -82,6 +82,13 @@ final class HomeTest extends TestCase
         $this->assertStringStartsWith("            \$updated = DB::table('approval_requests')", $lines[49]);
     }
 
+    public function test_a_missing_source_file_gives_empty_lines_instead_of_an_error(): void
+    {
+        $lines = SourceExcerpt::lines(base_path('kit/modules/approval-api/app/Missing.php'), 3, 5);
+
+        $this->assertSame([3 => '', 4 => '', 5 => ''], $lines);
+    }
+
     public function test_source_lines_are_escaped_before_they_are_coloured(): void
     {
         $this->assertSame(

@@ -32,13 +32,14 @@ final class SourceExcerpt
         .'|[^\'"/$A-Za-z_]+|.~su';
 
     /**
-     * Lines $from to $to of $path, keyed by their line number. Missing lines come back empty.
+     * Lines $from to $to of $path, keyed by their line number. Missing lines come back empty,
+     * and so does every line of a missing or unreadable file, so the page still renders.
      *
      * @return array<int, string>
      */
     public static function lines(string $path, int $from, int $to): array
     {
-        $source = file($path, FILE_IGNORE_NEW_LINES) ?: [];
+        $source = is_readable($path) ? (file($path, FILE_IGNORE_NEW_LINES) ?: []) : [];
         $lines = [];
 
         foreach (range($from, $to) as $number) {
