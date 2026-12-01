@@ -1,5 +1,7 @@
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm.js';
 import '../../src/styles/kw/fonts.css';
+import home from '../../src/data/portfolio-home.json';
+import { initKw } from '../../src/lib/kw';
 import registerAsk from '../../src/components/layout/ask-palette';
 import '../css/workbench.css';
 
@@ -61,3 +63,4 @@ Alpine.data('systemExplorer', () => ({
 }));
 
 Livewire.start();
+initKw({ email: home.email });

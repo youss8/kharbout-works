@@ -211,4 +211,7 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
   .kw-card, .kw-facts, .kw-door { break-inside: avoid; box-shadow: none; }
   a { text-decoration: none; }
   .kw-mark { background: none; font-weight: 700; }
+  /* Print shows the settled page: no mid-rise words, no unrevealed blocks. */
+  .kw-js .kw-split-ready .kw-w > span, .kw-js [data-enter] { animation: none; }
+  .kw-js .kw-reveal { opacity: 1; transform: none; transition: none; }
 }

@@ -1,4 +1,6 @@
 import Alpine from 'alpinejs';
+import home from './data/portfolio-home.json';
+import { initKw } from './lib/kw';
 import registerAsk from './components/layout/ask-palette';
 
 async function start() {
@@ -38,6 +40,7 @@ async function start() {
         }),
     );
     window.Alpine = Alpine;
+    initKw({ email: home.email });
     Alpine.start();
 }
 
