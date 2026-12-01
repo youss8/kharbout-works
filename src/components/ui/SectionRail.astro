@@ -1,8 +1,14 @@
 ---
+/*
+ * The contents rail of a long page: a heading and one link per section. The link for the section
+ * in view carries aria-current="location". Case studies pass class="kw-aside" to make it the
+ * sticky contents aside of a .kw-with-aside layout; the CV lays the rail out itself.
+ */
 interface Props {
     links?: Array<[string, string]>;
     label?: string;
     heading?: string;
+    class?: string;
 }
 const legacyLinks: Array<[string, string]> = [
     ['scope', 'Ownership & scope'],
@@ -17,10 +23,11 @@ const {
     links = legacyLinks,
     label = 'Case study contents',
     heading = 'In this case study',
+    class: className,
 } = Astro.props;
 ---
 
-<nav class="section-rail" aria-label={label}>
+<nav class:list={['section-rail', className]} aria-label={label}>
     <p>{heading}</p>
     {links.map(([id, label]) => (
         <a href={'#' + id}>{label}</a>
@@ -58,37 +65,70 @@ const {
         top: 6rem;
         display: grid;
         align-self: start;
-        gap: 0.15rem;
+        border-inline-start: 1px solid var(--kw-line);
     }
     p {
-        font: 600 0.73rem var(--font-mono);
+        margin: 0 0 var(--kw-s2);
+        padding-inline: var(--kw-s3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--ink-secondary);
-        margin-block-end: 0.6rem;
+        color: var(--kw-ink-3);
     }
     a {
-        display: inline-flex;
+        display: flex;
         align-items: center;
         min-block-size: 44px;
-        font-size: 0.87rem;
-        padding: 0.4rem 0.7rem;
-        color: var(--ink-secondary);
-        border-inline-start: 2px solid var(--border-hairline);
+        margin-inline-start: -1px;
+        padding: var(--kw-s1) var(--kw-s3);
+        border-inline-start: 2px solid transparent;
+        color: var(--kw-ink-2);
+        font-size: var(--kw-text-sm);
+        line-height: 1.35;
+        text-decoration: none;
+        transition:
+            color var(--kw-fast) var(--kw-ease),
+            border-color var(--kw-fast) var(--kw-ease);
     }
-    a:hover,
+    a:hover {
+        color: var(--kw-ink);
+    }
     a[aria-current] {
-        color: var(--accent-primary);
-        border-color: var(--accent-primary);
-        background: var(--accent-tint);
+        color: var(--kw-ink);
+        font-weight: 700;
+        border-inline-start-color: var(--kw-ink);
+        background: var(--kw-marker-tint);
+    }
+    /* The case-study aside sits above the article below 1024px, as a grid of contents links. */
+    @media (max-width: 1023px) {
+        .section-rail.kw-aside {
+            position: static;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+            column-gap: var(--kw-s4);
+            border-inline-start: 0;
+        }
+        .kw-aside p {
+            grid-column: 1 / -1;
+            padding-inline: 0;
+        }
+        .kw-aside a {
+            margin-inline-start: 0;
+            padding-inline: 0;
+            border-inline-start: 0;
+            border-block-end: 1px solid var(--kw-line);
+        }
+        .kw-aside a[aria-current] {
+            border-block-end-color: var(--kw-ink);
+        }
     }
     @media (max-width: 850px) {
-        .section-rail {
+        .section-rail:not(.kw-aside) {
             position: static;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.25rem;
+            gap: var(--kw-s1);
         }
-        p {
+        .section-rail:not(.kw-aside) p {
             width: 100%;
         }
     }
