@@ -32,6 +32,7 @@ for (const [theme, selector] of Object.entries(themes)) {
     const colors = Object.fromEntries(
         [...block.matchAll(/--([\w-]+):\s*(#[\da-f]{6});/gi)].map((m) => [m[1], m[2]]),
     );
+    const strongTextPairs = [];
     const surfaces = ['bg-surface', 'bg-canvas', 'bg-subtle'];
     const textPairs = ['ink-primary', 'ink-secondary', 'ink-muted', 'accent-primary'].flatMap(
         (fg) => surfaces.map((bg) => [fg, bg]),
@@ -43,11 +44,19 @@ for (const [theme, selector] of Object.entries(themes)) {
             ['status-' + tone, 'bg-surface'],
         );
     const controls = surfaces.map((bg) => ['border-strong', bg]);
+    for (const fg of ['kw-ink', 'kw-ink-2'])
+        for (const bg of ['kw-paper', 'kw-surface']) strongTextPairs.push([fg, bg]);
+    textPairs.push(['kw-ink-3', 'kw-surface']);
+    strongTextPairs.push(['kw-marker-ink', 'kw-marker']);
+    for (const tone of ['pass', 'wait', 'fail', 'info'])
+        textPairs.push(['kw-' + tone, 'kw-' + tone + '-bg']);
+    controls.push(['kw-control', 'kw-paper'], ['kw-control', 'kw-surface']);
     for (const [name, minimum, pairs] of [
         ['text', 4.5, textPairs],
+        ['Marked Up body text at 7:1', 7, strongTextPairs],
         ['control boundaries', 3, controls],
     ]) {
-        test(theme + ' ' + name + ' meet AA', (t) => {
+        test(theme + ' ' + name + ' meet their minimum', (t) => {
             const measurements = pairs.map(([fg, bg]) => {
                 const ratio = contrast(colors[fg], colors[bg]);
                 assert.ok(ratio >= minimum, [theme, fg, bg, ratio].join(' '));

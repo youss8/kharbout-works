@@ -153,12 +153,13 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | `line-strong` | Hovered card borders, table and track rails | Decorative only, never the sole boundary of a control. |
 | `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
 | `marker` | Signature and current state | See section 2. |
+| `marker-tint` | Soft marker wash for selected rows and tinted accents | Light `#FFF4B8`, dark `#3A3210`. Text on it stays `ink`. |
 | `action` / `on-action` | Primary button fill and its text | One primary button per view. |
 | `pass` / `wait` / `fail` / `info` (+ `-bg`) | Real status only | Approved, tested or synthetic data uses `pass`. Pending, planned or held uses `wait`. Rejected, conflict or error uses `fail`. Neutral notices use `info`. |
 
 **Data visualisation** uses `--kw-data-1` to `--kw-data-4` (ink blue, green, amber and plum, defined in `kw.css`). Charts have direct labels instead of relying on colour alone.
 
-**Dark mode:** follow `prefers-color-scheme` unless the reader picks a theme. The choice is stored in `localStorage` under `kw-theme` and applied as `[data-theme]` on `<html>`. Every token has a dark value. Never write a colour that only works in one theme.
+**Dark mode:** the default is light, and `prefers-color-scheme` is ignored. A header toggle named “Dark mode” (with `aria-pressed`) switches themes. The choice is stored in `localStorage` under `yok-theme` and applied as `[data-theme]` on `<html>`. Every token has a dark value. Never write a colour that only works in one theme.
 
 **Contrast floor:** body text 7:1, UI text and controls 4.5:1, non-text UI (borders, focus, icons) 3:1. Run `tests/contrast.test.mjs` after any token change.
 
@@ -282,7 +283,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
 | Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
-| Footer | `.kw-footer` | Contact, three nav links, theme switch, repository link and “Synthetic data notice”. |
+| Footer | `.kw-footer` | Contact, three nav links, repository link and “Synthetic data notice”. |
 | Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
 | Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
 | Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |
@@ -347,7 +348,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M8 | **Scrollytelling code** | `.kw-story` keeps a sticky code panel on one side. As each step on the other side becomes active, it highlights its real source lines. | The approval race (Home, developer tool) |
 | M9 | **Spotlight border** | Cards track the pointer (`--mx`, `--my`) and show a soft light on the border. It's pointer-only, so touch devices skip it. | `.kw-card`, `.kw-door` |
 | M10 | **Count-up** | `[data-count]` numbers count from 0 when revealed, using tabular numerals so the width never jumps. | Real figures only |
-| M11 | **Reading progress and the quiet header** | A 3px marker bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page |
+| M11 | **Reading progress and the quiet header** | A 3px marker bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page. The “Dark mode” toggle lives in this header, not the footer. |
 | M12 | **Curtain footer** | From 1024px the footer sits beneath `main`, which lifts away to reveal it. | Every page |
 | M13 | **Reviewer mode** | See section 2. Selected text becomes a highlighter mark that's collected in the notes panel. | Every page |
 | M14 | **Thesis fill** | As `.kw-thesis__text` scrolls through the viewport, words go from `ink-3` to `ink` and the key phrases fill with marker. | Home only |

@@ -1,6 +1,5 @@
 import { Alpine, Livewire } from '../../vendor/livewire/livewire/dist/livewire.esm.js';
-import '@fontsource/jetbrains-mono/latin-500.css';
-import '@fontsource/jetbrains-mono/latin-600.css';
+import '../../src/styles/kw/fonts.css';
 import registerAsk from '../../src/components/layout/ask-palette';
 import '../css/workbench.css';
 
