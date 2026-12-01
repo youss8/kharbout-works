@@ -1,7 +1,9 @@
 ---
 import OperationsScenario from '../../components/demos/OperationsScenario';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import WorkspaceHead from '../../components/layout/WorkspaceHead.astro';
 import { profile } from '../../data/profile';
+import '../../styles/kw/pages/t10a.css';
 import '../../styles/operations-scenarios.css';
 
 export function getStaticPaths() {
@@ -11,6 +13,7 @@ export function getStaticPaths() {
             props: {
                 kind: 'sponsor-report' as const,
                 title: 'What number would you report?',
+                crumb: 'Sponsor report scenario',
                 description:
                     'A fictional sponsor report is due. Two sites filed their retention results. One hasn’t. Decide what figure to publish and what to do when the last return comes in.',
                 system: '/systems/03-portfolio-kpi-engine/',
@@ -24,6 +27,7 @@ export function getStaticPaths() {
             props: {
                 kind: 'close-timesheet' as const,
                 title: 'Can you close this timesheet?',
+                crumb: 'Timesheet scenario',
                 description:
                     'Two missing punches are holding up a fictional November timesheet. Resolve both exceptions and get the month from employee confirmation to the HR lock.',
                 system: '/systems/02-hr-lifecycle-crm/',
@@ -35,7 +39,7 @@ export function getStaticPaths() {
     ];
 }
 
-const { kind, title, description, system, demo, source, test } = Astro.props;
+const { kind, title, crumb, description, system, demo, source, test } = Astro.props;
 const sourceRef =
     import.meta.env.PUBLIC_SOURCE_REF ||
     process.env.VERCEL_GIT_COMMIT_SHA ||
@@ -51,18 +55,29 @@ const evidence = [
 ---
 
 <BaseLayout title={title} description={description}>
-    <div class="scenario-page">
-        <header class="scenario-heading">
-            <a href="/systems/">← System case studies</a>
-            <h1>{title}</h1>
-            <p>{description}</p>
-        </header>
-        <OperationsScenario client:load {kind} {evidence} />
-        <noscript>
-            <p>
-                Enable JavaScript to replay the scenario, or{' '}
-                <a href={system + '#modeling'}>read the engineering decisions</a>.
+    <div class="scenario-page kw-wrap kw-wrap--wide">
+        <WorkspaceHead
+            {title}
+            {description}
+            crumbs={[{ label: 'Toolbox', href: '/workbench/' }]}
+            current={crumb}
+        >
+            <span class="kw-evidence kw-evidence--synthetic">Fictional data</span>
+            <a class="kw-small" href={system}>Read the case study</a>
+        </WorkspaceHead>
+        <div class="kw-workspace">
+            <OperationsScenario client:load {kind} {evidence} />
+            <noscript>
+                <p class="kw-callout">
+                    Enable JavaScript to replay the scenario, or{' '}
+                    <a href={system + '#modeling'}>read the engineering decisions</a>.
+                </p>
+            </noscript>
+            <p class="kw-statusbar">
+                <span>{kind}</span>
+                <span>Rule in {source}</span>
+                <span>Checked by {test.split('#')[0]}</span>
             </p>
-        </noscript>
+        </div>
     </div>
 </BaseLayout>

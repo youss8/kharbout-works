@@ -1,0 +1,73 @@
+/* Task 10a additions for the T5 workspace: tool switcher, disclosures and the Livewire kit stage.
+   Uses --kw-* tokens and kw- class names only, so these rules can be promoted to components.css. */
+
+/* Workspace children never grow past the column, so wide code and tables scroll inside them. */
+.kw-workspace > * { min-inline-size: 0; }
+
+/* The workspace status bar is a line of static facts; long values wrap inside it. */
+.kw-statusbar { margin: 0; }
+.kw-statusbar > * { min-inline-size: 0; overflow-wrap: anywhere; }
+
+/* A door whose links flow into columns when there is room, used as the tool switcher. */
+.kw-door--grid ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); column-gap: var(--kw-s5); }
+.kw-door li a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--kw-marker); text-decoration-thickness: 4px; text-underline-offset: 0.3em; }
+.kw-workspace + .kw-door { margin-block-end: var(--kw-s7); }
+.kw-door .kw-arrow:dir(rtl) { scale: -1 1; }
+
+/* A native disclosure styled to match panes: 44px summary, hairline rule above. */
+.kw-details { border-block-start: 1px solid var(--kw-line); }
+.kw-details > summary { display: flex; align-items: center; min-block-size: 44px; font-weight: 700; font-size: var(--kw-text-sm); cursor: pointer; }
+.kw-details > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.kw-details[open] > summary { margin-block-end: var(--kw-s2); }
+.kw-details > :not(summary) + * { margin-block-start: var(--kw-s3); }
+.kw-details > a { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+/* A plain list of mono paths, wrapping long names. */
+.kw-paths { margin: 0; padding-inline-start: 1.15em; color: var(--kw-ink-2); font: 400 var(--kw-text-xs)/1.7 var(--kw-font-mono); overflow-wrap: anywhere; }
+
+/* Key and value pairs inside a card. */
+.kw-pairs { display: grid; grid-template-columns: minmax(6rem, max-content) minmax(0, 1fr); gap: var(--kw-s1) var(--kw-s4); margin: 0; font-size: var(--kw-text-sm); }
+.kw-pairs dt { font-weight: 700; }
+.kw-pairs dd { margin: 0; color: var(--kw-ink-2); overflow-wrap: anywhere; }
+
+/* A React kit example in a pane. Only the example's trigger is styled; the kit keeps its own CSS. */
+.kw-kit-preview { max-inline-size: 34rem; }
+.kw-kit-preview .recipe-demo > button {
+    min-block-size: 44px; padding: var(--kw-s2) var(--kw-s4);
+    border: 1px solid var(--kw-control); border-radius: var(--kw-r-md);
+    background: var(--kw-surface); color: var(--kw-ink);
+    font: 700 var(--kw-text-sm)/1.4 var(--kw-font-body); cursor: pointer;
+}
+.kw-kit-preview .recipe-demo > button:hover { border-color: var(--kw-ink); }
+
+/* Stage for a published kit rendered by Livewire. The kit view has no classes of its own,
+   so the stage styles its elements the way kw-btn, kw-select, kw-textarea and kw-brief look. */
+.kw-kit-stage .kit-panel { display: grid; gap: var(--kw-s4); min-inline-size: 0; }
+.kw-kit-stage .kit-panel > :is(button, label) { justify-self: start; }
+.kw-kit-stage button {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--kw-s2);
+    min-block-size: 44px; padding: var(--kw-s2) var(--kw-s4);
+    border: 1px solid var(--kw-control); border-radius: var(--kw-r-md);
+    background: var(--kw-surface); color: var(--kw-ink);
+    font-weight: 700; font-size: var(--kw-text-sm); line-height: 1.2; cursor: pointer;
+    transition: border-color var(--kw-fast) var(--kw-ease), background-color var(--kw-fast) var(--kw-ease);
+}
+.kw-kit-stage button:hover { border-color: var(--kw-ink); }
+.kw-kit-stage button:disabled { cursor: default; opacity: 0.5; }
+.kw-kit-stage label { display: flex; flex-wrap: wrap; align-items: center; gap: var(--kw-s2); font-weight: 600; font-size: var(--kw-text-sm); }
+.kw-kit-stage input[type="checkbox"] { inline-size: 20px; block-size: 20px; accent-color: var(--kw-action); }
+.kw-kit-stage :is(select, textarea) {
+    min-block-size: 44px; padding: var(--kw-s2) var(--kw-s3);
+    border: 1px solid var(--kw-control); border-radius: var(--kw-r-sm);
+    background: var(--kw-surface); color: var(--kw-ink);
+}
+.kw-kit-stage textarea { inline-size: 100%; min-block-size: 88px; resize: vertical; }
+.kw-kit-stage dialog {
+    inline-size: min(32rem, calc(100% - 2rem)); max-block-size: 90dvh; margin: auto; padding: var(--kw-s5);
+    border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg);
+    background: var(--kw-surface); color: var(--kw-ink); box-shadow: var(--kw-shadow-2);
+}
+.kw-kit-stage dialog[open] { display: grid; gap: var(--kw-s3); }
+.kw-kit-stage dialog::backdrop { background: color-mix(in srgb, var(--kw-ink) 45%, transparent); }
+.kw-kit-stage dialog ul { margin: 0; padding-inline-start: 1.2em; list-style: disc; color: var(--kw-ink-2); font-size: var(--kw-text-sm); }
+.kw-kit-stage [role="status"]:not(:empty) { font-weight: 700; }

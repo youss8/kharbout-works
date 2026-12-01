@@ -6,6 +6,11 @@ const route = '/templates/kpi-report-check/';
 async function openReport(page) {
     await page.goto(route);
     await expect(page.locator('.kpi-check')).not.toHaveAttribute('inert');
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('KPI Report Check');
+    await expect(
+        page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Operations templates' }),
+    ).toHaveAttribute('href', '/templates/');
+    await expect(page.locator('.kw-workspace .kpi-check')).toBeVisible();
 }
 
 test('check a portfolio KPI sample, map a pasted report, and download all periods', async ({

@@ -6,9 +6,16 @@ import SqlResultLab from '../../components/tools/SqlResultLab';
 <DeveloperPage
     title="SQL Result Lab"
     description="Compare two editable queries and find the joined rows responsible for a doubled funding total."
+    tool="sql"
+    evidence={{ kind: 'synthetic', label: 'Fictional data' }}
+    status={[
+        'SQLite through sql.js in a web worker',
+        'One read-only query per editor',
+        'Six-second limit per comparison',
+    ]}
 >
     <SqlResultLab client:load />
     <noscript>
-        <p>Enable JavaScript to run the local SQLite worksheet.</p>
+        <p class="kw-callout">Enable JavaScript to run the local SQLite worksheet.</p>
     </noscript>
 </DeveloperPage>

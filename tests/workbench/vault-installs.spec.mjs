@@ -11,7 +11,9 @@ test('the keyboard kit preview uses the same search dialog offered in the instal
 }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto(route);
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Installable Vault Kits');
     const kit = page.getByRole('region', { name: 'Keyboard search dialog' });
+    await expect(kit).toHaveClass(/\bkw-card\b/);
     const preview = kit.getByText('Preview files and dependencies', { exact: true });
     await preview.focus();
     await page.keyboard.press('Enter');
@@ -19,6 +21,11 @@ test('the keyboard kit preview uses the same search dialog offered in the instal
     await expect(kit.getByText('src/kharbout/kits/search-dialog/SearchDialog.tsx')).toBeVisible();
 
     await kit.getByRole('link', { name: 'Try the component' }).click();
+    await expect(
+        page
+            .getByRole('navigation', { name: 'Breadcrumb' })
+            .getByRole('link', { name: 'Installable Vault Kits' }),
+    ).toHaveAttribute('href', '/developer/vault-install/');
     const open = page.getByRole('button', { name: 'Search reading list' });
     await open.click();
     const search = page.getByRole('dialog').getByRole('combobox');

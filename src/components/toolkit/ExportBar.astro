@@ -191,42 +191,45 @@ const builder = kind === 'builder';
     customElements.define('asset-export', AssetExport);
 </script>
 <style>
+    /* Export controls read like a cluster of kw-btn--secondary kw-btn--sm. */
     asset-export {
         display: block;
-        margin-block-start: 1rem;
-        border-block-start: 1px solid var(--border-hairline);
-        padding-block-start: 0.7rem;
+        margin-block-start: var(--kw-s4);
+        border-block-start: 1px solid var(--kw-line);
+        padding-block-start: var(--kw-s3);
     }
     .export-actions {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.4rem;
+        gap: var(--kw-s2);
     }
     .export-actions :is(button, a) {
         display: inline-flex;
         align-items: center;
-        gap: 0.35rem;
-        min-height: 2.3rem;
-        padding: 0.35rem 0.6rem;
-        border: 1px solid var(--border-strong);
-        border-radius: 3px;
-        color: var(--ink-primary);
-        background: var(--bg-surface);
+        gap: var(--kw-s2);
+        min-block-size: 36px;
+        padding: var(--kw-s2) var(--kw-s3);
+        border: 1px solid var(--kw-control);
+        border-radius: var(--kw-r-sm);
+        color: var(--kw-ink);
+        background: var(--kw-surface);
         text-decoration: none;
-        font-size: 0.78rem;
-        font-weight: 600;
+        font-size: var(--kw-text-sm);
+        font-weight: 700;
+        line-height: 1.2;
+        cursor: pointer;
+        transition: border-color var(--kw-fast) var(--kw-ease);
     }
     .export-actions :is(button, a):hover {
-        color: var(--accent-primary);
-        border-color: var(--accent-primary);
+        border-color: var(--kw-ink);
     }
     asset-export [role='status']:not(:empty),
     asset-export label {
         display: block;
-        color: var(--accent-primary);
-        font-size: 0.8rem;
-        margin-block-start: 0.45rem;
+        margin-block-start: var(--kw-s2);
+        color: var(--kw-ink-2);
+        font-size: var(--kw-text-sm);
     }
     asset-export [hidden] {
         display: none;
@@ -234,8 +237,12 @@ const builder = kind === 'builder';
     asset-export textarea {
         display: block;
         width: 100%;
-        border: 1px solid var(--border-strong);
-        padding: 0.4rem;
-        font-family: var(--font-mono);
+        margin-block-start: var(--kw-s1);
+        padding: var(--kw-s2) var(--kw-s3);
+        border: 1px solid var(--kw-control);
+        border-radius: var(--kw-r-sm);
+        background: var(--kw-surface);
+        color: var(--kw-ink);
+        font: 400 var(--kw-text-sm) / 1.6 var(--kw-font-mono);
     }
 </style>

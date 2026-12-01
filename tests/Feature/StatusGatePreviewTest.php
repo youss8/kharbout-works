@@ -18,7 +18,11 @@ final class StatusGatePreviewTest extends TestCase
             ->assertOk()
             ->assertSee('Proposal lifecycle')
             ->assertSee('Change status')
-            ->assertSee('wire:snapshot=', false);
+            ->assertSee('wire:snapshot=', false)
+            ->assertSee('kw-pagehead kw-pagehead--compact', false)
+            ->assertSee('kw-kit-stage', false)
+            ->assertDontSee('[&_', false)
+            ->assertDontSee('bg-black/50', false);
     }
 
     public function test_the_lifecycle_example_enforces_approval_requirements_and_version_checks(): void

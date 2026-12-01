@@ -6,39 +6,27 @@ import DeveloperPage from '../../../components/layout/DeveloperPage.astro';
 <DeveloperPage
     title="Keyboard search dialog"
     description="Search for harbour, choose a reading-list result with Enter, or escape to return focus to the trigger."
+    tool="vault-install"
+    parent={{ label: 'Installable Vault Kits', href: '/developer/vault-install/' }}
+    evidence={{ kind: 'tested', label: 'Smoke test included' }}
+    status={['search-dialog kit', 'React example', 'Same component as the install archive']}
 >
-    <section class="install-search-example" aria-label="Reading list search">
-        <SearchExample client:only="react" />
-        <noscript>
-            <p>Enable JavaScript to try the search dialog.</p>
-        </noscript>
-    </section>
-    <div class="dev-actions">
-        <a class="dev-button" href="/developer/vault-install/">
-            Open install instructions
-        </a>
+    <Fragment slot="actions">
         <a
-            class="dev-button dev-button--primary"
+            class="kw-btn kw-btn--secondary kw-btn--sm"
             href="/developer/vault-install/kharbout-vault-search-dialog.zip"
             download="kharbout-vault-search-dialog.zip"
         >
-            Download project
+            Download project <span class="kw-arrow" aria-hidden="true">↓</span>
         </a>
-    </div>
+        <a class="kw-small" href="/developer/vault-install/">Open install instructions</a>
+    </Fragment>
+    <section class="kw-pane kw-kit-preview" aria-label="Reading list search">
+        <div class="kw-pane__body">
+            <SearchExample client:only="react" />
+            <noscript>
+                <p>Enable JavaScript to try the search dialog.</p>
+            </noscript>
+        </div>
+    </section>
 </DeveloperPage>
-
-<style>
-    .install-search-example {
-        max-inline-size: 34rem;
-        padding: clamp(0.9rem, 3vw, 1.65rem);
-        border: 1px solid var(--border-strong);
-        background: var(--bg-surface);
-    }
-
-    .install-search-example :global(.recipe-demo > button) {
-        min-block-size: 44px;
-        border: 1px solid var(--border-strong);
-        padding: 0.5rem 0.75rem;
-        font: 650 0.93rem/1.4 var(--font-sans);
-    }
-</style>

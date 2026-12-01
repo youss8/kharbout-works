@@ -8,6 +8,9 @@ const button = (page, name) => page.getByRole('button', { name, exact: true });
 
 test('the builder restores its own large multilingual backup and protects unsaved navigation', async ({ page }) => {
     await page.goto(route);
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Build a prompt');
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'AI engineering toolkit', exact: true })).toHaveAttribute('href', '/ai-kit/');
+    await expect(page.locator('.kw-workspace #builder-output')).toBeVisible();
     const seed = newDraft('handover');
     for (const key of ['RECIPIENT', 'NEXT', 'BLOCKERS']) seed.values[key] = '界'.repeat(8000);
     seed.edits = { concise: '界'.repeat(40000), detailed: '界'.repeat(40000) };

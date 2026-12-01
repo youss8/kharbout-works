@@ -196,7 +196,15 @@ test('the sandbox loads both Vault engines through Laravel', async ({ page }) =>
 
 test('the native Livewire Vault preview enforces the approval requirements', async ({ page }) => {
     await page.goto('/vault/livewire/status-gate-lifecycle/');
+    await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Proposal lifecycle');
+    await expect(
+        page
+            .getByRole('navigation', { name: 'Breadcrumb' })
+            .getByRole('link', { name: 'Lifecycle Stepper & Status Gate' }),
+    ).toHaveAttribute('href', '/vault/#status-gate-lifecycle');
     const change = page.getByRole('button', { name: 'Change status' });
+    // The kit stage styles keep every control at least 44px tall.
+    await expect(change).toHaveCSS('min-height', '44px');
     await change.click();
     const dialog = page.getByRole('dialog', { name: 'Transition requirements' });
     await expect(dialog).toBeVisible();

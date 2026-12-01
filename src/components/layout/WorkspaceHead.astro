@@ -1,0 +1,45 @@
+---
+/**
+ * The T5 workspace's compact page head: breadcrumb trail, the page's only h1, one line of
+ * description and an optional cluster of evidence, runtime facts and actions.
+ */
+interface Crumb {
+    label: string;
+    href: string;
+}
+
+interface Props {
+    title: string;
+    description: string;
+    crumbs: Crumb[];
+    /** The last breadcrumb, when the h1 is too long to repeat there. */
+    current?: string;
+}
+
+const { title, description, crumbs, current = title } = Astro.props;
+const hasCluster = Astro.slots.has('default');
+---
+
+<header class="kw-pagehead kw-pagehead--compact">
+    <nav class="kw-crumbs" aria-label="Breadcrumb">
+        <ol>
+            {
+                crumbs.map(({ label, href }) => (
+                    <li>
+                        <a href={href}>{label}</a>
+                    </li>
+                ))
+            }
+            <li aria-current="page">{current}</li>
+        </ol>
+    </nav>
+    <h1>{title}</h1>
+    <p class="kw-muted">{description}</p>
+    {
+        hasCluster && (
+            <div class="kw-cluster">
+                <slot />
+            </div>
+        )
+    }
+</header>
