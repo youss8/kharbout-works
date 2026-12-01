@@ -171,6 +171,24 @@
         font-size: 12pt;
         max-inline-size: none;
     }
+    /* An optional public/photo.jpg sits in the masthead's top corner, out of the flow, so it
+       never adds height to the one-page DACH print. The name and lead keep clear of it. */
+    /* The portrait shows only in the DACH mode, which also sets the sheet's lang to de. */
+    .cv-page .cv-sheet[lang='de'] .cv-masthead:has(.cv-portrait) {
+        position: relative;
+    }
+    .cv-page .cv-sheet[lang='de'] .cv-masthead:has(.cv-portrait) > :is(.kw-eyebrow, h1, .kw-lead) {
+        padding-inline-end: 28mm;
+    }
+    .cv-page .cv-portrait {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-end: 0;
+        inline-size: 24mm;
+        block-size: 29mm;
+        border: 0.5pt solid var(--kw-line);
+        border-radius: 0;
+    }
     .cv-page .cv-role {
         gap: 1mm;
     }

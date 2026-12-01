@@ -10,7 +10,6 @@
 import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import BaseLayout from '../components/layout/BaseLayout.astro';
-import { siteName } from '../data/brand';
 import { profile, selectedWork } from '../data/profile';
 import '../styles/print-cv.css';
 
@@ -18,7 +17,6 @@ const { fullName, headline, contact, availability, coreStack } = profile;
 const position = profile.experience[0];
 const degree = profile.education[0];
 const hasPortrait = existsSync(resolve('public', 'photo.jpg'));
-const deTitle = `Lebenslauf · ${fullName} · ${siteName}`;
 /** An Alpine expression that follows the CV mode. */
 const localized = (english: string, german: string) =>
     `dach ? ${JSON.stringify(german)} : ${JSON.stringify(english)}`;
@@ -42,7 +40,8 @@ const mastheadFacts = [
     ['Available', 'Verfügbar', availability.remote, 'Remote-Arbeit aus Aleppo ab Februar 2027'],
     [
         'Relocation',
-        'Umzug',
+        // Not “Umzug”: the value already starts with it, and the PDF read “Umzug Umzug nach …”.
+        'Mobilität',
         availability.relocation,
         'Umzug nach Deutschland für Ende 2027 oder Anfang 2028 geplant',
     ],
@@ -156,8 +155,9 @@ const contactRows = [
     title={`CV · ${fullName}`}
     description={`${fullName} · ${headline}. English and German CV, Tracking case study, and Laravel work samples.`}
     translated
+    deTitle={`Lebenslauf · ${fullName}`}
 >
-    <div class="kw-wrap kw-with-aside cv-page" x-data={cvState} data-de-title={deTitle}>
+    <div class="kw-wrap kw-with-aside cv-page" x-data={cvState}>
         <nav class="kw-aside kw-noprint no-print cv-contents" aria-labelledby="cv-contents-h">
             <div class="kw-stack" style="--space: var(--kw-s3)">
                 <p class="kw-eyebrow" id="cv-contents-h" data-de="In diesem Lebenslauf">In this CV</p>
@@ -506,12 +506,6 @@ const contactRows = [
         </article>
     </div>
     <script>
-        // BaseLayout renders the body element; src/lib/kw reads the German page title from it. Module
-        // scripts run in document order, so this one runs before the shared module in BaseLayout.
-        // (A parser-blocking inline script here would make Chromium skip the page transition.)
-        const page = document.querySelector<HTMLElement>('.cv-page');
-        if (page?.dataset.deTitle) document.body.dataset.deTitle = page.dataset.deTitle;
-
         // Mark the section being read in the contents list.
         const links = [...document.querySelectorAll<HTMLAnchorElement>('.cv-contents a[href^="#"]')];
         const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
