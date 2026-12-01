@@ -28,6 +28,14 @@ const socialImageAlt =
 <html lang="en" data-theme="light" prefix="og: https://ogp.me/ns#">
     <head>
         <meta charset="utf-8" />
+        {/* M1 opt-in, inline so it is active before the arriving page resolves its view transition.
+            In an external stylesheet it can still be loading at that point, and Chromium then skips
+            the wipe with "ViewTransition opt-in disabled". kw/motion.css keeps the same rule. */}
+        <style is:inline>
+            @view-transition {
+                navigation: auto;
+            }
+        </style>
         <script is:inline>
             try {
                 if (localStorage.getItem('yok-theme') === 'dark')
