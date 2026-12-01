@@ -36,6 +36,7 @@ test('all five entries filter by category, resolve their deep link, and export t
         await expect(browse).toHaveAttribute('aria-expanded', 'false');
         await expect(article).toBeFocused();
         await expect(article.getByText('Starter blueprint', { exact: true })).toBeVisible();
+        await expect(article.locator('.kw-evidence')).toHaveText('Planned');
         await article.getByRole('tab', { name: 'Raw Markdown' }).click();
         const rawPanel = article.getByRole('tabpanel', { name: 'Raw Markdown', exact: true });
         const raw = await rawPanel.locator('pre code').textContent();

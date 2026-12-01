@@ -85,6 +85,9 @@ test('the redesign preserves the agenda and the meal recalculates excluded ingre
     const picker = page.getByRole('navigation', { name: 'Choose a prototype' });
     await picker.getByRole('link', { name: 'Compare landing pages' }).click();
     const study = page.locator('#landing-redesign');
+    // Each prototype says it never shipped and that its demo runs on sample data.
+    await expect(study.locator('.kw-tag').filter({ hasText: 'Unshipped prototype' })).toBeVisible();
+    await expect(study.locator('.kw-evidence--synthetic')).toHaveText('Sample data');
     await study.getByRole('button', { name:'Original' }).click();
     await study.getByRole('button', { name:'View agenda' }).click();
     await expect(study.locator('ol li')).toHaveCount(3);

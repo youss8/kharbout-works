@@ -1,9 +1,10 @@
-<div class="lab-demo" x-data="{ version: 'Revised', agenda: false }">
-    <fieldset>
+<div class="lab-demo kw-lab__demo" x-data="{ version: 'Revised', agenda: false }">
+    <fieldset class="kw-lab__fieldset">
         <legend>Workshop landing page study</legend>
-        <div class="choices">
+        <div class="kw-cluster" style="--space: var(--kw-s2)">
             {['Original', 'Revised'].map((label) => (
                 <button
+                    class="kw-chip"
                     x-bind:aria-pressed={`version === '${label}'`}
                     x-on:click={`version = '${label}'`}
                 >
@@ -12,12 +13,12 @@
             ))}
         </div>
     </fieldset>
-    <div class="landing-sample" x-bind:data-variant="version">
-        <span class="demo-label">Design workshop · 90 minutes</span>
+    <div class="kw-lab__sample" x-bind:data-variant="version">
+        <span class="kw-eyebrow">Design workshop · 90 minutes</span>
         <h3>Sketch a clearer service desk</h3>
         <p>Turn a crowded ticket queue into a screen where the next decision is easy to find.</p>
         <button
-            class="lab-primary"
+            class="kw-btn kw-btn--primary kw-btn--sm"
             x-on:click="agenda = !agenda"
             x-bind:aria-expanded="agenda"
             aria-controls="workshop-agenda"
@@ -30,7 +31,7 @@
         </ol>
     </div>
     <p
-        class="lab-note"
+        class="kw-small"
         x-text="version === 'Revised' ? 'The revised grid groups the time commitment, headline and agenda action.' : 'The original spreads the same brief across centered, equally weighted elements.'"
     ></p>
 </div>

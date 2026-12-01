@@ -11,6 +11,7 @@ test('Prompt Evidence exposes recorded Arabic scores and both rubric-backed prom
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('/ai-kit/prompt-evidence/');
     await expect(page.getByRole('heading', { name: 'Prompt Evidence' })).toBeVisible();
+    await expect(page.locator('header.kw-pagehead .kw-evidence--recorded')).toHaveText('Recorded');
     const arabic = page
         .getByRole('row')
         .filter({ has: page.getByRole('link', { name: 'Qwen via Ollama · Arabic examples' }) });

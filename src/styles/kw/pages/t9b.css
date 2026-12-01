@@ -1,0 +1,191 @@
+/* Task 9b · Marked Up catalogue (T3) and detail (T4) pages: Claude Code skills, the AI
+   engineering toolkit, Prompt Evidence, the templates and the R&D lab.
+   Uses --kw-* tokens and kw- class names only, so the rules can be promoted into
+   ../components.css later. Script and test hooks (#count, .agent-tag, .variable-fields,
+   .lab-result and so on) stay in the markup but are never styled here. */
+
+/* ---------- Shared page frame ---------- */
+.kw-t9b-page { padding-block-end: var(--kw-section); }
+.kw-t9b-page :is([id], article, section) { scroll-margin-block-start: calc(72px + var(--kw-s5)); }
+.kw-t9b-page .kw-pagehead h1 { overflow-wrap: anywhere; }
+.kw-t9b-doors { --min: 17rem; margin-block-start: var(--kw-s3); }
+.kw-t9b-doors .kw-door > div:last-child { margin-block-start: auto; }
+.kw-t9b-count { font-weight: 700; }
+
+.kw-t9b-details > summary { display: list-item; min-block-size: 44px; padding-block: var(--kw-s2); font-weight: 700; cursor: pointer; }
+.kw-t9b-details > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.kw-t9b-details[open] > summary { margin-block-end: var(--kw-s2); }
+.kw-t9b-details > :not(summary) + :not(summary) { margin-block-start: var(--kw-s3); }
+
+/* ---------- Skills directory (T3) ---------- */
+.kw-skills { scroll-margin-block-start: calc(72px + var(--kw-s3)); }
+.kw-skills__chips .kw-chip { text-decoration: none; }
+.kw-skills__chips .kw-chip[aria-current="true"] { background: var(--kw-action); color: var(--kw-on-action); border-color: var(--kw-action); box-shadow: inset 0 -4px 0 var(--kw-marker); }
+.kw-skills__topic-select { display: none; }
+@media (max-width: 800px) {
+  .kw-skills[data-ready] .kw-skills__chips,
+  .kw-skills[data-ready] .kw-skills__topics-label { display: none; }
+  .kw-skills[data-ready] .kw-skills__topic-select { display: grid; }
+}
+.kw-skills__count { font-weight: 700; }
+.kw-skills__groups { --space: var(--kw-s8); }
+.kw-skills__group { --space: var(--kw-s5); }
+.kw-skills__grouphead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--kw-s2) var(--kw-s4); padding-block-start: var(--kw-s4); border-block-start: 2px solid var(--kw-ink); }
+.kw-skills__list { --min: 17rem; margin: 0; padding: 0; }
+.kw-skills__list > li { display: grid; min-inline-size: 0; }
+.kw-skills__card { color: inherit; text-decoration: none; block-size: 100%; }
+.kw-skills__card:hover { transform: translateY(-2px); border-color: var(--kw-line-strong); box-shadow: var(--kw-shadow-1); }
+.kw-skills__card .kw-card__title { overflow-wrap: anywhere; }
+.kw-skills__agents { display: flex; flex-wrap: wrap; gap: var(--kw-s1) var(--kw-s3); margin-block-start: auto; padding-block-start: var(--kw-s3); border-block-start: 1px solid var(--kw-line); }
+.kw-skills__agent { font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); }
+.kw-skills__agent[data-level="verified"] { color: var(--kw-pass); font-weight: 600; }
+.kw-skills__state { font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-3); }
+@media (prefers-reduced-motion: reduce) { .kw-skills__card:hover { transform: none; } }
+
+/* Compact list: one row per guide. */
+.kw-skills[data-compact] .kw-skills__list { grid-template-columns: minmax(0, 1fr); gap: 0; border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); background: var(--kw-surface); overflow: hidden; }
+.kw-skills[data-compact] .kw-skills__card { flex-direction: row; flex-wrap: wrap; align-items: center; gap: var(--kw-s1) var(--kw-s4); padding: var(--kw-s3) var(--kw-s4); border: 0; border-block-end: 1px solid var(--kw-line); border-radius: 0; }
+.kw-skills[data-compact] .kw-skills__list > li:last-child .kw-skills__card { border-block-end: 0; }
+.kw-skills[data-compact] .kw-skills__card:hover { transform: none; box-shadow: none; background: var(--kw-sunken); }
+.kw-skills[data-compact] .kw-skills__card .kw-card__title { order: -1; flex: 1 1 14rem; }
+.kw-skills[data-compact] :is(.kw-skills__agents, .kw-card__text, .guide-type) { display: none; }
+
+/* ---------- Skill detail (T4) ---------- */
+@media (min-width: 1024px) { .kw-with-aside.kw-skill__layout { grid-template-columns: minmax(0, 1fr) 20rem; } }
+.kw-skill__layout { align-items: start; }
+.kw-skill__main code { overflow-wrap: anywhere; }
+.kw-skill__steps { padding-inline-start: 1.5em; list-style: decimal; }
+.kw-skill__steps li + li { margin-block-start: var(--kw-s2); }
+.kw-skill__steps li::marker { font-family: var(--kw-font-mono); color: var(--kw-ink-2); }
+.kw-skill__prompt { margin: 0; padding: var(--kw-s4); white-space: pre-wrap; overflow-wrap: anywhere; font: 400 var(--kw-text-sm)/1.65 var(--kw-font-mono); }
+.kw-skill__status { font: 600 var(--kw-text-xs)/1.4 var(--kw-font-body); color: var(--kw-ink); }
+.kw-skill__check h2 { font: 700 var(--kw-text-md)/1.3 var(--kw-font-body); letter-spacing: 0; }
+.kw-skill__aside { --space: var(--kw-s6); align-self: start; min-inline-size: 0; }
+.kw-skill__aside .kw-toc .kw-eyebrow { padding-block-end: var(--kw-s2); }
+.kw-skill__panel { --space: var(--kw-s3); padding: var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); font-size: var(--kw-text-sm); }
+.kw-skill__panel h2 { font: 700 var(--kw-text-md)/1.3 var(--kw-font-body); letter-spacing: 0; }
+.kw-skill__panel > h2:not(:first-child) { margin-block-start: var(--kw-s3); }
+.kw-skill__panel :is(p, a, li) { overflow-wrap: anywhere; }
+.kw-skill__panel .kw-callout { gap: var(--kw-s2); }
+.kw-skill__panel .kw-callout strong { display: inline; }
+.kw-skill__links { display: grid; gap: var(--kw-s2); margin: 0; }
+.kw-skill__facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--kw-s1) var(--kw-s3); margin: 0; }
+.kw-skill__facts dt { color: var(--kw-ink-2); }
+.kw-skill__facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.kw-skill__output { display: grid; gap: var(--kw-s2); margin: 0; }
+.kw-skill__output li { padding: var(--kw-s2) var(--kw-s3); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-sm); }
+
+/* ---------- Catalogue with a register and a reader (AI kit, templates) ---------- */
+.kw-t9b-catalogue { --space: 0; }
+/* The reader beside the register is long, so its filters scroll away instead of covering it. */
+.kw-t9b-catalogue > .kw-filterbar { position: static; box-shadow: none; }
+.kw-t9b-register { display: grid; gap: var(--kw-s5); align-items: start; }
+@media (min-width: 761px) { .kw-t9b-register { grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); } }
+.kw-t9b-register > * { min-inline-size: 0; }
+.kw-t9b-register__main { display: grid; gap: var(--kw-s4); }
+.kw-t9b-register__main .kw-empty h2 { font: 700 var(--kw-text-lg)/1.3 var(--kw-font-body); letter-spacing: 0; color: var(--kw-ink); }
+.kw-t9b-entry { align-content: start; }
+
+/* Register (ResourceIndex): a heading on wide screens, a disclosure button on narrow ones. */
+.kw-index { display: block; overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); scroll-margin-block-start: calc(72px + var(--kw-s3)); }
+.kw-index__head, .kw-index__toggle { display: flex; align-items: center; gap: var(--kw-s2); inline-size: 100%; padding: var(--kw-s3) var(--kw-s4); border: 0; border-block-end: 1px solid var(--kw-line); background: var(--kw-sunken); color: var(--kw-ink); font: 700 var(--kw-text-sm)/1.3 var(--kw-font-body); text-align: start; }
+.kw-index__total { margin-inline-start: auto; font: 500 var(--kw-text-xs)/1.3 var(--kw-font-mono); color: var(--kw-ink-2); }
+.kw-index__toggle { display: none; min-block-size: 48px; cursor: pointer; }
+.kw-index__chevron { inline-size: 18px; block-size: 18px; transition: transform var(--kw-base) var(--kw-ease); }
+.kw-index__contents { padding: var(--kw-s2); }
+@media (max-width: 760px) {
+  .kw-index[data-ready] .kw-index__toggle { display: flex; }
+  .kw-index[data-ready] .kw-index__head, .kw-index__toggle[aria-expanded="false"] + .kw-index__contents { display: none; }
+  .kw-index__toggle[aria-expanded="false"] { border-block-end: 0; }
+  .kw-index__toggle[aria-expanded="true"] .kw-index__chevron { transform: rotate(180deg); }
+  .kw-index__list { max-block-size: 18rem; overflow-y: auto; }
+}
+.kw-index__list { display: grid; gap: 2px; }
+.kw-index__list a { display: grid; gap: 2px; padding: var(--kw-s2) var(--kw-s3); border-inline-start: 3px solid transparent; border-radius: var(--kw-r-sm); color: var(--kw-ink); font-size: var(--kw-text-sm); font-weight: 700; line-height: 1.35; text-decoration: none; overflow-wrap: anywhere; }
+.kw-index__list a:hover { background: var(--kw-sunken); }
+.kw-index__list a[aria-current="true"] { background: var(--kw-marker-tint); border-inline-start-color: var(--kw-ink); }
+.kw-index__list small { font: 400 var(--kw-text-xs)/1.4 var(--kw-font-mono); color: var(--kw-ink-2); }
+
+/* Prompt compiler inside an AI kit reader. */
+.kw-compiler { --space: var(--kw-s5); min-inline-size: 0; }
+.kw-compiler__head { --space: var(--kw-s3); }
+.kw-compiler__steps { display: grid; gap: var(--kw-s1); margin: 0; padding-inline-start: 1.25em; list-style: decimal; font-size: var(--kw-text-sm); color: var(--kw-ink-2); }
+.kw-compiler__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--kw-s3); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.kw-compiler__fields legend { margin-block-end: var(--kw-s3); padding: 0; font-weight: 700; }
+.kw-compiler__key { display: block; font: 400 var(--kw-text-xs)/1.4 var(--kw-font-mono); color: var(--kw-ink-3); }
+.kw-textarea.kw-compiler__input { min-height: 4.5rem; font-family: var(--kw-font-body); }
+.kw-compiler__label { font: 500 var(--kw-text-sm)/1.2 var(--kw-font-mono); letter-spacing: 0; color: var(--kw-ink-2); }
+.kw-compiler mark { padding-inline: 1px; border-radius: 2px; background: var(--kw-marker-tint); color: var(--kw-ink); font-weight: 600; }
+
+/* ExportBar is shared with the prompt builder, so its buttons are restyled from here.
+   The repeated class outranks the component's scoped selector without touching it. */
+.kw-exportbar.kw-exportbar.kw-exportbar .export-actions :is(button, a) { min-height: 36px; gap: var(--kw-s2); padding: var(--kw-s2) var(--kw-s3); border-color: var(--kw-control); border-radius: var(--kw-r-sm); font-size: var(--kw-text-sm); font-weight: 600; }
+.kw-exportbar.kw-exportbar.kw-exportbar .export-actions :is(button, a):hover { border-color: var(--kw-ink); color: var(--kw-ink); }
+
+/* Rendered Markdown in a template reader. */
+.kw-t9b-prose { max-inline-size: 75ch; min-inline-size: 0; overflow-wrap: anywhere; }
+.kw-t9b-prose ul { list-style: disc; }
+.kw-t9b-prose ol { list-style: decimal; }
+.kw-t9b-prose table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--kw-text-sm); }
+.kw-t9b-prose :is(th, td) { padding: var(--kw-s2) var(--kw-s3); border: 1px solid var(--kw-line); text-align: start; vertical-align: top; overflow-wrap: break-word; }
+.kw-t9b-prose thead th { background: var(--kw-sunken); }
+.kw-t9b-prose pre { max-inline-size: 100%; max-block-size: 34rem; overflow: auto; padding: var(--kw-s4); background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-mono); }
+
+/* ---------- Prompt Evidence ---------- */
+.kw-t9b-model { display: block; font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); overflow-wrap: anywhere; }
+.kw-t9b-change { font: 500 var(--kw-text-sm)/1.4 var(--kw-font-mono); font-variant-numeric: tabular-nums; }
+.kw-t9b-change[data-change="1"] { color: var(--kw-pass); }
+.kw-t9b-change[data-change="-1"] { color: var(--kw-wait); }
+.kw-t9b-method { padding: var(--kw-s3) var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); }
+.kw-t9b-method p { max-inline-size: 80ch; }
+.kw-t9b-run { overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); }
+.kw-t9b-run__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kw-s1) var(--kw-s4); padding: var(--kw-s4) var(--kw-s5); background: var(--kw-sunken); }
+.kw-t9b-run__head .kw-t9b-model { display: inline; }
+.kw-t9b-example { border-block-start: 1px solid var(--kw-line); }
+.kw-t9b-example > summary { min-block-size: 44px; padding: var(--kw-s3) var(--kw-s5); cursor: pointer; }
+.kw-t9b-example > summary:hover { background: var(--kw-sunken); }
+.kw-t9b-example__title { margin-inline: var(--kw-s1) var(--kw-s3); font-weight: 700; }
+.kw-t9b-example > summary .kw-t9b-change { display: inline-block; }
+.kw-t9b-example__body { --space: var(--kw-s3); padding: 0 var(--kw-s5) var(--kw-s5); }
+.kw-t9b-example__body h4 { font-size: var(--kw-text-md); }
+.kw-t9b-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--kw-s3); }
+.kw-t9b-prompt { margin: 0; padding: var(--kw-s3) var(--kw-s4); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-body); }
+.kw-t9b-prompt[lang="ar"] { font-family: var(--kw-font-arabic); }
+.kw-t9b-rubric { display: grid; gap: var(--kw-s1); margin: 0; padding-inline-start: 1.5em; list-style: decimal; font-size: var(--kw-text-sm); }
+
+/* ---------- R&D lab ---------- */
+/* WorkbenchPicker colours its current link with ink on ink in dark mode; action tokens fix it here. */
+.kw-lab .kw-lab__picker .picker-list a[aria-current][href] { background: var(--kw-action); color: var(--kw-on-action); border-color: var(--kw-action); }
+.kw-lab .kw-lab__picker .picker-list a[aria-current][href] small { color: var(--kw-on-action); }
+.kw-lab__panels { --space: 0; }
+.kw-lab__entry { min-inline-size: 0; overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); }
+.kw-lab__intro { --space: var(--kw-s3); padding: var(--kw-s5); }
+.kw-lab__intro img { border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); }
+.kw-lab__demo { display: grid; gap: var(--kw-s4); padding: var(--kw-s5); background: var(--kw-paper); border-block-start: 1px solid var(--kw-line); }
+@media (min-width: 640px) { .kw-lab__intro, .kw-lab__demo { padding: var(--kw-s6); } }
+.kw-lab__fieldset { display: grid; gap: var(--kw-s2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.kw-lab__fieldset legend { margin-block-end: var(--kw-s2); padding: 0; font-weight: 700; }
+.kw-lab__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); gap: var(--kw-s3); }
+.kw-lab__field { display: grid; gap: var(--kw-s1); min-inline-size: 0; font-size: var(--kw-text-sm); font-weight: 700; }
+.kw-lab__field :is(input, select) { min-inline-size: 0; font-weight: 400; }
+.kw-lab__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--kw-s3); }
+.kw-lab__result { padding: var(--kw-s2) var(--kw-s3); border-inline-start: 4px solid var(--kw-marker); border-radius: var(--kw-r-sm); background: var(--kw-marker-tint); color: var(--kw-ink); font: 700 var(--kw-text-md)/1.5 var(--kw-font-mono); }
+.kw-lab__heatmap { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--kw-s1); }
+.kw-lab__heatmap button { display: grid; place-items: center; min-block-size: 44px; padding: var(--kw-s1); border: 1px solid var(--kw-line); border-radius: var(--kw-r-sm); background: var(--kw-surface); color: var(--kw-ink); font: 500 var(--kw-text-xs)/1.2 var(--kw-font-mono); cursor: pointer; }
+.kw-lab__heatmap button:hover { border-color: var(--kw-ink); }
+.kw-lab__heatmap button[aria-pressed="true"] { background: var(--kw-action); color: var(--kw-on-action); border-color: var(--kw-action); box-shadow: inset 0 -3px 0 var(--kw-marker); }
+.kw-lab__itinerary { margin: 0; padding: 0; }
+.kw-lab__itinerary li { display: grid; grid-template-columns: auto 1fr; column-gap: var(--kw-s3); padding-block: var(--kw-s3); border-block-end: 1px solid var(--kw-line); }
+.kw-lab__itinerary time { font-family: var(--kw-font-mono); color: var(--kw-ink-2); }
+.kw-lab__itinerary li span { grid-column: 2; color: var(--kw-ink-2); font-size: var(--kw-text-sm); }
+.kw-lab__sample { display: grid; justify-items: start; gap: var(--kw-s3); padding: var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); }
+.kw-lab__sample h3 { font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display); font-variation-settings: "wdth" 88; }
+.kw-lab__sample ol { display: grid; gap: var(--kw-s1); padding-inline-start: 1.25em; list-style: decimal; }
+.kw-lab__sample[data-variant="Original"] { justify-items: center; text-align: center; }
+.kw-lab__sample[data-variant="Original"] h3 { font: 700 var(--kw-text-md)/1.4 var(--kw-font-body); }
+.kw-lab__sample[data-variant="Original"] .kw-btn--primary { background: var(--kw-surface); color: var(--kw-ink); border-color: var(--kw-control); }
+.kw-lab__topping { display: flex; align-items: center; gap: var(--kw-s2); min-block-size: 44px; padding-block: var(--kw-s1); border-block-end: 1px solid var(--kw-line); font-size: var(--kw-text-sm); }
+.kw-lab__topping input { inline-size: 20px; block-size: 20px; accent-color: var(--kw-action); }
+.kw-lab__topping small { margin-inline-start: auto; font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono); color: var(--kw-ink-2); text-align: end; }
+.kw-lab__topping:has(input:disabled) { color: var(--kw-ink-3); }
+.kw-lab__callout { margin-block-start: var(--kw-s7); }

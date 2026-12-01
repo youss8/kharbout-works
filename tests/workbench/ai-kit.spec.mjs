@@ -5,6 +5,8 @@ test('kind, category and search combine, recover from empty results and open dir
     await page.goto('/ai-kit/#workflow-mcp-oauth-ops');
     const list = page.getByRole('navigation', { name: 'Toolkit entries' });
     await expect(page.locator('#workflow-mcp-oauth-ops')).toBeVisible();
+    // Every blueprint is a starter, so its evidence tag says Planned until a run is recorded.
+    await expect(page.locator('#workflow-mcp-oauth-ops .kw-evidence')).toHaveText('Planned');
     await expect(list.getByRole('link')).toHaveCount(11);
     await page.getByRole('button', { name: 'Coding Skills' }).click();
     await expect(list.getByRole('link')).toHaveCount(4);

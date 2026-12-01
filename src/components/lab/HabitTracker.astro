@@ -1,24 +1,24 @@
 <div
-    class="lab-demo"
+    class="lab-demo kw-lab__demo"
     x-data="habitTracker"
     x-on:storage.window="syncHistory($event)"
     x-on:visibilitychange.document="scheduleMidnight()"
 >
-    <div class="lab-head">
-        <label>
+    <div class="kw-lab__head">
+        <label class="kw-lab__field">
             Habit
-            <select x-model="active">
+            <select class="kw-select" x-model="active">
                 <template x-for="name in names">
                     <option x-text="name" x-bind:value="name"></option>
                 </template>
             </select>
         </label>
-        <p class="lab-result" aria-live="polite">
+        <p class="lab-result kw-lab__result" aria-live="polite">
             <span x-text="streak"></span>-day streak
         </p>
     </div>
-    <p class="demo-label" x-text="days[0]+' — '+days[27]"></p>
-    <div class="heatmap" aria-label="28-day check-in calendar">
+    <p class="kw-eyebrow" x-text="days[0]+' — '+days[27]"></p>
+    <div class="heatmap kw-lab__heatmap" aria-label="28-day check-in calendar">
         <template x-for="key in days" x-bind:key="key">
             <button
                 type="button"
@@ -32,19 +32,25 @@
             </button>
         </template>
     </div>
-    <div class="choices">
-        <button x-on:click="moveDays(-28)">Earlier days</button>
-        <button x-on:click="moveDays(28)" x-bind:disabled="offset === 0">
+    <div class="kw-cluster" style="--space: var(--kw-s2)">
+        <button class="kw-btn kw-btn--secondary kw-btn--sm" x-on:click="moveDays(-28)">
+            Earlier days
+        </button>
+        <button
+            class="kw-btn kw-btn--secondary kw-btn--sm"
+            x-on:click="moveDays(28)"
+            x-bind:disabled="offset === 0"
+        >
             Later days
         </button>
         <button
-            class="lab-primary"
+            class="kw-btn kw-btn--primary kw-btn--sm"
             x-on:click="toggleToday()"
             x-text="checked.includes(todayKey) ? 'Undo today’s check-in' : 'Check in today'"
         ></button>
     </div>
     <p
-        class="lab-note"
+        class="kw-small"
         x-text="localOnly ? 'Storage is unavailable. Check-ins last for this page visit.' : 'Check-ins are saved in this browser.'"
     ></p>
 </div>
