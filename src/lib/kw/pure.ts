@@ -43,3 +43,38 @@ export function notesToText(marks: Mark[]): string {
 export function shouldCaptureSelection(text: string, inEditable: boolean): boolean {
     return !inEditable && text.length >= 2 && text.length <= 400;
 }
+
+export type ChunkRange = { startChunk: number; startOffset: number; endChunk: number; endOffset: number };
+
+/**
+ * Find `needle` in the text made of `chunks`, treating every run of whitespace (including runs that
+ * cross chunk boundaries) as one space. Offsets point into the original, un-collapsed chunks.
+ */
+export function findNormalizedRange(chunks: string[], needle: string): ChunkRange | null {
+    const want = needle.replace(/\s+/g, ' ').trim();
+    if (!want) return null;
+    let text = '';
+    const where: Array<[number, number]> = [];
+    chunks.forEach((chunk, c) => {
+        for (let o = 0; o < chunk.length; o++) {
+            if (/\s/.test(chunk[o])) {
+                if (text === '' || text.endsWith(' ')) continue;
+                text += ' ';
+            } else {
+                text += chunk[o];
+            }
+            where.push([c, o]);
+        }
+    });
+    const at = text.indexOf(want);
+    if (at < 0) return null;
+    const first = where[at];
+    const last = where[at + want.length - 1];
+    return { startChunk: first[0], startOffset: first[1], endChunk: last[0], endOffset: last[1] + 1 };
+}
+
+/** One key per page: `/cv`, `/cv/` and `/cv/index.html` are the same page. */
+export function normalizePage(path: string): string {
+    const clean = path.split(/[?#]/)[0].replace(/\/index\.html$/, '').replace(/\/+$/, '');
+    return clean || '/';
+}

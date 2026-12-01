@@ -1,6 +1,12 @@
 import { isGerman, t } from './i18n';
 import { isLivewireOwned } from './motion';
-import { notesToText, shouldCaptureSelection, type Mark } from './pure';
+import {
+    findNormalizedRange,
+    normalizePage,
+    notesToText,
+    shouldCaptureSelection,
+    type Mark,
+} from './pure';
 
 const MARKS_KEY = 'yok-marks';
 const COACHED_KEY = 'yok-coached';
@@ -202,9 +208,9 @@ function buildNotes(doc: Document) {
 }
 
 /** Wrap the text nodes a range covers, one `.kw-mark--reader` span per node. */
-function wrapRange(doc: Document, range: Range, id: string): void {
+function wrapRange(doc: Document, range: Range, id: string): number {
     const root = elementOf(range.commonAncestorContainer);
-    if (!root) return;
+    if (!root) return 0;
     const walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
         acceptNode: (n) =>
             range.intersectsNode(n) && n.textContent?.trim() && isMarkable(n)
@@ -213,6 +219,7 @@ function wrapRange(doc: Document, range: Range, id: string): void {
     });
     const nodes: Text[] = [];
     while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+    let wrapped = 0;
     for (const n of nodes) {
         const start = n === range.startContainer ? range.startOffset : 0;
         const end = n === range.endContainer ? range.endOffset : (n.textContent ?? '').length;
@@ -229,7 +236,9 @@ function wrapRange(doc: Document, range: Range, id: string): void {
         );
         target.replaceWith(span);
         span.append(target);
+        wrapped++;
     }
+    return wrapped;
 }
 
 function unwrap(doc: Document, id: string): void {
@@ -244,7 +253,7 @@ function unwrap(doc: Document, id: string): void {
 export function initReviewer(doc: Document, opts: { email: string }): void {
     const html = doc.documentElement;
     const main = doc.querySelector('main');
-    const page = location.pathname || '/';
+    const page = normalizePage(location.pathname);
     const pageName = doc.title.split(/\s[—–|·]\s/)[0] || page;
 
     const { dock, pen, notesButton, count } = buildDock(doc, String(readMarks().length));
@@ -281,7 +290,7 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
             section.style.setProperty('--space', 'var(--kw-s2)');
             const h3 = doc.createElement('h3');
             const link = doc.createElement('a');
-            link.href = group.page;
+            link.href = group.page === '/' ? '/' : `${normalizePage(group.page)}/`;
             link.textContent = name;
             h3.append(link);
             const ul = doc.createElement('ul');
@@ -310,19 +319,23 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
 
     const restore = () => {
         if (!main) return;
-        for (const m of readMarks().filter((x) => x.page === page)) {
+        for (const m of readMarks().filter((x) => normalizePage(x.page) === page)) {
+            // Match against all markable text at once, so a mark may cross line breaks and inline elements.
+            const nodes: Text[] = [];
             const walker = doc.createTreeWalker(main, NodeFilter.SHOW_TEXT);
             while (walker.nextNode()) {
                 const n = walker.currentNode as Text;
-                const at = (n.textContent ?? '').indexOf(m.text);
-                if (at > -1 && isMarkable(n)) {
-                    const range = doc.createRange();
-                    range.setStart(n, at);
-                    range.setEnd(n, at + m.text.length);
-                    wrapRange(doc, range, m.id);
-                    break;
-                }
+                if (isMarkable(n)) nodes.push(n);
             }
+            const found = findNormalizedRange(
+                nodes.map((n) => n.data),
+                m.text,
+            );
+            if (!found) continue;
+            const range = doc.createRange();
+            range.setStart(nodes[found.startChunk], found.startOffset);
+            range.setEnd(nodes[found.endChunk], found.endOffset);
+            wrapRange(doc, range, m.id);
         }
     };
 
@@ -358,8 +371,9 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
         if (!main.contains(range.commonAncestorContainer)) return;
         if (ends.some((el) => el && isLivewireOwned(el))) return;
         const id = `m${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
-        wrapRange(doc, range, id);
+        const wrapped = wrapRange(doc, range, id);
         sel.removeAllRanges();
+        if (wrapped === 0) return;
         save([...readMarks(), { id, page, pageName, text, at: new Date().toISOString() }]);
         toast(doc, t('Marked. It’s in your notes.', 'Markiert. Es steht in Ihren Notizen.'));
     };
