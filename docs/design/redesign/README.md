@@ -47,7 +47,7 @@ Then open http://127.0.0.1:4810/. Press Ctrl K (⌘ K on macOS) to search, and u
 
 ## Rolled into production (done 1 December 2026)
 
-The whole site now uses this design. [ADR 0009](../../adr/0009-marked-up-design-system.md) records the decision.
+The whole site now uses this design. [ADR 0010](../../adr/0010-marked-up-design-system.md) records the decision.
 
 1. `src/styles/theme.css` holds the `--kw-*` tokens and maps them into Tailwind v4 `@theme` for both stacks. The earlier token names remain as aliases with Marked Up values, so older component files still read correctly. The fonts are self-hosted with Fontsource.
 2. The shared shell (header, footer, palette, brief and case files) exists once as Blade components (`resources/views/components/kw/`) and once as Astro components (`src/components/kw/`) with identical markup. The TALL suite fails if the two headers or footers differ.

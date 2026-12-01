@@ -4,7 +4,7 @@ const runningURL = process.env.PLAYWRIGHT_TALL_URL;
 const baseURL = runningURL ?? 'http://127.0.0.1:4340';
 
 export default defineConfig({
-    testDir: './tests/tall',
+    testDir: './tests/Tall',
     outputDir: './test-results/tall',
     forbidOnly: Boolean(process.env.CI),
     workers: 2,

@@ -1,4 +1,4 @@
-import home from './portfolio-home.json';
+import home from './portfolio-home.json' with { type: 'json' };
 
 export const { selectedWork } = home;
 const { remote, relocation } = home;

@@ -1,0 +1,25 @@
+{
+	admin off
+}
+
+http://:{$PORT:80} {
+	root * /app/public
+	encode zstd gzip
+
+	header {
+		?Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+		?X-Frame-Options SAMEORIGIN
+		?X-Content-Type-Options nosniff
+		?Referrer-Policy strict-origin-when-cross-origin
+	}
+	@vaultPreview path /vault/preview/*
+	header @vaultPreview >Content-Security-Policy "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; sandbox allow-scripts allow-forms allow-downloads allow-popups allow-modals"
+	@astroAsset path /_astro/*
+	header @astroAsset >Access-Control-Allow-Origin *
+
+	@apacheConfig path /.htaccess
+	respond @apacheConfig 404
+	php_server {
+		try_files {path} index.php
+	}
+}

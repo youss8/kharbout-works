@@ -23,7 +23,7 @@
                 }
             } catch {}
         </script>
-        @vite('resources/js/workbench.ts')
+        @vite('resources/js/workbench.ts', 'build')
         @livewireStyles
     </head>
     {{-- Pages with German copy pass translated and deTitle through ->layoutData(); the rest render without them. --}}

@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Foundation\Application;
+use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
     ->withRouting(
@@ -10,6 +12,10 @@ return Application::configure(basePath: dirname(__DIR__))
             require __DIR__.'/../routes/showcase.php';
         },
     )
-    ->withMiddleware()
+    ->withMiddleware(static function (Middleware $middleware): void {
+        if (filter_var(getenv('PORTFOLIO_TRUST_PROXY'), FILTER_VALIDATE_BOOLEAN)) {
+            $middleware->trustProxies(at: '*', headers: Request::HEADER_X_FORWARDED_PROTO);
+        }
+    })
     ->withExceptions()
     ->create();

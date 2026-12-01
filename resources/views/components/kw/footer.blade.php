@@ -1,6 +1,6 @@
 {{--
     The Marked Up footer. src/components/kw/Footer.astro renders the same markup for the static
-    pages, and tests/tall/application.spec.mjs compares the two. src/lib/kw/fit.ts sizes the name.
+    pages, and tests/Tall/application.spec.mjs compares the two. src/lib/kw/fit.ts sizes the name.
 --}}
 @php
     $home = \Illuminate\Support\Facades\File::json(base_path('src/data/portfolio-home.json'));

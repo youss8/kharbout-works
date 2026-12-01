@@ -154,7 +154,10 @@ test('command palette resolves every intent, navigates options and restores focu
             dialog.getByRole('group', { name: answerGroup }).getByRole('option').first(),
         ).toContainText(answer);
     }
-    await search(page).fill('zzqqxxww');
+    const query = search(page);
+    await query.press('ControlOrMeta+a');
+    await query.pressSequentially('zzqqxxww');
+    await expect(query).toHaveValue('zzqqxxww');
     await expect(dialog.getByRole('status').filter({ hasText: 'No results' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();

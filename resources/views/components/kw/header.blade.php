@@ -1,6 +1,6 @@
 {{--
     The Marked Up header. src/components/kw/Header.astro renders the same markup for the static
-    pages, and tests/tall/application.spec.mjs compares the two. Behaviour lives in src/lib/kw/shell.ts.
+    pages, and tests/Tall/application.spec.mjs compares the two. Behaviour lives in src/lib/kw/shell.ts.
 --}}
 @props(['current' => null, 'translated' => false])
 @php

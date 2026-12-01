@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 /**
  * Lines of a real source file for the code panels, read when the static site builds. This is the
  * build-time twin of App\Support\SourceExcerpt, so the static home prints the same escaped and
- * coloured lines as the Laravel one (tests/tall/home-parity.spec.mjs compares the two).
+ * coloured lines as the Laravel one (tests/Tall/home-parity.spec.mjs compares the two).
  *
  * highlightSourceLine() cuts a line into tokens and escapes each one, exactly as PHP's e() does,
  * before it wraps keywords, strings, comments and function calls in the .k, .s, .c and .f spans.

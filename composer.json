@@ -1,15 +1,15 @@
 {
-    "name": "kharbout-works/operations-kit",
-    "description": "The Kharbout Works engineering portfolio and operations workbench.",
+    "name": "youss8/kharbout-works",
+    "description": "The Kharbout Works portfolio",
     "type": "project",
     "license": "MIT",
     "require": {
         "php": "^8.4",
-        "laravel/framework": "^13.44.1",
-        "livewire/livewire": "^4.4.10"
+        "laravel/framework": "^13.0",
+        "livewire/livewire": "^4.0"
     },
     "require-dev": {
-        "phpunit/phpunit": "^12.5.33"
+        "phpunit/phpunit": "^12.0"
     },
     "autoload": {
         "classmap": [
@@ -26,12 +26,15 @@
     },
     "scripts": {
         "post-autoload-dump": [
+            "@php scripts/prepare-portfolio-runtime.php",
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
             "@php artisan package:discover --ansi"
         ],
-        "test": "@php vendor/phpunit/phpunit/phpunit"
+        "test": "@php vendor/phpunit/phpunit/phpunit",
+        "test:tall": "phpunit --configuration phpunit.tall.xml"
     },
     "config": {
+        "optimize-autoloader": true,
         "sort-packages": true
     }
 }

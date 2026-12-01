@@ -1,6 +1,6 @@
 # Kharbout Works
 
-**The primary application uses the TALL stack.** Tailwind CSS 4.3.5, Alpine.js 3.17.5, Laravel 13.44.1, and Livewire 4.4.10. Laravel and Livewire serve the homepage, the Workbench, and the native Vault lifecycle preview. Astro and React support the secondary collection of browser demos, case studies, and downloadable resources.
+**The primary application uses the TALL stack.** Tailwind CSS 4.3.5, Alpine.js 3.17.5, Laravel 13.44.1, and Livewire 4.4.10. Laravel and Blade serve the homepage, Workbench, CV, HR case study, and Vault lifecycle preview. Livewire runs the system explorer, the leave approval desk, and the Vault approval workflow. Astro and React support the secondary collection of browser demos, case studies, and downloadable resources.
 
 Youssef Kharbout’s engineering portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
@@ -37,7 +37,7 @@ npm run build
 npm run dev
 ```
 
-Run `npm run dev:tall` in a second terminal for live Tailwind and JavaScript updates while Laravel is running. Use `npm run dev:resources` to develop the Astro resources on port 4321 and `npm run build:resources` to refresh the resources Laravel serves. The main application uses file-backed sessions and synthetic fixtures and starts without a database.
+Use `npm run dev:resources` to develop the Astro resources on port 4321 and `npm run build:resources` to refresh the resources Laravel serves. The main application uses file-backed sessions and synthetic fixtures and starts without a database.
 
 Open the [local workbench](http://127.0.0.1:8000). Browse the [systems](http://127.0.0.1:8000/systems/), [vault](http://127.0.0.1:8000/vault/), [AI toolkit](http://127.0.0.1:8000/ai-kit/), [templates](http://127.0.0.1:8000/templates/), [lab](http://127.0.0.1:8000/lab/) and [CV](http://127.0.0.1:8000/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
 
@@ -63,7 +63,7 @@ Open the [local Prompt Builder](http://127.0.0.1:8000/ai-kit/prompt-builder/) to
 
 ## Architecture
 
-Laravel routes requests through `public/index.php` and serves Blade layouts. Livewire owns the homepage and Workbench system readings, including the retention rollup, leave quote and endpoint telemetry. The PHP components read the same fictional fixtures used by the secondary demos. Alpine is bundled with Livewire and handles the command palette, theme and local disclosures. Vite compiles the Tailwind styles for Blade.
+Laravel routes requests through `public/index.php` and serves Blade layouts. The HR case study uses a Livewire leave desk for leave quotes and reviewer decisions and Alpine for the attendance inspector. Livewire owns the homepage and Workbench system readings, including the retention rollup, leave quote and endpoint telemetry. The PHP components read the same fictional fixtures used by the secondary demos. Alpine is bundled with Livewire and handles the command palette, theme and local disclosures. Vite compiles the Tailwind styles for Blade.
 
 Astro builds the secondary resources into `dist/`. Laravel serves published files there under the existing resource URLs. Astro validates four Zod content collections. React 19 and TypeScript power some of the independent demos, including the service desk and developer tools. The diagram assets were rendered from Mermaid sources.
 
@@ -81,7 +81,7 @@ The case-study diagrams ship as light and dark SVG assets. After changing a Merm
 
 ## Design system
 
-Every page follows the **Marked Up** design system in [DESIGN.md](DESIGN.md): `--kw-*` tokens, six page templates, one highlighter mark per page and the motion catalogue. The clickable [reference concept](docs/design/redesign/README.md) shows each template, and [ADR 0009](docs/adr/0009-marked-up-design-system.md) records why it replaced the earlier design. The tokens live in [src/styles/theme.css](src/styles/theme.css). The shared components, shell and motion styles in [src/styles/kw/](src/styles/kw/) load on both the Laravel and Astro pages, and [src/styles/kw/pages/](src/styles/kw/pages/) holds the rules for one family of pages each.
+Every page follows the **Marked Up** design system in [DESIGN.md](DESIGN.md): `--kw-*` tokens, six page templates, one highlighter mark per page and the motion catalogue. The clickable [reference concept](docs/design/redesign/README.md) shows each template, and [ADR 0010](docs/adr/0010-marked-up-design-system.md) records why it replaced the earlier design. The tokens live in [src/styles/theme.css](src/styles/theme.css). The shared components, shell and motion styles in [src/styles/kw/](src/styles/kw/) load on both the Laravel and Astro pages, and [src/styles/kw/pages/](src/styles/kw/pages/) holds the rules for one family of pages each.
 
 The fonts are self-hosted through Fontsource, so pages make no third-party font requests: Bricolage Grotesque for headings, Atkinson Hyperlegible Next for text, Geist Mono for code and figures, and IBM Plex Sans Arabic for Arabic content.
 
@@ -123,7 +123,7 @@ npm run test:workbench
 python scripts/audit-public.py
 ```
 
-The TALL browser suite starts Laravel and exercises Livewire requests and secondary resources through the same server. Use `PLAYWRIGHT_TALL_URL` to run it against an existing Laravel server.
+The TALL browser suite starts Laravel and exercises Livewire requests and secondary resources through the same server. The PHP suite also exercises the native leave approval rules. Use `PLAYWRIGHT_TALL_URL` to run it against an existing Laravel server.
 
 The Astro browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. To use a local Chromium executable for the workbench suite, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path. Run `npm run preview` to serve the static output yourself. To run the smoke tests in Chromium, Firefox and WebKit, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers` after building.
 
@@ -142,9 +142,11 @@ npx playwright test --config tests/workbench/livewire.playwright.config.mjs
 
 Set `PLAYWRIGHT_LIVEWIRE_PORT` to an available loopback port when 4398 is occupied or blocked. Set `PLAYWRIGHT_LIVEWIRE_URL` to use an already prepared local fixture server.
 
-Deploy the primary application on a Laravel-compatible PHP 8.4 host. Build both sets of assets with `npm run build`, install production Composer dependencies, and set the web document root to `public/`. Keep `dist/` beside it and give the PHP process write access to `storage/` and `bootstrap/cache/`. Set `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, and `APP_URL` on the host. Use `SITE_URL` for the resource build and `PUBLIC_SOURCE_REF` to pin source links to the release commit.
+Vercel builds `Dockerfile.vercel` with its Container runtime. The image runs PHP 8.4 with FrankenPHP and Caddy, uses `public/` as the document root, and includes the generated resources in `dist/`. Give each Vercel environment its own stable, sensitive `APP_KEY` so Laravel can verify encrypted cookies and Livewire requests across instances. The image defaults to secure cookie sessions. Prompt Builder cloud settings remain optional. [Vercel Laravel deployment guide](https://vercel.com/kb/guide/laravel-php-with-docker)
 
-To publish the secondary Astro export by itself on Vercel or Cloudflare Pages, use the Astro preset, Node 24, build command `npm run build:resources` and output directory `dist`. [Laravel deployment guide](https://laravel.com/docs/13.x/deployment) · [Vercel deployment guide](https://docs.astro.build/en/guides/deploy/vercel/) · [Cloudflare Pages deployment guide](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
+For a release, verify the preview homepage, Workbench, CV, HR leave desk, and Vault lifecycle demo. Open a full browser tool and download an archive through the same origin. Once the preview and CI pass, merge to `main` and verify the production URL. [Production architecture](docs/adr/0009-serve-the-tall-portfolio.md)
+
+To publish only the Astro resources on a static host, use Node 24, `npm run build:resources`, and output directory `dist`. Set `SITE_URL` for links and `PUBLIC_SOURCE_REF` to pin source links to the release commit.
 
 Domain candidates are `youssefkharbout.dev`, `youss.dev`, `opskit.youss.dev` and `kharbout.dev`.
 
