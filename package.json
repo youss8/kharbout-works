@@ -11,7 +11,7 @@
     "lint": "eslint src kit/components/search-dialog/*.tsx --max-warnings=0",
     "format:check": "prettier --check \"kit/components/search-dialog/*.{tsx,css,html}\" eslint.config.js playwright.cross-browser.config.mjs scripts/format-workbench-changes.mjs && node scripts/format-workbench-changes.mjs",
     "build": "npm run build:resources && npm run build:tall",
-    "build:tall": "node scripts/build-portfolio-data.mjs && vite build && vite build --config vite.tall.config.mjs",
+    "build:tall": "vite build",
     "build:resources": "astro build",
     "preview": "astro preview",
     "export:cv": "node scripts/export-public-cv.mjs",

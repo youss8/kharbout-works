@@ -1,6 +1,6 @@
 # Kharbout Works
 
-**The primary application uses the TALL stack.** Tailwind CSS 4.3.5, Alpine.js 3.17.5, Laravel 13.44.1, and Livewire 4.4.10. Laravel and Blade serve the homepage, Workbench, CV, HR case study, and Vault lifecycle preview. Livewire runs the system explorer, the leave approval desk, and the Vault approval workflow. Astro and React support the secondary collection of browser demos, case studies, and downloadable resources.
+**The primary application uses the TALL stack.** Tailwind CSS 4.3.5, Alpine.js 3.17.5, Laravel 13.44.1, and Livewire 4.4.10. Laravel and Livewire serve the homepage, the Workbench, and the native Vault lifecycle preview. Laravel serves the Marked Up CV and case studies from the Astro build on the same origin. Astro and React support the secondary collection of browser demos, case studies, and downloadable resources.
 
 Youssef Kharbout’s engineering portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
@@ -63,7 +63,7 @@ Open the [local Prompt Builder](http://127.0.0.1:8000/ai-kit/prompt-builder/) to
 
 ## Architecture
 
-Laravel routes requests through `public/index.php` and serves Blade layouts. The HR case study uses a Livewire leave desk for leave quotes and reviewer decisions and Alpine for the attendance inspector. Livewire owns the homepage and Workbench system readings, including the retention rollup, leave quote and endpoint telemetry. The PHP components read the same fictional fixtures used by the secondary demos. Alpine is bundled with Livewire and handles the command palette, theme and local disclosures. Vite compiles the Tailwind styles for Blade.
+Laravel routes requests through `public/index.php` and serves Blade layouts. Livewire owns the homepage and Workbench system readings, including the retention rollup, leave quote and endpoint telemetry. The PHP components read the same fictional fixtures used by the secondary demos. Alpine is bundled with Livewire and handles the command palette, theme and local disclosures. Vite compiles the Tailwind styles for Blade.
 
 Astro builds the secondary resources into `dist/`. Laravel serves published files there under the existing resource URLs. Astro validates four Zod content collections. React 19 and TypeScript power some of the independent demos, including the service desk and developer tools. The diagram assets were rendered from Mermaid sources.
 
@@ -123,7 +123,7 @@ npm run test:workbench
 python scripts/audit-public.py
 ```
 
-The TALL browser suite starts Laravel and exercises Livewire requests and secondary resources through the same server. The PHP suite also exercises the native leave approval rules. Use `PLAYWRIGHT_TALL_URL` to run it against an existing Laravel server.
+The TALL browser suite starts Laravel and exercises Livewire requests and secondary resources through the same server. The PHP suite also exercises the native leave approval rules in `App\Livewire\LeaveApprovalDesk`, which no page mounts yet. Use `PLAYWRIGHT_TALL_URL` to run it against an existing Laravel server.
 
 The Astro browser suite serves the built `dist/` directory on loopback port 4339. Install Poppler (`pdfinfo` and `pdftotext` on PATH) for the A4 print checks. To exercise an existing local production preview, set `PLAYWRIGHT_WORKBENCH_URL`. To use a local Chromium executable for the workbench suite, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path. Run `npm run preview` to serve the static output yourself. To run the smoke tests in Chromium, Firefox and WebKit, run `npx playwright install chromium firefox webkit` and `npm run test:smoke:browsers` after building.
 
@@ -144,7 +144,7 @@ Set `PLAYWRIGHT_LIVEWIRE_PORT` to an available loopback port when 4398 is occupi
 
 Vercel builds `Dockerfile.vercel` with its Container runtime. The image runs PHP 8.4 with FrankenPHP and Caddy, uses `public/` as the document root, and includes the generated resources in `dist/`. Give each Vercel environment its own stable, sensitive `APP_KEY` so Laravel can verify encrypted cookies and Livewire requests across instances. The image defaults to secure cookie sessions. Prompt Builder cloud settings remain optional. [Vercel Laravel deployment guide](https://vercel.com/kb/guide/laravel-php-with-docker)
 
-For a release, verify the preview homepage, Workbench, CV, HR leave desk, and Vault lifecycle demo. Open a full browser tool and download an archive through the same origin. Once the preview and CI pass, merge to `main` and verify the production URL. [Production architecture](docs/adr/0009-serve-the-tall-portfolio.md)
+For a release, verify the preview homepage, Workbench, CV, HR case study leave desk, and Vault lifecycle demo. Open a full browser tool and download an archive through the same origin. Once the preview and CI pass, merge to `main` and verify the production URL. [Production architecture](docs/adr/0009-serve-the-tall-portfolio.md)
 
 To publish only the Astro resources on a static host, use Node 24, `npm run build:resources`, and output directory `dist`. Set `SITE_URL` for links and `PUBLIC_SOURCE_REF` to pin source links to the release commit.
 

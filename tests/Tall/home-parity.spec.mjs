@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
-// Vercel deploys the static build (dist/index.html, from src/pages/index.astro); Laravel renders
-// resources/views/livewire/home.blade.php. Both must tell the same story, so this compares what a
+// Astro builds a static home (dist/index.html, from src/pages/index.astro) for static hosts; Laravel
+// renders resources/views/livewire/home.blade.php on Vercel. Both must tell the same story, so this compares what a
 // reader gets from each with scripts off: the same headings, case files, links, German copy and code.
 const summarise = () => {
     const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
