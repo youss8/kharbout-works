@@ -24,7 +24,11 @@ const {
 
 <section class:list={['kw-thesis', className]} aria-labelledby={headingId} {...attrs}>
     <div class="kw-wrap kw-stack" style="--space: var(--kw-s5)">
-        <p class="kw-eyebrow" id={headingId} data-de={eyebrowDe}>{eyebrow}</p>
-        <p class="kw-thesis__text" data-de={textDe}><slot /></p>
+        <p class="kw-eyebrow" id={headingId} data-de={eyebrowDe}>
+            {eyebrow}
+        </p>
+        <p class="kw-thesis__text" data-de={textDe}>
+            <slot />
+        </p>
     </div>
 </section>

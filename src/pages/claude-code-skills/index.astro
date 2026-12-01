@@ -20,7 +20,9 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/workbench/">Toolbox</a></li>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
                     <li aria-current="page">Claude Code skills</li>
                 </ol>
             </nav>
@@ -36,9 +38,13 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                     download="claude-code-skill-guides.zip"
                 >
                     Download all {skillGuides.length} guides (.zip)
-                    <span class="kw-arrow" aria-hidden="true">↓</span>
+                    <span class="kw-arrow" aria-hidden="true">
+                        ↓
+                    </span>
                 </a>
-                <a class="kw-btn kw-btn--ghost" href="#labels">What the labels mean</a>
+                <a class="kw-btn kw-btn--ghost" href="#labels">
+                    What the labels mean
+                </a>
             </div>
         </header>
 
@@ -204,11 +210,9 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                     <h2 id="labels-h">What the labels mean</h2>
                     <p class="kw-muted">
                         Prompts stay Planned until someone runs them in their intended assistant.
-                        {
-                            tested === 1
-                                ? 'One guide has a recorded, passing example so far.'
-                                : tested + ' guides have a recorded, passing example so far.'
-                        }
+                        {tested === 1
+                            ? 'One guide has a recorded, passing example so far.'
+                            : tested + ' guides have a recorded, passing example so far.'}
                     </p>
                     <details class="kw-details" id="setup">
                         <summary>Using a skill</summary>
@@ -217,31 +221,37 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                             setup and downloadable instructions.
                         </p>
                         <p class="kw-small">
-                            <a href="https://code.claude.com/docs/en/skills">Claude Code setup</a>
-                            · <a href="https://developers.openai.com/codex/skills">Codex setup</a>
+                            <a href="https://code.claude.com/docs/en/skills">Claude Code setup</a>·{' '}
+                            <a href="https://developers.openai.com/codex/skills">Codex setup</a>
                         </p>
                     </details>
                 </div>
                 <dl class="kw-stack kw-legend" style="--space: var(--kw-s4)">
                     <div class="kw-stack" style="--space: var(--kw-s1)">
-                        <dt><span class="kw-evidence kw-evidence--tested">Tested</span></dt>
+                        <dt>
+                            <span class="kw-evidence kw-evidence--tested">Tested</span>
+                        </dt>
                         <dd class="kw-small">
                             The example prompt ran in the named agent and its output passed the
                             guide’s check.
                         </dd>
                     </div>
                     <div class="kw-stack" style="--space: var(--kw-s1)">
-                        <dt><span class="kw-evidence kw-evidence--planned">Planned</span></dt>
+                        <dt>
+                            <span class="kw-evidence kw-evidence--planned">Planned</span>
+                        </dt>
                         <dd class="kw-small">
                             The guide is written, but its example has not run yet. Some of these
                             record a separate tool check.
                         </dd>
                     </div>
                     <div class="kw-stack" style="--space: var(--kw-s1)">
-                        <dt><span class="kw-evidence kw-evidence--guide">Guide only</span></dt>
+                        <dt>
+                            <span class="kw-evidence kw-evidence--guide">Guide only</span>
+                        </dt>
                         <dd class="kw-small">
-                            The agent can load these instructions. The original workflow has its
-                            own requirements.
+                            The agent can load these instructions. The original workflow has its own
+                            requirements.
                         </dd>
                     </div>
                     <div class="kw-stack" style="--space: var(--kw-s1)">

@@ -14,11 +14,31 @@ type Frame = {
 };
 
 const FRAMES: readonly Frame[] = [
-    { step: 0, pill: ['wait', 'Submitted'], line: ['09:14:02', 'POST /leave-requests', '201 Created', 'ok'] },
-    { step: 1, pill: ['wait', 'Manager review'], line: ['09:14:31', 'Quote locked · 24 h from balance', 'held', 'ok'] },
-    { step: 2, pill: ['wait', 'HR review'], line: ['09:15:08', 'Reviewer A approves', '200 OK', 'ok'] },
-    { step: 2, pill: ['wait', 'HR review'], line: ['09:15:08', 'Reviewer B approves', '409 Conflict', 'no'] },
-    { step: 3, pill: ['pass', 'Approved'], line: ['09:15:09', '1 approval · 1 audit event', 'saved', 'ok'] },
+    {
+        step: 0,
+        pill: ['wait', 'Submitted'],
+        line: ['09:14:02', 'POST /leave-requests', '201 Created', 'ok'],
+    },
+    {
+        step: 1,
+        pill: ['wait', 'Manager review'],
+        line: ['09:14:31', 'Quote locked · 24 h from balance', 'held', 'ok'],
+    },
+    {
+        step: 2,
+        pill: ['wait', 'HR review'],
+        line: ['09:15:08', 'Reviewer A approves', '200 OK', 'ok'],
+    },
+    {
+        step: 2,
+        pill: ['wait', 'HR review'],
+        line: ['09:15:08', 'Reviewer B approves', '409 Conflict', 'no'],
+    },
+    {
+        step: 3,
+        pill: ['pass', 'Approved'],
+        line: ['09:15:09', '1 approval · 1 audit event', 'saved', 'ok'],
+    },
 ];
 
 /** The log shows the latest four events, like the server-rendered card. */

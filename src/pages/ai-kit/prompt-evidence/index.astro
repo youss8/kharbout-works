@@ -55,8 +55,12 @@ const difference = (value: number) =>
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/workbench/">Toolbox</a></li>
-                    <li><a href="/ai-kit/">AI engineering toolkit</a></li>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
+                    <li>
+                        <a href="/ai-kit/">AI engineering toolkit</a>
+                    </li>
                     <li aria-current="page">Prompt Evidence</li>
                 </ol>
             </nav>
@@ -82,10 +86,18 @@ const difference = (value: number) =>
                         <tr>
                             <th scope="col">Assistant</th>
                             <th scope="col">Language</th>
-                            <th scope="col" class="num">Pairs</th>
-                            <th scope="col" class="num">Plain</th>
-                            <th scope="col" class="num">Structured</th>
-                            <th scope="col" class="num">Change</th>
+                            <th scope="col" class="num">
+                                Pairs
+                            </th>
+                            <th scope="col" class="num">
+                                Plain
+                            </th>
+                            <th scope="col" class="num">
+                                Structured
+                            </th>
+                            <th scope="col" class="num">
+                                Change
+                            </th>
                         </tr>
                     </thead>
                     <tbody>
@@ -183,7 +195,10 @@ const difference = (value: number) =>
                                 >
                                     {title}
                                 </span>
-                                <span class="kw-run-change" data-change={Math.sign(builder - plain)}>
+                                <span
+                                    class="kw-run-change"
+                                    data-change={Math.sign(builder - plain)}
+                                >
                                     {plain}/{checks.length} → {builder}/{checks.length} ·{' '}
                                     {difference(builder - plain)}
                                 </span>

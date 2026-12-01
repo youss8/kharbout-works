@@ -42,25 +42,37 @@ const hasLead = Astro.slots.has('lead') || Boolean(lead);
 ---
 
 <header class:list={['kw-pagehead', compact && 'kw-pagehead--compact', className]} {...attrs}>
-    {
-        crumbs.length > 0 && (
-            <nav class="kw-crumbs" aria-label="Breadcrumb">
-                <ol>
-                    {crumbs.map(({ label, href, de, current = !href }) =>
-                        href ? (
-                            <li aria-current={current ? 'page' : undefined}>
-                                <a href={href} data-de={de}>{label}</a>
-                            </li>
-                        ) : (
-                            <li aria-current={current ? 'page' : undefined} data-de={de}>{label}</li>
-                        ),
-                    )}
-                </ol>
-            </nav>
-        )
-    }
-    {eyebrow && <p class="kw-eyebrow" data-de={eyebrowDe}>{eyebrow}</p>}
-    <h1 id={titleId} data-de={titleDe}><slot name="title">{title}</slot></h1>
-    {hasLead && <p class="kw-lead" data-de={leadDe}><slot name="lead">{lead}</slot></p>}
+    {crumbs.length > 0 && (
+        <nav class="kw-crumbs" aria-label="Breadcrumb">
+            <ol>
+                {crumbs.map(({ label, href, de, current = !href }) =>
+                    href ? (
+                        <li aria-current={current ? 'page' : undefined}>
+                            <a href={href} data-de={de}>
+                                {label}
+                            </a>
+                        </li>
+                    ) : (
+                        <li aria-current={current ? 'page' : undefined} data-de={de}>
+                            {label}
+                        </li>
+                    ),
+                )}
+            </ol>
+        </nav>
+    )}
+    {eyebrow && (
+        <p class="kw-eyebrow" data-de={eyebrowDe}>
+            {eyebrow}
+        </p>
+    )}
+    <h1 id={titleId} data-de={titleDe}>
+        <slot name="title">{title}</slot>
+    </h1>
+    {hasLead && (
+        <p class="kw-lead" data-de={leadDe}>
+            <slot name="lead">{lead}</slot>
+        </p>
+    )}
     <slot />
 </header>

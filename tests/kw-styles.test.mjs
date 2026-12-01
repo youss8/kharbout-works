@@ -68,7 +68,7 @@ test('thesis words and drawn marks hide their start state only under .kw-js', ()
 test('reduced motion also zeroes delays, and focus ring does not change shape', () => {
     assert.match(css['src/styles/kw/motion.css'], /animation-delay:\s*0ms !important/);
     assert.match(css['src/styles/kw/motion.css'], /transition-delay:\s*0ms !important/);
-    const focus = css['src/styles/kw/components.css'].match(/:focus-visible, \.kw-focus \{([^}]*)\}/)[1];
+    const focus = css['src/styles/kw/components.css'].match(/:focus-visible,\s*\.kw-focus\s*\{([^}]*)\}/)[1];
     assert.doesNotMatch(focus, /border-radius/);
 });
 

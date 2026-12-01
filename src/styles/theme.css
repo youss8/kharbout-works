@@ -55,7 +55,8 @@
     --kw-shadow-1: 0 1px 2px rgb(18 22 31 / 0.06), 0 2px 6px -2px rgb(18 22 31 / 0.08);
     --kw-shadow-2: 0 18px 48px -12px rgb(18 22 31 / 0.28), 0 2px 6px rgb(18 22 31 / 0.08);
 
-    --kw-font-display: 'Bricolage Grotesque Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+    --kw-font-display:
+        'Bricolage Grotesque Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
     --kw-font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --kw-font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     --kw-font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;

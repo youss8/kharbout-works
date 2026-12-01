@@ -13,4 +13,6 @@ interface Props extends HTMLAttributes<'span'> {
 const { kind = 'tested', de, class: className, ...attrs } = Astro.props;
 ---
 
-<span class:list={[`kw-evidence kw-evidence--${kind}`, className]} data-de={de} {...attrs}><slot /></span>
+<span class:list={[`kw-evidence kw-evidence--${kind}`, className]} data-de={de} {...attrs}>
+    <slot />
+</span>

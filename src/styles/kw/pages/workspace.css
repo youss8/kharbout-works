@@ -2,11 +2,19 @@
    The shared workspace, door, disclosure and kit stage rules live in ../components.css. */
 
 /* A React kit example in a pane. Only the example's trigger is styled; the kit keeps its own CSS. */
-.kw-kit-preview { max-inline-size: 34rem; }
-.kw-kit-preview .recipe-demo > button {
-    min-block-size: 44px; padding: var(--kw-s2) var(--kw-s4);
-    border: 1px solid var(--kw-control); border-radius: var(--kw-r-md);
-    background: var(--kw-surface); color: var(--kw-ink);
-    font: 700 var(--kw-text-sm)/1.4 var(--kw-font-body); cursor: pointer;
+.kw-kit-preview {
+    max-inline-size: 34rem;
 }
-.kw-kit-preview .recipe-demo > button:hover { border-color: var(--kw-ink); }
+.kw-kit-preview .recipe-demo > button {
+    min-block-size: 44px;
+    padding: var(--kw-s2) var(--kw-s4);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-md);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
+    font: 700 var(--kw-text-sm)/1.4 var(--kw-font-body);
+    cursor: pointer;
+}
+.kw-kit-preview .recipe-demo > button:hover {
+    border-color: var(--kw-ink);
+}

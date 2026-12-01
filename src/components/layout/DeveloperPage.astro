@@ -29,53 +29,49 @@ const hasCluster = Boolean(evidence) || Astro.slots.has('actions');
 
 <BaseLayout title={title} description={description}>
     <div class="kw-wrap kw-wrap--wide">
-        {
-            hasCluster ? (
-                <WorkspaceHead {title} {description} {crumbs}>
-                    {evidence && (
-                        <span class={`kw-evidence kw-evidence--${evidence.kind}`}>
-                            {evidence.label}
-                        </span>
-                    )}
-                    <slot name="actions" />
-                </WorkspaceHead>
-            ) : (
-                <WorkspaceHead {title} {description} {crumbs} />
-            )
-        }
+        {hasCluster ? (
+            <WorkspaceHead {title} {description} {crumbs}>
+                {evidence && (
+                    <span class={`kw-evidence kw-evidence--${evidence.kind}`}>
+                        {evidence.label}
+                    </span>
+                )}
+                <slot name="actions" />
+            </WorkspaceHead>
+        ) : (
+            <WorkspaceHead {title} {description} {crumbs} />
+        )}
         <div class="kw-workspace">
             <slot />
-            {
-                status.length > 0 && (
-                    <p class="kw-statusbar">
-                        {status.map((fact) => (
-                            <span>{fact}</span>
-                        ))}
-                    </p>
-                )
-            }
+            {status.length > 0 && (
+                <p class="kw-statusbar">
+                    {status.map((fact) => (
+                        <span>{fact}</span>
+                    ))}
+                </p>
+            )}
         </div>
         <nav class="kw-door kw-door--grid" aria-labelledby="developer-tools-title">
             <div class="kw-door__head">
-                <h2 id="developer-tools-title" class="kw-title-xl">Developer tools</h2>
+                <h2 id="developer-tools-title" class="kw-title-xl">
+                    Developer tools
+                </h2>
                 <span class="kw-door__count">{developerTools.length} tools</span>
             </div>
             <ul>
-                {
-                    developerTools.map((item) => (
-                        <li>
-                            <a
-                                href={developerPath(item.id)}
-                                aria-current={item.id === tool ? 'page' : undefined}
-                            >
-                                {item.title}
-                                <span class="kw-arrow" aria-hidden="true">
-                                    →
-                                </span>
-                            </a>
-                        </li>
-                    ))
-                }
+                {developerTools.map((item) => (
+                    <li>
+                        <a
+                            href={developerPath(item.id)}
+                            aria-current={item.id === tool ? 'page' : undefined}
+                        >
+                            {item.title}
+                            <span class="kw-arrow" aria-hidden="true">
+                                →
+                            </span>
+                        </a>
+                    </li>
+                ))}
             </ul>
         </nav>
     </div>

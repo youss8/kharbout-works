@@ -23,7 +23,9 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/workbench/">Toolbox</a></li>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
                     <li aria-current="page">Developer tools</li>
                 </ol>
             </nav>
@@ -47,14 +49,20 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                 </p>
                 <div class="kw-cluster">
                     <a class="kw-btn kw-btn--primary" href={developerPath(feature.id)}>
-                        Replay the race <span class="kw-arrow" aria-hidden="true">→</span>
+                        Replay the race{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            →
+                        </span>
                     </a>
                     <a
                         class="kw-btn kw-btn--secondary"
                         href="/developer/kharbout-approval-api.zip"
                         download="kharbout-approval-api.zip"
                     >
-                        Download the Laravel app <span class="kw-arrow" aria-hidden="true">↓</span>
+                        Download the Laravel app{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
                     </a>
                 </div>
             </div>
@@ -67,11 +75,15 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                     <dl>
                         <div class="kw-approval__row">
                             <dt>Reviewer A</dt>
-                            <dd><span class="kw-pill kw-pill--pass">200 OK</span></dd>
+                            <dd>
+                                <span class="kw-pill kw-pill--pass">200 OK</span>
+                            </dd>
                         </div>
                         <div class="kw-approval__row">
                             <dt>Reviewer B</dt>
-                            <dd><span class="kw-pill kw-pill--wait">409 Conflict</span></dd>
+                            <dd>
+                                <span class="kw-pill kw-pill--wait">409 Conflict</span>
+                            </dd>
                         </div>
                         <div class="kw-approval__row">
                             <dt>Audit trail</dt>
@@ -94,26 +106,22 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                 </div>
             </div>
             <ul class="kw-cards" role="list" style="--min: 16rem">
-                {
-                    tools.map((tool) => (
-                        <li class="kw-card">
-                            <div class="kw-card__meta">
-                                <span class="kw-eyebrow">{tool.id}</span>
-                                <span
-                                    class={`kw-evidence kw-evidence--${evidence[tool.id].kind}`}
-                                >
-                                    {evidence[tool.id].label}
-                                </span>
-                            </div>
-                            <h3 class="kw-card__title kw-card__title--sm">
-                                <a class="kw-card__link" href={developerPath(tool.id)}>
-                                    {tool.title}
-                                </a>
-                            </h3>
-                            <p class="kw-card__text">{tool.description}</p>
-                        </li>
-                    ))
-                }
+                {tools.map((tool) => (
+                    <li class="kw-card">
+                        <div class="kw-card__meta">
+                            <span class="kw-eyebrow">{tool.id}</span>
+                            <span class={`kw-evidence kw-evidence--${evidence[tool.id].kind}`}>
+                                {evidence[tool.id].label}
+                            </span>
+                        </div>
+                        <h3 class="kw-card__title kw-card__title--sm">
+                            <a class="kw-card__link" href={developerPath(tool.id)}>
+                                {tool.title}
+                            </a>
+                        </h3>
+                        <p class="kw-card__text">{tool.description}</p>
+                    </li>
+                ))}
             </ul>
         </nav>
     </div>

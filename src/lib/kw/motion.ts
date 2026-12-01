@@ -41,11 +41,13 @@ function initTitleMorph(doc: Document, main: Element | null) {
     }
     doc.addEventListener('click', (event) => {
         const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('.kw-card__link');
-        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || link.target === '_blank') return;
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || link.target === '_blank')
+            return;
         const href = link.getAttribute('href') ?? '';
         if (!href || href.startsWith('#')) return;
         clearViewTransitionNames(doc);
-        (link.closest<HTMLElement>('.kw-card__title') ?? link).style.viewTransitionName = 'kw-title';
+        (link.closest<HTMLElement>('.kw-card__title') ?? link).style.viewTransitionName =
+            'kw-title';
         try {
             sessionStorage.setItem('kw-morph', '1');
         } catch {
@@ -185,9 +187,9 @@ function initReveal(doc: Document, reduce: boolean): void {
         { threshold: 0.6 },
     );
     // Alpine components (the Vault kits) own their data-count values; leave those alone.
-    doc.querySelectorAll<HTMLElement>('[data-count]:not([x-data] [data-count]):not([x-data])').forEach((el) =>
-        counters.observe(el),
-    );
+    doc.querySelectorAll<HTMLElement>(
+        '[data-count]:not([x-data] [data-count]):not([x-data])',
+    ).forEach((el) => counters.observe(el));
 }
 
 /** M11 progress bar and quiet header, plus M5 pins, M6 stacks and M7 journeys measured on scroll. */
@@ -205,7 +207,9 @@ function initScroll(doc: Document, reduce: boolean): void {
     const pins = [...doc.querySelectorAll<HTMLElement>('.kw-pin')];
     const stacks = [...doc.querySelectorAll<HTMLElement>('.kw-stack-cards')];
     stacks.forEach((stack) =>
-        [...stack.children].forEach((c, i) => (c as HTMLElement).style.setProperty('--i', String(i))),
+        [...stack.children].forEach((c, i) =>
+            (c as HTMLElement).style.setProperty('--i', String(i)),
+        ),
     );
     const journeys = [...doc.querySelectorAll<HTMLElement>('.kw-journey')].flatMap((j) => {
         const view = j.querySelector<HTMLElement>('.kw-journey__view');
@@ -255,7 +259,10 @@ function initScroll(doc: Document, reduce: boolean): void {
                 pin.style.setProperty('--cover', '0');
                 continue;
             }
-            pin.style.setProperty('--cover', clamp(1 - sheet.getBoundingClientRect().top / innerHeight).toFixed(3));
+            pin.style.setProperty(
+                '--cover',
+                clamp(1 - sheet.getBoundingClientRect().top / innerHeight).toFixed(3),
+            );
         }
         for (const stack of stacks) {
             const cards = [...stack.children] as HTMLElement[];
@@ -330,7 +337,8 @@ function initStories(doc: Document, reduce: boolean): void {
         }
         const io = new IntersectionObserver(
             (entries) => {
-                for (const entry of entries) if (entry.isIntersecting) activate(entry.target as HTMLElement);
+                for (const entry of entries)
+                    if (entry.isIntersecting) activate(entry.target as HTMLElement);
             },
             { rootMargin: '-42% 0px -42% 0px' },
         );

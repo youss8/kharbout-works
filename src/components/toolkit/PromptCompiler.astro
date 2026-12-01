@@ -38,7 +38,9 @@ const prompt = {
 >
     <header class="kw-stack kw-compiler__head">
         <div class="kw-card__meta">
-            <span class="kw-eyebrow">{data.kind} · {data.category}</span>
+            <span class="kw-eyebrow">
+                {data.kind} · {data.category}
+            </span>
             {data.isStarterPlaceholder && (
                 <span class="kw-evidence kw-evidence--planned">Planned</span>
             )}
@@ -82,7 +84,9 @@ const prompt = {
     </fieldset>
     <section class="kw-code kw-compiler__preview" aria-labelledby={data.id + '-compiled'}>
         <div class="kw-code__bar">
-            <h3 id={data.id + '-compiled'} class="kw-compiler__label">Compiled prompt</h3>
+            <h3 id={data.id + '-compiled'} class="kw-compiler__label">
+                Compiled prompt
+            </h3>
         </div>
         <pre
             class="kw-wrap-text"
@@ -91,6 +95,10 @@ const prompt = {
         ><code>{segments.map(part => part.key ? <mark x-text={`values['${part.key}']`}>{variables[part.key]}</mark> : part.text)}</code></pre>
     </section>
     <div class="kw-exportbar">
-        <ExportBar id={data.id} sourcePath={'src/content/ai-kit/' + data.id + '.md'} kind="prompt" />
+        <ExportBar
+            id={data.id}
+            sourcePath={'src/content/ai-kit/' + data.id + '.md'}
+            kind="prompt"
+        />
     </div>
 </div>

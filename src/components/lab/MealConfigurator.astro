@@ -1,22 +1,95 @@
 <div class="lab-demo kw-lab__demo" x-data="mealBuilder">
-    <fieldset class="kw-lab__fieldset"><legend>Exclude allergens</legend><div class="kw-cluster" style="--space: var(--kw-s2)">{['Soy','Sesame'].map(label => <button class="kw-chip" type="button" x-on:click={`exclude('${label}')`} x-bind:aria-pressed={`excluded.includes('${label}')`}>{label}</button>)}</div></fieldset>
-    <div class="kw-lab__fields"><label class="kw-lab__field">Base<select class="kw-select" x-model="base"><template x-for="item in ingredients.filter(i => i.kind === 'base')"><option x-bind:value="item.id" x-text="item.name"></option></template></select></label>
-        <label class="kw-lab__field">Bowls<select class="kw-select" x-model.number="servings">{[1,2,3,4].map(n => <option value={n}>{n}</option>)}</select></label></div>
-    <fieldset class="kw-lab__fieldset"><legend>Optional macro targets for the whole meal</legend>
-        <div class="kw-lab__fields">
-            <label class="kw-lab__field">Minimum protein (g)<input class="kw-input" type="number" min="0" step="1" x-model.number="minimumProtein" /></label>
-            <label class="kw-lab__field">Maximum carbs (g)<input class="kw-input" type="number" min="0" step="1" x-model.number="maximumCarbs" /></label>
-            <label class="kw-lab__field">Maximum fat (g)<input class="kw-input" type="number" min="0" step="1" x-model.number="maximumFat" /></label>
+    <fieldset class="kw-lab__fieldset">
+        <legend>Exclude allergens</legend>
+        <div class="kw-cluster" style="--space: var(--kw-s2)">
+            {['Soy', 'Sesame'].map((label) => (
+                <button
+                    class="kw-chip"
+                    type="button"
+                    x-on:click={`exclude('${label}')`}
+                    x-bind:aria-pressed={`excluded.includes('${label}')`}
+                >
+                    {label}
+                </button>
+            ))}
         </div>
     </fieldset>
-    <fieldset class="kw-lab__fieldset"><legend>Toppings</legend>
-        <template x-for="item in ingredients.filter(i => i.kind === 'topping')" x-bind:key="item.id"><label class="kw-lab__topping">
-            <input type="checkbox" x-model="toppings" x-bind:value="item.id" x-bind:disabled="Boolean(toppingIssue(item))"/>
-            <span x-text="item.name"></span><small x-text="toppingIssue(item) || money(item.price)"></small>
-        </label></template>
+    <div class="kw-lab__fields">
+        <label class="kw-lab__field">
+            Base
+            <select class="kw-select" x-model="base">
+                <template x-for="item in ingredients.filter(i => i.kind === 'base')">
+                    <option x-bind:value="item.id" x-text="item.name"></option>
+                </template>
+            </select>
+        </label>
+        <label class="kw-lab__field">
+            Bowls
+            <select class="kw-select" x-model.number="servings">
+                {[1, 2, 3, 4].map((n) => (
+                    <option value={n}>{n}</option>
+                ))}
+            </select>
+        </label>
+    </div>
+    <fieldset class="kw-lab__fieldset">
+        <legend>Optional macro targets for the whole meal</legend>
+        <div class="kw-lab__fields">
+            <label class="kw-lab__field">
+                Minimum protein (g)
+                <input
+                    class="kw-input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    x-model.number="minimumProtein"
+                />
+            </label>
+            <label class="kw-lab__field">
+                Maximum carbs (g)
+                <input
+                    class="kw-input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    x-model.number="maximumCarbs"
+                />
+            </label>
+            <label class="kw-lab__field">
+                Maximum fat (g)
+                <input
+                    class="kw-input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    x-model.number="maximumFat"
+                />
+            </label>
+        </div>
+    </fieldset>
+    <fieldset class="kw-lab__fieldset">
+        <legend>Toppings</legend>
+        <template
+            x-for="item in ingredients.filter(i => i.kind === 'topping')"
+            x-bind:key="item.id"
+        >
+            <label class="kw-lab__topping">
+                <input
+                    type="checkbox"
+                    x-model="toppings"
+                    x-bind:value="item.id"
+                    x-bind:disabled="Boolean(toppingIssue(item))"
+                />
+                <span x-text="item.name"></span>
+                <small x-text="toppingIssue(item) || money(item.price)"></small>
+            </label>
+        </template>
     </fieldset>
     <div class="kw-stack" style="--space: var(--kw-s2)" aria-live="polite">
-        <p class="lab-result kw-lab__result" x-text="money(totals.price)+' · '+totals.calories+' kcal · '+totals.protein+' g protein'"></p>
+        <p
+            class="lab-result kw-lab__result"
+            x-text="money(totals.price)+' · '+totals.calories+' kcal · '+totals.protein+' g protein'"
+        ></p>
         <p class="kw-small" x-text="totals.carbs+' g carbs · '+totals.fat+' g fat'"></p>
         <p class="kw-small" x-show="hasTargets" x-cloak x-text="nutritionStatus"></p>
     </div>

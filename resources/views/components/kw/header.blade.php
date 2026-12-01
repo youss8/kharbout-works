@@ -41,7 +41,11 @@
             </div>
         </div>
         <noscript>
-            <style>.kw-header :is([data-ask-open], [data-theme-toggle], [data-menu-open], .kw-lang) { display: none; }</style>
+            <style>
+                .kw-header :is([data-ask-open], [data-theme-toggle], [data-menu-open], .kw-lang) {
+                    display: none;
+                }
+            </style>
             <details class="kw-nojs-nav">
                 <summary>Navigation</summary>
                 <nav aria-label="Mobile navigation">

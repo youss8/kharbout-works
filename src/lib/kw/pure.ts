@@ -64,7 +64,12 @@ export function shouldCaptureSelection(text: string, inEditable: boolean): boole
     return !inEditable && text.length >= 2 && text.length <= 400;
 }
 
-export type ChunkRange = { startChunk: number; startOffset: number; endChunk: number; endOffset: number };
+export type ChunkRange = {
+    startChunk: number;
+    startOffset: number;
+    endChunk: number;
+    endOffset: number;
+};
 
 /**
  * Find `needle` in the text made of `chunks`, treating every run of whitespace (including runs that
@@ -90,11 +95,19 @@ export function findNormalizedRange(chunks: string[], needle: string): ChunkRang
     if (at < 0) return null;
     const first = where[at];
     const last = where[at + want.length - 1];
-    return { startChunk: first[0], startOffset: first[1], endChunk: last[0], endOffset: last[1] + 1 };
+    return {
+        startChunk: first[0],
+        startOffset: first[1],
+        endChunk: last[0],
+        endOffset: last[1] + 1,
+    };
 }
 
 /** One key per page: `/cv`, `/cv/` and `/cv/index.html` are the same page. */
 export function normalizePage(path: string): string {
-    const clean = path.split(/[?#]/)[0].replace(/\/index\.html$/, '').replace(/\/+$/, '');
+    const clean = path
+        .split(/[?#]/)[0]
+        .replace(/\/index\.html$/, '')
+        .replace(/\/+$/, '');
     return clean || '/';
 }

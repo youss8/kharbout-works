@@ -19,73 +19,77 @@ import {
     ]}
 >
     <div class="kw-split" style="--cols: 1fr 1fr">
-        {
-            installableVaultKits.map((kit) => (
-                <section class="kw-card" aria-labelledby={`install-${kit.id}`}>
-                    <div class="kw-card__meta">
-                        <span class="kw-eyebrow">{kit.id}</span>
-                        <span class="kw-evidence kw-evidence--tested">Smoke test</span>
+        {installableVaultKits.map((kit) => (
+            <section class="kw-card" aria-labelledby={`install-${kit.id}`}>
+                <div class="kw-card__meta">
+                    <span class="kw-eyebrow">{kit.id}</span>
+                    <span class="kw-evidence kw-evidence--tested">Smoke test</span>
+                </div>
+                <h2 id={`install-${kit.id}`} class="kw-card__title">
+                    {kit.title}
+                </h2>
+                <p class="kw-muted">{kit.summary}</p>
+                <details class="kw-details kw-details--ruled">
+                    <summary>Preview files and dependencies</summary>
+                    <ul class="kw-paths">
+                        {Object.keys(kit.files).map((path) => (
+                            <li>
+                                <code>{path}</code>
+                            </li>
+                        ))}
+                    </ul>
+                    <dl class="kw-pairs">
+                        <dt>React source</dt>
+                        <dd>{vaultKitDependencies.runtime.join(', ')}</dd>
+                        <dt>Standalone build</dt>
+                        <dd>{vaultKitDependencies.development.join(', ')} · Node.js 24</dd>
+                    </dl>
+                </details>
+                <div class="kw-cluster" style="--space: var(--kw-s2)">
+                    <a
+                        class="kw-btn kw-btn--primary kw-btn--sm"
+                        href={`./${vaultKitArchiveStem(kit.id)}.zip`}
+                        download={`${vaultKitArchiveStem(kit.id)}.zip`}
+                    >
+                        Download project{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
+                    </a>
+                    <a class="kw-btn kw-btn--secondary kw-btn--sm" href={kit.preview}>
+                        Try the component
+                    </a>
+                </div>
+                <p class="kw-small">
+                    Extract the project and run its smoke test before starting Vite.
+                </p>
+                <div class="kw-code">
+                    <div class="kw-code__bar">
+                        <span>Terminal</span>
                     </div>
-                    <h2 id={`install-${kit.id}`} class="kw-card__title">
-                        {kit.title}
-                    </h2>
-                    <p class="kw-muted">{kit.summary}</p>
-                    <details class="kw-details kw-details--ruled">
-                        <summary>Preview files and dependencies</summary>
-                        <ul class="kw-paths">
-                            {Object.keys(kit.files).map((path) => (
-                                <li>
-                                    <code>{path}</code>
-                                </li>
-                            ))}
-                        </ul>
-                        <dl class="kw-pairs">
-                            <dt>React source</dt>
-                            <dd>{vaultKitDependencies.runtime.join(', ')}</dd>
-                            <dt>Standalone build</dt>
-                            <dd>{vaultKitDependencies.development.join(', ')} · Node.js 24</dd>
-                        </dl>
-                    </details>
-                    <div class="kw-cluster" style="--space: var(--kw-s2)">
-                        <a
-                            class="kw-btn kw-btn--primary kw-btn--sm"
-                            href={`./${vaultKitArchiveStem(kit.id)}.zip`}
-                            download={`${vaultKitArchiveStem(kit.id)}.zip`}
-                        >
-                            Download project <span class="kw-arrow" aria-hidden="true">↓</span>
-                        </a>
-                        <a class="kw-btn kw-btn--secondary kw-btn--sm" href={kit.preview}>
-                            Try the component
-                        </a>
-                    </div>
+                    <pre dir="ltr" tabindex="0"><code>{'npm ci\nnpm test\nnpm run dev'}</code></pre>
+                </div>
+                <details class="kw-details kw-details--ruled">
+                    <summary>Install in an existing React project</summary>
                     <p class="kw-small">
-                        Extract the project and run its smoke test before starting Vite.
+                        Preview the paths from the extracted folder. The installer requires an
+                        unused destination for each file.
                     </p>
                     <div class="kw-code">
-                        <div class="kw-code__bar">
-                            <span>Terminal</span>
-                        </div>
-                        <pre dir="ltr" tabindex="0"><code>{'npm ci\nnpm test\nnpm run dev'}</code></pre>
+                        <pre
+                            dir="ltr"
+                            tabindex="0"
+                        ><code>{'node install.mjs /path/to/react-project\nnode install.mjs /path/to/react-project --apply'}</code></pre>
                     </div>
-                    <details class="kw-details kw-details--ruled">
-                        <summary>Install in an existing React project</summary>
-                        <p class="kw-small">
-                            Preview the paths from the extracted folder. The installer requires an
-                            unused destination for each file.
-                        </p>
-                        <div class="kw-code">
-                            <pre dir="ltr" tabindex="0"><code>{'node install.mjs /path/to/react-project\nnode install.mjs /path/to/react-project --apply'}</code></pre>
-                        </div>
-                        <p class="kw-small">
-                            For a shadcn project, download the registry item and run{' '}
-                            <code>{`npx shadcn add ./${kit.id}.json`}</code> from that project.
-                        </p>
-                        <a class="kw-small" href={`./${kit.id}.json`} download={`${kit.id}.json`}>
-                            Download shadcn registry item
-                        </a>
-                    </details>
-                </section>
-            ))
-        }
+                    <p class="kw-small">
+                        For a shadcn project, download the registry item and run{' '}
+                        <code>{`npx shadcn add ./${kit.id}.json`}</code> from that project.
+                    </p>
+                    <a class="kw-small" href={`./${kit.id}.json`} download={`${kit.id}.json`}>
+                        Download shadcn registry item
+                    </a>
+                </details>
+            </section>
+        ))}
     </div>
 </DeveloperPage>

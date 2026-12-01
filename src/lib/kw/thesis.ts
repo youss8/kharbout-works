@@ -19,7 +19,11 @@ export function initThesis(doc: Document): void {
                         if (!part) continue;
                         if (/^\s+$/.test(part)) {
                             const prev = words[words.length - 1];
-                            if (key && prev?.classList.contains('is-key') && prev.parentNode === frag) {
+                            if (
+                                key &&
+                                prev?.classList.contains('is-key') &&
+                                prev.parentNode === frag
+                            ) {
                                 prev.textContent += part;
                             } else {
                                 frag.append(part);

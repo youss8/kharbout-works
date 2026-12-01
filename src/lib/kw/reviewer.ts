@@ -101,7 +101,10 @@ function buildDock(doc: Document, countLabel: string) {
     nib.setAttribute('stroke-linecap', 'round');
     nib.setAttribute('stroke-linejoin', 'round');
     nib.setAttribute('aria-hidden', 'true');
-    for (const d of ['m9 11-6 6v3h9l3-3', 'm22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4']) {
+    for (const d of [
+        'm9 11-6 6v3h9l3-3',
+        'm22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4',
+    ]) {
         const path = doc.createElementNS(NS, 'path');
         path.setAttribute('d', d);
         nib.append(path);
@@ -198,8 +201,18 @@ function buildNotes(doc: Document) {
     const cluster = doc.createElement('div');
     cluster.className = 'kw-cluster';
     cluster.append(
-        button(doc, 'kw-btn kw-btn--secondary kw-btn--sm', t('Copy my notes', 'Notizen kopieren'), 'data-copy-notes'),
-        button(doc, 'kw-btn kw-btn--ghost kw-btn--sm', t('Clear all marks', 'Alle Markierungen löschen'), 'data-clear-notes'),
+        button(
+            doc,
+            'kw-btn kw-btn--secondary kw-btn--sm',
+            t('Copy my notes', 'Notizen kopieren'),
+            'data-copy-notes',
+        ),
+        button(
+            doc,
+            'kw-btn kw-btn--ghost kw-btn--sm',
+            t('Clear all marks', 'Alle Markierungen löschen'),
+            'data-clear-notes',
+        ),
     );
     foot.append(email, cluster);
 
@@ -298,7 +311,11 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
                 const li = doc.createElement('li');
                 const quote = doc.createElement('span');
                 quote.textContent = `“${m.text}”`;
-                const remove = button(doc, 'kw-btn kw-btn--ghost kw-btn--sm', t('Remove', 'Entfernen'));
+                const remove = button(
+                    doc,
+                    'kw-btn kw-btn--ghost kw-btn--sm',
+                    t('Remove', 'Entfernen'),
+                );
                 remove.dataset.remove = m.id;
                 const hidden = doc.createElement('span');
                 hidden.className = 'kw-sr';
@@ -386,7 +403,8 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
     });
     let selectionTimer: ReturnType<typeof setTimeout> | undefined;
     doc.addEventListener('selectionchange', () => {
-        if (!html.hasAttribute('data-reviewing') || !matchMedia('(pointer: coarse)').matches) return;
+        if (!html.hasAttribute('data-reviewing') || !matchMedia('(pointer: coarse)').matches)
+            return;
         clearTimeout(selectionTimer);
         selectionTimer = setTimeout(captureSelection, 700);
     });
@@ -447,7 +465,10 @@ export function initReviewer(doc: Document, opts: { email: string }): void {
             // The list was rebuilt, so put focus on the next Remove button, or the close button
             // once the list is empty.
             const left = [...notes.querySelectorAll<HTMLElement>('[data-remove]')];
-            (left[Math.min(index, left.length - 1)] ?? notes.querySelector<HTMLElement>('[data-close-notes]'))?.focus();
+            (
+                left[Math.min(index, left.length - 1)] ??
+                notes.querySelector<HTMLElement>('[data-close-notes]')
+            )?.focus();
         }
         if (target.closest('[data-copy-notes]')) {
             const done = () => toast(doc, t('Copied your notes', 'Notizen kopiert'));

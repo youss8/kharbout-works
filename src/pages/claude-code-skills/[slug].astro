@@ -53,13 +53,17 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/workbench/">Toolbox</a></li>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
                     <li>
                         <a href="/claude-code-skills/" data-directory-return>
                             <span>Claude Code skills</span>
                         </a>
                     </li>
-                    <li><a href={topicPath}>{guide.category}</a></li>
+                    <li>
+                        <a href={topicPath}>{guide.category}</a>
+                    </li>
                     <li aria-current="page">{guide.name}</li>
                 </ol>
             </nav>
@@ -90,9 +94,14 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     href={downloadRoot + guide.slug + '.zip'}
                     download={'guide-' + guide.slug + '.zip'}
                 >
-                    Download the guide (ZIP) <span class="kw-arrow" aria-hidden="true">↓</span>
+                    Download the guide (ZIP){' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        ↓
+                    </span>
                 </a>
-                <a class="kw-btn kw-btn--secondary" href="#install">Install it in your project</a>
+                <a class="kw-btn kw-btn--secondary" href="#install">
+                    Install it in your project
+                </a>
             </div>
         </header>
 
@@ -105,7 +114,9 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                 <section class="kw-stack" id="inputs" style="--space: var(--kw-s3)">
                     <h2>What you need</h2>
                     <p class="kw-prose">{guide.requirements}</p>
-                    <a class="kw-small" href="#publisher">Find setup instructions</a>
+                    <a class="kw-small" href="#publisher">
+                        Find setup instructions
+                    </a>
                 </section>
                 <section class="kw-stack" id="usage" style="--space: var(--kw-s3)">
                     <h2>How to use it</h2>
@@ -116,12 +127,18 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     </ol>
                 </section>
                 <section class="kw-stack" style="--space: var(--kw-s4)">
-                    <h2 id="example-prompt" tabindex="-1">Example prompt</h2>
+                    <h2 id="example-prompt" tabindex="-1">
+                        Example prompt
+                    </h2>
                     <div class="kw-code">
                         <div class="kw-code__bar">
                             <span>Prompt to paste</span>
                             <span class="kw-cluster" style="--space: var(--kw-s2)">
-                                <span role="status" id="copy-status" class="kw-skill__status"></span>
+                                <span
+                                    role="status"
+                                    id="copy-status"
+                                    class="kw-skill__status"
+                                ></span>
                                 <button
                                     type="button"
                                     class="kw-btn kw-btn--ghost kw-btn--sm"
@@ -141,7 +158,11 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     <h2>Check the result</h2>
                     <p>{guide.check}</p>
                 </section>
-                <section class="kw-stack" aria-labelledby="agent-support" style="--space: var(--kw-s4)">
+                <section
+                    class="kw-stack"
+                    aria-labelledby="agent-support"
+                    style="--space: var(--kw-s4)"
+                >
                     <h2 id="agent-support">Agent compatibility</h2>
                     {run && (
                         <p>
@@ -153,7 +174,7 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     <div class="kw-scroll">
                         <table class="kw-table">
                             <caption class="kw-sr">
-                                Agents that can use {guide.name}, and the evidence for each
+                                Agents that can use{guide.name}, and the evidence for each
                             </caption>
                             <thead>
                                 <tr>
@@ -204,7 +225,11 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                         the full workflow has been tested.
                     </p>
                 </section>
-                <section class="kw-stack downloads" aria-labelledby="downloads" style="--space: var(--kw-s4)">
+                <section
+                    class="kw-stack downloads"
+                    aria-labelledby="downloads"
+                    style="--space: var(--kw-s4)"
+                >
                     <h2 id="downloads">Download this guide</h2>
                     <p class="kw-muted">
                         The ZIP contains this site’s instructions and guide data. You can also
@@ -216,21 +241,30 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                             href={downloadRoot + guide.slug + '.zip'}
                             download={'guide-' + guide.slug + '.zip'}
                         >
-                            Guide ZIP <span class="kw-arrow" aria-hidden="true">↓</span>
+                            Guide ZIP{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                ↓
+                            </span>
                         </a>
                         <a
                             class="kw-btn kw-btn--secondary kw-btn--sm"
                             href={downloadRoot + 'SKILL.md'}
                             download="SKILL.md"
                         >
-                            SKILL.md <span class="kw-arrow" aria-hidden="true">↓</span>
+                            SKILL.md{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                ↓
+                            </span>
                         </a>
                         <a
                             class="kw-btn kw-btn--secondary kw-btn--sm"
                             href={downloadRoot + 'guide.json'}
                             download="guide.json"
                         >
-                            Guide JSON <span class="kw-arrow" aria-hidden="true">↓</span>
+                            Guide JSON{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                ↓
+                            </span>
                         </a>
                     </div>
                     {guide.discovery && (
@@ -263,19 +297,29 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                         </li>
                     </ol>
                     <div class="kw-code">
-                        <div class="kw-code__bar"><span>Folder layout</span></div>
+                        <div class="kw-code__bar">
+                            <span>Folder layout</span>
+                        </div>
                         <pre class="kw-wrap-text"><code>{'.claude/skills/' + folder + '/SKILL.md   # Claude Code\n.agents/skills/' + folder + '/SKILL.md   # Codex'}</code></pre>
                     </div>
                     <h3 id="publisher">Publisher files &amp; setup</h3>
                     {guide.delivery.note && <p class="kw-muted">{guide.delivery.note}</p>}
                     <div class="kw-cluster publisher-links" style="--space: var(--kw-s2)">
                         <a class="kw-btn kw-btn--ghost kw-btn--sm" href={guide.delivery.url}>
-                            {guide.delivery.label} <span class="kw-arrow" aria-hidden="true">↗</span>
+                            {guide.delivery.label}{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                ↗
+                            </span>
                         </a>
                         {guide.delivery.packageUrl && (
-                            <a class="kw-btn kw-btn--ghost kw-btn--sm" href={guide.delivery.packageUrl}>
+                            <a
+                                class="kw-btn kw-btn--ghost kw-btn--sm"
+                                href={guide.delivery.packageUrl}
+                            >
                                 {guide.delivery.packageLabel}{' '}
-                                <span class="kw-arrow" aria-hidden="true">↗</span>
+                                <span class="kw-arrow" aria-hidden="true">
+                                    ↗
+                                </span>
                             </a>
                         )}
                         {guide.delivery.repositoryZip && (
@@ -284,7 +328,9 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                                 href={guide.delivery.repositoryZip}
                             >
                                 Download full publisher repository (.zip){' '}
-                                <span class="kw-arrow" aria-hidden="true">↗</span>
+                                <span class="kw-arrow" aria-hidden="true">
+                                    ↗
+                                </span>
                             </a>
                         )}
                     </div>
@@ -294,13 +340,27 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                 <nav class="kw-toc" aria-label="In this guide">
                     <p class="kw-eyebrow">In this guide</p>
                     <ol>
-                        <li><a href="#inputs">What you need</a></li>
-                        <li><a href="#usage">How to use it</a></li>
-                        <li><a href="#example-prompt">Example prompt</a></li>
-                        <li><a href="#example-status">Example status</a></li>
-                        <li><a href="#agent-support">Agent compatibility</a></li>
-                        <li><a href="#downloads">Downloads</a></li>
-                        <li><a href="#install">Install it</a></li>
+                        <li>
+                            <a href="#inputs">What you need</a>
+                        </li>
+                        <li>
+                            <a href="#usage">How to use it</a>
+                        </li>
+                        <li>
+                            <a href="#example-prompt">Example prompt</a>
+                        </li>
+                        <li>
+                            <a href="#example-status">Example status</a>
+                        </li>
+                        <li>
+                            <a href="#agent-support">Agent compatibility</a>
+                        </li>
+                        <li>
+                            <a href="#downloads">Downloads</a>
+                        </li>
+                        <li>
+                            <a href="#install">Install it</a>
+                        </li>
                     </ol>
                 </nav>
                 <div class="kw-stack kw-skill__panel">
@@ -335,7 +395,11 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                         </div>
                     )}
                     {guide.toolCheck && (
-                        <section class="kw-stack" aria-label="Tool verification" style="--space: var(--kw-s2)">
+                        <section
+                            class="kw-stack"
+                            aria-label="Tool verification"
+                            style="--space: var(--kw-s2)"
+                        >
                             <h2>Tool verification</h2>
                             <p class="kw-small">{guide.toolCheck.result}</p>
                             <p class="kw-small">
@@ -392,7 +456,9 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                                     <>
                                         <dt>Updated</dt>
                                         <dd>
-                                            <time datetime={listing.updated}>{listing.updated}</time>
+                                            <time datetime={listing.updated}>
+                                                {listing.updated}
+                                            </time>
                                         </dd>
                                     </>
                                 )}
@@ -413,7 +479,9 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     )}
                     <a class="kw-btn kw-btn--ghost kw-btn--sm" href={topicPath}>
                         Browse {guide.category.toLowerCase()} guides
-                        <span class="kw-arrow" aria-hidden="true">→</span>
+                        <span class="kw-arrow" aria-hidden="true">
+                            →
+                        </span>
                     </a>
                 </div>
             </aside>

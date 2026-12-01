@@ -32,11 +32,26 @@ const {
 } = Astro.props;
 ---
 
-<article class:list={['kw-card kw-card--work kw-casefile', className]} aria-labelledby={titleId} {...attrs}>
+<article
+    class:list={['kw-card kw-card--work kw-casefile', className]}
+    aria-labelledby={titleId}
+    {...attrs}
+>
     <div class="kw-casefile__main">
-        <div class="kw-card__meta"><span class="kw-eyebrow" data-de={eyebrowDe}>{eyebrow}</span><slot name="badge" /></div>
-        <h3 class="kw-card__title" id={titleId}><a class="kw-card__link" href={href} data-de={titleDe}>{title}</a></h3>
-        <p class="kw-outcome" data-de={outcomeDe}>{outcome}</p>
+        <div class="kw-card__meta">
+            <span class="kw-eyebrow" data-de={eyebrowDe}>
+                {eyebrow}
+            </span>
+            <slot name="badge" />
+        </div>
+        <h3 class="kw-card__title" id={titleId}>
+            <a class="kw-card__link" href={href} data-de={titleDe}>
+                {title}
+            </a>
+        </h3>
+        <p class="kw-outcome" data-de={outcomeDe}>
+            {outcome}
+        </p>
         <dl class="kw-casefile__facts">
             <slot name="facts" />
         </dl>

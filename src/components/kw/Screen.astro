@@ -18,8 +18,23 @@ const { src, alt, url, focus = '50%', ratio, class: className, style, ...attrs }
 const frame = `--focus: ${focus}${ratio ? `; --ratio: ${ratio}` : ''}`;
 ---
 
-<figure class:list={['kw-screen', className]} style={style ? `${frame}; ${style}` : frame} {...attrs}>
-    <div class="kw-screen__bar" aria-hidden="true"><span class="kw-screen__dots"><i></i><i></i><i></i></span><span class="kw-screen__url">{url}</span></div>
+<figure
+    class:list={['kw-screen', className]}
+    style={style ? `${frame}; ${style}` : frame}
+    {...attrs}
+>
+    <div class="kw-screen__bar" aria-hidden="true">
+        <span class="kw-screen__dots">
+            <i></i>
+            <i></i>
+            <i></i>
+        </span>
+        <span class="kw-screen__url">{url}</span>
+    </div>
     <img src={src} alt={alt} loading="lazy" decoding="async" />
-    {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+    {Astro.slots.has('default') && (
+        <figcaption>
+            <slot />
+        </figcaption>
+    )}
 </figure>

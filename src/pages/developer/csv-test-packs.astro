@@ -8,7 +8,11 @@ import CsvTestPackBuilder from '../../components/tools/CsvTestPackBuilder';
     description="Generate tricky CSV fixtures, set the import rules, and download a Node test with an expected outcome for every record. Everything is generated in your browser."
     tool="csv-test-packs"
     evidence={{ kind: 'synthetic', label: 'Generated fixtures' }}
-    status={['Seeded, repeatable fixtures', 'Generated in your browser', 'Tests run with node --test']}
+    status={[
+        'Seeded, repeatable fixtures',
+        'Generated in your browser',
+        'Tests run with node --test',
+    ]}
 >
     <noscript>
         <p class="kw-callout">Enable JavaScript to generate and download the fixtures.</p>

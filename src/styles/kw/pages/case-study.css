@@ -7,43 +7,205 @@
  */
 
 /* ---------- 1. Case study ---------- */
-.kw-case { padding-block: var(--kw-s8); }
-.kw-casehead .kw-lead { max-width: 64ch; }
-.kw-ownership--prose { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
-.kw-ownership--prose dd { font-weight: 400; line-height: 1.5; color: var(--kw-ink-2); }
-.kw-ownership--prose div:first-child dd { font-weight: 700; color: var(--kw-ink); }
-.kw-case section > h2 { scroll-margin-block-start: var(--kw-s8); }
-.kw-case__list { display: grid; gap: var(--kw-s2); margin: 0; padding-inline-start: 1.25em; color: var(--kw-ink-2); font-size: var(--kw-text-sm); line-height: 1.6; }
-.kw-case__list li::marker { color: var(--kw-ink); }
-.kw-case .decision h3 { font-size: var(--kw-text-lg); }
-.kw-case .decision .kw-card__foot a { display: inline-flex; align-items: center; gap: var(--kw-s1); min-block-size: 44px; color: var(--kw-ink); font-weight: 700; font-size: var(--kw-text-sm); text-underline-offset: 0.2em; }
-.kw-case__facts { display: grid; gap: 0; margin: 0; max-inline-size: 72ch; border-block-start: 1px solid var(--kw-line); }
-.kw-case__facts > div { display: grid; gap: var(--kw-s1) var(--kw-s5); padding-block: var(--kw-s3); border-block-end: 1px solid var(--kw-line); }
-.kw-case__facts dt { font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--kw-ink-3); }
-.kw-case__facts dd { margin: 0; color: var(--kw-ink-2); line-height: 1.6; }
-@media (min-width: 640px) { .kw-case__facts > div { grid-template-columns: 11rem minmax(0, 1fr); } }
-.kw-case__links { display: flex; flex-wrap: wrap; gap: 0 var(--kw-s5); border-block: 1px solid var(--kw-line); }
-.kw-case__links a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--kw-ink); font-size: var(--kw-text-sm); font-weight: 700; text-underline-offset: 0.2em; }
-.kw-case__results { margin: 0; padding: 0; list-style: none; }
-.kw-case__results li { display: grid; align-content: start; gap: var(--kw-s2); padding-block-start: var(--kw-s3); border-block-start: 2px solid var(--kw-ink); }
-.kw-case__reference { min-inline-size: 0; max-inline-size: 72rem; }
-.kw-case__reference h2 { margin-block: var(--kw-s7) var(--kw-s3); font-size: var(--kw-text-xl); scroll-margin-block-start: var(--kw-s8); }
-.kw-case__reference h3 { margin-block: var(--kw-s5) var(--kw-s2); font-size: var(--kw-text-lg); }
-.kw-case__reference :is(p, li) { max-inline-size: 85ch; margin-block-end: var(--kw-s3); color: var(--kw-ink-2); line-height: 1.65; overflow-wrap: anywhere; }
-.kw-case__reference ul { padding-inline-start: 1.5rem; list-style: disc; }
-.kw-case__reference code { font-size: 0.88em; color: var(--kw-ink); }
-.kw-case__reference table { inline-size: 100%; table-layout: fixed; border-collapse: collapse; margin-block-end: var(--kw-s4); background: var(--kw-surface); border: 1px solid var(--kw-line); font-size: var(--kw-text-sm); }
-.kw-case__reference :is(th, td) { padding: clamp(var(--kw-s1), 1.3vw, var(--kw-s3)); border-block-end: 1px solid var(--kw-line); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
-.kw-case__reference th { background: var(--kw-sunken); }
-.kw-case__reference th:first-child { inline-size: 34%; }
-.kw-case__reference #audit + p + table th:first-child { inline-size: 74%; }
+.kw-case {
+    padding-block: var(--kw-s8);
+}
+.kw-casehead .kw-lead {
+    max-width: 64ch;
+}
+.kw-ownership--prose {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+.kw-ownership--prose dd {
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--kw-ink-2);
+}
+.kw-ownership--prose div:first-child dd {
+    font-weight: 700;
+    color: var(--kw-ink);
+}
+.kw-case section > h2 {
+    scroll-margin-block-start: var(--kw-s8);
+}
+.kw-case__list {
+    display: grid;
+    gap: var(--kw-s2);
+    margin: 0;
+    padding-inline-start: 1.25em;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+    line-height: 1.6;
+}
+.kw-case__list li::marker {
+    color: var(--kw-ink);
+}
+.kw-case .decision h3 {
+    font-size: var(--kw-text-lg);
+}
+.kw-case .decision .kw-card__foot a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kw-s1);
+    min-block-size: 44px;
+    color: var(--kw-ink);
+    font-weight: 700;
+    font-size: var(--kw-text-sm);
+    text-underline-offset: 0.2em;
+}
+.kw-case__facts {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    max-inline-size: 72ch;
+    border-block-start: 1px solid var(--kw-line);
+}
+.kw-case__facts > div {
+    display: grid;
+    gap: var(--kw-s1) var(--kw-s5);
+    padding-block: var(--kw-s3);
+    border-block-end: 1px solid var(--kw-line);
+}
+.kw-case__facts dt {
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--kw-ink-3);
+}
+.kw-case__facts dd {
+    margin: 0;
+    color: var(--kw-ink-2);
+    line-height: 1.6;
+}
+@media (min-width: 640px) {
+    .kw-case__facts > div {
+        grid-template-columns: 11rem minmax(0, 1fr);
+    }
+}
+.kw-case__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--kw-s5);
+    border-block: 1px solid var(--kw-line);
+}
+.kw-case__links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: var(--kw-ink);
+    font-size: var(--kw-text-sm);
+    font-weight: 700;
+    text-underline-offset: 0.2em;
+}
+.kw-case__results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kw-case__results li {
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s2);
+    padding-block-start: var(--kw-s3);
+    border-block-start: 2px solid var(--kw-ink);
+}
+.kw-case__reference {
+    min-inline-size: 0;
+    max-inline-size: 72rem;
+}
+.kw-case__reference h2 {
+    margin-block: var(--kw-s7) var(--kw-s3);
+    font-size: var(--kw-text-xl);
+    scroll-margin-block-start: var(--kw-s8);
+}
+.kw-case__reference h3 {
+    margin-block: var(--kw-s5) var(--kw-s2);
+    font-size: var(--kw-text-lg);
+}
+.kw-case__reference :is(p, li) {
+    max-inline-size: 85ch;
+    margin-block-end: var(--kw-s3);
+    color: var(--kw-ink-2);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+.kw-case__reference ul {
+    padding-inline-start: 1.5rem;
+    list-style: disc;
+}
+.kw-case__reference code {
+    font-size: 0.88em;
+    color: var(--kw-ink);
+}
+.kw-case__reference table {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-block-end: var(--kw-s4);
+    background: var(--kw-surface);
+    border: 1px solid var(--kw-line);
+    font-size: var(--kw-text-sm);
+}
+.kw-case__reference :is(th, td) {
+    padding: clamp(var(--kw-s1), 1.3vw, var(--kw-s3));
+    border-block-end: 1px solid var(--kw-line);
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.kw-case__reference th {
+    background: var(--kw-sunken);
+}
+.kw-case__reference th:first-child {
+    inline-size: 34%;
+}
+.kw-case__reference #audit + p + table th:first-child {
+    inline-size: 74%;
+}
 
 /* ---------- 2. Demo controls inside a .sandbox ---------- */
-.sandbox :is(button, select, input:not([type=checkbox], [type=radio], [type=range]), textarea) { max-inline-size: 100%; border: 1px solid var(--kw-control); border-radius: var(--kw-r-sm); padding: 0.42rem 0.65rem; color: var(--kw-ink); background: var(--kw-surface); }
-.sandbox button:hover:not(:disabled), .sandbox button[aria-pressed="true"], .sandbox button[aria-selected="true"] { color: var(--kw-ink); border-color: var(--kw-ink); background: var(--kw-marker-tint); }
-.sandbox table { width: 100%; font-size: var(--kw-text-sm); }
-.sandbox :is(th, td) { padding: 0.45rem; text-align: start; border-block-end: 1px solid var(--kw-line); }
-.sandbox summary { cursor: pointer; }
-.sandbox :is(input, select, textarea) { accent-color: var(--kw-ink); }
-.sandbox dialog { margin: auto; width: min(32rem, calc(100% - 2rem)); max-height: 85vh; padding: var(--kw-s5); background: var(--kw-surface); color: var(--kw-ink); border: 1px solid var(--kw-control); border-radius: var(--kw-r-md); box-shadow: var(--kw-shadow-2); }
-.sandbox dialog::backdrop { background: color-mix(in srgb, var(--kw-ink) 40%, transparent); }
+.sandbox
+    :is(button, select, input:not([type='checkbox'], [type='radio'], [type='range']), textarea) {
+    max-inline-size: 100%;
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-sm);
+    padding: 0.42rem 0.65rem;
+    color: var(--kw-ink);
+    background: var(--kw-surface);
+}
+.sandbox button:hover:not(:disabled),
+.sandbox button[aria-pressed='true'],
+.sandbox button[aria-selected='true'] {
+    color: var(--kw-ink);
+    border-color: var(--kw-ink);
+    background: var(--kw-marker-tint);
+}
+.sandbox table {
+    width: 100%;
+    font-size: var(--kw-text-sm);
+}
+.sandbox :is(th, td) {
+    padding: 0.45rem;
+    text-align: start;
+    border-block-end: 1px solid var(--kw-line);
+}
+.sandbox summary {
+    cursor: pointer;
+}
+.sandbox :is(input, select, textarea) {
+    accent-color: var(--kw-ink);
+}
+.sandbox dialog {
+    margin: auto;
+    width: min(32rem, calc(100% - 2rem));
+    max-height: 85vh;
+    padding: var(--kw-s5);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-md);
+    box-shadow: var(--kw-shadow-2);
+}
+.sandbox dialog::backdrop {
+    background: color-mix(in srgb, var(--kw-ink) 40%, transparent);
+}

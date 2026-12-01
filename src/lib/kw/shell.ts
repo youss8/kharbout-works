@@ -51,7 +51,8 @@ export function initShell(doc: Document): void {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
         if (target.closest('[data-theme-toggle]')) toggleTheme(doc);
-        if (target.closest('[data-ask-open]')) window.dispatchEvent(new CustomEvent('yok-open-ask'));
+        if (target.closest('[data-ask-open]'))
+            window.dispatchEvent(new CustomEvent('yok-open-ask'));
 
         const menu = drawer();
         if (!menu) return;
@@ -62,7 +63,9 @@ export function initShell(doc: Document): void {
             return;
         }
         // A click on the backdrop targets the dialog itself; links and the close button also close it.
-        const closes = target === menu || (menu.contains(target) && target.closest('[data-menu-close], a[href]'));
+        const closes =
+            target === menu ||
+            (menu.contains(target) && target.closest('[data-menu-close], a[href]'));
         if (menu.open && closes) menu.close();
     });
 
@@ -83,6 +86,7 @@ export function initShell(doc: Document): void {
         if (!event.matches && menu?.open) menu.close();
     };
     // Safari before 14 has only the deprecated addListener.
-    if (typeof compact.addEventListener === 'function') compact.addEventListener('change', onCompactChange);
+    if (typeof compact.addEventListener === 'function')
+        compact.addEventListener('change', onCompactChange);
     else compact.addListener(onCompactChange);
 }

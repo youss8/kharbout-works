@@ -44,7 +44,9 @@ const index = items.map(({ data }) => ({
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
-                    <li><a href="/workbench/">Toolbox</a></li>
+                    <li>
+                        <a href="/workbench/">Toolbox</a>
+                    </li>
                     <li aria-current="page">AI engineering toolkit</li>
                 </ol>
             </nav>
@@ -66,7 +68,10 @@ const index = items.map(({ data }) => ({
                         </p>
                         <div>
                             <a class="kw-btn kw-btn--primary" href={builderPath}>
-                                Build a prompt <span class="kw-arrow" aria-hidden="true">↗</span>
+                                Build a prompt{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    ↗
+                                </span>
                             </a>
                         </div>
                     </div>
@@ -195,13 +200,11 @@ const index = items.map(({ data }) => ({
                 >
                     {items.length} prompts
                 </p>
-                {
-                    items.every((item) => item.data.isStarterPlaceholder) && (
-                        <p class="kw-small">
-                            Every blueprint is a starter. It stays Planned until a run is recorded.
-                        </p>
-                    )
-                }
+                {items.every((item) => item.data.isStarterPlaceholder) && (
+                    <p class="kw-small">
+                        Every blueprint is a starter. It stays Planned until a run is recorded.
+                    </p>
+                )}
             </div>
             <div class="kw-register">
                 <aside class="kw-register__index" aria-label="Prompt directory">

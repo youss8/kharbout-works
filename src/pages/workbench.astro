@@ -30,7 +30,9 @@ const counted = {
 for (const [key, count] of Object.entries(counted)) {
     const written = toolbox.counts[key as keyof typeof counted];
     if (written !== count) {
-        throw new Error(`src/data/toolbox.json lists ${written} ${key}, but the content has ${count}.`);
+        throw new Error(
+            `src/data/toolbox.json lists ${written} ${key}, but the content has ${count}.`,
+        );
     }
 }
 
@@ -72,7 +74,12 @@ kpi.method = 'naive';
                 anything here into your own project.
             </p>
             <div class="kw-cluster">
-                <button class="kw-btn kw-btn--primary" type="button" aria-haspopup="dialog" data-ask-open>
+                <button
+                    class="kw-btn kw-btn--primary"
+                    type="button"
+                    aria-haspopup="dialog"
+                    data-ask-open
+                >
                     Search the Toolbox
                 </button>
                 <a class="kw-btn kw-btn--secondary" href="/vault/">
@@ -149,7 +156,9 @@ kpi.method = 'naive';
     >
         <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
             <div class="kw-stack" style="--space: var(--kw-s3)">
-                <p><span class="kw-evidence kw-evidence--synthetic">{evidence.synthetic}</span></p>
+                <p>
+                    <span class="kw-evidence kw-evidence--synthetic">{evidence.synthetic}</span>
+                </p>
                 <h2 id="live-reading-h">Try a live reading</h2>
                 <p class="kw-muted">
                     Change an input to see what a rule does with fictional data. Open the full demo
@@ -166,9 +175,13 @@ kpi.method = 'naive';
                                 <a href={href}>
                                     <span>
                                         {title}
-                                        <span class="block font-normal text-ink-secondary">{text}</span>
+                                        <span class="block font-normal text-ink-secondary">
+                                            {text}
+                                        </span>
                                     </span>
-                                    <span class="kw-arrow" aria-hidden="true">→</span>
+                                    <span class="kw-arrow" aria-hidden="true">
+                                        →
+                                    </span>
                                 </a>
                             </li>
                         ))}

@@ -23,23 +23,19 @@ const hasCluster = Astro.slots.has('default');
 <header class="kw-pagehead kw-pagehead--compact">
     <nav class="kw-crumbs" aria-label="Breadcrumb">
         <ol>
-            {
-                crumbs.map(({ label, href }) => (
-                    <li>
-                        <a href={href}>{label}</a>
-                    </li>
-                ))
-            }
+            {crumbs.map(({ label, href }) => (
+                <li>
+                    <a href={href}>{label}</a>
+                </li>
+            ))}
             <li aria-current="page">{current}</li>
         </ol>
     </nav>
     <h1>{title}</h1>
     <p class="kw-muted">{description}</p>
-    {
-        hasCluster && (
-            <div class="kw-cluster">
-                <slot />
-            </div>
-        )
-    }
+    {hasCluster && (
+        <div class="kw-cluster">
+            <slot />
+        </div>
+    )}
 </header>

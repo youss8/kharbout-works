@@ -30,7 +30,10 @@ const code = lines
 
 <div class:list={['kw-story', className]} {...attrs}>
     <div class="kw-code kw-story__code">
-        <div class="kw-code__bar"><span>{path}</span><slot name="action" /></div>
+        <div class="kw-code__bar">
+            <span>{path}</span>
+            <slot name="action" />
+        </div>
         <pre><code set:html={code}></code></pre>
     </div>
     <ol class="kw-story__steps">

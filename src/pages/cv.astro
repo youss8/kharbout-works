@@ -97,7 +97,13 @@ const projectLinks = [
 ] as const;
 // A real dated sequence. Every entry repeats a fact stated elsewhere on the CV, so print leaves it out.
 const timeline = [
-    ['done', 'Scout youth leader', 'Ehrenamtliche Jugendarbeit bei den Pfadfindern', 'Since 2015', 'Seit 2015'],
+    [
+        'done',
+        'Scout youth leader',
+        'Ehrenamtliche Jugendarbeit bei den Pfadfindern',
+        'Since 2015',
+        'Seit 2015',
+    ],
     [
         'done',
         `${degree.degree}, ${degree.institution}`,
@@ -106,7 +112,13 @@ const timeline = [
         'September 2025',
     ],
     ['current', position.role, germanRole, position.period, germanPeriod],
-    ['upcoming', 'Open to remote work', 'Remote-Arbeit aus Aleppo', availability.month, 'Februar 2027'],
+    [
+        'upcoming',
+        'Open to remote work',
+        'Remote-Arbeit aus Aleppo',
+        availability.month,
+        'Februar 2027',
+    ],
     [
         'upcoming',
         'Relocation to Germany',
@@ -129,7 +141,12 @@ const germanLanguages: Record<string, [string, string]> = {
 };
 const linkedin = new URL(contact.linkedin);
 const contactRows = [
-    { term: ['Email', 'E-Mail'], label: contact.email, href: 'mailto:' + contact.email, external: false },
+    {
+        term: ['Email', 'E-Mail'],
+        label: contact.email,
+        href: 'mailto:' + contact.email,
+        external: false,
+    },
     {
         term: ['GitHub', 'GitHub'],
         label: 'github.com/' + contact.githubHandle,
@@ -160,17 +177,17 @@ const contactRows = [
     <div class="kw-wrap kw-with-aside cv-page" x-data={cvState}>
         <nav class="kw-aside kw-noprint no-print cv-contents" aria-labelledby="cv-contents-h">
             <div class="kw-stack" style="--space: var(--kw-s3)">
-                <p class="kw-eyebrow" id="cv-contents-h" data-de="In diesem Lebenslauf">In this CV</p>
+                <p class="kw-eyebrow" id="cv-contents-h" data-de="In diesem Lebenslauf">
+                    In this CV
+                </p>
                 <ul role="list" class="kw-stack kw-small" style="--space: var(--kw-s2)">
-                    {
-                        contents.map(([id, english, german]) => (
-                            <li>
-                                <a href={'#' + id} data-de={german}>
-                                    {english}
-                                </a>
-                            </li>
-                        ))
-                    }
+                    {contents.map(([id, english, german]) => (
+                        <li>
+                            <a href={'#' + id} data-de={german}>
+                                {english}
+                            </a>
+                        </li>
+                    ))}
                 </ul>
             </div>
         </nav>
@@ -187,30 +204,29 @@ const contactRows = [
                 </p>
                 <h1 id="cv-name">{fullName}</h1>
                 <p class="kw-lead">
-                    <span>{headline}</span>.{' '}<span
+                    <span>{headline}</span>.{' '}
+                    <span
                         x-text={localized(
                             availability.careerFocus,
                             'Ich baue und betreue Laravel- und Livewire-Anwendungen für operative Teams.',
-                        )}>{availability.careerFocus}</span
+                        )}
                     >
+                        {availability.careerFocus}
+                    </span>
                 </p>
                 <dl class="kw-facts cv-facts">
-                    {
-                        mastheadFacts.map(([term, germanTerm, value, germanValue]) => (
-                            <div>
-                                <dt x-text={localized(term, germanTerm)}>{term}</dt>
-                                <dd x-text={localized(value, germanValue)}>{value}</dd>
-                            </div>
-                        ))
-                    }
-                </dl>
-                {
-                    hasPortrait && (
-                        <div class="cv-portrait" x-show="dach" x-cloak>
-                            <img src="/photo.jpg" alt={fullName} width="96" height="116" />
+                    {mastheadFacts.map(([term, germanTerm, value, germanValue]) => (
+                        <div>
+                            <dt x-text={localized(term, germanTerm)}>{term}</dt>
+                            <dd x-text={localized(value, germanValue)}>{value}</dd>
                         </div>
-                    )
-                }
+                    ))}
+                </dl>
+                {hasPortrait && (
+                    <div class="cv-portrait" x-show="dach" x-cloak>
+                        <img src="/photo.jpg" alt={fullName} width="96" height="116" />
+                    </div>
+                )}
             </header>
 
             <section
@@ -220,41 +236,49 @@ const contactRows = [
                 lang="en"
                 x-bind:lang="site"
             >
-                <h2 id="brief-h" data-de="Kurzprofil für Recruiter">Hiring brief</h2>
+                <h2 id="brief-h" data-de="Kurzprofil für Recruiter">
+                    Hiring brief
+                </h2>
                 <p class="kw-muted">
-                    <span data-de="Die direkten Belege hinter diesem Lebenslauf, in drei Links."
-                        >The direct evidence behind this CV, in three links.</span
-                    >{' '}<a href="#downloads" data-de="PDFs herunterladen">Download the PDFs</a>.
+                    <span data-de="Die direkten Belege hinter diesem Lebenslauf, in drei Links.">
+                        The direct evidence behind this CV, in three links.
+                    </span>{' '}
+                    <a href="#downloads" data-de="PDFs herunterladen">
+                        Download the PDFs
+                    </a>
+                    .
                 </p>
                 <ul role="list" class="kw-cards" style="--min: 13rem">
-                    {
-                        evidence.map(({ href, title, text, action }) => (
-                            <li class="kw-card">
-                                <h3 class="kw-card__title kw-card__title--sm">
-                                    <a class="kw-card__link" href={href} data-de={title[1]}>
-                                        {title[0]}
-                                    </a>
-                                </h3>
-                                <p class="kw-card__text kw-small" data-de={text[1]}>
-                                    {text[0]}
-                                </p>
-                                <p class="kw-card__foot kw-small">
-                                    <span data-de={action[1]}>{action[0]}</span>
-                                    <span class="kw-arrow" aria-hidden="true">
-                                        →
-                                    </span>
-                                </p>
-                            </li>
-                        ))
-                    }
+                    {evidence.map(({ href, title, text, action }) => (
+                        <li class="kw-card">
+                            <h3 class="kw-card__title kw-card__title--sm">
+                                <a class="kw-card__link" href={href} data-de={title[1]}>
+                                    {title[0]}
+                                </a>
+                            </h3>
+                            <p class="kw-card__text kw-small" data-de={text[1]}>
+                                {text[0]}
+                            </p>
+                            <p class="kw-card__foot kw-small">
+                                <span data-de={action[1]}>{action[0]}</span>
+                                <span class="kw-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </p>
+                        </li>
+                    ))}
                 </ul>
             </section>
 
             <section class="kw-noprint no-print" aria-labelledby="cv-settings-h" lang="en" x-cloak>
-                <h2 class="kw-sr" id="cv-settings-h">CV settings</h2>
+                <h2 class="kw-sr" id="cv-settings-h">
+                    CV settings
+                </h2>
                 <div class="kw-toolbar cv-settings">
                     <div class="kw-stack" style="--space: var(--kw-s2)">
-                        <span class="kw-small" id="cv-format-label"><strong>Print format</strong></span>
+                        <span class="kw-small" id="cv-format-label">
+                            <strong>Print format</strong>
+                        </span>
                         <div class="kw-seg" role="group" aria-labelledby="cv-format-label">
                             <button
                                 type="button"
@@ -314,7 +338,10 @@ const contactRows = [
             </section>
 
             <section id="experience" aria-labelledby="experience-h">
-                <h2 id="experience-h" x-text={localized('Professional experience', 'Berufserfahrung')}>
+                <h2
+                    id="experience-h"
+                    x-text={localized('Professional experience', 'Berufserfahrung')}
+                >
                     Professional experience
                 </h2>
                 <div class="kw-stack cv-role" style="--space: var(--kw-s3)">
@@ -327,19 +354,20 @@ const contactRows = [
                     <p class="kw-muted">
                         <strong
                             x-text={`employer.trim() || ${JSON.stringify(position.defaultOrgLabel)}`}
-                            >{position.defaultOrgLabel}</strong
-                        >{' · '}<span x-text={localized(position.location, germanLocation)}
-                            >{position.location}</span
                         >
+                            {position.defaultOrgLabel}
+                        </strong>
+                        {' · '}
+                        <span x-text={localized(position.location, germanLocation)}>
+                            {position.location}
+                        </span>
                     </p>
                     <ul class="kw-prose cv-highlights">
-                        {
-                            position.highlights.map((highlight, index) => (
-                                <li x-text={localized(highlight, germanHighlights[index] ?? highlight)}>
-                                    {highlight}
-                                </li>
-                            ))
-                        }
+                        {position.highlights.map((highlight, index) => (
+                            <li x-text={localized(highlight, germanHighlights[index] ?? highlight)}>
+                                {highlight}
+                            </li>
+                        ))}
                     </ul>
                     <ul
                         role="list"
@@ -347,35 +375,34 @@ const contactRows = [
                         aria-label="Project case studies"
                         x-bind:aria-label={localized('Project case studies', 'Fallstudien')}
                     >
-                        {
-                            projectLinks.map(([english, german, href]) => (
-                                <li>
-                                    <a
-                                        href={new URL(href, contact.portfolioUrl).href}
-                                        x-text={localized(english, german)}
-                                    >
-                                        {english}
-                                    </a>
-                                </li>
-                            ))
-                        }
+                        {projectLinks.map(([english, german, href]) => (
+                            <li>
+                                <a
+                                    href={new URL(href, contact.portfolioUrl).href}
+                                    x-text={localized(english, german)}
+                                >
+                                    {english}
+                                </a>
+                            </li>
+                        ))}
                     </ul>
                 </div>
             </section>
 
             <section class="kw-noprint no-print" id="timeline" aria-labelledby="timeline-h">
-                <h2 id="timeline-h" x-text={localized('Career and relocation', 'Werdegang und Umzug')}>
+                <h2
+                    id="timeline-h"
+                    x-text={localized('Career and relocation', 'Werdegang und Umzug')}
+                >
                     Career and relocation
                 </h2>
                 <ol class="kw-track kw-track--vertical">
-                    {
-                        timeline.map(([state, english, german, when, germanWhen]) => (
-                            <li data-state={state}>
-                                <strong x-text={localized(english, german)}>{english}</strong>
-                                <span x-text={localized(when, germanWhen)}>{when}</span>
-                            </li>
-                        ))
-                    }
+                    {timeline.map(([state, english, german, when, germanWhen]) => (
+                        <li data-state={state}>
+                            <strong x-text={localized(english, german)}>{english}</strong>
+                            <span x-text={localized(when, germanWhen)}>{when}</span>
+                        </li>
+                    ))}
                 </ol>
             </section>
 
@@ -384,61 +411,67 @@ const contactRows = [
                     Technical skills
                 </h2>
                 <dl class="kw-facts cv-facts">
-                    {
-                        stackRows.map(([english, german, tools]) => (
-                            <div>
-                                <dt x-text={localized(english, german)}>{english}</dt>
-                                <dd>{tools.join(' · ')}</dd>
-                            </div>
-                        ))
-                    }
+                    {stackRows.map(([english, german, tools]) => (
+                        <div>
+                            <dt x-text={localized(english, german)}>{english}</dt>
+                            <dd>{tools.join(' · ')}</dd>
+                        </div>
+                    ))}
                 </dl>
             </section>
 
             <section id="education" aria-labelledby="education-h">
-                <h2 id="education-h" x-text={localized('Education', 'Ausbildung')}>Education</h2>
+                <h2 id="education-h" x-text={localized('Education', 'Ausbildung')}>
+                    Education
+                </h2>
                 <p>
                     <strong lang="en">{degree.degree}</strong> ·{' '}
                     <span x-text={localized(degree.institution, 'Universität Aleppo')}>
                         {degree.institution}
                     </span>
                     {' · '}
-                    <span x-text={localized(degree.details, 'September 2025 · Fünfjähriges Studium')}>
+                    <span
+                        x-text={localized(degree.details, 'September 2025 · Fünfjähriges Studium')}
+                    >
                         {degree.details}
                     </span>
                 </p>
             </section>
 
             <section id="languages" aria-labelledby="languages-h">
-                <h2 id="languages-h" x-text={localized('Languages', 'Sprachen')}>Languages</h2>
+                <h2 id="languages-h" x-text={localized('Languages', 'Sprachen')}>
+                    Languages
+                </h2>
                 <dl class="kw-facts cv-facts">
-                    {
-                        profile.languages.map(({ name, level }) => {
-                            const [germanName, germanLevel] = germanLanguages[name] ?? [name, level];
-                            return (
-                                <div>
-                                    <dt x-text={localized(name, germanName)}>{name}</dt>
-                                    <dd>
-                                        {name === 'English' ? (
-                                            <a href={contact.englishCertificateUrl}>
-                                                <span x-text={localized(level, germanLevel)}>{level}</span>
-                                                <span class="cv-external" aria-hidden="true">
-                                                    ↗
-                                                </span>
-                                            </a>
-                                        ) : (
-                                            <span x-text={localized(level, germanLevel)}>{level}</span>
-                                        )}
-                                    </dd>
-                                </div>
-                            );
-                        })
-                    }
+                    {profile.languages.map(({ name, level }) => {
+                        const [germanName, germanLevel] = germanLanguages[name] ?? [name, level];
+                        return (
+                            <div>
+                                <dt x-text={localized(name, germanName)}>{name}</dt>
+                                <dd>
+                                    {name === 'English' ? (
+                                        <a href={contact.englishCertificateUrl}>
+                                            <span x-text={localized(level, germanLevel)}>
+                                                {level}
+                                            </span>
+                                            <span class="cv-external" aria-hidden="true">
+                                                ↗
+                                            </span>
+                                        </a>
+                                    ) : (
+                                        <span x-text={localized(level, germanLevel)}>{level}</span>
+                                    )}
+                                </dd>
+                            </div>
+                        );
+                    })}
                 </dl>
             </section>
 
             <section id="leadership" aria-labelledby="leadership-h">
-                <h2 id="leadership-h" x-text={localized('Volunteering', 'Ehrenamt')}>Volunteering</h2>
+                <h2 id="leadership-h" x-text={localized('Volunteering', 'Ehrenamt')}>
+                    Volunteering
+                </h2>
                 <p
                     x-text={localized(
                         profile.leadership.sections[0],
@@ -450,34 +483,42 @@ const contactRows = [
             </section>
 
             <section id="contact" aria-labelledby="contact-h">
-                <h2 id="contact-h" x-text={localized('Contact', 'Kontakt')}>Contact</h2>
+                <h2 id="contact-h" x-text={localized('Contact', 'Kontakt')}>
+                    Contact
+                </h2>
                 <dl class="kw-facts cv-facts">
-                    {
-                        contactRows.map(({ term, label, href, external }) => (
-                            <div>
-                                <dt x-text={localized(term[0], term[1])}>{term[0]}</dt>
-                                <dd>
-                                    <a href={href}>
-                                        {/* A break after “@” keeps the address whole on each side. */}
-                                        {label.includes('@') ? (
-                                            <Fragment>{label.split('@')[0]}@<wbr />{label.split('@')[1]}</Fragment>
-                                        ) : (
-                                            label
-                                        )}
-                                        {external && (
-                                            <span class="cv-external" aria-hidden="true">
-                                                ↗
-                                            </span>
-                                        )}
-                                    </a>
-                                </dd>
-                            </div>
-                        ))
-                    }
+                    {contactRows.map(({ term, label, href, external }) => (
+                        <div>
+                            <dt x-text={localized(term[0], term[1])}>{term[0]}</dt>
+                            <dd>
+                                <a href={href}>
+                                    {/* A break after “@” keeps the address whole on each side. */}
+                                    {label.includes('@') ? (
+                                        <Fragment>
+                                            {label.split('@')[0]}@<wbr />
+                                            {label.split('@')[1]}
+                                        </Fragment>
+                                    ) : (
+                                        label
+                                    )}
+                                    {external && (
+                                        <span class="cv-external" aria-hidden="true">
+                                            ↗
+                                        </span>
+                                    )}
+                                </a>
+                            </dd>
+                        </div>
+                    ))}
                 </dl>
             </section>
 
-            <section class="kw-noprint no-print" id="downloads" aria-labelledby="downloads-h" lang="en">
+            <section
+                class="kw-noprint no-print"
+                id="downloads"
+                aria-labelledby="downloads-h"
+                lang="en"
+            >
                 <h2 id="downloads-h">Download the CV</h2>
                 <p class="kw-muted">
                     Both public PDFs use the default employer name. To print a version with another
@@ -486,7 +527,9 @@ const contactRows = [
                 <div class="kw-cluster">
                     <a class="kw-btn kw-btn--secondary" href="/cv-international.pdf" download>
                         Download the English CV (PDF)
-                        <span class="kw-arrow" aria-hidden="true">↓</span>
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
                     </a>
                     <a
                         class="kw-btn kw-btn--secondary"
@@ -496,7 +539,9 @@ const contactRows = [
                         hreflang="de"
                     >
                         Deutschen Lebenslauf herunterladen (PDF)
-                        <span class="kw-arrow" aria-hidden="true">↓</span>
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
                     </a>
                 </div>
                 <p class="kw-small">
@@ -507,7 +552,9 @@ const contactRows = [
     </div>
     <script>
         // Mark the section being read in the contents list.
-        const links = [...document.querySelectorAll<HTMLAnchorElement>('.cv-contents a[href^="#"]')];
+        const links = [
+            ...document.querySelectorAll<HTMLAnchorElement>('.cv-contents a[href^="#"]'),
+        ];
         const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
         let queued = false;
         function markCurrent() {
@@ -515,7 +562,11 @@ const contactRows = [
             const line = innerHeight * 0.34;
             let current = -1;
             sections.forEach((section, index) => {
-                if (section && section.getClientRects().length && section.getBoundingClientRect().top < line)
+                if (
+                    section &&
+                    section.getClientRects().length &&
+                    section.getBoundingClientRect().top < line
+                )
                     current = index;
             });
             links.forEach((link, index) => {
