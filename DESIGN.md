@@ -267,7 +267,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `ink` fill and a marker-colour underline. |
 | Card | `.kw-card` | `surface`, 1px `line`, radius `lg`, padding `s5`/`s6`. The whole card is clickable through a stretched link on its title. Its contents run top to bottom: meta row → title (display `xl`) → description (max 3 lines) → footer cluster. |
 | Work card | `.kw-card--work` | Adds role, ownership, users reached and stack. It's used for case studies only. |
-| Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. |
+| Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. `.kw-door--grid` flows the links into columns (the T5 tool switcher), and a link with `aria-current="page"` gets a marker underline. |
 | Facts strip | `.kw-facts` | A definition list of short facts (availability, location, languages), separated by 1px lines. It isn't a “big number” hero. |
 | Page header | `.kw-pagehead` | See section 6. |
 | Breadcrumb | `.kw-crumbs` | On T4 and T5 pages. Separator `/`, current page not linked. |
@@ -276,11 +276,11 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Input, select, textarea | `.kw-field` | Label above, helper below, error below in `fail` with an icon. 44px height. Placeholders are never labels. |
 | Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
 | Navigation drawer | `dialog.kw-drawer` with `.kw-mobile-nav` | A modal `<dialog>` named “Navigation”, opened by the “Open navigation” button. It holds Work, Toolbox, CV and Contact. Without scripts, the `.kw-nojs-nav` disclosure offers the same links. |
-| Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘K` on macOS). |
+| Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘ K` on macOS). |
 | Command palette | `.kw-palette` | A modal dialog at 640px max width with grouped results, keyboard navigation and Arabic support. Results show the section name in mono `xs`. |
-| Code block | `.kw-code` | `sunken`, radius `md`, Geist Mono `sm`. Filename bar with a copy button. Shiki themes: `github-light` / `github-dark-dimmed`. |
+| Code block | `.kw-code` | `sunken`, radius `md`, Geist Mono `sm`. Filename bar with a copy button. Shiki themes: `github-light-high-contrast` / `github-dark-high-contrast`, for Markdown and kit source alike. `github-dark-dimmed` was rejected because its comments reach only about 3.9:1. |
 | Preview frame | `.kw-frame` | Radius `lg`, 1px `line`, toolbar above (viewport, theme, direction, stack). |
-| Status track | `.kw-track` | Real sequences only. Completed steps show `ink`, the current step `marker`, and upcoming steps `line-strong`. |
+| Status track | `.kw-track` | Real sequences only. Each step carries `data-state`: `done` (`ink`), `current` (`marker`), `upcoming` (`line-strong`, the default look) or `rejected` (see below). Never use `todo` as a state name: the public audit treats it as an unfinished-work marker. |
 | Callout | `.kw-callout` + status modifier | Notices. Starts with a bold one-line summary. |
 | Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
@@ -304,9 +304,18 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Case file | `.kw-card.kw-casefile` (`__main`, `__facts`) | A work card with story, outcome and facts on one side and a product screen on the other. Used in folder stacks (M6). It must stay shorter than the viewport on desktop. |
 | Language switch | `.kw-lang` in the header | Appears only on pages with `body[data-i18n]`. See section 9. |
 | Dock | `.kw-dock` | Highlighter · Notes · CV ↓. The CV is always one click away on every page. |
+| Disclosure | `details.kw-details` (+ `--ruled`) | A native disclosure with a 44px summary. The summary stays `display: list-item` so the disclosure marker shows. `--ruled` adds a hairline above, for use inside panes. |
+| Bulleted list | `.kw-bullets` | A plain disc list with `ink-3` markers, for short lists in T4 detail pages. |
+| Paths and pairs | `.kw-paths`, `.kw-pairs` | A mono list of file paths, and a two-column `dl` of keys and values inside a card. Both wrap long values. |
+| Link switch | `.kw-switch` | Links between sibling pages (for example, a kit's stacks), drawn like `.kw-tabs` with `aria-current="page"`. Use `.kw-tabs` when the panels are on the same page. |
+| Kit stage | `.kw-kit-stage` | Wraps a published kit that Livewire renders. The kit view has no classes, so the stage styles its buttons, fields and dialog like `kw-btn`, `kw-select` and `kw-brief`. |
 | Footer name | `.kw-footer__name` | The full name, fitted edge to edge, revealed by the curtain footer. Use it only in the footer. The hero must state value, not just a name. |
 
 **Demo internals.** A runnable demo (a leave-quote calendar, a status-gate mock) may keep a page-scoped `<style>` only for parts that exist nowhere else. It must sit inside a `.kw-frame` or `.kw-pane`, use only `--kw-*` tokens and use `kw-` names, and it starts with the comment `/* Demo internals */`. If a second page needs the pattern, move it into `kw.css`.
+
+**Where the styles live.** `src/styles/theme.css` holds the tokens (and the legacy aliases, below). `src/styles/kw/components.css`, `shell.css` and `motion.css` hold everything reusable and load on both stacks: Astro through `src/styles/tokens.css` and Laravel through `resources/css/workbench.css`. Rules that only one family of pages needs live in `src/styles/kw/pages/` and are imported by those pages: `vault.css` (catalogue, kit detail and source pages), `catalogue.css` (skills, AI kit, Prompt Evidence, templates and Lab), `workspace.css` (T5 extras) and `case-study.css` (case studies and their `.sandbox` demo controls). Name a page file after its family, never after a task. A React tool keeps its own stylesheet beside it; the developer tools share `src/components/tools/developer-tools.css`. `tests/kw-styles.test.mjs` checks every one of these files for raw hex colours and external requests.
+
+**Legacy aliases.** `theme.css` still defines the earlier names (`--bg-canvas`, `--ink-primary`, `--accent-primary` and so on) with Marked Up values, so older component files and demos read correctly. Don't use them in new CSS; replace them with `--kw-*` when you touch a file.
 
 **Theme scoping.** `data-theme="light"` or `data-theme="dark"` works on any element, not only `<html>`. Use it for previews and for side-by-side specimens.
 

@@ -9,7 +9,7 @@ cd docs/design/redesign
 python -m http.server 4810 --bind 127.0.0.1
 ```
 
-Then open http://127.0.0.1:4810/. Press Ctrl K (⌘K on macOS) to search, and use the footer to switch the theme.
+Then open http://127.0.0.1:4810/. Press Ctrl K (⌘ K on macOS) to search, and use the footer to switch the theme.
 
 ## What's here
 
@@ -27,6 +27,7 @@ Then open http://127.0.0.1:4810/. Press Ctrl K (⌘K on macOS) to search, and us
 | `kw.css`, `kw.js` | Canonical stylesheet and shell script | — |
 | `shoot.mjs` | Desktop, phone and dark screenshots (reduced motion) for review | — |
 | `motioncheck.mjs` | Scrolls every page with motion on and reports script errors, overflow and stuck reveals | — |
+| `capture-screens.mjs` | Captures the real demo panels from a served build into `public/screens/` for the product screens | — |
 
 ## The big changes
 
@@ -44,9 +45,12 @@ Then open http://127.0.0.1:4810/. Press Ctrl K (⌘K on macOS) to search, and us
 - **Reviewer mode:** visitors switch on the highlighter, mark anything on any page, and email their notes to Youssef. The notes stay in the browser until they choose to send them.
 - **Honest evidence tags** on every demo, kit, prompt and skill (Tested, Recorded run, Planned, Synthetic data, Guide only).
 
-## Rolling it into production (not done yet)
+## Rolled into production (done 1 December 2026)
 
-1. Replace `src/styles/tokens.css`, `theme.css` and the Laravel Tailwind theme with the `--kw-*` tokens (mapped into Tailwind v4 `@theme`), and self-host the fonts with Fontsource.
-2. Build the shared shell (header, footer, palette) once as Blade, Astro and React components with identical markup.
-3. Migrate pages template by template (T1 → T6), deleting the old per-page stylesheets as each one lands.
-4. Update the Playwright suites and `tests/contrast.test.mjs` to the new tokens.
+The whole site now uses this design. [ADR 0009](../../adr/0009-marked-up-design-system.md) records the decision.
+
+1. `src/styles/theme.css` holds the `--kw-*` tokens and maps them into Tailwind v4 `@theme` for both stacks. The earlier token names remain as aliases with Marked Up values, so older component files still read correctly. The fonts are self-hosted with Fontsource.
+2. The shared shell (header, footer, palette, brief and case files) exists once as Blade components (`resources/views/components/kw/`) and once as Astro components (`src/components/kw/`) with identical markup. The TALL suite fails if the two headers or footers differ.
+3. Every page was migrated template by template (T1 → T6). The old per-page stylesheets, the assembly home styles, the Archivo and Space Grotesk fonts and the Vault gallery images are deleted. Shared rules live in `src/styles/kw/components.css`, and rules for one family of pages live in `src/styles/kw/pages/` (`vault.css`, `catalogue.css`, `workspace.css` and `case-study.css`).
+4. The Playwright suites and `tests/contrast.test.mjs` check the new tokens, and `tests/kw-styles.test.mjs` rejects raw hex colours and external requests in every `kw` stylesheet.
+5. The product screens in `public/screens/` were recaptured from the restyled demos with `capture-screens.mjs`.
