@@ -64,27 +64,24 @@ test('theme is established in the head and the user choice survives reload', asy
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the architecture tabs switch demos and link to the matching case studies', async ({ page }) => {
+test('the case files name each system and link to the matching case studies', async ({ page }) => {
     await page.goto('/');
-    const tabs = page.getByRole('tablist', { name: 'System architecture' });
-    const panels = page.getByRole('tabpanel');
+    const files = page.locator('#work .kw-casefile');
     const cases = [
-        { code: 'SYS-03', caseStudy: '/systems/03-portfolio-kpi-engine/', challenge: /numerators and denominators/i },
-        { code: 'SYS-02', caseStudy: '/systems/02-hr-lifecycle-crm/', challenge: /leave quote/i },
+        { code: 'SYS-03', caseStudy: '/systems/03-portfolio-kpi-engine/', challenge: /pooled ratio calculated identically in PHP and SQL/i },
+        { code: 'SYS-02', caseStudy: '/systems/02-hr-lifecycle-crm/', challenge: /signed contract terms/i },
+        { code: 'SYS-01', caseStudy: '/systems/01-it-ops-helpdesk/', challenge: /one trigger captures every field change/i },
     ];
-    await expect(tabs.getByRole('tab', { selected: true })).toHaveAccessibleName(/SYS-03/);
-    await expect(tabs.getByRole('tab')).toHaveCount(3);
-    for (const { code, caseStudy, challenge } of cases) {
-        const tab = tabs.getByRole('tab', { name: new RegExp(code) });
-        await tab.click();
-        await expect(tab).toHaveAttribute('aria-selected', 'true');
-        await expect(panels).toHaveCount(1);
-        await expect(panels).toContainText('Laravel · Livewire');
-        await expect(panels.getByRole('link', { name: 'Case study' })).toHaveAttribute('href', caseStudy);
-        await expect(panels).toContainText(challenge);
+    await expect(files).toHaveCount(3);
+    for (const [index, { code, caseStudy, challenge }] of cases.entries()) {
+        const file = files.nth(index);
+        await expect(file.locator('.kw-card__meta .kw-eyebrow')).toContainText(code);
+        await expect(file.locator('.kw-card__link')).toHaveAttribute('href', caseStudy);
+        await expect(file.locator('.kw-casefile__facts')).toContainText(challenge);
     }
-    await tabs.getByRole('tab', { name: /SYS-02/ }).press('ArrowLeft');
-    await expect(tabs.getByRole('tab', { name: /SYS-03/ })).toBeFocused();
+    await files.nth(1).locator('.kw-card__link').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/systems\/02-hr-lifecycle-crm\/$/);
 });
 
 test('mobile search keeps its visible label and shortcut at 320px', async ({ page }) => {

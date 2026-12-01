@@ -62,7 +62,236 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await expect(leave.locator('.hr-total')).toHaveText('Quoted hours · 8h');
 });
 
-test('at 320px the previews and evidence remain usable in dark RTL', async ({ page }) => {
+const headline = 'I build the Laravel systems operations teams run on';
+const win = '200 OK · approved, version 2 · 1 audit event';
+const conflict = '409 Conflict · stale_version · state approved';
+const caseFiles = [
+    ['Project, donor and funding tracking', tracking],
+    ['HR lifecycle platform', hr],
+    ['IT operations and asset helpdesk', '/systems/01-it-ops-helpdesk/'],
+];
+
+const collectErrors = (page) => {
+    const errors = [];
+    page.on('console', (message) => {
+        if (message.type() === 'error' || message.type() === 'warning') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+    return errors;
+};
+
+test('the home page tells the Marked Up story in one pass', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto('/');
+    const body = page.locator('body');
+    await expect(body).toHaveAttribute('data-i18n', '');
+    await expect(body).toHaveAttribute(
+        'data-de-title',
+        'Youssef Kharbout, Laravel-Entwickler · Kharbout Works',
+    );
+
+    const title = page.getByRole('heading', { level: 1 });
+    await expect(title).toHaveCount(1);
+    await expect(title).toHaveText(headline);
+    await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
+
+    await expect(page.locator('#work')).toBeAttached();
+    await expect(page.locator('.kw-thesis__key')).toHaveCount(2);
+    await expect(page.locator('.kw-journey .kw-journey__stop')).toHaveCount(5);
+
+    // The proof story prints lines 13 to 80 of the real ApproveRequest.php, read at build time.
+    const code = page.locator('.kw-story .kw-code__line');
+    await expect(code).toHaveCount(68);
+    await expect(code.first()).toHaveAttribute('data-line', '13');
+    await expect(page.locator('.kw-code__line[data-line="49"]')).toContainText(
+        "$updated = DB::table('approval_requests')",
+    );
+    await expect(page.locator('.kw-story__step')).toHaveCount(7);
+
+    const footer = page.locator('.kw-footer__name');
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toBeVisible();
+    await expect(footer).toHaveText('Youssef Kharbout');
+    expect(errors).toEqual([]);
+});
+
+test('each case file leads with its outcome and opens its case study', async ({ page }) => {
+    await page.goto('/');
+    const files = page.locator('#work .kw-casefile');
+    await expect(files).toHaveCount(3);
+    for (const [index, [name, href]] of caseFiles.entries()) {
+        const file = files.nth(index);
+        await expect(file.locator('.kw-outcome')).toHaveCount(1);
+        await expect(file.locator('.kw-outcome')).not.toBeEmpty();
+        await expect(file.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+        await expect(file.locator('.kw-screen img')).toHaveAttribute('src', /^\/screens\/.+\.jpg$/);
+    }
+    await files.nth(1).getByRole('link', { name: 'HR lifecycle platform' }).click();
+    await expect(page).toHaveURL(hr);
+});
+
+test('the 60-second brief opens and closes', async ({ page }) => {
+    await page.goto('/');
+    const open = page.getByRole('button', { name: 'The 60-second version' });
+    const brief = page.getByRole('dialog', {
+        name: 'Youssef Kharbout, Laravel and Livewire developer',
+    });
+    await expect(brief).toBeHidden();
+
+    await open.click();
+    await expect(brief).toBeVisible();
+    await expect(brief.getByRole('link', { name: /Download CV \(PDF\)/ })).toHaveAttribute(
+        'href',
+        '/cv-international.pdf',
+    );
+    await page.keyboard.press('Escape');
+    await expect(brief).toBeHidden();
+    await expect(open).toBeFocused();
+
+    await open.click();
+    await brief.getByRole('button', { name: 'Close' }).click();
+    await expect(brief).toBeHidden();
+
+    await open.click();
+    await brief.getByRole('link', { name: 'Read the full story' }).click();
+    await expect(brief).toBeHidden();
+    await expect(page.locator('#work')).toBeInViewport();
+});
+
+test('the approval race answers 200, then 409, and resets', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.goto('/');
+    const race = page.locator('[data-race]');
+    const out = (lane) => race.locator(`[data-out="${lane}"]`);
+    const approve = (reviewer) =>
+        race
+            .locator('.kw-race__lane')
+            .filter({ hasText: reviewer })
+            .getByRole('button', { name: 'Approve v1' });
+
+    await expect(out('a')).toHaveText('Waiting');
+    await expect(out('b')).toHaveText('Waiting');
+
+    await approve('Reviewer A').click();
+    await expect(out('a')).toHaveText(win);
+    await expect(out('a')).toHaveAttribute('data-status', '200');
+    await expect(approve('Reviewer A')).toBeDisabled();
+    await expect(out('b')).toHaveText('Waiting');
+    await expect(approve('Reviewer B')).toBeEnabled();
+
+    await approve('Reviewer B').click();
+    await expect(out('b')).toHaveText(conflict);
+    await expect(out('b')).toHaveAttribute('data-status', '409');
+    await expect(approve('Reviewer B')).toBeDisabled();
+
+    await race.getByRole('button', { name: 'Reset' }).click();
+    await expect(out('a')).toHaveText('Waiting');
+    await expect(out('a')).not.toHaveAttribute('data-status', /./);
+    await expect(approve('Reviewer A')).toBeEnabled();
+
+    // Whoever approves first after a reset wins.
+    await approve('Reviewer B').click();
+    await expect(out('b')).toHaveText(win);
+    await approve('Reviewer A').click();
+    await expect(out('a')).toHaveText(conflict);
+    expect(errors).toEqual([]);
+});
+
+test('German readers get the race in German, including the waiting state', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page).toHaveTitle('Youssef Kharbout, Laravel-Entwickler · Kharbout Works');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
+
+    const lanes = page.locator('[data-race] .kw-race__lane');
+    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
+    await lanes.nth(0).getByRole('button', { name: 'v1 freigeben' }).click();
+    await expect(page.locator('[data-out="a"]')).toHaveText(win);
+    await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
+    await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
+    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
+
+    await page.locator('[data-race]').getByRole('button', { name: 'Zurücksetzen' }).click();
+    await expect(page.locator('[data-out="a"]')).toHaveText('Wartet');
+    expect(errors).toEqual([]);
+});
+
+test('the hero approval card plays the request through to Approved', async ({ page }) => {
+    await page.goto('/');
+    const card = page.locator('[data-approval]');
+    const pill = card.locator('[data-approval-pill]');
+    await expect(pill).toHaveText('Submitted');
+    await expect(pill).toHaveClass(/\bkw-pill--wait\b/);
+    await expect(pill).toHaveText('Approved', { timeout: 15_000 });
+    await expect(pill).toHaveClass(/\bkw-pill--pass\b/);
+    const log = card.locator('.kw-log li');
+    await expect(log).toHaveCount(4);
+    await expect(log.last()).toContainText('1 approval · 1 audit event');
+    await expect(card.locator('.kw-track li').last()).toHaveAttribute('data-state', 'current');
+});
+
+test('with reduced motion the approval card shows its final state at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const card = page.locator('[data-approval]');
+    await expect(page.locator('html')).toHaveClass(/\bkw-js\b/);
+    await expect(card.locator('[data-approval-pill]')).toHaveText('Approved');
+    const log = card.locator('.kw-log li');
+    await expect(log).toHaveCount(4);
+    await expect(log.first()).toContainText('Quote locked · 24 h from balance');
+    await expect(log.nth(2)).toContainText('409 Conflict');
+    await expect(log.last()).toContainText('1 approval · 1 audit event');
+    // Held for a moment: the reduced-motion card never restarts its loop.
+    await page.waitForTimeout(2000);
+    await expect(card.locator('[data-approval-pill]')).toHaveText('Approved');
+});
+
+for (const width of [375, 1280]) {
+    test(`with reduced motion at ${width}px each case file link stays inside its own card`, async ({
+        page,
+    }) => {
+        await page.setViewportSize({ width, height: 740 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto('/');
+        // What a pointer hits at the centre of an element, and the case file that hit belongs to.
+        const hit = (locator) =>
+            locator.evaluate((el) => {
+                el.scrollIntoView({ block: 'center' });
+                const box = el.getBoundingClientRect();
+                const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+                const files = [...document.querySelectorAll('.kw-casefile')];
+                return { inside: el.contains(top), file: files.indexOf(top?.closest('.kw-casefile')) };
+            });
+        // A card's stretched link must not spread over the section heading or the other cards.
+        expect((await hit(page.getByRole('link', { name: 'Compare all three' }))).inside).toBe(true);
+        const outcomes = page.locator('.kw-casefile .kw-outcome');
+        for (let file = 0; file < 3; file++) {
+            expect((await hit(outcomes.nth(file))).file).toBe(file);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        // The outcome sits under its card's stretched link, so a click on it opens that case study.
+        await outcomes.first().scrollIntoViewIfNeeded();
+        const box = await outcomes.first().boundingBox();
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        await expect(page).toHaveURL(tracking);
+    });
+}
+
+for (const width of [320, 375]) {
+    test(`the home page fits ${width}px without sideways scrolling`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 740 });
+        await page.goto('/');
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        await page.getByRole('button', { name: 'The 60-second version' }).click();
+        await expect(page.getByRole('dialog')).toBeVisible();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    });
+}
+
+test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
@@ -72,38 +301,35 @@ test('at 320px the previews and evidence remain usable in dark RTL', async ({ pa
     });
     await page.evaluate(() => document.fonts.ready);
 
-    await expect(page.getByRole('heading', { name: 'TALL Stack Developer' })).toBeInViewport();
-    const cv = page.getByRole('link', { name: 'Read my CV' });
-    await expect(cv).toBeInViewport();
-    await expect(cv).toHaveAttribute('href', '/cv/#hiring-brief');
-    const email = page.getByRole('link', { name: 'Email me', exact: true });
-    await expect(email).toBeInViewport();
-    await expect(email).toHaveAttribute('href', /^mailto:/);
-    const availability = page.getByRole('list', { name: 'Location and availability' });
+    await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
+    await expect(page.getByRole('button', { name: 'The 60-second version' })).toBeInViewport();
+    const availability = page.locator('dl.kw-facts[aria-label="Availability"]');
     await expect(availability).toContainText('Open to remote work from February 2027');
-    await expect(availability).toContainText('Germany relocation in late 2027 or early 2028');
-    await page.getByRole('link', { name: 'See selected work' }).click();
-    await expect(page).toHaveURL(/#selected-work$/);
+    await expect(availability).toContainText(
+        'Targeting Germany relocation in late 2027 or early 2028',
+    );
+    await page.getByRole('link', { name: 'Scroll to read the work' }).click();
+    await expect(page).toHaveURL(/#work$/);
     await expect(
-        page.getByRole('region', { name: 'Selected work' }).getByRole('link').first(),
+        page.locator('#work .kw-casefile').first().getByRole('link').first(),
     ).toHaveAttribute('href', tracking);
 
-    const tabs = page.getByRole('tablist', { name: 'System architecture' });
-    await tabs.getByRole('tab', { name: /SYS-03/ }).press('ArrowLeft');
-    await expect(tabs.getByRole('tab', { name: /SYS-02/ })).toBeFocused();
-    const panel = page.getByRole('tabpanel');
-    await expect(panel.getByRole('link', { name: 'Price a leave request' })).toHaveAttribute(
+    const contact = page.locator('.kw-contact');
+    await expect(contact.getByRole('link', { name: 'Email Youssef' })).toHaveAttribute(
         'href',
-        hr + '#leave-engine',
+        /^mailto:/,
     );
-    await panel.locator('summary').click();
-    await panel.getByRole('button', { name: /2026-12-23/ }).click();
-    await expect(panel.locator('output')).toContainText('8h');
-    await panel.locator('summary').click();
-
+    await expect(contact.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.getByRole('link', { name: 'Explore the workbench' }).click();
+    await page.getByRole('link', { name: 'All six groups' }).click();
     await expect(page).toHaveURL('/workbench/');
+});
+
+test('at 320px the Workbench preview remains usable in dark RTL', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/workbench/');
+    await page.getByRole('button', { name: 'Dark mode' }).click();
     await page.locator('html').evaluate((html) => {
         html.dir = 'rtl';
     });
@@ -120,40 +346,35 @@ test('at 320px the previews and evidence remain usable in dark RTL', async ({ pa
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
-test('each system instrument responds to its fixture and preserves its demo links', async ({
-    page,
-}) => {
-    await page.goto('/');
-    const panel = page.getByRole('tabpanel');
-    const tabs = page.getByRole('tablist', { name: 'System architecture' });
-    await panel.locator('summary').click();
-    await panel.getByRole('button', { name: /North Hub/ }).click();
-    await expect(panel.locator('[data-display]')).toHaveText('74.3%');
-    await expect(panel.locator('output')).toContainText('52 of 70 participants');
-    await panel.getByRole('button', { name: /Valley Office/ }).click();
-    await expect(panel.locator('[data-display]')).toHaveText('—');
-    await panel.getByRole('button', { name: /All sites/ }).click();
-    await expect(panel.locator('[data-display]')).toHaveText('67.8%');
-    await tabs.getByRole('tab', { name: /SYS-02/ }).click();
-    await panel.locator('summary').click();
-    await panel.getByRole('button', { name: /2026-12-25/ }).click();
-    await expect(panel.locator('output')).toContainText('0h');
-    await tabs.getByRole('tab', { name: /SYS-01/ }).click();
-    await panel.locator('summary').click();
-    await panel.getByRole('button', { name: /NH-SRV-FILE/ }).click();
-    await expect(panel.locator('[data-display]')).toHaveText('96%');
-    await expect(panel.locator('output')).toContainText('35% CPU');
-    await expect(page).toHaveURL(/#exhibit-SYS-01$/);
-    await page.goBack();
-    await expect(tabs.getByRole('tab', { name: /SYS-02/ })).toHaveAttribute('aria-selected', 'true');
-    await page.goForward();
-    await expect(tabs.getByRole('tab', { name: /SYS-01/ })).toHaveAttribute('aria-selected', 'true');
-    await expect(panel.getByRole('link', { name: 'Inspect endpoints' })).toHaveAttribute(
-        'href',
-        '/systems/01-it-ops-helpdesk/#estate-overview',
-    );
-    await tabs.getByRole('tab', { name: /SYS-01/ }).press('Home');
-    await expect(tabs.getByRole('tab', { name: /SYS-03/ })).toBeFocused();
+test.describe('home without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+
+    test('the thesis, every outcome and the proof stay readable', async ({ page }) => {
+        await page.goto('/');
+        await expect(page.locator('html')).not.toHaveClass(/\bkw-js\b/);
+        await expect(page.getByRole('heading', { level: 1 })).toHaveText(headline);
+
+        const thesis = page.locator('.kw-thesis__text');
+        await expect(thesis).toBeVisible();
+        await expect(thesis).toHaveText(
+            'I turn spreadsheets, email and verbal handoffs into systems people trust, and I prove it with tests for the cases that usually break them.',
+        );
+        await expect(thesis.locator('.kw-thesis__key')).toHaveCount(2);
+
+        const outcomes = page.locator('.kw-casefile .kw-outcome');
+        await expect(outcomes).toHaveCount(3);
+        for (const outcome of await outcomes.all()) {
+            await outcome.scrollIntoViewIfNeeded();
+            await expect(outcome).toBeVisible();
+            await expect(outcome).toHaveCSS('opacity', '1');
+        }
+        await expect(thesis).toHaveCSS('opacity', '1');
+
+        await expect(page.locator('[data-approval-pill]')).toHaveText('Approved');
+        await expect(page.locator('.kw-code__line')).toHaveCount(68);
+        await expect(page.locator('[data-out="a"]')).toHaveText('Waiting');
+        await expect(page.getByRole('dialog')).toBeHidden();
+    });
 });
 
 test.describe('static sandbox navigation', () => {

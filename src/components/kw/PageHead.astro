@@ -1,0 +1,66 @@
+---
+/*
+ * The page header of every inner page: optional breadcrumb and eyebrow, the page's only h1, the
+ * lead, then the default slot for what follows (actions, facts, evidence). src/lib/kw/motion.ts
+ * brings everything after the h1 in behind the headline.
+ *
+ * `title` and `lead` take plain text; pages that need markup in them (a .kw-mark, a link) fill the
+ * `title` or `lead` slot instead. The *De props carry the German copy, as HTML, for pages with
+ * body[data-i18n]. Pass class="kw-wrap" when the header is not already inside one, and `compact`
+ * for tool pages. A crumb without `href` is the current page unless it sets current: false.
+ * There is no Blade twin yet; a Laravel page that needs one should render the same markup.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Crumb = { label: string; href?: string; de?: string; current?: boolean };
+
+interface Props extends Omit<HTMLAttributes<'header'>, 'title'> {
+    title?: string;
+    titleDe?: string;
+    titleId?: string;
+    eyebrow?: string;
+    eyebrowDe?: string;
+    lead?: string;
+    leadDe?: string;
+    crumbs?: Crumb[];
+    compact?: boolean;
+}
+const {
+    title,
+    titleDe,
+    titleId,
+    eyebrow,
+    eyebrowDe,
+    lead,
+    leadDe,
+    crumbs = [],
+    compact = false,
+    class: className,
+    ...attrs
+} = Astro.props;
+const hasLead = Astro.slots.has('lead') || Boolean(lead);
+---
+
+<header class:list={['kw-pagehead', compact && 'kw-pagehead--compact', className]} {...attrs}>
+    {
+        crumbs.length > 0 && (
+            <nav class="kw-crumbs" aria-label="Breadcrumb">
+                <ol>
+                    {crumbs.map(({ label, href, de, current = !href }) =>
+                        href ? (
+                            <li aria-current={current ? 'page' : undefined}>
+                                <a href={href} data-de={de}>{label}</a>
+                            </li>
+                        ) : (
+                            <li aria-current={current ? 'page' : undefined} data-de={de}>{label}</li>
+                        ),
+                    )}
+                </ol>
+            </nav>
+        )
+    }
+    {eyebrow && <p class="kw-eyebrow" data-de={eyebrowDe}>{eyebrow}</p>}
+    <h1 id={titleId} data-de={titleDe}><slot name="title">{title}</slot></h1>
+    {hasLead && <p class="kw-lead" data-de={leadDe}><slot name="lead">{lead}</slot></p>}
+    <slot />
+</header>

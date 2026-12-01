@@ -10,8 +10,10 @@ interface Props {
     description?: string;
     /** The page carries German copy (`data-de`), so the header offers EN and DE. */
     translated?: boolean;
+    /** The German page title, without the site name; src/lib/kw/i18n.ts swaps it in. */
+    deTitle?: string;
 }
-const { title, description = profile.subheadline, translated = false } = Astro.props;
+const { title, description = profile.subheadline, translated = false, deTitle } = Astro.props;
 const canonicalUrl = new URL(
     Astro.url.pathname.replace(/\/?$/, '/'),
     Astro.site ?? profile.contact.portfolioUrl,
@@ -52,7 +54,12 @@ const socialImageAlt =
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <title>{title} · {siteName}</title>
     </head>
-    <body id="page-top" class="kw-curtain" data-i18n={translated ? '' : undefined}>
+    <body
+        id="page-top"
+        class="kw-curtain"
+        data-i18n={translated ? '' : undefined}
+        data-de-title={translated && deTitle ? `${deTitle} · ${siteName}` : undefined}
+    >
         <Header translated={translated} />
         <main id="main-content" tabindex="-1">
             <slot />

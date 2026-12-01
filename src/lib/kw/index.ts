@@ -1,3 +1,4 @@
+import { initApproval } from './approval';
 import { initBrief } from './brief';
 import { initFooterName } from './fit';
 import { applyLanguage, bindLanguageSwitch } from './i18n';
@@ -17,6 +18,7 @@ export function initKw(opts: { email: string }): void {
     applyLanguage(document);
     bindLanguageSwitch(document);
     initMotion(document);
+    initApproval(document);
     initThesis(document);
     initBrief(document);
     initReviewer(document, opts);
