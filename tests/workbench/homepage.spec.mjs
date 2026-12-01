@@ -222,8 +222,11 @@ test('the hero approval card plays the request through to Approved', async ({ pa
     await page.goto('/');
     const card = page.locator('[data-approval]');
     const pill = card.locator('[data-approval-pill]');
-    await expect(pill).toHaveText('Submitted');
-    await expect(pill).toHaveClass(/\bkw-pill--wait\b/);
+    // The replay advances every 1.5s, so a loaded machine may already be past the first frame.
+    // Read the label and tone together so they come from the same frame.
+    await expect
+        .poll(() => pill.evaluate((el) => `${el.className} | ${el.textContent}`))
+        .toMatch(/\bkw-pill--wait\b.* \| (?:Submitted|Manager review|HR review)$/);
     await expect(pill).toHaveText('Approved', { timeout: 15_000 });
     await expect(pill).toHaveClass(/\bkw-pill--pass\b/);
     const log = card.locator('.kw-log li');

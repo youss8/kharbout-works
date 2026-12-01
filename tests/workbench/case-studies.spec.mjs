@@ -62,7 +62,8 @@ test('a problem selection exposes its two workflows and follows browser history'
     await expect(hr).toBeVisible();
     // The current problem stays readable in dark mode: its text must contrast with its fill.
     await page.getByRole('button', { name: 'Dark mode' }).click();
-    const contrast = await choice.evaluate(link => {
+    // Colours transition on theme change, so poll until the settled colours pass.
+    const contrast = () => choice.evaluate(link => {
         const rgb = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
         const luminance = ([r, g, b]) => [r, g, b]
             .map(c => c / 255)
@@ -72,7 +73,7 @@ test('a problem selection exposes its two workflows and follows browser history'
         const [a, b] = [luminance(rgb(style.color)), luminance(rgb(style.backgroundColor))].sort((x, y) => y - x);
         return (a + 0.05) / (b + 0.05);
     });
-    expect(contrast).toBeGreaterThanOrEqual(4.5);
+    await expect.poll(contrast).toBeGreaterThanOrEqual(4.5);
 });
 
 test('the Work index presents three case files with real screens and German copy', async ({ page }) => {

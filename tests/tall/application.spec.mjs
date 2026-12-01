@@ -27,13 +27,15 @@ test('the homepage opens the brief and runs the approval race through Livewire',
     await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
     expect((await request.get('/screens/kpi-cockpit.jpg')).ok()).toBe(true);
 
-    await page.getByRole('button', { name: 'The 60-second version' }).click();
+    const opener = page.getByRole('button', { name: 'The 60-second version' });
+    await opener.click();
     const brief = page.getByRole('dialog', {
         name: 'Youssef Kharbout, Laravel and Livewire developer',
     });
     await expect(brief).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(brief).toBeHidden();
+    await expect(opener).toBeFocused();
 
     // The pinned hero is taller than this 720px viewport. Scrolled until its bottom meets the
     // viewport's, its last row is on screen and the work sheet has not covered it yet.
@@ -75,6 +77,10 @@ test('the homepage opens the brief and runs the approval race through Livewire',
     // Livewire morphed the race twice; the split headline outside it must survive.
     await expect(title.locator('.kw-w')).not.toHaveCount(0);
     await expect(title).toHaveText('I build the Laravel systems operations teams run on');
+    // So must the motion state that kw scripts put on Livewire-rendered markup.
+    await expect(race).toContainClass('is-in');
+    await expect(page.locator('.kw-story')).toHaveAttribute('data-active', /.+/);
+    await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
     expect(errors).toEqual([]);
 });
 
@@ -93,6 +99,19 @@ test('the race keeps the German copy through Livewire updates', async ({ page })
     await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
     await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
     await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
+
+    const conflict = page.waitForResponse(isLivewireUpdate);
+    await lanes.nth(1).getByRole('button', { name: 'v1 freigeben' }).click();
+    expect((await conflict).ok()).toBe(true);
+    await expect(page.locator('[data-out="b"]')).toHaveText(/^409 Conflict/);
+
+    // Reset is another round trip: both lanes return to the German waiting label.
+    const reset = page.waitForResponse(isLivewireUpdate);
+    await page.locator('[data-race]').getByRole('button', { name: 'Zurücksetzen' }).click();
+    expect((await reset).ok()).toBe(true);
+    await expect(page.locator('[data-out="a"]')).toHaveText('Wartet');
+    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
+    await expect(lanes.nth(0).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
     expect(errors).toEqual([]);
 });
 
