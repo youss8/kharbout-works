@@ -192,9 +192,9 @@
 
                 <ol class="kw-track" aria-label="Approval steps" data-track>
                   <li data-state="current"><strong>Quote</strong></li>
-                  <li data-state="todo"><strong>Manager</strong></li>
-                  <li data-state="todo"><strong>HR review</strong></li>
-                  <li data-state="todo"><strong>Approved</strong></li>
+                  <li data-state="upcoming"><strong>Manager</strong></li>
+                  <li data-state="upcoming"><strong>HR review</strong></li>
+                  <li data-state="upcoming"><strong>Approved</strong></li>
                 </ol>
                 <div class="kw-cluster">
                   <button class="kw-btn kw-btn--secondary" type="button" data-next>Send to manager</button>
@@ -219,10 +219,10 @@
           <div class="kw-card__meta"><span class="kw-eyebrow">Attendance month</span><span class="kw-evidence kw-evidence--tested">Runnable demo</span></div>
           <ol class="kw-track kw-track--vertical" aria-label="Attendance month steps">
             <li data-state="current"><strong>Draft</strong><span>exceptions open</span></li>
-            <li data-state="todo"><strong>Confirm</strong><span>employee</span></li>
-            <li data-state="todo"><strong>Approve</strong><span>manager</span></li>
-            <li data-state="todo"><strong>Lock</strong><span>HR</span></li>
-            <li data-state="todo"><strong>Overtime credit</strong><span>to leave</span></li>
+            <li data-state="upcoming"><strong>Confirm</strong><span>employee</span></li>
+            <li data-state="upcoming"><strong>Approve</strong><span>manager</span></li>
+            <li data-state="upcoming"><strong>Lock</strong><span>HR</span></li>
+            <li data-state="upcoming"><strong>Overtime credit</strong><span>to leave</span></li>
           </ol>
           <p class="kw-small">In the full demo, resolve 3 November as worked full and 9 November as a half day. Employee confirmation becomes available once both exceptions are resolved. The signed-contract view compares the current terms with the terms rebuilt by <code>asSigned()</code>.</p>
           <div class="kw-card__foot"><a class="kw-btn kw-btn--secondary kw-btn--sm" href="#">Try the attendance review <span class="kw-arrow" aria-hidden="true">→</span></a></div>
@@ -339,7 +339,7 @@
     q('[data-over]').hidden = !over;
     const [tone, text] = status[step];
     const pill = q('[data-status]'); pill.className = `kw-pill kw-pill--${tone}`; pill.textContent = text;
-    steps.forEach((li, n) => (li.dataset.state = n < step ? 'done' : n === step ? 'current' : 'todo'));
+    steps.forEach((li, n) => (li.dataset.state = n < step ? 'done' : n === step ? 'current' : 'upcoming'));
     const next = q('[data-next]');
     next.hidden = step === 3;
     next.textContent = labels[step] || '';

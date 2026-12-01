@@ -726,7 +726,7 @@ export default function Example() {
     track.forEach((li, i) => {
       const label = list[i];
       li.querySelector('strong').textContent = label;
-      li.dataset.state = label === 'Rejected' ? 'rejected' : i === idx ? 'current' : i < idx ? 'done' : 'todo';
+      li.dataset.state = label === 'Rejected' ? 'rejected' : i === idx ? 'current' : i < idx ? 'done' : 'upcoming';
       if (i === idx) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       li.querySelector('span').textContent = i === idx && m.held ? 'On hold' : (i <= idx && m.dates[label]) || '';
     });

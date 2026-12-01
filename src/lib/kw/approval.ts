@@ -7,7 +7,7 @@ import { isLivewireOwned } from './motion';
  */
 
 type Frame = {
-    /** Index of the current .kw-track step; earlier steps are done and later ones next. */
+    /** Index of the current .kw-track step; earlier steps are done and later ones upcoming. */
     step: number;
     pill: ['wait' | 'pass', string];
     line: [time: string, text: string, result: string, tone: 'ok' | 'no'];

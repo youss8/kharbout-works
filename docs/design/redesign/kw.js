@@ -210,7 +210,7 @@
     ];
     const show = (i) => {
       const s = script[i];
-      steps.forEach((li, n) => (li.dataset.state = n < s.step ? 'done' : n === s.step ? (s.step === 3 ? 'done' : 'current') : 'todo'));
+      steps.forEach((li, n) => (li.dataset.state = n < s.step ? 'done' : n === s.step ? (s.step === 3 ? 'done' : 'current') : 'upcoming'));
       if (s.step === 3) steps[3].dataset.state = 'current';
       pill.className = `kw-pill kw-pill--${s.pill[0]}`;
       pill.textContent = s.pill[1];

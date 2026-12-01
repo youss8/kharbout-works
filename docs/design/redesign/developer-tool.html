@@ -181,7 +181,7 @@ composer test</code></pre>
     el.steps.innerHTML = '';
     scenario.steps.forEach((s, i) => {
       const li = document.createElement('li');
-      li.dataset.state = i < current ? 'done' : i === current ? 'current' : 'todo';
+      li.dataset.state = i < current ? 'done' : i === current ? 'current' : 'upcoming';
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'kw-track__btn';

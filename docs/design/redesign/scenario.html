@@ -53,8 +53,8 @@
             <ol class="kw-track" aria-label="Scenario steps" data-track>
               <li data-state="done"><strong>Read the returns</strong><span>2 of 3 sites</span></li>
               <li data-state="current"><strong>Choose a calculation</strong><span>Pooled or average</span></li>
-              <li data-state="todo"><strong>Handle the late return</strong><span>Valley Office</span></li>
-              <li data-state="todo"><strong>Record the decision</strong><span>Versioned link</span></li>
+              <li data-state="upcoming"><strong>Handle the late return</strong><span>Valley Office</span></li>
+              <li data-state="upcoming"><strong>Record the decision</strong><span>Versioned link</span></li>
             </ol>
           </div>
         </div>
@@ -192,7 +192,7 @@
     }
 
     const stage = !method ? 1 : !cutoff ? 2 : 3;
-    document.querySelectorAll('[data-track] li').forEach((li, i) => (li.dataset.state = i < stage ? 'done' : i === stage ? 'current' : 'todo'));
+    document.querySelectorAll('[data-track] li').forEach((li, i) => (li.dataset.state = i < stage ? 'done' : i === stage ? 'current' : 'upcoming'));
     write();
   };
 
