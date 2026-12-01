@@ -94,6 +94,7 @@ export default function registerAsk(AlpineClient: typeof Alpine) {
         let recent = loadHistory();
         return {
             query: '',
+            scopes: searchScopes,
             scope: 'All',
             opened: false,
             selected: 0,

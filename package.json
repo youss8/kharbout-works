@@ -5,14 +5,19 @@
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "test:smoke:browsers": "playwright test --config playwright.cross-browser.config.mjs",
-    "dev": "astro dev",
+    "dev": "php artisan serve",
+    "dev:tall": "vite",
+    "dev:resources": "astro dev",
     "lint": "eslint src kit/components/search-dialog/*.tsx --max-warnings=0",
     "format:check": "prettier --check \"kit/components/search-dialog/*.{tsx,css,html}\" eslint.config.js playwright.cross-browser.config.mjs scripts/format-workbench-changes.mjs && node scripts/format-workbench-changes.mjs",
-    "build": "astro build",
+    "build": "npm run build:tall && npm run build:resources",
+    "build:tall": "vite build",
+    "build:resources": "astro build",
     "preview": "astro preview",
     "export:cv": "node scripts/export-public-cv.mjs",
     "check": "astro check",
-    "test:workbench": "playwright test --config playwright.workbench.config.mjs"
+    "test:workbench": "playwright test --config playwright.workbench.config.mjs",
+    "test:tall": "playwright test --config playwright.tall.config.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -49,6 +54,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "js-yaml": "^4.3.2",
+    "laravel-vite-plugin": "^3.2.1",
     "prettier": "^3.10.1",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "~5.8.3",

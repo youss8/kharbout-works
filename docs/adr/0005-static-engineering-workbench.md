@@ -1,6 +1,6 @@
 # Serve the engineering workbench as a static Astro site
 
-**Status.** The Astro decision is current. On 30 November 2026, the repository retired the separate root Laravel/Inertia catalogue and its Docker entry point because the public workbench already publishes its own pages and downloads. The standalone approval API and Livewire source examples continue to support the recorded developer tools. [Reproducible developer tools](0007-publish-reproducible-developer-tools.md)
+**Status.** Superseded for the main application by [Run the workbench on the TALL stack](0008-tall-workbench.md). The Astro export still contains the secondary resources and runnable browser demos. On 30 November 2026, the repository retired the separate root Laravel/Inertia catalogue and its Docker entry point. [Reproducible developer tools](0007-publish-reproducible-developer-tools.md)
 
 ## Original decision
 

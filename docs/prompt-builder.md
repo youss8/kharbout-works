@@ -1,6 +1,6 @@
 # Prompt Builder
 
-Open [/ai-kit/prompt-builder/](http://localhost:4321/ai-kit/prompt-builder/) while running `npm run dev`. Choose a workflow, load its fictional example, and try both prompt variants. Device drafts, presets, and favorites use IndexedDB. The language selection uses browser storage. Saving to a shared folder makes the full draft, including any results kept in it, available to that folder. A read-only link contains only the title and prompt shown in the share preview.
+Open [/ai-kit/prompt-builder/](http://127.0.0.1:8000/ai-kit/prompt-builder/) after building the resources and starting Laravel with `npm run dev`. For standalone development, run `npm run dev:resources` and use [the Astro preview URL](http://localhost:4321/ai-kit/prompt-builder/). Choose a workflow, load its fictional example, and try both prompt variants. Device drafts, presets, and favorites use IndexedDB. The language selection uses browser storage. Saving to a shared folder makes the full draft, including any results kept in it, available to that folder. A read-only link contains only the title and prompt shown in the share preview.
 
 Cloud drafts and AI results in the editor clear when the account changes. A viewer can save a personal cloud copy. Folder owners can revoke pending invitations individually. Before closing an account that owns shared folders, transfer each folder to an existing editor. Its drafts and revision history stay with the folder. The account export also includes drafts and revisions in folders the account owns.
 
@@ -52,7 +52,7 @@ Use a Vercel Preview deployment protected with Vercel Authentication for private
 ```sh
 npm test
 npm run check
-npm run build
+npm run build:resources
 npm run test:workbench -- tests/workbench/prompt-builder.spec.mjs tests/workbench/ai-kit.spec.mjs tests/workbench/ask.spec.mjs
 ```
 
