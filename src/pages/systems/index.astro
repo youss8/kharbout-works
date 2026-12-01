@@ -1,331 +1,313 @@
 ---
+/*
+ * Work: the three case studies as a folder stack of case files, following
+ * docs/design/redesign/work.html, then a picker that opens each system's two demos by problem.
+ * German copy rides on data-de (body[data-i18n]); figures come from src/content/systems/*.mdx.
+ */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
-import StatusBadge from '../../components/ui/StatusBadge.astro';
+import CaseFile from '../../components/kw/CaseFile.astro';
+import Evidence from '../../components/kw/Evidence.astro';
+import PageHead from '../../components/kw/PageHead.astro';
+import Screen from '../../components/kw/Screen.astro';
 import WorkbenchPicker from '../../components/ui/WorkbenchPicker.astro';
-import { ArrowDown, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
-import { sandboxTitles, securitySummaries } from '../../data/sandbox-directory';
+import { caseFiles } from '../../data/case-files';
+import { sandboxTitles } from '../../data/sandbox-directory';
 import { sponsorScenario, timesheetScenario } from '../../lib/operations-scenarios';
-import '../../styles/workbench.css';
+
 const portfolioOrder: Record<string, number> = { 'SYS-03': 0, 'SYS-02': 1, 'SYS-01': 2 };
-const systems = (await getCollection('systems')).sort(
-    (a, b) => (portfolioOrder[a.data.code] ?? 3) - (portfolioOrder[b.data.code] ?? 3),
-);
-const tasks: Record<string, string> = {
-    'SYS-03': 'Track funding and performance',
-    'SYS-02': 'Manage leave and attendance',
-    'SYS-01': 'Run an IT service desk',
-};
-const choices = systems.map(({ id, data }) => ({
+const systems = (await getCollection('systems'))
+    .sort((a, b) => (portfolioOrder[a.data.code] ?? 3) - (portfolioOrder[b.data.code] ?? 3))
+    .map(({ id, data }) => {
+        const copy = caseFiles[data.code];
+        const workflows = data.demoIds.map((demoId) => {
+            const told = data.presentation?.workflows.find((item) => item.id === demoId);
+            const extra = copy.workflows[demoId];
+            return {
+                id: demoId,
+                title: told?.title ?? extra?.title ?? sandboxTitles[demoId],
+                titleDe: extra?.titleDe,
+                task: told?.task ?? extra?.task,
+                taskDe: extra?.taskDe,
+            };
+        });
+        return { id, data, copy, workflows, href: `/systems/${id}/` };
+    });
+const groups = [
+    {
+        files: systems.filter(({ data }) => data.code !== 'SYS-01'),
+        band: true,
+        headingId: 'shipped-h',
+        eyebrow: 'Hope Center · in daily use',
+        eyebrowDe: 'Hope Center · im täglichen Einsatz',
+        heading: 'Systems teams used every day',
+        headingDe: 'Systeme, die Teams jeden Tag nutzen',
+        text: 'Both replaced spreadsheets, paper and email with shared web apps built in Laravel and Livewire.',
+        textDe: 'Beide ersetzten Tabellen, Papier und E-Mails durch gemeinsame Webanwendungen mit Laravel und Livewire.',
+    },
+    {
+        files: systems.filter(({ data }) => data.code === 'SYS-01'),
+        band: false,
+        headingId: 'held-h',
+        eyebrow: 'Solo build · not rolled out',
+        eyebrowDe: 'Alleinentwicklung · nicht ausgerollt',
+        heading: 'Built and verified, held before rollout',
+        headingDe: 'Gebaut und geprüft, vor dem Rollout angehalten',
+        text: 'This platform was architecture-verified and covered by tests, but internal management held the platform, endpoint agent and MCP server back from live fleet rollout.',
+        textDe: 'Die Plattform wurde architektonisch geprüft und mit Tests abgesichert. Die interne Leitung hat Plattform, Endpoint-Agent und MCP-Server jedoch vor dem Flotten-Rollout angehalten.',
+    },
+];
+const choices = systems.map(({ id, data, copy }) => ({
     id,
-    label: tasks[data.code] ?? data.title,
+    label: copy.problem,
+    labelDe: copy.problemDe,
     context: data.code,
 }));
-const rows = [
-    ['Ecosystem', (s: (typeof systems)[number]) => s.data.ecosystem],
-    ['Direct ownership', (s: (typeof systems)[number]) => s.data.ownershipBadge],
-    [
-        'Codebase scale',
-        (s: (typeof systems)[number]) =>
-            s.data.keyMetrics
-                .slice(0, 3)
-                .map((m) => m.value + ' ' + m.label)
-                .join(' · '),
-    ],
-    ['Operational scope', (s: (typeof systems)[number]) => s.data.realWorldScale],
-    ['Modeling challenge', (s: (typeof systems)[number]) => s.data.toughestProblemSummary],
-    ['Security architecture', (s: (typeof systems)[number]) => securitySummaries[s.data.code]],
-] as const;
+const arrow = '<span class="kw-arrow" aria-hidden="true">→</span>';
 ---
 
-<BaseLayout title="Systems comparison">
-    <div class="page-shell systems-library">
-        <header class="systems-intro">
-            <div>
-                <p class="section-id">Case studies</p>
-                <h1>Systems comparison</h1>
-                <p>
-                    Choose an operations problem to try its workflows and see what Youssef built.
-                    Each demonstration uses synthetic data.
-                </p>
-                <p>
-                    <a href={sponsorScenario}>Decide what to report</a>
-                    <span aria-hidden="true"> · </span>
-                    <a href={timesheetScenario}>Close a timesheet</a>
-                </p>
-            </div>
-            <a class="compare-jump" href="#comparison">
-                Compare all systems <ArrowDown size={17} aria-hidden="true" />
-            </a>
-        </header>
-        <WorkbenchPicker label="Choose a problem" items={choices}>
-            {systems.map(({ id, data }) => (
-                <article id={id} tabindex="-1" data-picker-panel class="system-file">
-                    <header>
-                        <p class="ownership-line">
-                            {data.code}
-                            <span>{data.ownershipPercent}</span>
+<BaseLayout
+    title="Work"
+    deTitle="Projekte"
+    description="Three case studies by Youssef Kharbout: project and funding tracking, an HR lifecycle platform and an IT operations helpdesk. Each shows what he owned and links demos you can run."
+    translated
+>
+    <PageHead
+        class="kw-wrap"
+        eyebrow="Work"
+        eyebrowDe="Projekte"
+        title="Three systems and what I owned in each"
+        titleDe="Drei Systeme und was ich in jedem verantwortet habe"
+        lead="Read how each system was designed, who built what, and the hardest problem in it. Every case study links demos you can run with synthetic data."
+        leadDe="Wie jedes System entworfen wurde, wer was gebaut hat und was das schwierigste Problem war. Jede Fallstudie verlinkt Demos mit synthetischen Daten."
+    />
+
+    {groups.map((group) => (
+        <section
+            class:list={['kw-section', { 'kw-section--band': group.band }]}
+            aria-labelledby={group.headingId}
+        >
+            <div class="kw-wrap">
+                <div class="kw-sechead">
+                    <div>
+                        <p class="kw-eyebrow" data-de={group.eyebrowDe}>
+                            {group.eyebrow}
                         </p>
-                        <h2
-                            class="case-transition-title"
-                            style={`--case-title: case-${data.code.toLowerCase()}`}
-                        >
-                            {data.presentation?.headline ?? data.title}
+                        <h2 id={group.headingId} data-de={group.headingDe}>
+                            {group.heading}
                         </h2>
-                        <p>{data.subtitle}</p>
-                    </header>
-                    <div class="file-body">
-                        <nav aria-label={`Workflows for ${data.title}`}>
-                            {data.demoIds.map((demoId) => {
-                                const workflow = data.presentation?.workflows.find(
-                                    (item) => item.id === demoId,
-                                );
-                                return (
-                                    <a href={`/systems/${id}/#${demoId}`}>
-                                        <Play size={17} aria-hidden="true" />
-                                        <span>
-                                            <strong>
-                                                {workflow?.title ?? sandboxTitles[demoId]}
-                                            </strong>
-                                            {workflow && <small>{workflow.task}</small>}
-                                        </span>
-                                        <ArrowRight
-                                            size={18}
-                                            className="directional-icon"
-                                            aria-hidden="true"
-                                        />
-                                    </a>
-                                );
-                            })}
-                        </nav>
-                        <div class="file-scope">
-                            <h3>Engineering scope</h3>
-                            <p>{data.scopeNote}</p>
-                            <a href={`/systems/${id}/`}>
-                                Read the case study{' '}
-                                <ArrowUpRight
-                                    size={17}
-                                    className="directional-icon"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </div>
+                        <p data-de={group.textDe}>{group.text}</p>
                     </div>
-                </article>
-            ))}
-        </WorkbenchPicker>
-        <section class="systems-matrix" id="comparison" aria-labelledby="comparison-title">
-            <h2 id="comparison-title">Technical comparison</h2>
-            <table>
-                <caption class="sr-only">Compare the three engineering case studies</caption>
-                <thead>
-                    <tr>
-                        <th scope="col">Engineering scope</th>
-                        {systems.map((s) => (
-                            <th scope="col">
-                                <StatusBadge
-                                    label={s.data.code === 'SYS-01' ? 'Side project' : s.data.code}
-                                    shape="outline"
-                                />
-                                <h2>
-                                    <a href={'/systems/' + s.id + '/'}>{s.data.title}</a>
-                                </h2>
-                            </th>
-                        ))}
-                    </tr>
-                </thead>
-                <tbody>
-                    {rows.map(([label, read]) => (
-                        <tr>
-                            <th scope="row">{label}</th>
-                            {systems.map((s) => (
-                                <td data-code={s.data.code}>{read(s)}</td>
-                            ))}
-                        </tr>
-                    ))}
-                    <tr>
-                        <th scope="row">Live sandboxes</th>
-                        {systems.map((s) => (
-                            <td data-code={s.data.code}>
-                                {s.data.demoIds.map((id) => (
-                                    <a class="table-link" href={'/systems/' + s.id + '/#' + id}>
-                                        {sandboxTitles[id]}
+                </div>
+                <div class:list={{ 'kw-stack-cards': group.files.length > 1 }}>
+                    {group.files.map(({ data, copy, href }) => (
+                        <CaseFile
+                            eyebrow={copy.eyebrow}
+                            eyebrowDe={copy.eyebrowDe}
+                            title={copy.title}
+                            titleDe={copy.titleDe}
+                            titleId={data.code.toLowerCase().replace('-', '') + '-h'}
+                            href={href}
+                            outcome={copy.outcome}
+                            outcomeDe={copy.outcomeDe}
+                        >
+                            {data.code === 'SYS-01' ? (
+                                <span slot="badge" class="kw-cluster" style="--space: var(--kw-s2)">
+                                    <span
+                                        class="kw-pill kw-pill--wait"
+                                        data-de="Vor dem Rollout angehalten"
+                                    >
+                                        Held from live fleet rollout
+                                    </span>
+                                    <Evidence kind="tested" de="Lauffähige Demo">
+                                        Runnable demo
+                                    </Evidence>
+                                </span>
+                            ) : (
+                                <Evidence slot="badge" kind="tested" de="Lauffähige Demo">
+                                    Runnable demo
+                                </Evidence>
+                            )}
+                            <Fragment slot="facts">
+                                {copy.facts.map(([dt, dtDe, dd, ddDe]) => (
+                                    <div>
+                                        <dt data-de={dt === dtDe ? undefined : dtDe}>{dt}</dt>
+                                        <dd data-de={ddDe}>{dd}</dd>
+                                    </div>
+                                ))}
+                            </Fragment>
+                            <div class="kw-cluster" style="--space: var(--kw-s2)">
+                                {copy.tags.map((tag) => (
+                                    <span class="kw-tag">{tag}</span>
+                                ))}
+                            </div>
+                            <div class="kw-card__foot">
+                                {copy.demos.map((demo) => (
+                                    <a
+                                        class="kw-btn kw-btn--secondary kw-btn--sm"
+                                        href={href + '#' + demo.id}
+                                        data-de={`${demo.labelDe} ${arrow}`}
+                                    >
+                                        {demo.label}{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            →
+                                        </span>
                                     </a>
                                 ))}
-                            </td>
-                        ))}
-                    </tr>
-                </tbody>
-            </table>
+                            </div>
+                            <Screen
+                                slot="screen"
+                                src={copy.indexScreen.src}
+                                alt={copy.indexScreen.alt}
+                                url={copy.indexScreen.url}
+                                focus={copy.indexScreen.focus}
+                            />
+                        </CaseFile>
+                    ))}
+                </div>
+            </div>
         </section>
-    </div>
+    ))}
+
+    <section class="kw-section kw-section--band" aria-labelledby="problems-h">
+        <div class="kw-wrap">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow" data-de="Workflow ausprobieren">
+                        Try a workflow
+                    </p>
+                    <h2 id="problems-h" data-de="Beginnen Sie mit Ihrem Problem">
+                        Start from the problem you have
+                    </h2>
+                    <p data-de="Wählen Sie ein betriebliches Problem, um die zwei passenden Demos zu öffnen. Jede läuft mit synthetischen Daten.">
+                        Choose an operations problem to open its two demos. Each one runs on
+                        synthetic data.
+                    </p>
+                    <p
+                        data-de={`Oder spielen Sie ein ganzes Szenario durch: <a href="${sponsorScenario}">Entscheiden, was berichtet wird</a> · <a href="${timesheetScenario}">Einen Stundenzettel abschließen</a>.`}
+                    >
+                        Or replay a whole scenario:{' '}
+                        <a href={sponsorScenario}>Decide what to report</a> ·{' '}
+                        <a href={timesheetScenario}>Close a timesheet</a>.
+                    </p>
+                </div>
+            </div>
+            <WorkbenchPicker
+                label="Choose a problem"
+                labelDe="Wählen Sie ein Problem"
+                items={choices}
+            >
+                {systems.map(({ id, data, copy, workflows, href }) => (
+                    <article
+                        id={id}
+                        tabindex="-1"
+                        data-picker-panel
+                        class="kw-card kw-problem"
+                        aria-labelledby={id + '-problem'}
+                    >
+                        <div class="kw-card__meta">
+                            <span class="kw-eyebrow">{data.code}</span>
+                            <Evidence kind="synthetic" de="Synthetische Daten">
+                                Synthetic data
+                            </Evidence>
+                        </div>
+                        <h3 id={id + '-problem'} data-de={copy.titleDe}>
+                            {copy.title}
+                        </h3>
+                        <nav
+                            aria-label={'Workflows for ' + copy.title}
+                            data-de-label={'Workflows für ' + copy.titleDe}
+                        >
+                            <ul role="list" class="kw-problem__list">
+                                {workflows.map((workflow) => (
+                                    <li>
+                                        <a href={href + '#' + workflow.id}>
+                                            <span>
+                                                <strong data-de={workflow.titleDe}>
+                                                    {workflow.title}
+                                                </strong>
+                                                {workflow.task && (
+                                                    <small data-de={workflow.taskDe}>
+                                                        {workflow.task}
+                                                    </small>
+                                                )}
+                                            </span>
+                                            <span class="kw-arrow" aria-hidden="true">
+                                                →
+                                            </span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                        <div class="kw-card__foot">
+                            <a
+                                class="kw-btn kw-btn--ghost"
+                                href={href}
+                                data-de={`Fallstudie lesen ${arrow}`}
+                            >
+                                Read the case study{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </a>
+                        </div>
+                    </article>
+                ))}
+            </WorkbenchPicker>
+        </div>
+    </section>
+
+    <section class="kw-wrap kw-section" aria-labelledby="synthetic-h">
+        <div class="kw-callout">
+            <strong id="synthetic-h" data-de="Alle Demodaten sind synthetisch">
+                All demo data is synthetic
+            </strong>
+            <p data-de='Die Demos bilden die Regeln jedes Systems mit erfundenen Datensätzen nach. Die Systeme von Hope Center werden beschrieben, nicht offengelegt. Die ganze Berufserfahrung steht im <a href="/cv/">Lebenslauf</a>.'>
+                The demos reproduce each system's rules with fictional records. Hope Center systems
+                are described, not exposed. <a href="/cv/">Read the CV</a> for the full work
+                history.
+            </p>
+        </div>
+    </section>
 </BaseLayout>
+
 <style>
-    .systems-intro {
+    .kw-problem h3 {
+        font-size: var(--kw-text-xl);
+    }
+    .kw-problem__list {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        border-block-start: 1px solid var(--kw-line);
+    }
+    .kw-problem__list a {
         display: flex;
+        align-items: center;
         justify-content: space-between;
-        align-items: flex-end;
-        flex-wrap: wrap;
-        gap: 1.25rem 2rem;
-        border-bottom: 2px solid var(--ink-primary);
-        padding-block-end: clamp(1.4rem, 3vw, 2.75rem);
-        margin-block-end: clamp(1.8rem, 3vw, 3.2rem);
+        gap: var(--kw-s3);
+        min-block-size: 52px;
+        padding-block: var(--kw-s3);
+        border-block-end: 1px solid var(--kw-line);
+        color: var(--kw-ink);
+        text-decoration: none;
     }
-    .systems-intro h1 {
-        font: 750 clamp(2.8rem, 6.2vw, 6.4rem)/0.98 var(--font-display);
-        letter-spacing: -0.065em;
-        margin: 0.65rem 0 0.9rem;
-    }
-    .systems-intro p:last-child {
-        max-width: 58ch;
-        color: var(--ink-secondary);
-    }
-    .compare-jump,
-    .file-scope a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        min-height: 44px;
-        color: var(--accent-primary);
-        font-weight: 650;
-    }
-    .system-file {
-        background: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        min-width: 0;
-    }
-    .system-file:not(:last-child) {
-        margin-bottom: 1rem;
-    }
-    .system-file > header {
-        padding: clamp(1.2rem, 3vw, 2.8rem);
-        background: var(--assembly-ink);
-        color: #fff;
-    }
-    .system-file .ownership-line {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.35rem 0.8rem;
-        align-items: baseline;
-        color: var(--assembly-lime);
-        font: 550 0.77rem/1.45 var(--font-mono);
-    }
-    .ownership-line span {
-        color: #cbd4e3;
-    }
-    .system-file > header h2 {
-        font: 680 clamp(1.85rem, 3.4vw, 3.75rem)/1.03 var(--font-display);
-        letter-spacing: -0.05em;
-        max-width: 23ch;
-        margin: 0.85rem 0;
-    }
-    .system-file > header > p:last-child {
-        color: #d7dfee;
-    }
-    .file-body {
-        display: grid;
-        grid-template-columns: 1.1fr 1fr;
-    }
-    .file-body nav {
-        padding: 0.35rem clamp(0.9rem, 2vw, 1.65rem);
-    }
-    .file-body nav a {
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        align-items: center;
-        gap: 0.75rem;
-        padding-block: 1rem;
-        color: var(--ink-primary);
-        min-height: 52px;
-    }
-    .file-body nav a + a {
-        border-top: 1px solid var(--border-hairline);
-    }
-    .file-body nav a :global(svg) {
-        color: var(--accent-primary);
-    }
-    .file-body small {
-        display: block;
-        color: var(--ink-secondary);
-        font-size: 0.84rem;
-        margin-top: 0.25rem;
-    }
-    .file-scope {
-        padding: 1.15rem clamp(1rem, 2vw, 1.65rem);
-        background: var(--bg-subtle);
-    }
-    .file-scope h3 {
-        font: 650 0.77rem/1.45 var(--font-mono);
-    }
-    .file-scope p {
-        margin: 0.45rem 0;
-        font-size: 0.91rem;
-        color: var(--ink-secondary);
-    }
-    .systems-matrix {
-        margin-top: clamp(3rem, 6vw, 6rem);
-    }
-    .systems-matrix > h2 {
-        font: 700 clamp(1.85rem, 3vw, 3rem)/1.1 var(--font-display);
-        letter-spacing: -0.045em;
-        margin: 0 0 1.5rem;
-    }
-    .systems-matrix table {
-        width: 100%;
-        table-layout: fixed;
-        border: 1px solid var(--border-hairline);
-        background: var(--bg-surface);
-    }
-    .systems-matrix :is(td, th) {
-        padding: clamp(0.8rem, 1.7vw, 1.5rem);
-        vertical-align: top;
-        border: 1px solid var(--border-hairline);
-        text-align: start;
-    }
-    .systems-matrix th:first-child {
-        width: 16%;
-        background: var(--bg-subtle);
-        font-size: 0.84rem;
-    }
-    .systems-matrix td {
-        font-size: 0.92rem;
-    }
-    h2 {
-        margin-block-start: 0.9rem;
-        font-size: 1.32rem;
-    }
-    a:hover {
+    .kw-problem__list a:hover strong {
         text-decoration: underline;
+        text-underline-offset: 0.2em;
     }
-    .table-link {
+    .kw-problem__list strong,
+    .kw-problem__list small {
         display: block;
-        color: var(--accent-primary);
-        text-decoration: underline;
-        margin-block-end: 0.5rem;
     }
-    @media (max-width: 740px) {
-        .file-body {
-            grid-template-columns: 1fr;
-        }
-        .systems-matrix :is(table, thead, tbody, tr, td, th) {
-            display: block;
-            width: 100%;
-        }
-        .systems-matrix table {
-            border: 0;
-        }
-        .systems-matrix th:first-child {
-            width: 100%;
-        }
-        .systems-matrix td::before {
-            content: attr(data-code);
-            display: block;
-            font: 600 0.72rem var(--font-mono);
-            color: var(--accent-primary);
-            margin-block-end: 0.3rem;
-        }
-        .systems-matrix tr {
-            margin-block-end: 1rem;
-        }
+    .kw-problem__list small {
+        margin-block-start: var(--kw-s1);
+        color: var(--kw-ink-2);
+        font-size: var(--kw-text-sm);
+    }
+    :global(.kw-arrow:dir(rtl)) {
+        scale: -1 1;
     }
 </style>

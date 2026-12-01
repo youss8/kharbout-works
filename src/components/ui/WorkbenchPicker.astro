@@ -1,22 +1,28 @@
 ---
 import { ArrowUpRight } from 'lucide-react';
 
+/*
+ * A list of choices beside the panel each one opens. Only the chosen panel is shown, the chosen
+ * link carries aria-current="location", and the URL hash and browser history follow the choice.
+ * `labelDe` and an item's `labelDe` carry German copy for pages with body[data-i18n].
+ */
 interface Props {
     label: string;
-    items: { id: string; label: string; context?: string }[];
+    labelDe?: string;
+    items: { id: string; label: string; labelDe?: string; context?: string }[];
 }
 
-const { items, label } = Astro.props;
+const { items, label, labelDe } = Astro.props;
 ---
 
 <workbench-picker>
-    <nav class="picker-list" aria-label={label}>
-        <h2>{label}</h2>
+    <nav class="picker-list" aria-label={label} data-de-label={labelDe}>
+        <h2 data-de={labelDe}>{label}</h2>
         {items.map((item) => (
             <a href={`#${item.id}`} data-picker-link>
                 <span>
                     {item.context && <small>{item.context}</small>}
-                    <strong>{item.label}</strong>
+                    <strong data-de={item.labelDe}>{item.label}</strong>
                 </span>
                 <ArrowUpRight size={19} aria-hidden="true" className="directional-icon" />
             </a>
@@ -92,54 +98,66 @@ const { items, label } = Astro.props;
         display: grid;
         position: sticky;
         inset-block-start: 6rem;
+        gap: var(--kw-s2);
     }
     .picker-list h2 {
-        font: 600 0.78rem/1.4 var(--font-mono);
-        color: var(--ink-secondary);
-        padding-block: 0.1rem 0.8rem;
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--kw-ink-3);
+        padding-block-end: var(--kw-s1);
     }
     .picker-list a {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 0.75rem;
+        gap: var(--kw-s3);
         min-height: 52px;
-        padding: 0.9rem 0.95rem;
-        color: var(--ink-primary);
-        border: 1px solid var(--border-hairline);
-        margin-block-start: -1px;
+        padding: var(--kw-s3) var(--kw-s4);
+        color: var(--kw-ink);
+        border: 1px solid var(--kw-line);
+        border-radius: var(--kw-r-md);
         text-decoration: none;
-        background: var(--bg-surface);
+        background: var(--kw-surface);
+        transition:
+            border-color var(--kw-fast) var(--kw-ease),
+            background-color var(--kw-fast) var(--kw-ease);
     }
     .picker-list a small {
         display: block;
-        font: 500 0.7rem/1.4 var(--font-mono);
-        color: var(--ink-muted);
-        margin-bottom: 0.2rem;
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        color: var(--kw-ink-3);
+        margin-bottom: var(--kw-s1);
     }
     .picker-list a strong {
-        font: 650 1rem/1.25 var(--font-display);
+        font: 650 var(--kw-text-md) / 1.25 var(--kw-font-display);
     }
+    /* The chosen problem is filled with the action colour; both theme sets keep its text legible. */
     .picker-list a[aria-current] {
-        background: var(--assembly-blue);
-        color: white;
-        border-color: var(--assembly-blue);
         position: relative;
+        background: var(--kw-action);
+        color: var(--kw-on-action);
+        border-color: var(--kw-action);
+        box-shadow: inset 4px 0 0 var(--kw-marker);
+    }
+    [dir='rtl'] .picker-list a[aria-current] {
+        box-shadow: inset -4px 0 0 var(--kw-marker);
     }
     .picker-list a[aria-current] small {
-        color: #edf3ff;
+        color: inherit;
     }
     .picker-list a[aria-current] :global(svg) {
-        color: var(--assembly-lime);
+        color: var(--kw-marker);
     }
     .picker-list a:hover:not([aria-current]) {
-        background: var(--accent-tint);
+        border-color: var(--kw-ink);
+        background: var(--kw-sunken);
     }
     .picker-panels {
         min-inline-size: 0;
     }
     workbench-picker[data-ready] .picker-panels :global([data-picker-panel]:not([hidden])) {
-        animation: panel-enter 170ms ease-out;
+        animation: panel-enter var(--kw-fast) var(--kw-ease-out);
     }
     @keyframes panel-enter {
         from {
@@ -154,13 +172,13 @@ const { items, label } = Astro.props;
     @media (max-width: 760px) {
         workbench-picker {
             grid-template-columns: minmax(0, 1fr);
-            gap: 1.35rem;
+            gap: var(--kw-s5);
         }
         .picker-list {
             position: static;
         }
         .picker-list a {
-            padding: 0.62rem 0.78rem;
+            padding: var(--kw-s2) var(--kw-s3);
         }
     }
     @media (prefers-reduced-motion: reduce) {

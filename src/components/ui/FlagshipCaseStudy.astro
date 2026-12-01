@@ -1,15 +1,28 @@
 ---
+/*
+ * A flagship case study, following docs/design/redesign/case-study.html: the pinned page header
+ * (M5) with the sheet sliding over it, a contents aside, then workflows, contribution, decisions,
+ * the team maintenance example, outcomes and the technical reference. Every line comes from the
+ * system's mdx entry; `copy` only adds the sentence-case title and the study's screen.
+ * Slots: `workflows` (SystemSandboxes) and the default slot (the mdx technical reference).
+ * The layout classes live in src/styles/kw/pages/t7.css.
+ */
 import type { CollectionEntry } from 'astro:content';
-import { ArrowDown, ArrowRight, Boxes, CodeXml, Play } from 'lucide-react';
+import Evidence from '../kw/Evidence.astro';
+import PageHead from '../kw/PageHead.astro';
+import Screen from '../kw/Screen.astro';
 import SectionRail from './SectionRail.astro';
+import type { CaseFileCopy } from '../../data/case-files';
 
 type System = CollectionEntry<'systems'>['data'];
 interface Props {
     data: System;
     presentation: NonNullable<System['presentation']>;
+    copy: CaseFileCopy;
+    readingTime: string;
 }
 
-const { data, presentation } = Astro.props;
+const { data, presentation, copy, readingTime } = Astro.props;
 const { maintenance } = presentation;
 const chapters: [string, string][] = [
     ['sandboxes', 'Workflows'],
@@ -17,419 +30,205 @@ const chapters: [string, string][] = [
     ['decisions', 'Design decisions'],
 ];
 if (maintenance) chapters.push(['maintenance', 'Team maintenance']);
-chapters.push(['technical-reference', 'Technical reference']);
+chapters.push(['outcomes', 'Outcomes'], ['technical-reference', 'Technical reference']);
+
+// The lead marks the introduction's closing sentence: what the system changed.
+const intro = presentation.introduction.trim();
+const cut = intro.lastIndexOf('. ', intro.length - 2);
+const opening = cut > 0 ? intro.slice(0, cut + 2) : '';
+const changed = (cut > 0 ? intro.slice(cut + 2) : intro).replace(/\.$/, '');
+// Each decision's closing sentence states what it made possible.
+const result = (rationale: string) => rationale.split(/(?<=\.)\s+/).at(-1) ?? rationale;
+const [firstWorkflow, ...otherWorkflows] = presentation.workflows;
+const contribution: [string, string[]][] = [
+    ['Designed', presentation.designed],
+    ['Built', presentation.built],
+];
 ---
 
-<article class="flagship page-shell">
-    <header class="case-hero">
-        <div class="case-intro">
-            <a class="systems-link" href="/systems/">
-                All case studies
-            </a>
-            <h1
-                class="case-transition-title"
-                style={`--case-title: case-${data.code.toLowerCase()}`}
-            >
-                {presentation.headline}
-            </h1>
-            <p>{presentation.introduction}</p>
-            <dl class="case-facts">
-                <div>
-                    <dt>Contribution</dt>
-                    <dd>{data.scopeNote}</dd>
-                </div>
+<div class="kw-pinwrap">
+    <div class="kw-pin">
+        <PageHead
+            class="kw-wrap kw-casehead"
+            crumbs={[{ label: 'Work', href: '/systems/' }, { label: copy.title }]}
+            eyebrow={copy.eyebrow}
+        >
+            <Fragment slot="title">{copy.title}</Fragment>
+            <Fragment slot="lead">
+                {[
+                    `${data.subtitle}. ${opening}`,
+                    <span class="kw-mark" data-draw>
+                        {changed}
+                    </span>,
+                    '.',
+                ]}
+            </Fragment>
+            <div class="kw-cluster">
+                <Evidence kind="tested">Runnable demo</Evidence>
+                <span class="kw-tag">Co-built · {data.teamSize}</span>
+                <span class="kw-tag" data-reading-time="#case-body">
+                    {readingTime}
+                </span>
+            </div>
+            <dl class="kw-ownership kw-ownership--prose">
                 <div>
                     <dt>Who used it</dt>
                     <dd>{data.realWorldScale}</dd>
                 </div>
-            </dl>
-        </div>
-        <nav class="workflow-picker" aria-label="Open a workflow">
-            <div class="picker-heading">
-                <Play size={16} aria-hidden="true" /> Try with sample data
-            </div>
-            {presentation.workflows.map((workflow) => (
-                <a href={'#' + workflow.id}>
-                    <span>
-                        <strong>{workflow.title}</strong>
-                        <small>{workflow.task}</small>
-                    </span>
-                    <ArrowDown size={17} aria-hidden="true" />
-                </a>
-            ))}
-        </nav>
-    </header>
-
-    <div class="case-reader">
-        <SectionRail links={chapters} />
-        <div class="case-chapters">
-            <div class="case-band workflow-band">
-                <slot name="workflows" />
-            </div>
-
-            <section id="scope" class="case-band" aria-labelledby="contribution-heading">
-                <h2 id="contribution-heading">What I designed and built</h2>
-                <div class="contribution-grid">
-                    <section class="case-card">
-                        <div class="card-title">
-                            <span>
-                                <Boxes size={20} strokeWidth={1.7} aria-hidden="true" />
-                            </span>
-                            <h3>Designed</h3>
-                        </div>
-                        <ul>
-                            {presentation.designed.map((item) => (
-                                <li>{item}</li>
-                            ))}
-                        </ul>
-                    </section>
-                    <section class="case-card">
-                        <div class="card-title">
-                            <span>
-                                <CodeXml size={20} strokeWidth={1.7} aria-hidden="true" />
-                            </span>
-                            <h3>Built</h3>
-                        </div>
-                        <ul>
-                            {presentation.built.map((item) => (
-                                <li>{item}</li>
-                            ))}
-                        </ul>
-                    </section>
+                <div>
+                    <dt>My contribution</dt>
+                    <dd>{data.scopeNote}</dd>
                 </div>
-            </section>
-
-            <section id="decisions" class="case-band" aria-labelledby="decisions-heading">
-                <h2 id="decisions-heading">Design decisions</h2>
-                <div class="decision-grid">
-                    {presentation.decisions.map((decision) => (
-                        <section class="case-card decision">
-                            <h3>{decision.title}</h3>
-                            <p>{decision.rationale}</p>
-                            <a href={'#' + decision.workflow}>
-                                {decision.action}{' '}
-                                <ArrowRight
-                                    size={15}
-                                    className="directional-icon"
-                                    aria-hidden="true"
-                                />
-                            </a>
-                        </section>
+            </dl>
+            <nav class="kw-stack" style="--space: var(--kw-s2)" aria-label="Open a workflow">
+                <p class="kw-eyebrow">Try with sample data</p>
+                <div class="kw-cluster">
+                    <a class="kw-btn kw-btn--primary" href={'#' + firstWorkflow.id}>
+                        {firstWorkflow.title}{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
+                    </a>
+                    {otherWorkflows.map((workflow) => (
+                        <a class="kw-btn kw-btn--secondary" href={'#' + workflow.id}>
+                            {workflow.title}{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                ↓
+                            </span>
+                        </a>
                     ))}
                 </div>
-            </section>
+            </nav>
+        </PageHead>
+    </div>
 
-            {maintenance && (
-                <section id="maintenance" class="case-band" aria-labelledby="maintenance-heading">
-                    <h2 id="maintenance-heading">{maintenance.title}</h2>
-                    <dl class="case-facts case-maintenance">
-                        <div>
-                            <dt>Problem</dt>
-                            <dd>{maintenance.problem}</dd>
-                        </div>
-                        <div>
-                            <dt>Team fix</dt>
-                            <dd>{maintenance.fix}</dd>
-                        </div>
-                        <div>
-                            <dt>Verification</dt>
-                            <dd>{maintenance.verification}</dd>
-                        </div>
-                    </dl>
-                    <nav class="technical-links" aria-label="Maintenance evidence">
-                        <a href={maintenance.changeUrl}>Read the team’s fix</a>
-                        <a href={maintenance.mergeUrl}>Open the merged pull request</a>
-                    </nav>
+    <div class="kw-sheet">
+        <div class="kw-wrap kw-with-aside kw-case">
+            <SectionRail class="kw-aside kw-noprint" links={chapters} />
+            <article id="case-body" class="kw-stack" style="--space: var(--kw-s8)">
+                <slot name="workflows" />
+
+                <section id="scope" class="kw-stack" aria-labelledby="contribution-heading">
+                    <h2 id="contribution-heading">What I designed and built</h2>
+                    <div class="kw-cards" style="--min: 18rem">
+                        {contribution.map(([heading, items]) => (
+                            <section class="kw-card">
+                                <h3>{heading}</h3>
+                                <ul class="kw-case__list">
+                                    {items.map((item) => (
+                                        <li>{item}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        ))}
+                    </div>
                 </section>
-            )}
 
-            <section id="technical-reference" class="case-band" aria-labelledby="technical-heading">
-                <h2 id="technical-heading">Technical reference</h2>
-                <p class="technical-ownership">
-                    <strong>Contribution scope</strong> {data.ownershipPercent} · {data.teamSize}
-                </p>
-                <nav class="technical-links" aria-label="Technical reference sections">
-                    <a href="#architecture">Architecture</a>
-                    <a href="#audit">Codebase audit</a>
-                    <a href="#modeling">Data modeling</a>
-                    <a href="#diagram">Entity relationships</a>
-                    <a href="#permissions">Access and roles</a>
-                </nav>
-                <div class="study-copy technical-copy">
-                    <slot />
-                </div>
-            </section>
+                <section
+                    id="decisions"
+                    class="kw-stack"
+                    style="--space: var(--kw-s5)"
+                    aria-labelledby="decisions-heading"
+                >
+                    <h2 id="decisions-heading">Design decisions</h2>
+                    <div class="kw-cards" style="--min: 15rem">
+                        {presentation.decisions.map((decision) => (
+                            <section class="kw-card decision">
+                                <h3>{decision.title}</h3>
+                                <p class="kw-small">{decision.rationale}</p>
+                                <div class="kw-card__foot">
+                                    <a href={'#' + decision.workflow}>
+                                        {decision.action}{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            ↑
+                                        </span>
+                                    </a>
+                                </div>
+                            </section>
+                        ))}
+                    </div>
+                </section>
+
+                {maintenance && (
+                    <section
+                        id="maintenance"
+                        class="kw-stack"
+                        aria-labelledby="maintenance-heading"
+                    >
+                        <div class="kw-stack" style="--space: var(--kw-s2)">
+                            <p class="kw-eyebrow">Team maintenance</p>
+                            <h2 id="maintenance-heading">{maintenance.title}</h2>
+                        </div>
+                        <dl class="kw-case__facts">
+                            <div>
+                                <dt>Problem</dt>
+                                <dd>{maintenance.problem}</dd>
+                            </div>
+                            <div>
+                                <dt>Team fix</dt>
+                                <dd>{maintenance.fix}</dd>
+                            </div>
+                            <div>
+                                <dt>Verification</dt>
+                                <dd>{maintenance.verification}</dd>
+                            </div>
+                        </dl>
+                        <nav class="kw-case__links" aria-label="Maintenance evidence">
+                            <a href={maintenance.changeUrl}>Read the team’s fix</a>
+                            <a href={maintenance.mergeUrl}>Open the merged pull request</a>
+                        </nav>
+                    </section>
+                )}
+
+                <section
+                    id="outcomes"
+                    class="kw-stack"
+                    style="--space: var(--kw-s5)"
+                    aria-labelledby="outcomes-heading"
+                >
+                    <h2 id="outcomes-heading">Outcomes</h2>
+                    <p class="kw-outcome">{data.realWorldScale}</p>
+                    <ul role="list" class="kw-cards kw-case__results" style="--min: 15rem">
+                        {presentation.decisions.map((decision) => (
+                            <li>
+                                <strong>{decision.title}</strong>
+                                <p class="kw-muted">{result(decision.rationale)}</p>
+                            </li>
+                        ))}
+                    </ul>
+                    <Screen
+                        src={copy.studyScreen.src}
+                        alt={copy.studyScreen.alt}
+                        url={copy.studyScreen.url}
+                        focus={copy.studyScreen.focus}
+                        ratio="16 / 9"
+                    >
+                        {copy.studyScreen.caption}
+                    </Screen>
+                </section>
+
+                <section
+                    id="technical-reference"
+                    class="kw-stack"
+                    aria-labelledby="technical-heading"
+                >
+                    <h2 id="technical-heading">Technical reference</h2>
+                    <p class="kw-small">
+                        <strong>Contribution scope</strong> {data.ownershipPercent} ·{' '}
+                        {data.teamSize}
+                    </p>
+                    <nav class="kw-case__links" aria-label="Technical reference sections">
+                        <a href="#architecture">Architecture</a>
+                        <a href="#audit">Codebase audit</a>
+                        <a href="#modeling">Data modeling</a>
+                        <a href="#diagram">Entity relationships</a>
+                        <a href="#permissions">Access and roles</a>
+                    </nav>
+                    <div class="kw-case__reference">
+                        <slot />
+                    </div>
+                </section>
+            </article>
         </div>
     </div>
-</article>
-<style>
-    .flagship {
-        padding-block-start: clamp(0.85rem, 4vw, 3.75rem);
-        --band-gap: clamp(2.2rem, 5vw, 4.5rem);
-    }
-    .case-reader {
-        display: grid;
-        grid-template-columns: minmax(10.5rem, 0.55fr) minmax(0, 3.8fr);
-        align-items: start;
-        gap: clamp(1.25rem, 3.4vw, 3.8rem);
-        padding-block-start: clamp(1.1rem, 2.7vw, 2.6rem);
-        border-block-start: 2px solid var(--ink-primary);
-    }
-    .case-chapters {
-        min-inline-size: 0;
-    }
-    .case-reader .workflow-band {
-        margin-block-start: 0;
-    }
-    .case-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-        align-items: center;
-        gap: clamp(1.25rem, 5vw, 5rem);
-        margin-block-end: clamp(1.35rem, 3vw, 2.6rem);
-    }
-    .case-intro {
-        min-inline-size: 0;
-    }
-    .case-maintenance {
-        max-inline-size: 72ch;
-    }
-    .systems-link {
-        display: inline-flex;
-        align-items: center;
-        min-block-size: 44px;
-        color: var(--accent-primary);
-        font-size: 0.84rem;
-        font-weight: 700;
-        text-underline-offset: 0.22em;
-    }
-    .systems-link:hover {
-        text-decoration: underline;
-    }
-    .case-intro h1 {
-        max-inline-size: 17ch;
-        margin-block: 0.4rem 0.8rem;
-        font-size: clamp(2rem, 5vw, 4.65rem);
-        line-height: 1.02;
-        font-weight: 700;
-        letter-spacing: -0.055em;
-        text-wrap: pretty;
-    }
-    .case-intro p {
-        max-inline-size: 52ch;
-        color: var(--ink-secondary);
-        font-size: clamp(0.92rem, 1.4vw, 1.14rem);
-        line-height: 1.65;
-    }
-    .case-facts {
-        display: grid;
-        gap: 0.65rem;
-        max-inline-size: 62ch;
-        margin-block-start: 1rem;
-        padding-block-start: 0.8rem;
-        border-block-start: 1px solid var(--border-hairline);
-        font-size: 0.9rem;
-        line-height: 1.5;
-    }
-    .case-facts dt {
-        font-weight: 700;
-    }
-    .case-facts dd {
-        color: var(--ink-secondary);
-    }
-    .workflow-picker {
-        display: grid;
-        gap: 0.45rem;
-        padding: clamp(0.55rem, 1.5vw, 0.9rem);
-        min-inline-size: 0;
-        border: 1px solid var(--border-hairline);
-        border-radius: 0;
-        color: #fff;
-        background: var(--assembly-ink);
-    }
-    .picker-heading {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.4rem 0.5rem 0.25rem;
-        font-size: 0.81rem;
-        font-weight: 700;
-    }
-    .workflow-picker a {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 0.65rem;
-        min-block-size: 44px;
-        border: 1px solid var(--border-hairline);
-        border-radius: 0;
-        background: var(--bg-surface);
-        color: var(--ink-primary);
-        padding: clamp(0.6rem, 1.6vw, 0.95rem);
-        text-decoration: none;
-    }
-    .workflow-picker a:hover {
-        background: var(--accent-tint);
-        border-color: var(--accent-primary);
-    }
-    .workflow-picker a:focus-visible {
-        outline-color: var(--assembly-lime);
-    }
-    .workflow-picker strong,
-    .workflow-picker small {
-        display: block;
-    }
-    .workflow-picker strong {
-        font-size: clamp(0.88rem, 1.5vw, 1.04rem);
-    }
-    .workflow-picker small {
-        margin-block-start: 0.12rem;
-        font-size: 0.77rem;
-        color: var(--ink-secondary);
-    }
-    .workflow-picker a :global(svg) {
-        color: var(--accent-primary);
-    }
-    .case-band {
-        min-inline-size: 0;
-        margin-block-start: var(--band-gap);
-    }
-    .workflow-band {
-        margin-block-start: clamp(1.4rem, 3vw, 2.6rem);
-    }
-    .case-band > h2 {
-        font-family: var(--font-display);
-        font-size: clamp(1.55rem, 3.2vw, 2.65rem);
-        font-weight: 700;
-        margin-block-end: 1rem;
-    }
-    .contribution-grid,
-    .decision-grid {
-        display: grid;
-        gap: 0.75rem;
-    }
-    .contribution-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
-    }
-    .decision-grid {
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-    }
-    .case-card {
-        display: grid;
-        align-content: start;
-        gap: 0.55rem;
-        min-inline-size: 0;
-        padding: clamp(0.85rem, 2vw, 1.35rem);
-        border: 1px solid var(--border-hairline);
-        border-radius: 0;
-        background: var(--bg-surface);
-    }
-    .case-card h3 {
-        font-size: clamp(1.04rem, 1.75vw, 1.25rem);
-        font-weight: 700;
-    }
-    .card-title {
-        display: flex;
-        gap: 0.65rem;
-        align-items: center;
-    }
-    .card-title > span {
-        display: grid;
-        place-items: center;
-        inline-size: 2.2rem;
-        block-size: 2.2rem;
-        color: var(--accent-primary);
-        background: var(--accent-tint);
-        border-radius: 0.45rem;
-    }
-    .case-card ul {
-        display: grid;
-        gap: 0.4rem;
-        padding-inline-start: 1.15rem;
-        list-style: disc;
-    }
-    .case-card p,
-    .case-card li,
-    .technical-ownership {
-        color: var(--ink-secondary);
-        font-size: 0.87rem;
-        line-height: 1.65;
-    }
-    .case-card li::marker {
-        color: var(--accent-primary);
-    }
-    .technical-ownership {
-        margin-block-end: 0.75rem;
-    }
-    .technical-ownership strong {
-        color: var(--ink-primary);
-        margin-inline-end: 0.2rem;
-    }
-    .decision {
-        grid-template-rows: auto 1fr auto;
-    }
-    .decision a,
-    .technical-links a {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.35rem;
-        min-block-size: 44px;
-        inline-size: fit-content;
-        color: var(--accent-primary);
-        font-size: 0.85rem;
-        font-weight: 700;
-        text-underline-offset: 0.22em;
-    }
-    .decision a:hover,
-    .technical-links a:hover {
-        text-decoration: underline;
-    }
-    .technical-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.2rem 1rem;
-        border-block: 1px solid var(--border-hairline);
-        padding-block: 0.25rem;
-    }
-    .technical-copy {
-        max-inline-size: 72rem;
-    }
-    .technical-copy :global(h2) {
-        margin-block: clamp(1.65rem, 3vw, 2.5rem) 0.65rem;
-        font-size: clamp(1.2rem, 2.25vw, 1.8rem);
-        font-weight: 700;
-    }
-    .technical-copy :global(table) {
-        table-layout: fixed;
-        border: 1px solid var(--border-hairline);
-    }
-    .technical-copy :global(:is(th, td)) {
-        overflow-wrap: anywhere;
-        padding: clamp(0.4rem, 1.3vw, 0.75rem);
-    }
-    .technical-copy :global(th:first-child) {
-        inline-size: 34%;
-    }
-    .technical-copy :global(#audit + p + table th:first-child) {
-        inline-size: 74%;
-    }
-    @media (max-width: 1150px) {
-        .case-reader {
-            grid-template-columns: minmax(0, 1fr);
-        }
-        .case-reader :global(.section-rail) {
-            position: static;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.25rem 0.5rem;
-        }
-        .case-reader :global(.section-rail > p) {
-            width: 100%;
-        }
-    }
-    @media (max-width: 720px) {
-        .case-hero {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-</style>
+</div>

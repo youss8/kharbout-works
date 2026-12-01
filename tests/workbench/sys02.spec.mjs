@@ -108,3 +108,13 @@ test('asSigned reads the original snapshot and masks both pay tiers for the plat
   await desk.getByRole('button', { name: 'Reset Demo State' }).click();
   await expect(desk.getByRole('tab', { name: 'Attendance month' })).toHaveAttribute('aria-selected', 'true');
 });
+
+test('the case study closes with outcomes from the case data and fits a 320px screen', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 });
+  await page.reload();
+  const outcomes = page.locator('#outcomes');
+  await expect(outcomes.getByRole('heading', { name: 'Outcomes', level: 2 })).toBeVisible();
+  await expect(outcomes.locator('.kw-outcome')).toContainText('Five HR staff and about 50 team members');
+  await expect(outcomes.locator('.kw-screen img')).toHaveAttribute('src', '/screens/leave-engine.jpg');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});

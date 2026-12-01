@@ -165,3 +165,13 @@ test("estate deduplicates threshold and availability alerts and clears loan obli
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(errors).toEqual([]);
 });
+
+test("the prototype case study opens with its scope, a real screen and both sandboxes", async ({ page }) => {
+  await page.goto(path);
+  await expect(page.locator(".kw-pagehead .kw-pill")).toHaveText("Held from live fleet rollout");
+  const scope = page.locator("#scope");
+  await expect(scope.getByRole("heading", { name: "Ownership and scope", level: 2 })).toBeVisible();
+  await expect(scope).toContainText("~900–1,000 assets");
+  await expect(scope.locator(".kw-screen img")).toHaveAttribute("src", "/screens/service-desk.jpg");
+  await expect(page.locator("#sandboxes .sandbox")).toHaveCount(2);
+});

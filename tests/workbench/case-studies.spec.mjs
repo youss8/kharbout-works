@@ -34,9 +34,9 @@ test('synthetic branch allocations reconcile with the original estate fixture', 
     }
 });
 
-test('matrix links reach all six sandboxes', async ({ page }) => {
+test('case file links reach all six sandboxes', async ({ page }) => {
     await page.goto('/systems/');
-    const links = await page.locator('a.table-link').evaluateAll(items => items.map(item => item.href));
+    const links = await page.locator('.kw-casefile .kw-card__foot a').evaluateAll(items => items.map(item => item.href));
     expect(new Set(links).size).toBe(6);
     for (const href of links) {
         const response = await page.goto(href);
@@ -60,7 +60,48 @@ test('a problem selection exposes its two workflows and follows browser history'
     await expect(hr).toBeVisible();
     await page.reload();
     await expect(hr).toBeVisible();
+    // The current problem stays readable in dark mode: its text must contrast with its fill.
+    await page.getByRole('button', { name: 'Dark mode' }).click();
+    const contrast = await choice.evaluate(link => {
+        const rgb = value => value.match(/[\d.]+/g).slice(0, 3).map(Number);
+        const luminance = ([r, g, b]) => [r, g, b]
+            .map(c => c / 255)
+            .map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+        const style = getComputedStyle(link);
+        const [a, b] = [luminance(rgb(style.color)), luminance(rgb(style.backgroundColor))].sort((x, y) => y - x);
+        return (a + 0.05) / (b + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
 });
+
+test('the Work index presents three case files with real screens and German copy', async ({ page }) => {
+    await page.goto('/systems/');
+    await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three systems and what I owned in each');
+    const files = page.locator('.kw-casefile');
+    await expect(files).toHaveCount(3);
+    for (const file of await files.all()) {
+        await expect(file.locator('.kw-outcome')).not.toBeEmpty();
+        await expect(file.locator('.kw-screen img')).toHaveAttribute('src', /^\/screens\/.+\.jpg$/);
+    }
+    await expect(page.locator('.kw-stack-cards > .kw-casefile')).toHaveCount(2);
+    await page.evaluate(() => localStorage.setItem('yok-lang', 'de'));
+    await page.reload();
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Drei Systeme und was ich in jedem verantwortet habe');
+    await expect(page).toHaveTitle(/^Projekte/);
+    await page.evaluate(() => localStorage.removeItem('yok-lang'));
+});
+
+for (const path of ['/systems/', '/systems/' + cases[0] + '/']) {
+    test(path + ' fits a 320px screen with reduced motion', async ({ page }) => {
+        await page.setViewportSize({ width: 320, height: 740 });
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    });
+}
 
 test('expanded demo retains the edited leave quote and returns to its launch control', async ({ page }) => {
     await page.goto('/systems/02-hr-lifecycle-crm/#leave-engine');
@@ -87,8 +128,8 @@ test('expanded demo retains the edited leave quote and returns to its launch con
 
 for (const [slug, chapterCount] of [
     [cases[0], 7],
-    [cases[1], 4],
-    [cases[2], 5],
+    [cases[1], 5],
+    [cases[2], 6],
 ]) {
     test(slug + ' displays both static ER diagram themes and zooms without loading Mermaid', async ({ page }) => {
         const errors = [];
@@ -114,8 +155,10 @@ for (const [slug, chapterCount] of [
         const contents = page.getByRole('navigation', { name: 'Case study contents' });
         await expect(contents.getByRole('link')).toHaveCount(chapterCount);
         if (slug === cases[0]) {
-            await expect(page.locator('.side-case-heading')).toContainText('Prototype for service requests');
-            await expect(page.locator('.side-case-heading')).toContainText('fleet rollout stayed on hold');
+            const opening = page.locator('.kw-pagehead');
+            await expect(opening).toContainText('Prototype for service requests');
+            await expect(opening).toContainText('fleet rollout stayed on hold');
+            await expect(opening.getByRole('navigation', { name: 'Open a workflow' }).getByRole('link')).toHaveCount(2);
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
         expect(errors).toEqual([]);
@@ -133,9 +176,10 @@ for (const [slug, first, second, adoption] of [
         await page.locator('html').evaluate(html => { html.dir = 'rtl'; });
         await page.evaluate(() => document.fonts.ready);
 
-        const opening = page.locator('.case-hero');
-        await expect(opening.locator('.case-facts')).toContainText('Laravel');
-        await expect(opening.locator('.case-facts')).toContainText('Livewire');
+        const opening = page.locator('.kw-pagehead');
+        await expect(opening.locator('.kw-ownership')).toContainText('Laravel');
+        await expect(opening.locator('.kw-ownership')).toContainText('Livewire');
+        await expect(opening.locator('[data-reading-time]')).toHaveText(/^\d+ min read$/);
         await expect(opening.getByText(new RegExp(adoption))).toBeInViewport();
         await expect(opening).not.toContainText('80%');
         const picker = opening.getByRole('navigation', { name: 'Open a workflow' });
@@ -150,8 +194,8 @@ for (const [slug, first, second, adoption] of [
         await expect(page).toHaveURL(new RegExp('#' + second + '$'));
         await expect(page.locator('#' + second)).toBeInViewport();
 
-        const sections = await page.locator('section:is(#sandboxes, #scope, #decisions, #technical-reference)').evaluateAll(elements => elements.map(element => element.id));
-        expect(sections).toEqual(['sandboxes', 'scope', 'decisions', 'technical-reference']);
+        const sections = await page.locator('section:is(#sandboxes, #scope, #decisions, #outcomes, #technical-reference)').evaluateAll(elements => elements.map(element => element.id));
+        expect(sections).toEqual(['sandboxes', 'scope', 'decisions', 'outcomes', 'technical-reference']);
         const contents = page.getByRole('navigation', { name: 'Case study contents' });
         await contents.getByRole('link', { name: 'My contribution' }).press('Enter');
         await expect(page).toHaveURL(/#scope$/);

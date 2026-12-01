@@ -7,7 +7,7 @@
 .ops-heading small, .ops-caption, .ops-notice { color: var(--ink-secondary); font-size: .76rem; }
 .ops-heading small, .ops-caption, .ops-dates dd, .ops-readouts dd, .ops-state, .desk-sla, .flow-day, .patch-ports button, .ops-kpis strong { font-family: var(--font-mono); }
 .ops-heading small { display: block; margin-block-end: .3rem; font-size: .64rem; text-transform: uppercase; }
-.it-ops button, .it-ops select, .it-ops input:not([type=checkbox]):not([type=range]), .it-ops textarea { border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg-surface); color: var(--ink-primary); font: inherit; font-size: .8rem; min-height: 35px; padding: .32rem .5rem; }
+.it-ops button, .it-ops select, .it-ops input:not([type=checkbox]):not([type=range]), .it-ops textarea { border: 1px solid var(--border-strong); border-radius: var(--kw-r-sm); background: var(--bg-surface); color: var(--ink-primary); font: inherit; font-size: .8rem; min-height: 35px; padding: .32rem .5rem; }
 .it-ops button { width: fit-content; }
 .it-ops button:hover, .it-ops button[aria-pressed=true] { background-color: var(--accent-tint); border-color: var(--accent-primary); color: var(--accent-primary); }
 .it-ops button.ops-primary { background: var(--accent-primary); color: var(--bg-surface); border-color: var(--accent-primary); }
@@ -29,7 +29,7 @@
 .it-ops .ops-text-action { text-align: start; background: none; border: 0; border-radius: 0; padding: .1rem 0; min-height: 0; color: var(--accent-primary); font-weight: 600; }
 .ops-text-action:hover { text-decoration: underline; }
 .it-ops th small, .ops-list small, .patch-ports small { display: block; font-size: .64rem; color: var(--ink-secondary); font-weight: 400; }
-.ops-state { display: inline-flex; white-space: nowrap; align-items: center; border-radius: 2px; border: 1px solid var(--border-strong); padding: .08rem .25rem; font-size: .66rem; }
+.ops-state { display: inline-flex; white-space: nowrap; align-items: center; border-radius: var(--kw-r-sm); border: 1px solid var(--border-strong); padding: .08rem .25rem; font-size: .66rem; }
 .ops-state.surface { color: var(--status-ok); background: var(--status-ok-tint); }
 .ops-state.critical { color: var(--bg-surface); background: var(--status-crit); border-color: var(--status-crit); }
 .desk-sla { min-inline-size: 5.5rem; font-size: .67rem; }
@@ -40,7 +40,7 @@
 .ops-bulk { flex-basis: 100%; align-items: center; padding: .5rem .75rem; background: var(--accent-tint); border-inline-start: 3px solid var(--accent-primary); font-size: .8rem; }
 .ops-bulk label { grid-auto-flow: column; align-items: center; }
 .ops-notice:empty { display: none; }
-.it-ops .ops-dialog { inset: 0; margin: auto; max-height: calc(100dvh - 2rem); max-inline-size: calc(100vw - 2rem); width: 26rem; background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong); border-radius: 6px; padding: 0; overflow: auto; }
+.it-ops .ops-dialog { inset: 0; margin: auto; max-height: calc(100dvh - 2rem); max-inline-size: calc(100vw - 2rem); width: 26rem; background: var(--bg-surface); color: var(--ink-primary); border: 1px solid var(--border-strong); border-radius: var(--kw-r-md); box-shadow: var(--kw-shadow-2); padding: 0; overflow: auto; }
 .ops-dialog::backdrop { background: rgb(9 17 12 / 48%); }
 .ops-dialog-body, .ops-stack { display: grid; gap: .75rem; }
 .ops-ticket-detail { display: grid; gap: .65rem; padding: .75rem; background: var(--bg-surface); border-inline-start: 3px solid var(--accent-primary); }

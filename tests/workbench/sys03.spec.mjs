@@ -113,3 +113,13 @@ test('KPI tables and funding nodes fit a 375px screen and the paths follow resiz
         expect(widths.internal).toBeLessThanOrEqual(widths.visible + 1);
     }
 });
+
+test('the case study closes with outcomes from the case data and fits a 320px screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    await page.goto(route);
+    const outcomes = page.locator('#outcomes');
+    await expect(outcomes.getByRole('heading', { name: 'Outcomes', level: 2 })).toBeVisible();
+    await expect(outcomes.locator('.kw-outcome')).toContainText('Nearly 20 people');
+    await expect(outcomes.locator('.kw-screen img')).toHaveAttribute('src', '/screens/kpi-cockpit.jpg');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+});
