@@ -15,21 +15,23 @@
   a:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
   code, kbd, samp { font-family: var(--kw-font-mono); font-size: 0.92em; }
 }
-html { -webkit-text-size-adjust: 100%; }
-body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+  [lang="ar"] { font-family: var(--kw-font-arabic); }
+  ::selection { background: var(--kw-marker); color: var(--kw-marker-ink); }
+  :not(pre) > code { background: var(--kw-sunken); padding: 0.1em 0.35em; border-radius: var(--kw-r-sm); }
+  kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-radius: var(--kw-r-sm); padding: 0 0.4em; font-size: var(--kw-text-xs); background: var(--kw-surface); }
+}
 [hidden] { display: none !important; }
-ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
-[lang="ar"] { font-family: var(--kw-font-arabic); }
-::selection { background: var(--kw-marker); color: var(--kw-marker-ink); }
+/* Deliberately unlayered: DESIGN.md requires a visible focus ring on every element, so utilities must not remove it. */
 :focus-visible, .kw-focus {
   outline: 3px solid var(--kw-ink);
   outline-offset: 2px;
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-marker) 70%, transparent);
-  border-radius: var(--kw-r-sm);
 }
 .kw-mono { font-family: var(--kw-font-mono); font-size: 0.92em; }
-:not(pre) > code { background: var(--kw-sunken); padding: 0.1em 0.35em; border-radius: var(--kw-r-sm); }
-kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-radius: var(--kw-r-sm); padding: 0 0.4em; font-size: var(--kw-text-xs); background: var(--kw-surface); }
 .kw-skip { position: absolute; inset-inline-start: var(--kw-s4); top: var(--kw-s4); z-index: 100; padding: var(--kw-s3) var(--kw-s4); background: var(--kw-action); color: var(--kw-on-action); border-radius: var(--kw-r-md); transform: translateY(-200%); }
 .kw-skip:focus { transform: none; }
 .kw-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -99,8 +101,8 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
   border-radius: 0.12em 0.3em 0.18em 0.35em;
 }
 [dir="rtl"] .kw-mark { background-position: 100% 70%; }
-.kw-mark[data-draw] { --p: 0%; color: inherit; transition: background-size var(--kw-mark-dur) var(--kw-ease), color var(--kw-mark-dur) var(--kw-ease); }
-.kw-mark[data-draw="on"] { --p: 100%; color: var(--kw-marker-ink); }
+.kw-js .kw-mark[data-draw] { --p: 0%; color: inherit; transition: background-size var(--kw-mark-dur) var(--kw-ease), color var(--kw-mark-dur) var(--kw-ease); }
+.kw-js .kw-mark[data-draw="on"] { --p: 100%; color: var(--kw-marker-ink); }
 /* On dark paper the marked phrase switches to dark ink as the stroke lands, keeping contrast. */
 
 
@@ -378,12 +380,14 @@ fieldset.kw-stack legend { font-weight: 700; padding: 0; margin-block-end: var(-
 /* U2 · Scroll-filled thesis (M14) */
 .kw-thesis { padding-block: var(--kw-section); background: var(--kw-paper); }
 .kw-thesis__text { font: 700 var(--kw-text-3xl)/1.08 var(--kw-font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.03em; max-inline-size: 24ch; text-wrap: balance; }
-.kw-thesis__w { color: var(--kw-ink-3); transition: color 420ms var(--kw-ease-out), background-size 520ms var(--kw-ease-out); }
-.kw-thesis__w[data-on] { color: var(--kw-ink); }
-.kw-thesis__w.is-key { background-image: linear-gradient(100deg, transparent 0.04em, var(--kw-marker) 0.08em, var(--kw-marker) calc(100% - 0.08em), transparent calc(100% - 0.04em)); background-repeat: no-repeat; background-position: 0 72%; background-size: 0% 74%; padding-inline: 0.05em; margin-inline: -0.05em; }
-.kw-thesis__w.is-key[data-on] { background-size: 100% 74%; color: var(--kw-marker-ink); }
+.kw-thesis__w { transition: color 420ms var(--kw-ease-out), background-size 520ms var(--kw-ease-out); }
+.kw-js .kw-thesis__w { color: var(--kw-ink-3); }
+.kw-js .kw-thesis__w[data-on] { color: var(--kw-ink); }
+.kw-thesis__w.is-key { background-image: linear-gradient(100deg, transparent 0.04em, var(--kw-marker) 0.08em, var(--kw-marker) calc(100% - 0.08em), transparent calc(100% - 0.04em)); background-repeat: no-repeat; background-position: 0 72%; background-size: 100% 74%; color: var(--kw-marker-ink); padding-inline: 0.05em; margin-inline: -0.05em; }
+.kw-js .kw-thesis__w.is-key { background-size: 0% 74%; color: var(--kw-ink-3); }
+.kw-js .kw-thesis__w.is-key[data-on] { background-size: 100% 74%; color: var(--kw-marker-ink); }
 [dir="rtl"] .kw-thesis__w.is-key { background-position: 100% 72%; }
-@media (prefers-reduced-motion: reduce) { .kw-thesis__w { color: var(--kw-ink); } .kw-thesis__w.is-key { background-size: 100% 74%; color: var(--kw-marker-ink); } }
+@media (prefers-reduced-motion: reduce) { .kw-js .kw-thesis__w { color: var(--kw-ink); } .kw-js .kw-thesis__w.is-key { background-size: 100% 74%; color: var(--kw-marker-ink); } }
 
 /* U3 · Product screen: a real demo in a browser frame */
 .kw-screen { margin: 0; border-radius: var(--kw-r-lg); border: 1px solid var(--kw-line); background: var(--kw-surface); box-shadow: var(--kw-shadow-2); overflow: hidden; min-inline-size: 0; }

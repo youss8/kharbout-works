@@ -203,7 +203,7 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
 
 /* ---------- Print ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: 0ms !important; animation-delay: 0ms !important; transition-duration: 0ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
 }
 @media print {
   .kw-header, [data-kw-head], .kw-footer, .kw-skip, .kw-noprint, .kw-dock, .kw-progress { display: none !important; }
