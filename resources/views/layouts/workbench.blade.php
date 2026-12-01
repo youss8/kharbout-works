@@ -22,22 +22,12 @@
         @vite('resources/js/workbench.ts')
         @livewireStyles
     </head>
-    <body id="page-top" class="flex min-h-dvh flex-col">
-        <a class="skip-link no-print" href="#main-content">Skip to content</a>
-        @include('layouts.workbench-navigation')
+    <body id="page-top" class="kw-curtain flex min-h-dvh flex-col" @if ($translated ?? false) data-i18n @endif>
+        <x-kw.header :translated="$translated ?? false" />
         <main id="main-content" tabindex="-1" class="min-w-0 flex-1">
             {{ $slot }}
         </main>
-        <footer class="border-t border-hairline">
-            <div class="mx-auto flex w-full max-w-[1510px] flex-wrap items-center justify-between gap-x-8 gap-y-2 px-[var(--page-gutter)] py-5 text-sm text-ink-secondary">
-                <p>Youssef Kharbout · Kharbout Works</p>
-                <nav class="flex flex-wrap gap-4" aria-label="Contact and source">
-                    <a class="underline underline-offset-4" href="mailto:youssefkharbout3@gmail.com">Email</a>
-                    <a class="underline underline-offset-4" href="https://www.linkedin.com/in/youssef-kharbout">LinkedIn</a>
-                    <a class="underline underline-offset-4" href="https://github.com/youss8/kharbout-works">Source on GitHub</a>
-                </nav>
-            </div>
-        </footer>
+        <x-kw.footer />
         @include('layouts.command-palette')
         @livewireScriptConfig
     </body>

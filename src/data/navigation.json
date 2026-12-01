@@ -1,0 +1,21 @@
+{
+    "primary": [
+        { "key": "work", "label": "Work", "de": "Projekte", "href": "/systems/" },
+        { "key": "toolbox", "label": "Toolbox", "de": "Toolbox", "href": "/workbench/" },
+        { "key": "cv", "label": "CV", "de": "Lebenslauf", "href": "/cv/" }
+    ],
+    "contact": { "label": "Contact", "de": "Kontakt", "href": "/cv/#contact" },
+    "sections": {
+        "": "home",
+        "systems": "work",
+        "workbench": "toolbox",
+        "vault": "toolbox",
+        "ai-kit": "toolbox",
+        "claude-code-skills": "toolbox",
+        "templates": "toolbox",
+        "lab": "toolbox",
+        "developer": "toolbox",
+        "scenarios": "toolbox",
+        "cv": "cv"
+    }
+}

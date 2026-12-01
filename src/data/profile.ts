@@ -37,9 +37,9 @@ export const profile = {
     },
     contact: {
         email: home.email,
-        github: 'https://github.com/youss8',
+        github: home.github,
         githubHandle: 'youss8',
-        linkedin: 'https://www.linkedin.com/in/youssef-kharbout',
+        linkedin: home.linkedin,
         repoUrl: home.repoUrl,
         portfolioUrl: 'https://kharbout-works.vercel.app/',
         englishCertificateUrl: 'https://cert.efset.org/en/sdshxV',

@@ -14,6 +14,10 @@ export function applyLanguage(doc: Document): Lang {
         // Storage can be blocked. English is the safe default.
     }
     current = lang;
+    // The header renders English as pressed; mark the language actually applied.
+    doc.querySelectorAll('button[data-lang]').forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
+    });
     if (lang === 'de') {
         doc.documentElement.lang = 'de';
         const title = doc.body.dataset.deTitle;

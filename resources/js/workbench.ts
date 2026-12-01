@@ -7,22 +7,6 @@ import '../css/workbench.css';
 
 registerAsk(Alpine);
 
-Alpine.data('workbenchNavigation', () => ({
-    open: false,
-    dark: document.documentElement.dataset.theme === 'dark',
-    toggleTheme() {
-        this.dark = !this.dark;
-        const theme = this.dark ? 'dark' : 'light';
-        document.documentElement.dataset.theme = theme;
-        try {
-            localStorage.setItem('yok-theme', theme);
-        } catch {
-            // The preference still applies to this page when storage is unavailable.
-        }
-        window.dispatchEvent(new CustomEvent('yok-theme-change'));
-    },
-}));
-
 Alpine.data('systemExplorer', () => ({
     tabs(): HTMLAnchorElement[] {
         return Array.from(this.$root.querySelectorAll('[data-system-tab]'));

@@ -1,3 +1,5 @@
+/* Command palette look (CommandAskBar.astro and layouts/command-palette.blade.php share this markup).
+   Marked Up tokens only; behaviour and ARIA live in src/components/layout/ask-palette.ts. */
 .ask-dialog {
     position: fixed;
     inset: min(12dvh, 6rem) 0 auto;
@@ -6,19 +8,20 @@
     max-width: 100%;
     max-height: min(76dvh, 46rem);
     padding: 0;
-    border-radius: 3px;
-    border: 1px solid var(--border-strong);
-    border-block-start: 4px solid var(--assembly-blue);
-    box-shadow: 0 24px 90px #10151d36;
-    background: var(--bg-surface);
-    color: var(--ink-primary);
+    border-radius: var(--kw-r-lg);
+    border: 1px solid var(--kw-line);
+    box-shadow: var(--kw-shadow-2);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
     overflow: clip;
 }
 .ask-dialog::backdrop {
-    background: rgb(12 19 40 / 58%);
+    background: color-mix(in srgb, var(--kw-ink) 45%, transparent);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
 }
 .ask-dialog[open] {
-    animation: search-arrive 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: search-arrive var(--kw-base) var(--kw-ease) both;
 }
 @keyframes search-arrive {
     from {
@@ -29,25 +32,28 @@
 .ask-scopes {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
-    margin: 0 1rem 0.65rem;
+    gap: var(--kw-s1);
+    margin: 0 var(--kw-s4) var(--kw-s3);
 }
 .ask-scopes button {
     min-height: 32px;
-    padding: 0.25rem 0.55rem;
-    color: var(--ink-secondary);
-    border: 1px solid var(--border-hairline);
-    background: transparent;
-    font-size: 0.8rem;
+    padding: var(--kw-s1) var(--kw-s3);
+    border: 1px solid var(--kw-line-strong);
+    border-radius: var(--kw-r-pill);
+    background: var(--kw-surface);
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
     font-weight: 600;
 }
-.ask-scopes button[aria-pressed='true'] {
-    background: var(--ink-primary);
-    border-color: var(--ink-primary);
-    color: var(--bg-surface);
-}
 .ask-scopes button:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--kw-ink);
+    color: var(--kw-ink);
+}
+.ask-scopes button[aria-pressed='true'] {
+    background: var(--kw-action);
+    border-color: var(--kw-action);
+    color: var(--kw-on-action);
+    box-shadow: inset 0 -3px 0 var(--kw-marker);
 }
 .ask-shell {
     display: flex;
@@ -64,45 +70,56 @@
 }
 .ask-header {
     justify-content: space-between;
-    padding: 0.8rem 1rem 0.5rem;
+    gap: var(--kw-s3);
+    padding: var(--kw-s4) var(--kw-s4) var(--kw-s2);
 }
 .ask-header h2 {
-    font-family: var(--font-display);
-    letter-spacing: -0.045em;
-    font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+    font-family: var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    font-size: var(--kw-text-xl);
     font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
 }
 .ask-close {
     display: grid;
+    flex: none;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--border-hairline);
-    border-radius: 4px;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--kw-r-md);
+    color: var(--kw-ink);
 }
 .ask-close:hover {
-    background: var(--bg-subtle);
+    background: var(--kw-sunken);
 }
 .ask-input {
-    gap: 0.6rem;
-    padding: 0.5rem 0.75rem;
-    margin: 0 1rem 0.7rem;
-    color: var(--accent-primary);
-    border: 1px solid var(--border-strong);
-    border-radius: 4px;
-    background: var(--bg-canvas);
+    gap: var(--kw-s3);
+    min-height: 48px;
+    padding: var(--kw-s2) var(--kw-s3);
+    margin: 0 var(--kw-s4) var(--kw-s3);
+    color: var(--kw-ink-2);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-md);
+    background: var(--kw-paper);
 }
 .ask-input:focus-within {
-    outline: 2px solid var(--accent-primary);
-    outline-offset: 1px;
+    border-color: var(--kw-ink);
+    outline: 3px solid var(--kw-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-marker) 70%, transparent);
 }
 .ask-input input {
     border: 0;
     outline: none;
+    box-shadow: none;
     min-width: 0;
     flex: 1;
-    color: var(--ink-primary);
+    color: var(--kw-ink);
     background: transparent;
+}
+.ask-input input::placeholder {
+    color: var(--kw-ink-3);
 }
 .ask-scroller {
     min-height: 0;
@@ -110,87 +127,97 @@
     overscroll-behavior: contain;
 }
 .ask-help {
-    margin: 0 1rem 0.6rem;
-    color: var(--ink-secondary);
-    font-size: 0.75rem;
+    margin: 0 var(--kw-s4) var(--kw-s3);
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-xs);
 }
 .ask-match {
-    text-decoration: underline;
-    text-decoration-color: var(--accent-primary);
-    text-underline-offset: 0.15em;
+    background: color-mix(in srgb, var(--kw-marker) 55%, transparent);
+    color: inherit;
+    border-radius: 2px;
 }
 .ask-alias {
     display: block;
-    font-size: 0.78rem;
-    color: var(--ink-secondary);
+    font-size: var(--kw-text-xs);
+    color: var(--kw-ink-2);
 }
 .ask-message {
-    padding: 0.75rem 1rem;
-    color: var(--ink-secondary);
-    font-size: 0.84rem;
+    padding: var(--kw-s3) var(--kw-s4);
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
 }
 .ask-message button {
-    margin-block-start: 0.4rem;
-    color: var(--accent-primary);
+    margin-block-start: var(--kw-s2);
+    color: var(--kw-ink);
+    font-weight: 600;
     text-decoration: underline;
+    text-underline-offset: 0.2em;
 }
 .ask-group {
-    padding-block-end: 0.35rem;
+    padding-block-end: var(--kw-s2);
 }
 .ask-group-label {
-    border-block-start: 1px solid var(--border-hairline);
-    padding: 0.6rem 1rem 0.4rem;
+    border-block-start: 1px solid var(--kw-line);
+    padding: var(--kw-s3) var(--kw-s4) var(--kw-s2);
     text-transform: uppercase;
-    color: var(--ink-secondary);
-    font: 500 0.64rem var(--font-mono);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
     letter-spacing: 0.06em;
 }
 .ask-option {
     justify-content: space-between;
-    gap: 0.7rem;
-    border-inline-start: 3px solid transparent;
-    padding: 0.5rem 0.85rem;
+    gap: var(--kw-s3);
+    padding: var(--kw-s2) var(--kw-s4);
     cursor: pointer;
     overflow-wrap: anywhere;
 }
+.ask-option:hover {
+    background: color-mix(in srgb, var(--kw-sunken) 60%, transparent);
+}
 .ask-option[aria-selected='true'] {
-    border-color: var(--accent-primary);
-    background: var(--accent-tint);
+    background: var(--kw-sunken);
+    box-shadow: inset 4px 0 0 var(--kw-marker);
+}
+.ask-option[aria-selected='true']:dir(rtl) {
+    box-shadow: inset -4px 0 0 var(--kw-marker);
 }
 .ask-option strong {
-    font-size: 0.86rem;
-    font-weight: 650;
+    font-size: var(--kw-text-sm);
+    font-weight: 700;
 }
 .ask-option p {
-    color: var(--ink-secondary);
-    font-size: 0.74rem;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-xs);
     line-height: 1.45;
 }
 .ask-kind {
-    font: 0.64rem var(--font-mono);
-    color: var(--ink-secondary);
+    font: 500 var(--kw-text-xs) var(--kw-font-mono);
+    color: var(--kw-ink-2);
     flex-shrink: 0;
     text-transform: capitalize;
 }
 .ask-footer {
-    gap: 1rem;
-    padding: 0.5rem 1rem;
-    border-block-start: 1px solid var(--border-hairline);
-    font-size: 0.69rem;
-    color: var(--ink-secondary);
+    gap: var(--kw-s4);
+    padding: var(--kw-s2) var(--kw-s4);
+    border-block-start: 1px solid var(--kw-line);
+    background: var(--kw-paper);
+    font-size: var(--kw-text-xs);
+    color: var(--kw-ink-2);
 }
 .ask-footer span {
-    gap: 0.25rem;
+    gap: var(--kw-s1);
 }
 .ask-footer kbd {
     display: grid;
     place-items: center;
-    min-height: 1.1rem;
-    min-width: 1.1rem;
-    padding: 0.05rem 0.15rem;
-    border: 1px solid var(--border-hairline);
-    border-radius: 2px;
-    font-size: 0.6rem;
+    min-height: 1.25rem;
+    min-width: 1.25rem;
+    padding: 0 var(--kw-s1);
+    border: 1px solid var(--kw-line-strong);
+    border-bottom-width: 2px;
+    border-radius: var(--kw-r-sm);
+    background: var(--kw-surface);
+    font-size: var(--kw-text-xs);
 }
 @media (max-width: 520px) {
     .ask-dialog {

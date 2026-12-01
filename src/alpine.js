@@ -5,6 +5,8 @@ import registerAsk from './components/layout/ask-palette';
 
 async function start() {
     registerAsk(Alpine);
+    // Before the feature imports, so the header controls respond as soon as the page loads.
+    initKw({ email: home.email });
     const features = [
         [
             '[x-data="leaveDesk"], [x-data="attendanceDesk"]',
@@ -40,7 +42,6 @@ async function start() {
         }),
     );
     window.Alpine = Alpine;
-    initKw({ email: home.email });
     Alpine.start();
 }
 

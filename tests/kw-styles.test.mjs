@@ -2,7 +2,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const files = ['src/styles/kw/components.css', 'src/styles/kw/motion.css'];
+const files = [
+    'src/styles/kw/components.css',
+    'src/styles/kw/motion.css',
+    'src/styles/kw/shell.css',
+    'src/styles/ask-palette.css',
+];
 const css = Object.fromEntries(files.map((f) => [f, readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')]));
 const all = Object.values(css).join('\n');
 
@@ -23,7 +28,8 @@ test('kw stylesheets define the shared component and motion selectors', () => {
     for (const selector of [
         '.kw-btn--primary', '.kw-card', '.kw-casefile', '.kw-screen', '.kw-brief', '.kw-thesis__w',
         '.kw-story__step', '.kw-journey__track', '.kw-dock', '.kw-notes', '.kw-progress',
-        '::view-transition-new(root)',
+        '::view-transition-new(root)', '.kw-header__bar', '.kw-brand__mark', '.kw-nav', '.kw-search',
+        '.kw-menu-btn', '.kw-drawer', '.kw-mobile-nav', '.kw-footer__grid', '.kw-footer__base',
     ]) {
         assert.ok(all.includes(selector), `missing ${selector}`);
     }
@@ -54,4 +60,23 @@ test('reduced motion also zeroes delays, and focus ring does not change shape', 
     assert.match(css['src/styles/kw/motion.css'], /transition-delay:\s*0ms !important/);
     const focus = css['src/styles/kw/components.css'].match(/:focus-visible, \.kw-focus \{([^}]*)\}/)[1];
     assert.doesNotMatch(focus, /border-radius/);
+});
+
+test('the shell switches to its compact layout at 860px', () => {
+    const shell = css['src/styles/kw/shell.css'];
+    assert.match(shell, /@media \(max-width: 860px\)/);
+    assert.match(shell, /@media \(min-width: 861px\)/);
+});
+
+test('the command palette uses Marked Up tokens only', () => {
+    const palette = stripUrls(css['src/styles/ask-palette.css']);
+    assert.doesNotMatch(palette, /var\(--(?!kw-)/, 'legacy custom properties');
+    assert.doesNotMatch(palette, /\b(?:rgba?|hsla?)\(/, 'raw colours');
+    const rule = (selector) =>
+        palette.match(new RegExp(String.raw`(?:^|\})\s*${selector}\s*\{([^}]*)\}`))?.[1] ?? '';
+    assert.match(rule(String.raw`\.ask-dialog`), /border-radius:\s*var\(--kw-r-lg\)/);
+    assert.match(rule(String.raw`\.ask-dialog`), /box-shadow:\s*var\(--kw-shadow-2\)/);
+    const selected = rule(String.raw`\.ask-option\[aria-selected='true'\]`);
+    assert.match(selected, /background:\s*var\(--kw-sunken\)/);
+    assert.match(selected, /box-shadow:\s*inset 4px 0 0 var\(--kw-marker\)/);
 });

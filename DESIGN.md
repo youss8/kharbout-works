@@ -274,6 +274,8 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Tabs | `.kw-tabs` | `role="tablist"`, arrow-key navigation. The active tab has `ink` text and a 3px marker underline. |
 | Segmented control | `.kw-seg` | For 2–4 mutually exclusive view options (language, stack, viewport). |
 | Input, select, textarea | `.kw-field` | Label above, helper below, error below in `fail` with an icon. 44px height. Placeholders are never labels. |
+| Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
+| Navigation drawer | `dialog.kw-drawer` with `.kw-mobile-nav` | A modal `<dialog>` named “Navigation”, opened by the “Open navigation” button. It holds Work, Toolbox, CV and Contact. Without scripts, the `.kw-nojs-nav` disclosure offers the same links. |
 | Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘K` on macOS). |
 | Command palette | `.kw-palette` | A modal dialog at 640px max width with grouped results, keyboard navigation and Arabic support. Results show the section name in mono `xs`. |
 | Code block | `.kw-code` | `sunken`, radius `md`, Geist Mono `sm`. Filename bar with a copy button. Shiki themes: `github-light` / `github-dark-dimmed`. |
@@ -283,7 +285,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
 | Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
-| Footer | `.kw-footer` | Contact, three nav links, repository link and “Synthetic data notice”. |
+| Footer | `.kw-footer` (`__grid`, `__about`, `__base`) | Contact, three nav links, both CV downloads, the MIT licence link, “Back to top”, the synthetic data notice and the footer name. |
 | Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
 | Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
 | Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |

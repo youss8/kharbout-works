@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @import '../../src/styles/theme.css';
 @import '../../src/styles/kw/components.css';
+@import '../../src/styles/kw/shell.css';
 @import '../../src/styles/kw/motion.css';
 @import '../../src/styles/home-assembly.css';
 @import '../../src/styles/ask-palette.css';

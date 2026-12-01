@@ -27,6 +27,11 @@ test('the homepage switches systems through Livewire', async ({ page }) => {
 test('the workbench recalculates retention through Livewire', async ({ page }) => {
     await page.goto('/workbench/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
+    const toolbox = page
+        .getByRole('navigation', { name: 'Primary navigation' })
+        .getByRole('link', { name: 'Toolbox' });
+    await expect(toolbox).toHaveAttribute('href', '/workbench/');
+    await expect(toolbox).toHaveAttribute('aria-current', 'page');
     const main = page.getByRole('main');
     await expect(main.getByText('67.8%', { exact: true })).toBeVisible();
 
@@ -34,6 +39,36 @@ test('the workbench recalculates retention through Livewire', async ({ page }) =
     await main.getByRole('button', { name: 'Site average' }).click();
     expect((await update).ok()).toBe(true);
     await expect(main.getByText('59.6%', { exact: true })).toBeVisible();
+});
+
+test('Laravel and static pages share one header and footer', async ({ page, request }) => {
+    // /workbench/ is rendered by Livewire and /templates/ by Astro; both belong to the Toolbox.
+    const shell = async (path) => {
+        const html = await (await request.get(path)).text();
+        // Blade keeps the template's line breaks between tags; Astro drops them. Spacing within a line counts.
+        const pick = (pattern) =>
+            html.match(pattern)?.[0].replace(/>\s*\n\s*</g, '><').replace(/\s+/g, ' ');
+        return {
+            header: pick(/<a class="kw-skip[\s\S]*?<\/header>/),
+            footer: pick(/<footer class="kw-footer[\s\S]*?<\/footer>/),
+        };
+    };
+    const tall = await shell('/workbench/');
+    expect(tall.header).toContain('data-kw-head');
+    expect(tall.footer).toContain('kw-footer__name');
+    expect(tall).toEqual(await shell('/templates/'));
+
+    await page.goto('/workbench/');
+    await expect(page.locator('body')).toHaveClass(/\bkw-curtain\b/);
+    const theme = page.getByRole('button', { name: 'Dark mode' });
+    await theme.click();
+    await expect(theme).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    expect(await page.evaluate(() => localStorage.getItem('yok-theme'))).toBe('dark');
+    await page.getByRole('button', { name: 'Open command search' }).click();
+    await expect(
+        page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }),
+    ).toBeFocused();
 });
 
 test('the primary command search opens the interactive debugger and its download', async ({

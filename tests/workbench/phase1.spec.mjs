@@ -105,29 +105,22 @@ test('mobile navigation works with scripts turned off', async ({ browser }, info
     });
     try {
         await page.goto('/templates/');
+        await expect(page.getByRole('button', { name: 'Open navigation' })).toBeHidden();
         await page.locator('noscript summary').filter({ hasText: 'Navigation' }).click();
         const links = page.getByRole('navigation', { name: 'Mobile navigation' });
-        await expect(links.getByRole('link', { name: 'Case studies' })).toHaveAttribute(
+        await expect(links.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute(
             'href',
             '/systems/',
         );
-        await expect(links.getByRole('link', { name: 'Developer tools' })).toBeVisible();
-        await expect(links.getByRole('link', { name: 'Get in touch' })).toHaveAttribute(
+        await expect(links.getByRole('link', { name: 'CV', exact: true })).toBeVisible();
+        await expect(links.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
             'href',
-            /^mailto:/,
+            '/cv/#contact',
         );
-        await expect(links.getByRole('link', { name: 'Vault' })).toBeHidden();
-        await links.locator('summary').filter({ hasText: 'Workbench' }).click();
-        await expect(links.getByRole('link', { name: 'Workbench overview' })).toHaveAttribute(
-            'href',
-            '/workbench/',
-        );
-        await expect(links.getByRole('link', { name: 'Templates' })).toHaveAttribute(
-            'aria-current',
-            'page',
-        );
-        await links.getByRole('link', { name: 'Vault' }).click();
-        await expect(page).toHaveURL(/\/vault\/$/);
+        const toolbox = links.getByRole('link', { name: 'Toolbox', exact: true });
+        await expect(toolbox).toHaveAttribute('aria-current', 'page');
+        await toolbox.click();
+        await expect(page).toHaveURL(/\/workbench\/$/);
     } finally {
         await page.close();
     }
@@ -142,18 +135,21 @@ test('mobile navigation can be used and dismissed at 375px', async ({ page }) =>
     const menu = page.getByRole('dialog', { name: 'Navigation' });
     await expect(menu).toBeVisible();
     await expect(open).toHaveAttribute('aria-expanded', 'true');
-    await expect(menu.getByRole('link', { name: /Case studies/ })).toBeVisible();
-    await expect(menu.getByRole('link', { name: 'Get in touch' })).toBeVisible();
-    await expect(menu.getByRole('link', { name: /^Lab/ })).toBeHidden();
-    const workbench = menu.locator('summary').filter({ hasText: 'Workbench' });
-    await workbench.press('Enter');
-    await expect(menu.getByRole('link', { name: /^Workbench overview/ })).toBeVisible();
-    await expect(menu.getByRole('link', { name: /^Lab/ })).toHaveAttribute('href', '/lab/');
+    await expect(menu.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
+    await expect(menu.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
+        'href',
+        '/cv/#contact',
+    );
+    await expect(menu.getByRole('link', { name: 'Toolbox', exact: true })).toHaveAttribute(
+        'href',
+        '/workbench/',
+    );
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
     await expect(open).toBeFocused();
     await open.click();
-    await menu.getByRole('link', { name: /CV/ }).click();
+    await menu.getByRole('link', { name: 'CV', exact: true }).click();
     await expect(page).toHaveURL(/\/cv\/?$/);
     await expectToFitViewport(page);
     await page.getByRole('button', { name: /DACH/ }).click();
@@ -190,6 +186,54 @@ test('CV modes and private employer override update the printable document', asy
     await employer.fill('Fictional Works Group');
     await page.reload();
     await expect(employer).toHaveValue(defaultEmployer);
+});
+
+test('reviewer mode marks text only when switched on', async ({ page }) => {
+    await page.goto('/cv/');
+    const lead = page.getByRole('main').getByText('TALL Stack Developer', { exact: true });
+    const employer = page.getByRole('textbox', { name: /Employer/ });
+    const marks = page.locator('main .kw-mark--reader');
+    const highlighter = page.getByRole('button', { name: /^Highlight/ });
+    const notes = page.getByRole('button', { name: /^Notes/ });
+    const count = notes.locator('[data-count-marks]');
+    // Reviewer mode reads the selection when the mouse is released inside main.
+    const select = async (target) => {
+        await target.selectText();
+        await target.dispatchEvent('mouseup');
+        await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    };
+
+    await expect(highlighter).toHaveAttribute('aria-pressed', 'false');
+    await select(lead);
+    await expect(marks).toHaveCount(0);
+    expect(await page.evaluate(() => getSelection().toString().trim())).toBe('TALL Stack Developer');
+    await expect(count).toHaveText('0');
+
+    await highlighter.click();
+    await expect(highlighter).toHaveAttribute('aria-pressed', 'true');
+    await select(lead);
+    await expect(marks).toHaveCount(1);
+    await expect(marks).toHaveText('TALL Stack Developer');
+    await expect(count).toHaveText('1');
+
+    await select(employer);
+    await expect(marks).toHaveCount(1);
+    await expect(count).toHaveText('1');
+    await expect(employer).toBeFocused();
+    await page.keyboard.press('Control+k');
+    const search = page.getByRole('dialog', { name: 'Search Kharbout Works' });
+    await expect(search).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(search).toBeHidden();
+
+    await page.reload();
+    await expect(marks).toHaveCount(1);
+    await expect(marks).toHaveText('TALL Stack Developer');
+    await expect(count).toHaveText('1');
+    await notes.click();
+    await page.getByRole('button', { name: 'Clear all marks' }).click();
+    await expect(marks).toHaveCount(0);
+    await expect(count).toHaveText('0');
 });
 
 for (const format of ['international', 'dach']) {
