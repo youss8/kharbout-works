@@ -2,6 +2,10 @@
 <html lang="en" data-theme="light" data-primary-stack="tall">
     <head>
         <meta charset="utf-8">
+        {{-- M1 opt-in, inline so it is active before the arriving page resolves its view transition.
+             In an external stylesheet it can still be loading at that point, and Chromium then skips
+             the wipe with "ViewTransition opt-in disabled". kw/motion.css keeps the same rule. --}}
+        <style>@view-transition { navigation: auto; }</style>
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="description" content="{{ $description ?? 'Youssef Kharbout’s Laravel and Livewire engineering portfolio.' }}">
         <link rel="canonical" href="{{ url()->current() }}">

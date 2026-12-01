@@ -8,7 +8,9 @@
 @property --panes { syntax: "*"; inherits: false; }
 
 /* M1 · Highlighter wipe between pages. The old page is wiped away, a marker band
-   sweeps across, and the new page is wiped in. The header stays put. */
+   sweeps across, and the new page is wiped in. The header stays put.
+   Both layouts repeat the opt-in in an inline head <style>: the arriving page resolves its transition
+   before this external sheet is guaranteed to have loaded. */
 @view-transition { navigation: auto; }
 [data-kw-head] { view-transition-name: kw-header; }
 ::view-transition { background: var(--kw-marker); }

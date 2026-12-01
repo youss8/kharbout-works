@@ -243,7 +243,11 @@ test.describe('static guides', () => {
     test.use({ javaScriptEnabled: false });
     test('the Workbench and guide category links work without JavaScript', async ({ page }) => {
         await page.goto('/');
-        await page.getByRole('link', { name: 'Explore the workbench' }).click();
+        await page
+            .getByRole('region', { name: 'Code and tools you can take with you' })
+            .getByRole('link', { name: 'All six groups' })
+            .click();
+        await expect(page).toHaveURL(/\/workbench\/$/);
         await page.locator('#directory-claude-code-skills').click();
         await page.getByRole('link', { name: 'Design 18' }).click();
         await page.getByRole('link', { name: /Design Critique/ }).click();
