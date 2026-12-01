@@ -183,6 +183,36 @@ test('CV modes and private employer override update the printable document', asy
     await employer.fill('Fictional Works Group');
     await page.reload();
     await expect(employer).toHaveValue(defaultEmployer);
+
+    // The header's Contact link and the reviewer dock's CV link land on these anchors.
+    const contents = page.getByRole('navigation', { name: 'In this CV' });
+    await expect(contents.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '#contact');
+    await expect(contents.getByRole('link', { name: 'Downloads', exact: true })).toHaveAttribute('href', '#downloads');
+    await expect(sheet.getByRole('region', { name: 'Contact', exact: true })).toHaveAttribute('id', 'contact');
+    await expect(sheet.getByRole('region', { name: 'Download the CV' })).toHaveAttribute('id', 'downloads');
+    await expect(page.locator('#contact')).toHaveCount(1);
+    await expect(page.locator('#downloads')).toHaveCount(1);
+    // The contents mark the section being read.
+    await page.evaluate(() => document.getElementById('experience').scrollIntoView());
+    await expect(contents.getByRole('link', { name: 'Experience', exact: true })).toHaveAttribute('aria-current', 'location');
+    await expect(contents.locator('[aria-current]')).toHaveCount(1);
+
+    // The site language presses the DACH mode on load; the CV mode can still be switched back.
+    await page.evaluate(() => localStorage.setItem('yok-lang', 'de'));
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page).toHaveTitle(/^Lebenslauf · Youssef Kharbout/);
+    await expect(dach).toHaveAttribute('aria-pressed', 'true');
+    await expect(standard).toHaveAttribute('aria-pressed', 'false');
+    await expect(sheet).toHaveAttribute('lang', 'de');
+    await expect(sheet.getByRole('heading', { name: 'Berufserfahrung' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'In diesem Lebenslauf' })).toBeVisible();
+    const germanBrief = sheet.getByRole('region', { name: 'Kurzprofil für Recruiter' });
+    await expect(germanBrief).toHaveAttribute('lang', 'de');
+    await standard.click();
+    await expect(sheet).toHaveAttribute('lang', 'en');
+    await expect(sheet.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
+    await expect(germanBrief).toHaveAttribute('lang', 'de');
 });
 
 test('reviewer mode marks text only when switched on', async ({ page }) => {
@@ -239,10 +269,26 @@ for (const format of ['international', 'dach']) {
         if (format === 'dach') await page.getByRole('button', { name: /DACH/ }).click();
         await page.getByRole('textbox', { name: /Employer/ }).fill('Fictional Works Group');
         await page.getByRole('button', { name: 'Dark mode' }).click();
+        const dock = page.locator('.kw-dock');
+        await expect(dock).toBeVisible();
+        const dockLabels = await dock.evaluate((root) =>
+            [...root.querySelectorAll('button, a')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
+        );
+        expect(dockLabels.length).toBeGreaterThan(0);
         await page.emulateMedia({ media: 'print' });
         await page.evaluate(() => document.fonts.ready);
         await expect(page.getByRole('button', { name: /Print \/ Save PDF/ })).toBeHidden();
         await expect(page.getByRole('textbox', { name: /Employer/ })).toBeHidden();
+        await expect(dock).toBeHidden();
+        await expect(page.locator('.kw-progress')).toBeHidden();
+        await expect(page.getByRole('navigation', { name: 'In this CV' })).toBeHidden();
+        // Print shows the settled document: nothing waits on a reveal or an entrance animation.
+        const settling = await page.locator('.cv-sheet :is(.kw-reveal, [data-enter])').evaluateAll((els) => ({
+            total: els.length,
+            hidden: els.filter((el) => getComputedStyle(el).opacity !== '1').length,
+        }));
+        expect(settling.total).toBeGreaterThan(0);
+        expect(settling.hidden).toBe(0);
         const filename = testInfo.outputPath(`cv-${format}.pdf`);
         // Prefer the document's own @page size so a missing A4 declaration fails this check.
         await page.pdf({ path: filename, preferCSSPageSize: true, printBackground: true, tagged: true });
@@ -260,6 +306,13 @@ for (const format of ['international', 'dach']) {
             expect(text.toLowerCase()).toContain(term.toLowerCase());
         }
         expect(text).not.toMatch(/(?:GPA|72\s*%|Employer for private PDF|Print \/ Save PDF)/i);
+        // Screen-only parts stay out of the PDF: the dock, contents, brief, downloads, header and footer.
+        for (const label of dockLabels) expect(text, 'reviewer dock text').not.toContain(label);
+        expect(text).not.toMatch(/(?:In this CV|Hiring brief|Download the CV|Skip to content|Back to top|MIT licence)/i);
+        // Self-hosted body face, embedded as TrueType: CV parsers can skip Type 3 fonts.
+        const fonts = execFileSync('pdffonts', [filename], { encoding: 'utf8' });
+        expect(fonts).toMatch(/AtkinsonHyperlegibleNext/);
+        expect(fonts).not.toMatch(/Type 3/);
         const urls = execFileSync('pdfinfo', ['-url', filename], { encoding: 'utf8' });
         for (const url of [
             'https://kharbout-works.vercel.app/',
