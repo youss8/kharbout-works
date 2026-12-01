@@ -9,6 +9,7 @@ import {
     type WorkflowRegressionSources,
 } from '../../lib/tools/workflow-regression';
 import { useClientReady } from '../../lib/use-client-ready';
+import './developer-tools.css';
 import './workflow-regression.css';
 
 const documentTitles = {

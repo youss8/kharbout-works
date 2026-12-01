@@ -1,21 +1,14 @@
-/* Task 9b · Marked Up catalogue (T3) and detail (T4) pages: Claude Code skills, the AI
-   engineering toolkit, Prompt Evidence, the templates and the R&D lab.
-   Uses --kw-* tokens and kw- class names only, so the rules can be promoted into
-   ../components.css later. Script and test hooks (#count, .agent-tag, .variable-fields,
-   .lab-result and so on) stay in the markup but are never styled here. */
+/* Catalogue family (T3 and T4): Claude Code skills, the AI engineering toolkit, Prompt Evidence,
+   the templates and the R&D lab. Tokens and kw- names only. Script and test hooks (#count,
+   .agent-tag, .variable-fields, .lab-result and so on) stay in the markup but are never styled here. */
 
 /* ---------- Shared page frame ---------- */
-.kw-t9b-page { padding-block-end: var(--kw-section); }
-.kw-t9b-page :is([id], article, section) { scroll-margin-block-start: calc(72px + var(--kw-s5)); }
-.kw-t9b-page .kw-pagehead h1 { overflow-wrap: anywhere; }
-.kw-t9b-doors { --min: 17rem; margin-block-start: var(--kw-s3); }
-.kw-t9b-doors .kw-door > div:last-child { margin-block-start: auto; }
-.kw-t9b-count { font-weight: 700; }
-
-.kw-t9b-details > summary { display: list-item; min-block-size: 44px; padding-block: var(--kw-s2); font-weight: 700; cursor: pointer; }
-.kw-t9b-details > summary:hover { text-decoration: underline; text-underline-offset: 0.2em; }
-.kw-t9b-details[open] > summary { margin-block-end: var(--kw-s2); }
-.kw-t9b-details > :not(summary) + :not(summary) { margin-block-start: var(--kw-s3); }
+.kw-catalogue-page { padding-block-end: var(--kw-section); }
+.kw-catalogue-page :is([id], article, section) { scroll-margin-block-start: calc(72px + var(--kw-s5)); }
+.kw-catalogue-page .kw-pagehead h1 { overflow-wrap: anywhere; }
+.kw-catalogue-doors { --min: 17rem; margin-block-start: var(--kw-s3); }
+.kw-catalogue-doors .kw-door > div:last-child { margin-block-start: auto; }
+.kw-catalogue-count { font-weight: 700; }
 
 /* ---------- Skills directory (T3) ---------- */
 .kw-skills { scroll-margin-block-start: calc(72px + var(--kw-s3)); }
@@ -76,15 +69,15 @@
 .kw-skill__output li { padding: var(--kw-s2) var(--kw-s3); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-sm); }
 
 /* ---------- Catalogue with a register and a reader (AI kit, templates) ---------- */
-.kw-t9b-catalogue { --space: 0; }
+.kw-reader-catalogue { --space: 0; }
 /* The reader beside the register is long, so its filters scroll away instead of covering it. */
-.kw-t9b-catalogue > .kw-filterbar { position: static; box-shadow: none; }
-.kw-t9b-register { display: grid; gap: var(--kw-s5); align-items: start; }
-@media (min-width: 761px) { .kw-t9b-register { grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); } }
-.kw-t9b-register > * { min-inline-size: 0; }
-.kw-t9b-register__main { display: grid; gap: var(--kw-s4); }
-.kw-t9b-register__main .kw-empty h2 { font: 700 var(--kw-text-lg)/1.3 var(--kw-font-body); letter-spacing: 0; color: var(--kw-ink); }
-.kw-t9b-entry { align-content: start; }
+.kw-reader-catalogue > .kw-filterbar { position: static; box-shadow: none; }
+.kw-register { display: grid; gap: var(--kw-s5); align-items: start; }
+@media (min-width: 761px) { .kw-register { grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr); } }
+.kw-register > * { min-inline-size: 0; }
+.kw-register__main { display: grid; gap: var(--kw-s4); }
+.kw-register__main .kw-empty h2 { font: 700 var(--kw-text-lg)/1.3 var(--kw-font-body); letter-spacing: 0; color: var(--kw-ink); }
+.kw-register-entry { align-content: start; }
 
 /* Register (ResourceIndex): a heading on wide screens, a disclosure button on narrow ones. */
 .kw-index { display: block; overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); scroll-margin-block-start: calc(72px + var(--kw-s3)); }
@@ -117,46 +110,38 @@
 .kw-compiler__label { font: 500 var(--kw-text-sm)/1.2 var(--kw-font-mono); letter-spacing: 0; color: var(--kw-ink-2); }
 .kw-compiler mark { padding-inline: 1px; border-radius: 2px; background: var(--kw-marker-tint); color: var(--kw-ink); font-weight: 600; }
 
-/* ExportBar is shared with the prompt builder, so its buttons are restyled from here.
-   The repeated class outranks the component's scoped selector without touching it. */
-.kw-exportbar.kw-exportbar.kw-exportbar .export-actions :is(button, a) { min-height: 36px; gap: var(--kw-s2); padding: var(--kw-s2) var(--kw-s3); border-color: var(--kw-control); border-radius: var(--kw-r-sm); font-size: var(--kw-text-sm); font-weight: 600; }
-.kw-exportbar.kw-exportbar.kw-exportbar .export-actions :is(button, a):hover { border-color: var(--kw-ink); color: var(--kw-ink); }
-
 /* Rendered Markdown in a template reader. */
-.kw-t9b-prose { max-inline-size: 75ch; min-inline-size: 0; overflow-wrap: anywhere; }
-.kw-t9b-prose ul { list-style: disc; }
-.kw-t9b-prose ol { list-style: decimal; }
-.kw-t9b-prose table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--kw-text-sm); }
-.kw-t9b-prose :is(th, td) { padding: var(--kw-s2) var(--kw-s3); border: 1px solid var(--kw-line); text-align: start; vertical-align: top; overflow-wrap: break-word; }
-.kw-t9b-prose thead th { background: var(--kw-sunken); }
-.kw-t9b-prose pre { max-inline-size: 100%; max-block-size: 34rem; overflow: auto; padding: var(--kw-s4); background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-mono); }
+.kw-reader-prose { max-inline-size: 75ch; min-inline-size: 0; overflow-wrap: anywhere; }
+.kw-reader-prose ul { list-style: disc; }
+.kw-reader-prose ol { list-style: decimal; }
+.kw-reader-prose table { display: block; max-inline-size: 100%; overflow-x: auto; border-collapse: collapse; font-size: var(--kw-text-sm); }
+.kw-reader-prose :is(th, td) { padding: var(--kw-s2) var(--kw-s3); border: 1px solid var(--kw-line); text-align: start; vertical-align: top; overflow-wrap: break-word; }
+.kw-reader-prose thead th { background: var(--kw-sunken); }
+.kw-reader-prose pre { max-inline-size: 100%; max-block-size: 34rem; overflow: auto; padding: var(--kw-s4); background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-mono); }
 
 /* ---------- Prompt Evidence ---------- */
-.kw-t9b-model { display: block; font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); overflow-wrap: anywhere; }
-.kw-t9b-change { font: 500 var(--kw-text-sm)/1.4 var(--kw-font-mono); font-variant-numeric: tabular-nums; }
-.kw-t9b-change[data-change="1"] { color: var(--kw-pass); }
-.kw-t9b-change[data-change="-1"] { color: var(--kw-wait); }
-.kw-t9b-method { padding: var(--kw-s3) var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); }
-.kw-t9b-method p { max-inline-size: 80ch; }
-.kw-t9b-run { overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); }
-.kw-t9b-run__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kw-s1) var(--kw-s4); padding: var(--kw-s4) var(--kw-s5); background: var(--kw-sunken); }
-.kw-t9b-run__head .kw-t9b-model { display: inline; }
-.kw-t9b-example { border-block-start: 1px solid var(--kw-line); }
-.kw-t9b-example > summary { min-block-size: 44px; padding: var(--kw-s3) var(--kw-s5); cursor: pointer; }
-.kw-t9b-example > summary:hover { background: var(--kw-sunken); }
-.kw-t9b-example__title { margin-inline: var(--kw-s1) var(--kw-s3); font-weight: 700; }
-.kw-t9b-example > summary .kw-t9b-change { display: inline-block; }
-.kw-t9b-example__body { --space: var(--kw-s3); padding: 0 var(--kw-s5) var(--kw-s5); }
-.kw-t9b-example__body h4 { font-size: var(--kw-text-md); }
-.kw-t9b-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--kw-s3); }
-.kw-t9b-prompt { margin: 0; padding: var(--kw-s3) var(--kw-s4); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-body); }
-.kw-t9b-prompt[lang="ar"] { font-family: var(--kw-font-arabic); }
-.kw-t9b-rubric { display: grid; gap: var(--kw-s1); margin: 0; padding-inline-start: 1.5em; list-style: decimal; font-size: var(--kw-text-sm); }
+.kw-run-model { display: block; font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); overflow-wrap: anywhere; }
+.kw-run-change { font: 500 var(--kw-text-sm)/1.4 var(--kw-font-mono); font-variant-numeric: tabular-nums; }
+.kw-run-change[data-change="1"] { color: var(--kw-pass); }
+.kw-run-change[data-change="-1"] { color: var(--kw-wait); }
+.kw-run-method { padding: var(--kw-s3) var(--kw-s5); background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); }
+.kw-run-method p { max-inline-size: 80ch; }
+.kw-run { overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); }
+.kw-run__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--kw-s1) var(--kw-s4); padding: var(--kw-s4) var(--kw-s5); background: var(--kw-sunken); }
+.kw-run__head .kw-run-model { display: inline; }
+.kw-run-example { border-block-start: 1px solid var(--kw-line); }
+.kw-run-example > summary { min-block-size: 44px; padding: var(--kw-s3) var(--kw-s5); cursor: pointer; }
+.kw-run-example > summary:hover { background: var(--kw-sunken); }
+.kw-run-example__title { margin-inline: var(--kw-s1) var(--kw-s3); font-weight: 700; }
+.kw-run-example > summary .kw-run-change { display: inline-block; }
+.kw-run-example__body { --space: var(--kw-s3); padding: 0 var(--kw-s5) var(--kw-s5); }
+.kw-run-example__body h4 { font-size: var(--kw-text-md); }
+.kw-run-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--kw-s3); }
+.kw-run-prompt { margin: 0; padding: var(--kw-s3) var(--kw-s4); white-space: pre-wrap; overflow-wrap: anywhere; background: var(--kw-sunken); border: 1px solid var(--kw-line); border-radius: var(--kw-r-md); font: 400 var(--kw-text-sm)/1.6 var(--kw-font-body); }
+.kw-run-prompt[lang="ar"] { font-family: var(--kw-font-arabic); }
+.kw-run-rubric { display: grid; gap: var(--kw-s1); margin: 0; padding-inline-start: 1.5em; list-style: decimal; font-size: var(--kw-text-sm); }
 
 /* ---------- R&D lab ---------- */
-/* WorkbenchPicker colours its current link with ink on ink in dark mode; action tokens fix it here. */
-.kw-lab .kw-lab__picker .picker-list a[aria-current][href] { background: var(--kw-action); color: var(--kw-on-action); border-color: var(--kw-action); }
-.kw-lab .kw-lab__picker .picker-list a[aria-current][href] small { color: var(--kw-on-action); }
 .kw-lab__panels { --space: 0; }
 .kw-lab__entry { min-inline-size: 0; overflow: hidden; background: var(--kw-surface); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); }
 .kw-lab__intro { --space: var(--kw-s3); padding: var(--kw-s5); }

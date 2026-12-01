@@ -8,6 +8,7 @@ import {
     type CsvTestSettings,
 } from '../../lib/tools/csv-test-pack';
 import { useClientReady } from '../../lib/use-client-ready';
+import './developer-tools.css';
 import './csv-test-pack-builder.css';
 
 const reasonLabels = {

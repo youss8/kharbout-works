@@ -14,6 +14,7 @@ import {
     type SqlQueries,
 } from '../../lib/tools/sql-results';
 import { useClientReady } from '../../lib/use-client-ready';
+import './developer-tools.css';
 import './sql-result-lab.css';
 
 const examples: SqlQueries = { original, corrected };

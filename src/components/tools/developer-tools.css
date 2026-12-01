@@ -1,6 +1,5 @@
-/* Legacy dev-* class names that the React tools in src/components/tools still render.
-   The page shell now uses the T5 workspace classes (kw-pagehead--compact, kw-workspace,
-   kw-statusbar); these rules only make the tools' buttons and code blocks match kw-btn and kw-code. */
+/* Shared by the developer tools in this folder: their dev-* buttons, action rows and code blocks
+   look like kw-btn and kw-code. Each tool imports this file before its own stylesheet. */
 
 .dev-workbench {
     min-inline-size: 0;

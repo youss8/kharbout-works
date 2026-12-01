@@ -1,10 +1,9 @@
 /*
- * Task 7 · Case studies (src/pages/systems/[slug].astro, FlagshipCaseStudy.astro).
- * Section 1 is the case-study layout, in kw- classes, ready to promote into components.css.
- * Section 2 carries the demo controls that src/styles/workbench.css used to give every .sandbox:
- * the demos in src/components/demos rely on them, so the selectors (and their specificity) stay
- * as they were and only the values move to --kw-* tokens. Import this file last on the page,
- * where workbench.css used to be, so it wins the same ties it used to win.
+ * Case-study family (src/pages/systems/[slug].astro, FlagshipCaseStudy.astro).
+ * Section 1 is the case-study layout in kw- classes.
+ * Section 2 gives the demo controls inside every .sandbox their look: the demos in
+ * src/components/demos rely on these selectors (and their specificity), so they keep the
+ * non-kw .sandbox names. Import this file last on the page so it wins the same ties.
  */
 
 /* ---------- 1. Case study ---------- */
@@ -39,7 +38,7 @@
 .kw-case__reference th:first-child { inline-size: 34%; }
 .kw-case__reference #audit + p + table th:first-child { inline-size: 74%; }
 
-/* ---------- 2. Demo controls inside a .sandbox (ported from src/styles/workbench.css) ---------- */
+/* ---------- 2. Demo controls inside a .sandbox ---------- */
 .sandbox :is(button, select, input:not([type=checkbox], [type=radio], [type=range]), textarea) { max-inline-size: 100%; border: 1px solid var(--kw-control); border-radius: var(--kw-r-sm); padding: 0.42rem 0.65rem; color: var(--kw-ink); background: var(--kw-surface); }
 .sandbox button:hover:not(:disabled), .sandbox button[aria-pressed="true"], .sandbox button[aria-selected="true"] { color: var(--kw-ink); border-color: var(--kw-ink); background: var(--kw-marker-tint); }
 .sandbox table { width: 100%; font-size: var(--kw-text-sm); }
@@ -47,4 +46,4 @@
 .sandbox summary { cursor: pointer; }
 .sandbox :is(input, select, textarea) { accent-color: var(--kw-ink); }
 .sandbox dialog { margin: auto; width: min(32rem, calc(100% - 2rem)); max-height: 85vh; padding: var(--kw-s5); background: var(--kw-surface); color: var(--kw-ink); border: 1px solid var(--kw-control); border-radius: var(--kw-r-md); box-shadow: var(--kw-shadow-2); }
-.sandbox dialog::backdrop { background: rgb(12 20 16 / 40%); }
+.sandbox dialog::backdrop { background: color-mix(in srgb, var(--kw-ink) 40%, transparent); }

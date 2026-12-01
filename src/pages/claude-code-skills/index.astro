@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import { evidenceLabels, skillGroups, skillGuides, skillPath } from '../../data/claude-skills';
-import '../../styles/kw/pages/t9b.css';
+import '../../styles/kw/pages/catalogue.css';
 const agents = [
     ...new Set(
         skillGuides.flatMap((guide) =>
@@ -16,7 +16,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
     title="Claude Code skills"
     description="Browse skill guides by task, check what each one requires and try a worked example prompt."
 >
-    <div class="kw-wrap kw-t9b-page">
+    <div class="kw-wrap kw-catalogue-page">
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
@@ -210,7 +210,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                                 : tested + ' guides have a recorded, passing example so far.'
                         }
                     </p>
-                    <details class="kw-t9b-details" id="setup">
+                    <details class="kw-details" id="setup">
                         <summary>Using a skill</summary>
                         <p class="kw-small">
                             Each guide links to the evidence for agent support, the publisher’s

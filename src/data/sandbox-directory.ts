@@ -56,9 +56,3 @@ export const sandboxChallenges: Record<string, SandboxChallenge> = {
         },
     },
 };
-
-export const securitySummaries: Record<string, string> = {
-    'SYS-01': 'Row-level security on all 47 tables, column grants and immutable revision history.',
-    'SYS-02': 'Branch and reporting-line scopes, record policies and a dedicated encryption key for pay tiers.',
-    'SYS-03': 'Position-aware permissions, field-level finance controls and a read-only HRIS connection.',
-};

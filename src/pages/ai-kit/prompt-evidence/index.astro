@@ -4,7 +4,7 @@ import { benchmarkFixture } from '../../../lib/prompt-builder/benchmark-fixtures
 import recorded from '../../../lib/prompt-builder/example-runs.json';
 import { isModelProfile } from '../../../lib/prompt-builder/profiles';
 import { presets } from '../../../lib/prompt-builder/workflows';
-import '../../../styles/kw/pages/t9b.css';
+import '../../../styles/kw/pages/catalogue.css';
 
 const labels = { codex: 'Codex', qwen: 'Qwen via Ollama', 'claude-code': 'Claude Code' } as const;
 const date = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(
@@ -51,7 +51,7 @@ const difference = (value: number) =>
     title="Prompt Evidence"
     description="Inspect English and Arabic prompt comparisons across Codex, Qwen and Claude Code. Read both inputs, the scoring rubric and the recorded results."
 >
-    <div class="kw-wrap kw-t9b-page">
+    <div class="kw-wrap kw-catalogue-page">
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
@@ -98,7 +98,7 @@ const difference = (value: number) =>
                                     >
                                         {assistant}
                                     </a>
-                                    <span class="kw-t9b-model">{model}</span>
+                                    <span class="kw-run-model">{model}</span>
                                 </th>
                                 <td>{language}</td>
                                 <td class="num">
@@ -111,7 +111,7 @@ const difference = (value: number) =>
                                     {scores.builder}/{scores.checks}
                                 </td>
                                 <td
-                                    class="num kw-t9b-change"
+                                    class="num kw-run-change"
                                     data-change={Math.sign(scores.builder - scores.plain)}
                                 >
                                     {difference(scores.builder - scores.plain)}
@@ -138,7 +138,7 @@ const difference = (value: number) =>
                     </a>
                 </aside>
             )}
-            <details class="kw-t9b-details kw-t9b-method">
+            <details class="kw-details kw-run-method">
                 <summary>How the comparison was run</summary>
                 <p>
                     Each pair used the same fictional facts in separate requests to the same
@@ -166,34 +166,34 @@ const difference = (value: number) =>
         >
             <h2 id="examples-heading">Compare the prompts</h2>
             {runs.map(({ assistant, model, locale, language, id, examples }) => (
-                <section class="kw-t9b-run" id={id} aria-labelledby={`${id}-heading`}>
-                    <header class="kw-t9b-run__head">
+                <section class="kw-run" id={id} aria-labelledby={`${id}-heading`}>
+                    <header class="kw-run__head">
                         <h3 id={`${id}-heading`}>
                             {assistant} · {language}
                         </h3>
-                        <span class="kw-t9b-model">{model}</span>
+                        <span class="kw-run-model">{model}</span>
                     </header>
                     {examples.map(({ workflow, title, prompts, checks, plain, builder }) => (
-                        <details class="example kw-t9b-example" id={`${id}-${workflow}`}>
+                        <details class="example kw-run-example" id={`${id}-${workflow}`}>
                             <summary>
                                 <span
-                                    class="kw-t9b-example__title"
+                                    class="kw-run-example__title"
                                     lang={locale}
                                     dir={locale === 'ar' ? 'rtl' : 'ltr'}
                                 >
                                     {title}
                                 </span>
-                                <span class="kw-t9b-change" data-change={Math.sign(builder - plain)}>
+                                <span class="kw-run-change" data-change={Math.sign(builder - plain)}>
                                     {plain}/{checks.length} → {builder}/{checks.length} ·{' '}
                                     {difference(builder - plain)}
                                 </span>
                             </summary>
-                            <div class="kw-stack kw-t9b-example__body">
-                                <div class="kw-t9b-pair">
+                            <div class="kw-stack kw-run-example__body">
+                                <div class="kw-run-pair">
                                     <section class="kw-stack" style="--space: var(--kw-s2)">
                                         <h4>Plain request</h4>
                                         <pre
-                                            class="kw-t9b-prompt"
+                                            class="kw-run-prompt"
                                             lang={locale}
                                             dir={locale === 'ar' ? 'rtl' : 'ltr'}
                                         >{prompts[0]}</pre>
@@ -201,7 +201,7 @@ const difference = (value: number) =>
                                     <section class="kw-stack" style="--space: var(--kw-s2)">
                                         <h4>Structured prompt</h4>
                                         <pre
-                                            class="kw-t9b-prompt"
+                                            class="kw-run-prompt"
                                             lang={locale}
                                             dir={locale === 'ar' ? 'rtl' : 'ltr'}
                                         >{prompts[1]}</pre>
@@ -209,7 +209,7 @@ const difference = (value: number) =>
                                 </div>
                                 <h4>Scoring rubric</h4>
                                 <ol
-                                    class="kw-t9b-rubric"
+                                    class="kw-run-rubric"
                                     lang={locale}
                                     dir={locale === 'ar' ? 'rtl' : 'ltr'}
                                 >

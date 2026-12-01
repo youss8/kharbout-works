@@ -6,7 +6,7 @@ import ResourceIndex from '../../components/resources/ResourceIndex.astro';
 import { skillGuides } from '../../data/claude-skills';
 import { promptBuilderEnabled } from '../../lib/prompt-builder/release';
 import { builderPath } from '../../lib/prompt-builder/workflows';
-import '../../styles/kw/pages/t9b.css';
+import '../../styles/kw/pages/catalogue.css';
 
 const items = (await getCollection('ai-kit')).sort((a, b) => a.data.order - b.data.order);
 const kinds = [
@@ -40,7 +40,7 @@ const index = items.map(({ data }) => ({
     title="AI engineering toolkit"
     description="Compile and download reusable architecture, code review and operations prompts."
 >
-    <div class="kw-wrap kw-t9b-page">
+    <div class="kw-wrap kw-catalogue-page">
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
@@ -53,7 +53,7 @@ const index = items.map(({ data }) => ({
                 Choose a Gem, coding skill or workflow. Set its inputs, inspect the compiled prompt
                 and take it into your engineering tools.
             </p>
-            <div class="kw-cards kw-t9b-doors">
+            <div class="kw-cards kw-catalogue-doors">
                 {promptBuilderEnabled() && (
                     <div class="kw-door">
                         <div class="kw-door__head">
@@ -104,7 +104,7 @@ const index = items.map(({ data }) => ({
             </div>
         </header>
         <div
-            class="kw-stack kw-t9b-catalogue"
+            class="kw-stack kw-reader-catalogue"
             data-index={JSON.stringify(index)}
             x-data={String.raw`{
             items: JSON.parse($el.dataset.index), kind: '', category: '', query: '', active: '',
@@ -189,7 +189,7 @@ const index = items.map(({ data }) => ({
             </section>
             <div class="kw-results">
                 <p
-                    class="kw-t9b-count"
+                    class="kw-catalogue-count"
                     role="status"
                     x-text="matches.length + (matches.length === 1 ? ' prompt' : ' prompts')"
                 >
@@ -199,8 +199,8 @@ const index = items.map(({ data }) => ({
                     Every blueprint is a starter. It stays Planned until a run is recorded.
                 </p>
             </div>
-            <div class="kw-t9b-register">
-                <aside class="kw-t9b-register__index" aria-label="Prompt directory">
+            <div class="kw-register">
+                <aside class="kw-register__index" aria-label="Prompt directory">
                     <ResourceIndex
                         title="Browse blueprints"
                         count={items.length}
@@ -223,7 +223,7 @@ const index = items.map(({ data }) => ({
                         </nav>
                     </ResourceIndex>
                 </aside>
-                <div class="kit-detail kw-t9b-register__main">
+                <div class="kit-detail kw-register__main">
                     <div x-show="!matches.length" class="kw-empty" x-cloak>
                         <h2>No matching prompts</h2>
                         <p>Try another word, kind or category.</p>
@@ -238,7 +238,7 @@ const index = items.map(({ data }) => ({
                     {items.map((item) => (
                         <article
                             id={item.data.id}
-                            class="kw-reader kw-t9b-entry"
+                            class="kw-reader kw-register-entry"
                             tabindex="-1"
                             x-show={`active === '${item.data.id}'`}
                         >

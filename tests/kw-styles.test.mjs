@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const files = [
@@ -7,6 +7,10 @@ const files = [
     'src/styles/kw/motion.css',
     'src/styles/kw/shell.css',
     'src/styles/ask-palette.css',
+    // Page-family stylesheets (vault, catalogue, workspace, case study) follow the same rules.
+    ...readdirSync(new URL('../src/styles/kw/pages/', import.meta.url))
+        .filter((name) => name.endsWith('.css'))
+        .map((name) => `src/styles/kw/pages/${name}`),
 ];
 const css = Object.fromEntries(files.map((f) => [f, readFileSync(new URL(`../${f}`, import.meta.url), 'utf8')]));
 const all = Object.values(css).join('\n');
@@ -17,6 +21,12 @@ test('kw stylesheets use no raw hex colours outside url()', () => {
     for (const [file, text] of Object.entries(css)) {
         assert.doesNotMatch(stripUrls(text), /#[0-9a-fA-F]{3,8}\b/, file);
     }
+});
+
+test('page-family stylesheets are named after their pages, not after rollout tasks', () => {
+    const pages = files.filter((file) => file.startsWith('src/styles/kw/pages/'));
+    assert.ok(pages.length >= 4, 'expected the vault, catalogue, workspace and case-study files');
+    for (const file of pages) assert.doesNotMatch(file, /\/t\d+[a-z]?\.css$/, file);
 });
 
 test('kw stylesheets make no external requests', () => {

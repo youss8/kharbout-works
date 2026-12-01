@@ -4,7 +4,6 @@ import WorkspaceHead from '../../components/layout/WorkspaceHead.astro';
 import KpiReportCheck from '../../components/tools/KpiReportCheck';
 import fixture from '../../data/demos/pt-kpi-cockpit.json';
 import { toCsv } from '../../lib/kernels/safeCsv';
-import '../../styles/kw/pages/t10a.css';
 
 const retention = fixture.tree[0].children[0].kpis.find(({ code }) => code === 'EMP-02');
 const period = fixture.asOf.slice(0, 7);

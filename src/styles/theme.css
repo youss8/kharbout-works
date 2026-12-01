@@ -98,10 +98,6 @@
     --kw-page: 650ms;
     --kw-stagger: 70ms;
 
-    --page-gutter: clamp(1rem, 4.3vw, 4.5rem);
-    --assembly-blue: var(--kw-ink);
-    --assembly-ink: var(--kw-ink);
-    --assembly-lime: var(--kw-marker);
     --motion-duration: 220ms;
     --motion-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
     --elevation: none;

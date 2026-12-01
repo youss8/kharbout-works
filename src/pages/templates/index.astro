@@ -3,7 +3,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import ExportBar from '../../components/toolkit/ExportBar.astro';
 import ResourceIndex from '../../components/resources/ResourceIndex.astro';
-import '../../styles/kw/pages/t9b.css';
+import '../../styles/kw/pages/catalogue.css';
 
 const entries = (await getCollection('templates')).sort((a, b) => a.data.order - b.data.order);
 const templates = await Promise.all(
@@ -41,7 +41,7 @@ const browserState = `{
     title="Ops & engineering templates"
     description="Reusable architecture, operations, planning and technical handover blueprints with Markdown and schema downloads."
 >
-    <div class="kw-wrap kw-t9b-page">
+    <div class="kw-wrap kw-catalogue-page">
         <header class="kw-pagehead">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
@@ -54,7 +54,7 @@ const browserState = `{
                 Use a worked blueprint to agree on invariants, review a scope change or hand an
                 operating system to its next owner. Two browser tools check the result.
             </p>
-            <nav class="kw-cards kw-t9b-doors" aria-label="Operations tools">
+            <nav class="kw-cards kw-catalogue-doors" aria-label="Operations tools">
                 <div class="kw-door">
                     <div class="kw-door__head">
                         <h2 class="kw-card__title kw-card__title--sm">
@@ -90,7 +90,7 @@ const browserState = `{
             </nav>
         </header>
         <div
-            class="kw-stack kw-t9b-catalogue"
+            class="kw-stack kw-reader-catalogue"
             x-data={browserState}
             x-init="fromHash()"
             x-on:hashchange.window="fromHash()"
@@ -116,15 +116,15 @@ const browserState = `{
             </section>
             <div class="kw-results" x-cloak>
                 <p
-                    class="kw-t9b-count"
+                    class="kw-catalogue-count"
                     role="status"
                     x-text="'Showing ' + matches.length + ' of ' + items.length"
                 >
                     Showing {entries.length} of {entries.length}
                 </p>
             </div>
-            <div class="kw-t9b-register">
-                <aside class="kw-t9b-register__index" aria-label="Template register">
+            <div class="kw-register">
+                <aside class="kw-register__index" aria-label="Template register">
                     <ResourceIndex
                         title="Browse templates"
                         count={entries.length}
@@ -145,7 +145,7 @@ const browserState = `{
                         </nav>
                     </ResourceIndex>
                 </aside>
-                <div class="template-reader kw-t9b-register__main">
+                <div class="template-reader kw-register__main">
                     {templates.map(({ entry, Content, schema, raw }) => {
                         const { data } = entry;
                         const views = [
@@ -157,7 +157,7 @@ const browserState = `{
                         return (
                             <article
                                 id={data.id}
-                                class="kw-reader kw-t9b-entry"
+                                class="kw-reader kw-register-entry"
                                 tabindex="-1"
                                 aria-labelledby={data.id + '-title'}
                                 x-data={state}
@@ -230,7 +230,7 @@ const browserState = `{
                                     ))}
                                 </div>
                                 <div
-                                    class="kw-prose kw-t9b-prose"
+                                    class="kw-prose kw-reader-prose"
                                     id={data.id + '-view-0'}
                                     role="tabpanel"
                                     aria-labelledby={data.id + '-tab-0'}

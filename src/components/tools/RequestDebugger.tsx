@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowDown, ArrowRight, Check, Play, RotateCcw } from 'lucide-react';
 import type { ApprovalScenario } from '../../lib/approval-trace';
 import { useClientReady } from '../../lib/use-client-ready';
+import './developer-tools.css';
 import './request-debugger.css';
 
 const actions = {

@@ -30,7 +30,7 @@ import {
                         {kit.title}
                     </h2>
                     <p class="kw-muted">{kit.summary}</p>
-                    <details class="kw-details">
+                    <details class="kw-details kw-details--ruled">
                         <summary>Preview files and dependencies</summary>
                         <ul class="kw-paths">
                             {Object.keys(kit.files).map((path) => (
@@ -67,7 +67,7 @@ import {
                         </div>
                         <pre dir="ltr" tabindex="0"><code>{'npm ci\nnpm test\nnpm run dev'}</code></pre>
                     </div>
-                    <details class="kw-details">
+                    <details class="kw-details kw-details--ruled">
                         <summary>Install in an existing React project</summary>
                         <p class="kw-small">
                             Preview the paths from the extracted folder. The installer requires an

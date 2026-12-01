@@ -34,7 +34,3 @@
         </p>
     </div>
 </div>
-
-@assets
-    @vite('src/styles/kw/pages/t10a.css')
-@endassets

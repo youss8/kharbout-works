@@ -1,4 +1,4 @@
-/* Task 9a · Vault catalogue, kit detail, kit source and approval recipe.
+/* Vault family: catalogue, kit detail, kit source pages and the approval workflow recipe.
    Page-level additions to the Marked Up components. Tokens and kw- names only. */
 
 /* ---------- Catalogue (T3) ---------- */
@@ -113,9 +113,6 @@ vault-code-tabs [data-source][data-loading]::before {
     color: var(--kw-ink-2);
     font-size: var(--kw-text-sm);
 }
-.kw-copybar {
-    min-block-size: 36px;
-}
 
 /* Preview frame (PreviewFrame) */
 .kw-preview {
@@ -190,39 +187,6 @@ vault-code-tabs [data-source][data-loading]::before {
 }
 
 /* ---------- Kit source page (T4) ---------- */
-.kw-switch {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--kw-s1);
-    margin-block-end: var(--kw-s5);
-    border-block-end: 1px solid var(--kw-line);
-}
-.kw-switch a {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    padding-inline: var(--kw-s4);
-    color: var(--kw-ink-2);
-    font-weight: 600;
-    text-decoration: none;
-}
-.kw-switch a:hover {
-    color: var(--kw-ink);
-}
-.kw-switch a[aria-current='page'] {
-    color: var(--kw-ink);
-}
-.kw-switch a[aria-current='page']::after {
-    content: '';
-    position: absolute;
-    inset-inline: var(--kw-s3);
-    bottom: -1px;
-    block-size: 3px;
-    border-radius: 2px 2px 0 0;
-    background: var(--kw-marker);
-    box-shadow: 0 1px 0 var(--kw-ink);
-}
 .kw-source-outline a {
     overflow-wrap: anywhere;
     font-family: var(--kw-font-mono);
@@ -235,16 +199,4 @@ vault-code-tabs [data-source][data-loading]::before {
         max-block-size: 12rem;
         overflow: auto;
     }
-}
-
-/* ---------- Approval recipe (T4) ---------- */
-.kw-bullets {
-    list-style: disc;
-    padding-inline-start: 1.25em;
-}
-.kw-bullets li + li {
-    margin-block-start: var(--kw-s2);
-}
-.kw-bullets li::marker {
-    color: var(--kw-ink-3);
 }

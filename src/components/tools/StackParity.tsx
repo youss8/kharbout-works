@@ -9,6 +9,7 @@ import {
     type StackParityTrace,
 } from '../../lib/tools/stack-parity';
 import { useClientReady } from '../../lib/use-client-ready';
+import './developer-tools.css';
 import './stack-parity.css';
 
 const checkpoints = [
