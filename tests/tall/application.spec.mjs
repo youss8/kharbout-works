@@ -3,25 +3,97 @@ import { expect, test } from '@playwright/test';
 const isLivewireUpdate = (response) =>
     response.request().method() === 'POST' && new URL(response.url()).pathname.endsWith('/update');
 
-test('the homepage switches systems through Livewire', async ({ page }) => {
+const collectErrors = (page) => {
+    const errors = [];
+    page.on('console', (message) => {
+        if (message.type() === 'error') errors.push(message.text());
+    });
+    page.on('pageerror', (error) => errors.push(error.message));
+    return errors;
+};
+
+test('the homepage opens the brief and runs the approval race through Livewire', async ({
+    page,
+    request,
+}) => {
+    const errors = collectErrors(page);
     await page.goto('/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
+    await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
 
-    const hr = page.getByRole('tab', { name: /HR lifecycle/i });
-    await expect(hr).toHaveAttribute('aria-selected', 'false');
+    const title = page.getByRole('heading', { level: 1 });
+    await expect(title).toHaveText('I build the Laravel systems operations teams run on');
+    await expect(title.locator('.kw-w')).not.toHaveCount(0);
+    await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
+    expect((await request.get('/screens/kpi-cockpit.jpg')).ok()).toBe(true);
+
+    await page.getByRole('button', { name: 'The 60-second version' }).click();
+    const brief = page.getByRole('dialog', {
+        name: 'Youssef Kharbout, Laravel and Livewire developer',
+    });
+    await expect(brief).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(brief).toBeHidden();
+
+    // The pinned hero is taller than this 720px viewport. Scrolled until its bottom meets the
+    // viewport's, its last row is on screen and the work sheet has not covered it yet.
+    await page.evaluate(() => {
+        const pin = document.querySelector('.kw-pin');
+        scrollTo(0, scrollY + pin.getBoundingClientRect().bottom - innerHeight);
+    });
+    const cue = page.getByRole('link', { name: 'Scroll to read the work' });
+    expect(
+        await cue.evaluate((el) => {
+            const box = el.getBoundingClientRect();
+            return el.contains(document.elementFromPoint(box.x + 8, box.y + box.height / 2));
+        }),
+    ).toBe(true);
+
+    const race = page.locator('[data-race]');
+    const approve = (reviewer) =>
+        race
+            .locator('.kw-race__lane')
+            .filter({ hasText: reviewer })
+            .getByRole('button', { name: 'Approve v1' });
+
+    const first = page.waitForResponse(isLivewireUpdate);
+    await approve('Reviewer A').click();
+    expect((await first).ok()).toBe(true);
+    await expect(race.locator('[data-out="a"]')).toHaveText(
+        '200 OK · approved, version 2 · 1 audit event',
+    );
+    await expect(approve('Reviewer A')).toBeDisabled();
+
+    const second = page.waitForResponse(isLivewireUpdate);
+    await approve('Reviewer B').click();
+    expect((await second).ok()).toBe(true);
+    await expect(race.locator('[data-out="b"]')).toHaveText(
+        '409 Conflict · stale_version · state approved',
+    );
+    await expect(approve('Reviewer B')).toBeDisabled();
+
+    // Livewire morphed the race twice; the split headline outside it must survive.
+    await expect(title.locator('.kw-w')).not.toHaveCount(0);
+    await expect(title).toHaveText('I build the Laravel systems operations teams run on');
+    expect(errors).toEqual([]);
+});
+
+test('the race keeps the German copy through Livewire updates', async ({ page }) => {
+    const errors = collectErrors(page);
+    await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
+
+    const lanes = page.locator('[data-race] .kw-race__lane');
     const update = page.waitForResponse(isLivewireUpdate);
-    await page.getByRole('tab', { name: /Tracking/i }).press('ArrowRight');
+    await lanes.nth(0).getByRole('button', { name: 'v1 freigeben' }).click();
     expect((await update).ok()).toBe(true);
-    await expect(hr).toHaveAttribute('aria-selected', 'true');
-    await expect(hr).toBeFocused();
-    await expect(page).toHaveURL(/#exhibit-SYS-02$/);
-
-    const it = page.getByRole('tab', { name: /IT operations/i });
-    const pointerUpdate = page.waitForResponse(isLivewireUpdate);
-    await it.click();
-    expect((await pointerUpdate).ok()).toBe(true);
-    await expect(it).toHaveAttribute('aria-selected', 'true');
-    await expect(page).toHaveURL(/#exhibit-SYS-01$/);
+    await expect(page.locator('[data-out="a"]')).toHaveText(/^200 OK/);
+    await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
+    await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
+    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
+    expect(errors).toEqual([]);
 });
 
 test('the workbench recalculates retention through Livewire', async ({ page }) => {
@@ -76,6 +148,7 @@ test('the primary command search opens the interactive debugger and its download
 }) => {
     await page.goto('/');
     await page.keyboard.press('Control+k');
+    await expect(page.getByRole('dialog', { name: 'Search Kharbout Works' })).toBeVisible();
     const search = page.getByRole('combobox', { name: 'Search pages, assets and quick actions' });
     await expect(search).toBeFocused();
     await search.fill('Request Debugger');

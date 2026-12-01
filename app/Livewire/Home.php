@@ -4,113 +4,73 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
-use App\Support\SystemReadings;
+use App\Support\SourceExcerpt;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
+/**
+ * The home page. Everything is server-rendered once; only the approval race in the proof story
+ * talks to Livewire. The view marks every other section wire:ignore so the scripts that split
+ * the headline, fill the thesis and restore reader marks keep their DOM after each round trip.
+ */
 #[Layout('layouts.workbench')]
 final class Home extends Component
 {
-    private const SYSTEMS = [
-        'tracking' => [
-            'code' => 'SYS-03',
-            'label' => 'Tracking',
-            'title' => 'Project and funding tracking',
-            'description' => 'Pool site numerators and denominators to find retention across participants.',
-            'href' => '/systems/03-portfolio-kpi-engine/',
-            'meter' => 'Pooled retention',
-            'links' => ['kpi-cockpit' => 'Run KPI cockpit', 'funding-flow' => 'Funding flow'],
-        ],
-        'hr' => [
-            'code' => 'SYS-02',
-            'label' => 'HR lifecycle',
-            'title' => 'HR lifecycle',
-            'description' => 'A leave quote checks site hours, weekends and holidays before manager and HR approval.',
-            'href' => '/systems/02-hr-lifecycle-crm/',
-            'meter' => 'Quoted leave',
-            'links' => ['leave-engine' => 'Price a leave request', 'attendance-amend' => 'Attendance & contracts'],
-        ],
-        'it' => [
-            'code' => 'SYS-01',
-            'label' => 'IT operations',
-            'title' => 'IT operations',
-            'description' => 'Inspect endpoint readings, sweep for stale check-ins or trace a service ticket to its SLA.',
-            'href' => '/systems/01-it-ops-helpdesk/',
-            'meter' => 'Sample endpoints',
-            'links' => ['estate-overview' => 'Inspect endpoints', 'service-desk' => 'Service desk'],
-        ],
-    ];
+    private const LANES = ['a', 'b'];
 
+    private const SOURCE = 'kit/modules/approval-api/app/ApproveRequest.php';
+
+    /** The request version both reviewers loaded. The first approval moves it to 2. */
     #[Locked]
-    public string $system = 'tracking';
+    public int $raceVersion = 1;
 
+    /** @var array<string, array{status: int, text: string}> */
     #[Locked]
-    public string $reading = '';
+    public array $raceResults = [];
 
-    public function selectSystem(string $system): void
+    /** Reviewer $lane approves version 1, as ApproveRequest::run() would answer it. */
+    public function approve(string $lane): void
     {
-        abort_unless(isset(self::SYSTEMS[$system]), 422);
+        abort_unless(in_array($lane, self::LANES, true), 422);
 
-        $this->system = $system;
-        $this->reading = '';
+        // A lane that already has an answer gets it again, like an idempotent retry.
+        if (isset($this->raceResults[$lane])) {
+            return;
+        }
+
+        if ($this->raceVersion === 1) {
+            $this->raceVersion = 2;
+            $this->raceResults[$lane] = ['status' => 200, 'text' => '200 OK · approved, version 2 · 1 audit event'];
+
+            return;
+        }
+
+        $this->raceResults[$lane] = ['status' => 409, 'text' => '409 Conflict · stale_version · state approved'];
     }
 
-    public function selectReading(string $reading, SystemReadings $systems): void
+    public function resetRace(): void
     {
-        abort_unless(isset($this->readings($systems)[$reading]), 422);
-
-        $this->reading = $reading;
-    }
-
-    private function readings(SystemReadings $systems): array
-    {
-        if ($this->system === 'tracking') {
-            return array_replace_recursive(
-                array_diff_key($systems->retention(), ['average' => true]),
-                ['pooled' => ['label' => 'All sites']],
-            );
-        }
-
-        if ($this->system === 'hr') {
-            $quote = $systems->leave()['full'];
-
-            return ['full' => array_replace($quote, ['label' => 'Full request']), ...$quote['days']];
-        }
-
-        $devices = $systems->telemetry();
-        $readings = [
-            'all' => [
-                'label' => 'All endpoints',
-                'value' => (string) count($devices),
-                'detail' => 'Endpoints in the sample',
-            ],
-        ];
-        foreach ($devices as $id => $device) {
-            $readings[$id] = [
-                'label' => $device['label'],
-                'value' => $device['rows']['Disk'],
-                'detail' => $device['rows']['CPU'].' CPU · '.$device['rows']['Memory'].' RAM',
-            ];
-        }
-
-        return $readings;
+        $this->raceVersion = 1;
+        $this->raceResults = [];
     }
 
     public function render(): View
     {
         $profile = File::json(base_path('src/data/portfolio-home.json'));
-        $readings = $this->readings(app(SystemReadings::class));
 
         return view('livewire.home', [
             'profile' => $profile,
-            'systems' => self::SYSTEMS,
-            'selectedSystem' => self::SYSTEMS[$this->system],
-            'readings' => $readings,
-            'activeReading' => $this->reading ?: array_key_first($readings),
-            'approvalSource' => $profile['repoUrl'].'/blob/'.rawurlencode(config('workbench.source_ref')).'/kit/modules/approval-api',
-        ])->title($profile['fullName'].' · '.$profile['headline']);
+            'source' => self::SOURCE,
+            'sourceLines' => SourceExcerpt::lines(base_path(self::SOURCE), 13, 80),
+        ])
+            ->title($profile['fullName'].', Laravel developer — Kharbout Works')
+            ->layoutData([
+                'description' => $profile['fullName'].' builds Laravel and Livewire systems for operations teams. Case studies, CV and runnable proof.',
+                'translated' => true,
+                'deTitle' => $profile['fullName'].', Laravel-Entwickler — Kharbout Works',
+            ]);
     }
 }

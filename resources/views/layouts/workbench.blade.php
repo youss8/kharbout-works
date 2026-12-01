@@ -22,7 +22,8 @@
         @vite('resources/js/workbench.ts')
         @livewireStyles
     </head>
-    <body id="page-top" class="kw-curtain flex min-h-dvh flex-col" @if ($translated ?? false) data-i18n @endif>
+    {{-- Pages with German copy pass translated and deTitle through ->layoutData(); the rest render without them. --}}
+    <body id="page-top" class="kw-curtain flex min-h-dvh flex-col" @if ($translated ?? false) data-i18n @endif @isset($deTitle) data-de-title="{{ $deTitle }}" @endisset>
         <x-kw.header :translated="$translated ?? false" />
         <main id="main-content" tabindex="-1" class="min-w-0 flex-1">
             {{ $slot }}

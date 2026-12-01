@@ -14,7 +14,7 @@
     >
         <div class="ask-shell">
             <header class="ask-header">
-                <h2 id="ask-title">Search {{ config('app.name') }}</h2>
+                <h2 id="ask-title">Search Kharbout Works</h2>
                 <button
                     class="ask-close"
                     type="button"

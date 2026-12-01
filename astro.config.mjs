@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
@@ -7,6 +7,7 @@ import tailwind from '@tailwindcss/vite';
 import vaultPreviews from './scripts/vault-previews.mjs';
 
 // Publish only named assets so local files in public/ stay out of the static export.
+// A name ending in / copies that whole folder, such as the demo screens both stacks show.
 const staticFiles = new URL('./.astro/workbench-public/', import.meta.url);
 const sandboxCors = {
     origin: ['null', /^https?:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/],
@@ -19,11 +20,13 @@ for (const name of [
     'photo.jpg',
     'cv-international.pdf',
     'cv-dach.pdf',
+    'screens/',
 ]) {
     const source = new URL('./public/' + name, import.meta.url);
     const target = new URL(name, staticFiles);
-    if (existsSync(source)) copyFileSync(source, target);
-    else rmSync(target, { force: true });
+    // Clearing first keeps files removed from public/ out of the export.
+    rmSync(target, { force: true, recursive: true });
+    if (existsSync(source)) cpSync(source, target, { recursive: true });
 }
 
 export default defineConfig({

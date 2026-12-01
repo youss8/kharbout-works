@@ -12,8 +12,3 @@
 [x-cloak] {
     display: none !important;
 }
-
-.ha-device.tall-device {
-    aspect-ratio: 3 / 2;
-    background: url('../../src/assets/home/endpoint-assembly.webp') center / contain no-repeat;
-}

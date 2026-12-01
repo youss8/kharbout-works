@@ -101,6 +101,31 @@ function splitHeadlines(doc: Document, title: HTMLElement | null, morphing: bool
     }
 }
 
+/**
+ * The highlighter draws a `.kw-mark[data-draw]` once it is in view. components.css holds the mark
+ * undrawn under html.kw-js until `data-draw="on"`; a split headline sets `data-delay` so the mark
+ * waits for its words to rise.
+ */
+function initMarks(doc: Document, reduce: boolean): void {
+    const marks = [...doc.querySelectorAll<HTMLElement>('.kw-mark[data-draw]')];
+    if (reduce || !('IntersectionObserver' in window)) {
+        marks.forEach((mark) => (mark.dataset.draw = 'on'));
+        return;
+    }
+    const observer: IntersectionObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                const mark = entry.target as HTMLElement;
+                observer.unobserve(mark);
+                setTimeout(() => (mark.dataset.draw = 'on'), Number(mark.dataset.delay) || 250);
+            }
+        },
+        { threshold: 0.6 },
+    );
+    marks.forEach((mark) => observer.observe(mark));
+}
+
 function countUp(el: HTMLElement, reduce: boolean): void {
     const raw = el.dataset.count ?? '';
     const target = parseFloat(raw);
@@ -186,12 +211,18 @@ function initScroll(doc: Document, reduce: boolean): void {
         j.style.setProperty('--stops', String(track.children.length));
         return [{ j, view, track }];
     });
-    const measure = () =>
+    const measure = () => {
+        // A pin taller than the viewport sticks where its bottom meets the viewport's, so the
+        // reader scrolls through all of it before the sheet slides over. top: 0 would hide the rest.
+        pins.forEach((pin) => {
+            pin.style.top = wide.matches ? `${Math.min(0, innerHeight - pin.offsetHeight)}px` : '';
+        });
         journeys.forEach(({ j, view, track }) => {
             track.style.transform = 'none';
             j.style.setProperty('--dist', `${Math.max(0, track.scrollWidth - view.clientWidth)}px`);
             track.style.transform = '';
         });
+    };
 
     const quietHeader = (y: number) => {
         if (!head) return;
@@ -337,6 +368,7 @@ export function initMotion(doc: Document): void {
 
     const { title, morphing } = initTitleMorph(doc, main);
     if (!reduce) splitHeadlines(doc, title, morphing);
+    initMarks(doc, reduce);
 
     // Page header details follow the headline in.
     doc.querySelectorAll<HTMLElement>('main .kw-pagehead > :not(h1)').forEach((el, i) => {
