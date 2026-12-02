@@ -228,3 +228,40 @@ test('signal is not used on sunken', () => {
         }
     }
 });
+
+test('print keeps highlights from printing as blocks', () => {
+    /** The text inside every `@media print { ... }` block, found by balancing braces. */
+    const printBlocks = (text) => {
+        const out = [];
+        for (const match of text.matchAll(/@media[^{]*\bprint\b[^{]*\{/g)) {
+            let depth = 1;
+            let i = match.index + match[0].length;
+            const start = i;
+            for (; i < text.length && depth > 0; i++) {
+                if (text[i] === '{') depth++;
+                else if (text[i] === '}') depth--;
+            }
+            out.push(text.slice(start, i - 1));
+        }
+        return out;
+    };
+    const sources = {
+        ...css,
+        'src/styles/print-cv.css': readFileSync(new URL('../src/styles/print-cv.css', import.meta.url), 'utf8'),
+        'docs/design/redesign/kw.css': canonical,
+    };
+    let checked = 0;
+    for (const [file, text] of Object.entries(sources)) {
+        for (const block of printBlocks(text)) {
+            for (const [selectors, body] of rulesOf(block)) {
+                checked++;
+                // A signal fill would print as an orange block.
+                assert.doesNotMatch(body, /background[^;]*var\(--kw-signal/, `${file}: ${selectors.join(', ')}`);
+                if (selectors.some((s) => /\.kw-mark\b/.test(s))) {
+                    assert.match(body, /background(?:-color|-image)?:\s*(?:none|transparent)\b/, `${file}: ${selectors.join(', ')} must clear its background`);
+                }
+            }
+        }
+    }
+    assert.ok(checked > 10, 'expected to find print rules');
+});

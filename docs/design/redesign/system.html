@@ -35,7 +35,7 @@
         <nav>
           <p class="kw-eyebrow" style="padding-block-end: var(--kw-s2)">Contents</p>
           <ol>
-            <li><a href="#colour">Colour</a></li><li><a href="#type">Typography</a></li><li><a href="#spacing">Spacing</a></li><li><a href="#grid">Grid</a></li>
+            <li><a href="#colour">Colour</a></li><li><a href="#brand">Brand mark</a></li><li><a href="#type">Typography</a></li><li><a href="#spacing">Spacing</a></li><li><a href="#grid">Grid</a></li>
             <li><a href="#radius">Radius and elevation</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#labels">Evidence, pills, chips, tags</a></li>
             <li><a href="#cards">Cards, doors, facts</a></li><li><a href="#nav">Header, crumbs, tabs</a></li><li><a href="#forms">Forms and search</a></li>
             <li><a href="#code">Code, frame, table</a></li><li><a href="#feedback">Callouts, empty, toast</a></li><li><a href="#tracks">Status tracks</a></li>
@@ -59,22 +59,26 @@
             <table class="kw-table">
               <thead><tr><th scope="col">Swatch</th><th scope="col">Token</th><th scope="col">Role</th><th scope="col">Light</th><th scope="col">Dark</th></tr></thead>
               <tbody>
-                <tr><td style="min-inline-size: 5rem"><div class="kw-swatch" style="background: var(--kw-paper)"></div></td><td class="kw-mono">paper</td><td>The only page background</td><td class="kw-mono">#F6F7F9</td><td class="kw-mono">#0F1217</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-surface)"></div></td><td class="kw-mono">surface</td><td>Cards, panels, inputs, menus</td><td class="kw-mono">#FFFFFF</td><td class="kw-mono">#161A21</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-sunken)"></div></td><td class="kw-mono">sunken</td><td>Code, previews, wells, table headers</td><td class="kw-mono">#EDEFF3</td><td class="kw-mono">#0B0D11</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-ink)"></div></td><td class="kw-mono">ink</td><td>Headlines and body text</td><td class="kw-mono">#12161F</td><td class="kw-mono">#ECEFF4</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-2)"></div></td><td class="kw-mono">ink-2</td><td>Leads, meta, descriptions (7:1)</td><td class="kw-mono">#485062</td><td class="kw-mono">#A9B1C1</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-3)"></div></td><td class="kw-mono">ink-3</td><td>Captions, timestamps, placeholders</td><td class="kw-mono">#626A7C</td><td class="kw-mono">#8C95A7</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-line)"></div></td><td class="kw-mono">line</td><td>Dividers and card borders, 1px</td><td class="kw-mono">#DDE1E8</td><td class="kw-mono">#262C36</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-line-strong)"></div></td><td class="kw-mono">line-strong</td><td>Input borders, hovered cards (3:1)</td><td class="kw-mono">#B9BFCB</td><td class="kw-mono">#3A4250</td></tr>
+                <tr><td style="min-inline-size: 5rem"><div class="kw-swatch" style="background: var(--kw-paper)"></div></td><td class="kw-mono">paper</td><td>The only page background</td><td class="kw-mono">#F4F1EA</td><td class="kw-mono">#0F1A26</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-surface)"></div></td><td class="kw-mono">surface</td><td>Cards, panels, inputs, menus</td><td class="kw-mono">#FFFFFF</td><td class="kw-mono">#16273A</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-sunken)"></div></td><td class="kw-mono">sunken</td><td>Code, previews, wells, table headers</td><td class="kw-mono">#EAE6DC</td><td class="kw-mono">#0A121B</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink)"></div></td><td class="kw-mono">ink</td><td>Headlines and body text</td><td class="kw-mono">#12304F</td><td class="kw-mono">#EEF1F4</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-2)"></div></td><td class="kw-mono">ink-2</td><td>Leads, meta, descriptions (7:1)</td><td class="kw-mono">#364C66</td><td class="kw-mono">#A8B3C2</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-ink-3)"></div></td><td class="kw-mono">ink-3</td><td>Captions, timestamps, placeholders</td><td class="kw-mono">#52667C</td><td class="kw-mono">#8794A6</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-line)"></div></td><td class="kw-mono">line</td><td>Dividers and card borders, 1px</td><td class="kw-mono">#DDD8CC</td><td class="kw-mono">#24364A</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-line-strong)"></div></td><td class="kw-mono">line-strong</td><td>Input borders, hovered cards (3:1)</td><td class="kw-mono">#B9B3A4</td><td class="kw-mono">#3A4F66</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-control)"></div></td><td class="kw-mono">control</td><td>Input, chip and secondary button borders (3:1)</td><td class="kw-mono">#74828F</td><td class="kw-mono">#6F8196</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-marker)"></div></td><td class="kw-mono">marker</td><td>Fill behind the key phrase, selection and reader marks only</td><td class="kw-mono">#FFD9BF</td><td class="kw-mono">#6B3210</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-marker-tint)"></div></td><td class="kw-mono">marker-tint</td><td>Soft wash for selected rows and tinted accents</td><td class="kw-mono">#FFEDE0</td><td class="kw-mono">#33200F</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-signal)"></div></td><td class="kw-mono">signal</td><td>State lines and dots: active nav, current step, progress, focus halo</td><td class="kw-mono">#E8590C</td><td class="kw-mono">#FF7A2E</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-signal-strong)"></div></td><td class="kw-mono">signal-strong</td><td>Signal lines on sunken</td><td class="kw-mono">#B5440A</td><td class="kw-mono">#FF9457</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-action)"></div></td><td class="kw-mono">action / on-action</td><td>Primary button fill and its text</td><td class="kw-mono">#12161F / #FFFFFF</td><td class="kw-mono">#ECEFF4 / #12161F</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-pass-bg); border-color: var(--kw-pass)"></div></td><td class="kw-mono">pass / pass-bg</td><td>Approved, tested, synthetic data</td><td class="kw-mono">#0B7A55 / #E3F4EC</td><td class="kw-mono">#3DD69A / #0F2A21</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-wait-bg); border-color: var(--kw-wait)"></div></td><td class="kw-mono">wait / wait-bg</td><td>Pending, planned, held</td><td class="kw-mono">#9A4700 / #FDF0E0</td><td class="kw-mono">#F0A04B / #2D1E0B</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-fail-bg); border-color: var(--kw-fail)"></div></td><td class="kw-mono">fail / fail-bg</td><td>Rejected, conflict, error</td><td class="kw-mono">#B42318 / #FDECEA</td><td class="kw-mono">#FF7B6E / #2F1412</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-info-bg); border-color: var(--kw-info)"></div></td><td class="kw-mono">info / info-bg</td><td>Neutral notices</td><td class="kw-mono">#2B4C9B / #E8EEFB</td><td class="kw-mono">#8FB0FF / #141E36</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-signal-on-action)"></div></td><td class="kw-mono">signal-on-action</td><td>Signal edge on an action-filled selected item</td><td class="kw-mono">#E8590C</td><td class="kw-mono">#B5440A</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-steel)"></div></td><td class="kw-mono">steel</td><td>Logo fold and quiet secondary graphics</td><td class="kw-mono">#5F7C9C</td><td class="kw-mono">#8FA6BF</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-action)"></div></td><td class="kw-mono">action / on-action</td><td>Primary button fill and its text</td><td class="kw-mono">#12304F / #FFFFFF</td><td class="kw-mono">#F4F1EA / #12304F</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-pass-bg); border-color: var(--kw-pass)"></div></td><td class="kw-mono">pass / pass-bg</td><td>Approved, tested, synthetic data</td><td class="kw-mono">#0B7A55 / #E1F2EA</td><td class="kw-mono">#3DD69A / #0E2E26</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-wait-bg); border-color: var(--kw-wait)"></div></td><td class="kw-mono">wait / wait-bg</td><td>Pending, planned, held</td><td class="kw-mono">#7A5E00 / #F6EDCB</td><td class="kw-mono">#E6B93D / #33290C</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-fail-bg); border-color: var(--kw-fail)"></div></td><td class="kw-mono">fail / fail-bg</td><td>Rejected, conflict, error</td><td class="kw-mono">#B3123A / #FBE3E9</td><td class="kw-mono">#FF7B8E / #3A1420</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-info-bg); border-color: var(--kw-info)"></div></td><td class="kw-mono">info / info-bg</td><td>Neutral notices</td><td class="kw-mono">#364C66 / #E6EBF1</td><td class="kw-mono">#A8B3C2 / #1D2D40</td></tr>
               </tbody>
             </table>
           </div>
@@ -84,6 +88,16 @@
             <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-2)"></div><span class="kw-small kw-mono">data-2 · green</span></div>
             <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-3)"></div><span class="kw-small kw-mono">data-3 · amber</span></div>
             <div class="kw-stack" style="--space: var(--kw-s2)"><div class="kw-swatch" style="background: var(--kw-data-4)"></div><span class="kw-small kw-mono">data-4 · plum</span></div>
+          </div>
+        </section>
+
+        <!-- Brand mark -->
+        <section id="brand" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="brand-h">
+          <h2 id="brand-h">Brand mark</h2>
+          <p class="kw-rule">The Interlock K: a signal-orange cursor woven through a folded bracket. The header and footer draw it inline with theme tokens, so it switches with the theme. The tile keeps it solid at 36px, and the minimum size is 16px. Never rotate, outline or recolour it.</p>
+          <div class="kw-cards" style="--min: 14rem">
+            <div data-theme="light" class="kw-card"><span class="kw-eyebrow">Light page</span><a class="kw-brand" href="#brand" aria-label="Kharbout Works, brand mark on a light page"><svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="kw-brand__tile" width="120" height="120" rx="22"></rect><polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon><rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect><polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64"></polygon><polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"></polygon></svg><span>Kharbout Works</span></a></div>
+            <div data-theme="dark" class="kw-card"><span class="kw-eyebrow">Dark page</span><a class="kw-brand" href="#brand" aria-label="Kharbout Works, brand mark on a dark page"><svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="kw-brand__tile" width="120" height="120" rx="22"></rect><polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon><rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect><polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64"></polygon><polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"></polygon></svg><span>Kharbout Works</span></a></div>
           </div>
         </section>
 
