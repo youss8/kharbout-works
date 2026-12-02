@@ -41,7 +41,8 @@ test('theme.css and kw.css hold the same colour tokens', () => {
     for (const mode of ['light', 'dark']) {
         const fromKw = colourTokens(kw, kwBlocks[mode]);
         const fromTheme = colourTokens(theme, themeBlocks[mode]);
-        assert.ok(Object.keys(fromTheme).length >= 30, mode + ' parsed too few tokens');
+        assert.ok(Object.keys(fromKw).length > 0, mode + ' parsed no tokens');
+        assert.equal(Object.keys(fromTheme).length, Object.keys(fromKw).length, mode + ' token count');
         for (const name of required) assert.ok(name in fromTheme, mode + ' missing ' + name);
         assert.equal(fromTheme['logo-cursor'], '#e8590c', mode + ' logo-cursor');
         assert.equal(fromTheme['logo-cursor-shade'], '#b5440a', mode + ' logo-cursor-shade');
@@ -62,11 +63,8 @@ test('DESIGN.md front matter matches theme.css', () => {
         assert.ok(entries.length > 0, 'No colours listed for ' + mode);
         for (const [, name, hex] of entries)
             assert.equal(hex.toLowerCase(), expected[name], mode + ' ' + name);
-        // Chart colours (data-*) are intentionally not listed in the front matter.
         const listed = entries.map((m) => m[1]).sort();
-        const held = Object.keys(expected)
-            .filter((name) => !name.startsWith('data-'))
-            .sort();
+        const held = Object.keys(expected).sort();
         assert.deepEqual(listed, held, mode + ' front matter keys differ from theme.css');
     }
 });

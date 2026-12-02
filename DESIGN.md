@@ -35,6 +35,10 @@ colors:
     fail-bg: "#FBE3E9"
     info: "#364C66"
     info-bg: "#E6EBF1"
+    data-1: "#2F5D8C"
+    data-2: "#0B7A55"
+    data-3: "#9A7400"
+    data-4: "#7E3A96"
   dark:
     paper: "#0F1A26"
     surface: "#16273A"
@@ -65,6 +69,10 @@ colors:
     fail-bg: "#3A1420"
     info: "#A8B3C2"
     info-bg: "#1D2D40"
+    data-1: "#8FB4E6"
+    data-2: "#3DD69A"
+    data-3: "#E6B93D"
+    data-4: "#D39BF0"
 typography:
   display: { family: "Bricolage Grotesque", weights: [600, 700], axes: "opsz 12–96, wdth 75–100" }
   body: { family: "Atkinson Hyperlegible Next", weights: [400, 600, 700] }
