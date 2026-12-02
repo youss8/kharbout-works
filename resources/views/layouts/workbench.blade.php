@@ -18,9 +18,9 @@
         <meta property="og:image:type" content="image/png">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="Youssef Kharbout, TALL Stack Developer, beside a synthetic-data Tracking retention demo.">
+        <meta property="og:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer for operations teams.">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:image:alt" content="Youssef Kharbout, TALL Stack Developer, beside a synthetic-data Tracking retention demo.">
+        <meta name="twitter:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer for operations teams.">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
