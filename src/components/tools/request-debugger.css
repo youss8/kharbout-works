@@ -152,19 +152,19 @@
     font: 500 var(--kw-text-xs) var(--kw-font-mono);
 }
 
-.request-timeline button:hover {
+.request-timeline button:hover:not([aria-current='step']) {
     background: var(--kw-sunken);
     color: var(--kw-ink);
 }
 
 .request-timeline [aria-current='step'] {
     background: var(--kw-marker-tint);
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal);
     color: var(--kw-ink);
 }
 
 .request-timeline [aria-current='step']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-marker);
+    box-shadow: inset -4px 0 0 var(--kw-signal);
 }
 
 .request-observation {

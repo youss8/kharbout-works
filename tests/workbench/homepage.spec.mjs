@@ -456,3 +456,19 @@ test.describe('static sandbox navigation', () => {
         }
     });
 });
+
+test('the header shows the Interlock K in both directions', async ({ page }) => {
+    await page.goto('/workbench/');
+    const mark = page.locator('header .kw-brand__mark');
+    await expect(mark).toBeVisible();
+    expect(await mark.evaluate((node) => node.tagName.toLowerCase())).toBe('svg');
+    expect((await mark.boundingBox()).width).toBe(36);
+
+    await page.evaluate(() => {
+        document.documentElement.dir = 'rtl';
+    });
+    expect(await mark.evaluate((node) => getComputedStyle(node).transform)).toBe('none');
+    const cursor = await mark.locator('.kw-brand__cursor').boundingBox();
+    const bracket = await mark.locator('.kw-brand__bracket').boundingBox();
+    expect(cursor.x).toBeLessThan(bracket.x);
+});

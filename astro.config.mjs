@@ -15,6 +15,8 @@ const sandboxCors = {
 mkdirSync(staticFiles, { recursive: true });
 for (const name of [
     'favicon.svg',
+    'favicon-32.png',
+    'apple-touch-icon.png',
     'robots.txt',
     'portfolio-share.png',
     'photo.jpg',

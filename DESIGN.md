@@ -1,54 +1,80 @@
 ---
-version: 2.0
-name: "Kharbout Works — Marked Up"
+version: 3.0
+name: "Kharbout Works — Blueprint"
 description: "Design system for Youssef Kharbout's portfolio and toolbox. Every page, component and agent edit follows this file."
-supersedes: "Cobalt parts catalogue (v1, retired 2026-12-01)"
+supersedes: "Marked Up yellow palette (v2, retired 2026-12-02)"
 reference-concept: "docs/design/redesign/index.html"
 colors:
   light:
-    paper: "#F6F7F9"
+    paper: "#F4F1EA"
     surface: "#FFFFFF"
-    sunken: "#EDEFF3"
-    ink: "#12161F"
-    ink-2: "#485062"
-    ink-3: "#626A7C"
-    line: "#DDE1E8"
-    line-strong: "#B9BFCB"
-    control: "#7C8496"
-    marker: "#FFE14D"
-    marker-ink: "#12161F"
-    action: "#12161F"
+    sunken: "#EAE6DC"
+    ink: "#12304F"
+    ink-2: "#364C66"
+    ink-3: "#52667C"
+    line: "#DDD8CC"
+    line-strong: "#B9B3A4"
+    control: "#74828F"
+    signal: "#E8590C"
+    signal-strong: "#B5440A"
+    signal-on-action: "#E8590C"
+    steel: "#5F7C9C"
+    logo-bracket: "#F4F1EA"
+    logo-fold: "#8FA6BF"
+    logo-cursor: "#E8590C"
+    logo-cursor-shade: "#B5440A"
+    marker: "#FFD9BF"
+    marker-tint: "#FFEDE0"
+    marker-ink: "#12304F"
+    action: "#12304F"
     on-action: "#FFFFFF"
     pass: "#0B7A55"
-    pass-bg: "#E3F4EC"
-    wait: "#9A4700"
-    wait-bg: "#FDF0E0"
-    fail: "#B42318"
-    fail-bg: "#FDECEA"
-    info: "#2B4C9B"
-    info-bg: "#E8EEFB"
+    pass-bg: "#E1F2EA"
+    wait: "#7A5E00"
+    wait-bg: "#F6EDCB"
+    fail: "#B3123A"
+    fail-bg: "#FBE3E9"
+    info: "#364C66"
+    info-bg: "#E6EBF1"
+    data-1: "#2F5D8C"
+    data-2: "#0B7A55"
+    data-3: "#9A7400"
+    data-4: "#7E3A96"
   dark:
-    paper: "#0F1217"
-    surface: "#161A21"
-    sunken: "#0B0D11"
-    ink: "#ECEFF4"
-    ink-2: "#A9B1C1"
-    ink-3: "#8C95A7"
-    line: "#262C36"
-    line-strong: "#3A4250"
-    control: "#69728A"
-    marker: "#FFE14D"
-    marker-ink: "#12161F"
-    action: "#ECEFF4"
-    on-action: "#12161F"
+    paper: "#0F1A26"
+    surface: "#16273A"
+    sunken: "#0A121B"
+    ink: "#EEF1F4"
+    ink-2: "#A8B3C2"
+    ink-3: "#8794A6"
+    line: "#24364A"
+    line-strong: "#3A4F66"
+    control: "#6F8196"
+    signal: "#FF7A2E"
+    signal-strong: "#FF9457"
+    signal-on-action: "#B5440A"
+    steel: "#8FA6BF"
+    logo-bracket: "#12304F"
+    logo-fold: "#5F7C9C"
+    logo-cursor: "#E8590C"
+    logo-cursor-shade: "#B5440A"
+    marker: "#6B3210"
+    marker-tint: "#33200F"
+    marker-ink: "#EEF1F4"
+    action: "#F4F1EA"
+    on-action: "#12304F"
     pass: "#3DD69A"
-    pass-bg: "#0F2A21"
-    wait: "#F0A04B"
-    wait-bg: "#2D1E0B"
-    fail: "#FF7B6E"
-    fail-bg: "#2F1412"
-    info: "#8FB0FF"
-    info-bg: "#141E36"
+    pass-bg: "#0E2E26"
+    wait: "#E6B93D"
+    wait-bg: "#33290C"
+    fail: "#FF7B8E"
+    fail-bg: "#3A1420"
+    info: "#A8B3C2"
+    info-bg: "#1D2D40"
+    data-1: "#8FB4E6"
+    data-2: "#3DD69A"
+    data-3: "#E6B93D"
+    data-4: "#D39BF0"
 typography:
   display: { family: "Bricolage Grotesque", weights: [600, 700], axes: "opsz 12–96, wdth 75–100" }
   body: { family: "Atkinson Hyperlegible Next", weights: [400, 600, 700] }
@@ -70,7 +96,7 @@ breakpoints: { sm: 640px, md: 1024px, lg: 1280px }
 motion: { fast: 120ms, base: 200ms, slow: 320ms, enter: 900ms, mark: 700ms, page: 650ms, stagger: 70ms, ease: "cubic-bezier(0.2, 0.8, 0.2, 1)", ease-out: "cubic-bezier(0.16, 1, 0.3, 1)" }
 ---
 
-# Kharbout Works design system: “Marked Up”
+# Kharbout Works design system: “Blueprint”
 
 This is the single source of truth for how the website looks and behaves. It applies to the Laravel and Livewire pages (`resources/views`), the Astro pages (`src/pages`), every React and Alpine demo, and every generated HTML document in `docs/`.
 
@@ -120,12 +146,13 @@ The top navigation has exactly three destinations, plus search and contact:
 
 ## 2. The signature: the highlighter mark
 
-The site's one memorable device is a **yellow highlighter stroke** behind a key phrase, the mark a reviewer makes on a CV. It says “this is the part that matters.”
+The site's one memorable device is a **highlighter stroke** behind a key phrase, filled with `marker` (the soft signal-orange tint). It's the mark a reviewer makes on a CV. It says “this is the part that matters.”
 
 - **Use it at most once per page**, on the phrase that carries the page's point (for example, “TALL stack” in the home headline, or the outcome sentence in a case study). The only exception is the home page's scroll-filled thesis (M14), whose key phrases fill with marker as they're read.
 - It's drawn with `.kw-mark` (a skewed `linear-gradient` background on inline text). It animates once, left to right, over `motion.mark` when it scrolls into view. With `prefers-reduced-motion`, it appears without animation.
-- The marker colour may also show **selection and current state**: the active nav item underline, the selected filter chip, the current step in a status track and `::selection`.
-- **Never** use marker yellow for buttons, large fills, backgrounds of cards, icons, charts or decorative shapes. Never put body text on it except inside `.kw-mark`.
+- `marker` is a **fill behind text** only. The allowed fills are: `.kw-mark`, reader marks (`.kw-mark--reader`), `::selection`, the thesis fill (M14), the highlighter-wipe page transition (M1), the reviewer-mode surfaces (the pressed highlighter button `.kw-pen[aria-pressed="true"]`, its count badge `.kw-pen__count` and the coach hint `.kw-coach`), the search-match highlight in the command palette (`.ask-match`), the code line under discussion (`.kw-code__line--hit`) and the footer name stripe (`.kw-footer__name em`). Nothing else.
+- **Current state** is shown by a line or dot in `signal`, never in `marker`: the active nav item underline, the tab and link-switch underline, the selected filter chip's underline, the current step in a status track, the reading-progress bar (M11), the focus halo, the choice-card edge and the outcome rule. On light `sunken` the line uses `signal-strong`, and on an `action`-filled selected item it uses `signal-on-action`. See section 3.
+- **Never** use `marker` for any other button, large fill, card background, icon, chart or decorative shape, and never use `signal` for text, button fills or backgrounds. Never put body text on `marker` except inside `.kw-mark`.
 
 ### Reviewer mode (the signature you can hold)
 
@@ -134,6 +161,55 @@ A floating **highlighter button** (`.kw-pen`, bottom of the viewport on the inli
 ### Status track (content-driven companion)
 
 Use `.kw-track` **only for content that really is a sequence**: an approval moving through states, the career timeline, a scenario's steps, a workflow demo. Never use it for unordered lists or as a “01 / 02 / 03” decoration. Never number items that aren't steps.
+
+---
+
+## 2a. The logo: the Interlock K
+
+The mark is a K made of a vertical cursor in the fixed logo orange (`--kw-logo-cursor`, `#E8590C` in both themes) and a bracket folded at the middle. The bracket's upper arm passes in front of the cursor and its lower arm passes behind it, so the two pieces look woven. It reads as a text cursor and a code bracket, which is the site's subject.
+
+### Geometry
+
+The mark is drawn on a 120 × 120 grid. All pieces sit between a top line at y = 24 and a base line at y = 96, and the bracket folds at y = 60. The paint order is the weave: lower fold, cursor, shade strip, upper fold. Don't reorder it.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Tile. Leave this rect out for the mark without a tile. -->
+  <rect width="120" height="120" rx="22" fill="TILE"/>
+  <!-- 1. Lower fold, behind the cursor -->
+  <polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="FOLD"/>
+  <!-- 2. Cursor -->
+  <rect x="38" y="24" width="14" height="72" fill="CURSOR"/>
+  <!-- 3. The strip where the upper fold shades the cursor -->
+  <polygon points="48.25,60 52,60 52,64 45.45,64" fill="CURSOR-SHADE"/>
+  <!-- 4. Upper fold, in front of the cursor -->
+  <polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="BRACKET"/>
+</svg>
+```
+
+The shade strip is the part of the cursor just below the upper fold, drawn as a plain polygon. A clip-path version renders the same to within two pixels at 240px, but it needs an `id`, and the mark appears twice on a page.
+
+### Colour versions
+
+| Version | Tile | Bracket (upper) | Fold (lower) | Cursor | Cursor shade | Use |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primary | `#12304F` | `#F4F1EA` | `#8FA6BF` | `#E8590C` | `#B5440A` | Light pages, favicon, share image |
+| Reversed | `#F4F1EA` | `#12304F` | `#5F7C9C` | `#E8590C` | `#B5440A` | Dark pages |
+| No tile, on light | none | `#12304F` | `#5F7C9C` | `#E8590C` | `#B5440A` | Print, large display use |
+| No tile, on dark | none | `#F4F1EA` | `#8FA6BF` | `#E8590C` | `#B5440A` | Dark print or display use |
+| One colour | none | one colour at 100% | same colour at 50% | same colour at 100% | omit | Single-ink printing, watermarks |
+
+The cursor is `#E8590C` in every colour version, in both themes. It doesn't switch to the brighter dark-mode signal.
+
+### Rules
+
+- **Header and footer use the tiled icon** (primary in light, reversed in dark), drawn inline with tokens. The tile keeps the mark solid at 36px, and the no-tile mark is too faint below 32px.
+- **Inline markup is identical in all four places** (`header.blade.php`, `footer.blade.php`, `Header.astro`, `Footer.astro`) and in `docs/design/redesign/kw.js`. Classes: `.kw-brand__mark` on the `svg`, then `__tile`, `__fold`, `__cursor`, `__shade` and `__bracket`. Fills come from `--kw-action`, `--kw-logo-fold`, `--kw-logo-cursor`, `--kw-logo-cursor-shade` and `--kw-logo-bracket`, so the icon switches with the theme. The SVG stays `aria-hidden="true"`, because the link already has an accessible name. `tests/brand-mark.test.mjs` checks the four copies match. Write each shape with an explicit closing tag (`<rect ...></rect>`, not `<rect ... />`), because Astro serialises it that way and the Tall header-and-footer test compares the rendered Blade and Astro shells.
+- **Minimum sizes:** tiled icon 16px, no-tile mark 32px.
+- **Clear space:** one cursor width (14 units, about 12% of the mark's width) on every side.
+- **Wordmark:** "Kharbout Works" in Bricolage Grotesque 700, `wdth` 88, in `ink`, to the right of the icon.
+- **Never:** rotate, outline, recolour outside the table above, add effects, or redraw the pieces.
+- **The logo is the one place fixed hex values are allowed**, and only inside the standalone SVG and PNG asset files. Inline markup uses tokens.
 
 ---
 
@@ -152,8 +228,12 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | `line` | Dividers, card borders | 1px only. |
 | `line-strong` | Hovered card borders, table and track rails | Decorative only, never the sole boundary of a control. |
 | `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
-| `marker` | Signature and current state | See section 2. |
-| `marker-tint` | Soft marker wash for selected rows and tinted accents | Light `#FFF4B8`, dark `#3A3210`. Text on it stays `ink`. |
+| `signal` | State lines and dots | Lines and dots only. (The logo cursor uses the fixed `--kw-logo-cursor`, not `signal`.) Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
+| `signal-strong` | Signal on `sunken`, and rare signal-coloured text | Light `#B5440A`, dark `#FF9457`. Never text on light `sunken` (4.4:1). |
+| `signal-on-action` | Signal line or edge drawn on an action-filled selected item | Selected chips, pressed toggles and the current picker item whose fill is `action`. Light `#E8590C` (3.8:1 on `action`), dark `#B5440A` (4.9:1 on `action`). Plain `signal` reaches only 2.3:1 on the dark `action` fill. |
+| `steel` | Logo fold and quiet secondary graphics | Light `#5F7C9C`, dark `#8FA6BF`. Not for text. |
+| `marker` | Fill behind the key phrase | Fills behind text only; see section 2 for the full list. |
+| `marker-tint` | Soft marker wash for selected rows and tinted accents | Light `#FFEDE0`, dark `#33200F`. Text on it stays `ink`. |
 | `action` / `on-action` | Primary button fill and its text | One primary button per view. |
 | `pass` / `wait` / `fail` / `info` (+ `-bg`) | Real status only | Approved, tested or synthetic data uses `pass`. Pending, planned or held uses `wait`. Rejected, conflict or error uses `fail`. Neutral notices use `info`. |
 
@@ -264,32 +344,32 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Evidence tag | `.kw-evidence` + `--tested` / `--recorded` / `--planned` / `--synthetic` / `--guide` | Mono `xs`. Says how much a claim is proven. Every demo, kit, prompt and skill shows one. “Planned” stays until an example runs, as AGENTS.md requires. |
 | Status pill | `.kw-pill` + `--pass` / `--wait` / `--fail` / `--info` | Has a dot and a text label. Never colour alone. |
 | Tag | `.kw-tag` | Neutral metadata (stack, category). Not clickable unless it's a filter chip. |
-| Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `ink` fill and a marker-colour underline. |
+| Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `action` fill and a `signal-on-action` underline. |
 | Card | `.kw-card` | `surface`, 1px `line`, radius `lg`, padding `s5`/`s6`. The whole card is clickable through a stretched link on its title. Its contents run top to bottom: meta row → title (display `xl`) → description (max 3 lines) → footer cluster. |
 | Work card | `.kw-card--work` | Adds role, ownership, users reached and stack. It's used for case studies only. |
-| Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. `.kw-door--grid` flows the links into columns (the T5 tool switcher), and a link with `aria-current="page"` gets a marker underline. |
+| Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. `.kw-door--grid` flows the links into columns (the T5 tool switcher), and a link with `aria-current="page"` gets a `signal` underline. |
 | Facts strip | `.kw-facts` | A definition list of short facts (availability, location, languages), separated by 1px lines. It isn't a “big number” hero. |
 | Page header | `.kw-pagehead` | See section 6. |
 | Breadcrumb | `.kw-crumbs` | On T4 and T5 pages. Separator `/`, current page not linked. |
-| Tabs | `.kw-tabs` | `role="tablist"`, arrow-key navigation. The active tab has `ink` text and a 3px marker underline. |
+| Tabs | `.kw-tabs` | `role="tablist"`, arrow-key navigation. The active tab has `ink` text and a 3px `signal` underline. |
 | Segmented control | `.kw-seg` | For 2–4 mutually exclusive view options (language, stack, viewport). |
 | Input, select, textarea | `.kw-field` | Label above, helper below, error below in `fail` with an icon. 44px height. Placeholders are never labels. |
-| Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
+| Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, with the tiled Interlock K icon (section 2a) beside the name, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
 | Navigation drawer | `dialog.kw-drawer` with `.kw-mobile-nav` | A modal `<dialog>` named “Navigation”, opened by the “Open navigation” button. It holds Work, Toolbox, CV and Contact. Without scripts, the `.kw-nojs-nav` disclosure offers the same links. |
 | Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘ K` on macOS). |
 | Command palette | `.kw-palette` | A modal dialog at 640px max width with grouped results, keyboard navigation and Arabic support. Results show the section name in mono `xs`. |
 | Code block | `.kw-code` | `sunken`, radius `md`, Geist Mono `sm`. Filename bar with a copy button. Shiki themes: `github-light-high-contrast` / `github-dark-high-contrast`, for Markdown and kit source alike. `github-dark-dimmed` was rejected because its comments reach only about 3.9:1. |
 | Preview frame | `.kw-frame` | Radius `lg`, 1px `line`, toolbar above (viewport, theme, direction, stack). |
-| Status track | `.kw-track` | Real sequences only. Each step carries `data-state`: `done` (`ink`), `current` (`marker`), `upcoming` (`line-strong`, the default look) or `rejected` (see below). Never use `todo` as a state name: the public audit treats it as an unfinished-work marker. |
+| Status track | `.kw-track` | Real sequences only. Each step carries `data-state`: `done` (`ink`), `current` (`signal`), `upcoming` (`line-strong`, the default look) or `rejected` (see below). Never use `todo` as a state name: the public audit treats it as an unfinished-work marker. |
 | Callout | `.kw-callout` + status modifier | Notices. Starts with a bold one-line summary. |
 | Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
 | Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
-| Footer | `.kw-footer` (`__grid`, `__about`, `__base`) | Contact, three nav links, both CV downloads, the MIT licence link, “Back to top”, the synthetic data notice and the footer name. |
+| Footer | `.kw-footer` (`__grid`, `__about`, `__base`) | The Interlock K icon and name, contact, three nav links, both CV downloads, the MIT licence link, “Back to top”, the synthetic data notice and the footer name. |
 | Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
 | Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
 | Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |
-| Choice card | `.kw-choice` on a `label.kw-card` | A radio or checkbox decision that needs a sentence of consequence. The checked card gets an `ink` border and a marker edge. |
+| Choice card | `.kw-choice` on a `label.kw-card` | A radio or checkbox decision that needs a sentence of consequence. The checked card gets an `ink` border and a `signal` edge. |
 | Value bar | `.kw-bar > span` with `--value` | A single proportion beside its number. Never without the number. |
 | Code lines | `.kw-code__line`, `--hit`, `__gutter`, `.kw-code--wrap` | Line-numbered source. The line being discussed uses `--hit`. Use `--wrap` for prose-like prompts and editable text. |
 | Preview device | `.kw-device` with `data-viewport` and `data-gray` | Inside `.kw-frame__stage`. Use `data-theme` on the device to preview a theme without changing the page. |
@@ -300,9 +380,9 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | 60-second brief | `dialog.kw-brief` | A native `<dialog>` opened from the hero's first door (`[data-open-brief]`). It holds the role, stack, education, languages, availability pills, three proofs as links, and Download CV, Email and Read the full story. Everything a recruiter needs fits on one screen without scrolling at 1280×800. |
 | TALL strip | `ul.kw-tall` with `.kw-tall__letter` | The home hero only, under the two doors: Tailwind CSS, Alpine.js, Laravel and Livewire, each with its initial in the display face and its major version. Two columns on phones, one row from 640px. It follows the doors so they stay in the first screen on a phone. The initials are the one place the display face appears outside a heading. |
 | Showcase | `.kw-showcase` (`__stage`, `__panel`, `__title`, `__bar`) with `.kw-screen` and `.kw-seg` | The home hero only: real screens of the three systems, one at a time, each captioned with the system name (a link to its case study) and its recorded outcome. Tracking comes first. The first screen is server-rendered and loads eagerly; the script adds the switcher and changes screens every five seconds until the reader presses a system, focuses the showcase or prefers reduced motion. Hovering pauses it. It carries one `--synthetic` evidence tag. |
-| Thesis | `.kw-thesis` > `.kw-thesis__text` with `.kw-thesis__key` | One statement per site (home). Words darken as they're read, and the key phrases fill with marker (M14). |
+| Thesis | `.kw-thesis` > `.kw-thesis__text` with `.kw-thesis__key` | One statement per site (home). Words darken as they're read, and the key phrases fill with `marker` (M14). |
 | Product screen | `figure.kw-screen` (`__bar`, `__dots`, `__url`, `img`, `figcaption`) | A **real** capture of a runnable demo in a browser frame. Use `--focus` to crop to the working area and `--ratio` for shape. Captures come from `docs/design/redesign/capture-screens.mjs`, which writes a JPEG and a WebP copy; the component offers the WebP first through `<picture>`. Never use mock-ups or stock imagery. |
-| Outcome line | `.kw-outcome` | The first line under every case title: the result in one sentence, with a marker rule on the leading edge. State only outcomes recorded in the case-study source. |
+| Outcome line | `.kw-outcome` | The first line under every case title: the result in one sentence, with a `signal` rule on the leading edge. State only outcomes recorded in the case-study source. |
 | Case file | `.kw-card.kw-casefile` (`__main`, `__facts`) | A work card with story, outcome and facts on one side and a product screen on the other. Used in folder stacks (M6). It must stay shorter than the viewport on desktop. |
 | Language switch | `.kw-lang` in the header | Appears only on pages with `body[data-i18n]`. See section 9. |
 | Dock | `.kw-dock` | Highlighter · Notes · CV ↓. The CV is always one click away on every page. |
@@ -317,7 +397,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 
 **Where the styles live.** `src/styles/theme.css` holds the tokens (and the legacy aliases, below). `src/styles/kw/components.css`, `shell.css` and `motion.css` hold everything reusable and load on both stacks: Astro through `src/styles/tokens.css` and Laravel through `resources/css/workbench.css`. Rules that only one family of pages needs live in `src/styles/kw/pages/` and are imported by those pages: `vault.css` (catalogue, kit detail and source pages), `catalogue.css` (skills, AI kit, Prompt Evidence, templates and Lab), `workspace.css` (T5 extras) and `case-study.css` (case studies and their `.sandbox` demo controls). Name a page file after its family, never after a task. A React tool keeps its own stylesheet beside it; the developer tools share `src/components/tools/developer-tools.css`. `tests/kw-styles.test.mjs` checks every one of these files for raw hex colours and external requests.
 
-**Legacy aliases.** `theme.css` still defines the earlier names (`--bg-canvas`, `--ink-primary`, `--accent-primary` and so on) with Marked Up values, so older component files and demos read correctly. Don't use them in new CSS; replace them with `--kw-*` when you touch a file.
+**Legacy aliases.** `theme.css` still defines the earlier names (`--bg-canvas`, `--ink-primary`, `--accent-primary` and so on) with Blueprint values, so older component files and demos read correctly. Don't use them in new CSS; replace them with `--kw-*` when you touch a file.
 
 **Theme scoping.** `data-theme="light"` or `data-theme="dark"` works on any element, not only `<html>`. Use it for previews and for side-by-side specimens.
 
@@ -359,12 +439,12 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M6 | **Folder stack** | `.kw-stack-cards > *` are sticky with an offset of `--i` × 28px, so each card overlaps the one before. A covered card scales down by up to 5% and dims. | Case studies on Home and Work |
 | M7 | **Sideways journey** | `.kw-journey` is a tall section with a sticky viewport, and vertical scroll moves the track sideways. Below 1024px, or with reduced motion, it becomes a vertical track. | The road to Germany on Home. The CV keeps a vertical track because it has to print. |
 | M8 | **Scrollytelling code** | `.kw-story` keeps a sticky code panel on one side. As each step on the other side becomes active, it highlights its real source lines. | The approval race (Home, developer tool) |
-| M9 | **Spotlight border** | Cards track the pointer (`--mx`, `--my`) and show a soft light on the border. It's pointer-only, so touch devices skip it. | `.kw-card`, `.kw-door` |
+| M9 | **Retired** (2 December 2026) | The pointer-tracking spotlight was a radial gradient, which Blueprint rejects. Cards respond to hover only through their `line-strong` border. Don't reuse the ID. | — |
 | M10 | **Count-up** | `[data-count]` numbers count from 0 when revealed, using tabular numerals so the width never jumps. | Real figures only |
-| M11 | **Reading progress and the quiet header** | A 3px marker bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page. The “Dark mode” toggle lives in this header, not the footer. |
+| M11 | **Reading progress and the quiet header** | A 3px `signal` bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page. The “Dark mode” toggle lives in this header, not the footer. |
 | M12 | **Curtain footer** | From 1024px the footer sits beneath `main`, which lifts away to reveal it. | Every page |
 | M13 | **Reviewer mode** | See section 2. Selected text becomes a highlighter mark that's collected in the notes panel. | Every page |
-| M14 | **Thesis fill** | As `.kw-thesis__text` scrolls through the viewport, words go from `ink-3` to `ink` and the key phrases fill with marker. | Home only |
+| M14 | **Thesis fill** | As `.kw-thesis__text` scrolls through the viewport, words go from `ink-3` to `ink` and the key phrases fill with `marker`. | Home only |
 | M15 | **Screen rise** | `.kw-screen` tilts up from a 9° perspective and settles as it's revealed. | Product screens |
 | M16 | **Screen change** | `.kw-showcase__panel` cross-fades over `--kw-slow` when the system changes. Only opacity moves, and with reduced motion the change is instant and never automatic. | Home hero showcase |
 
@@ -374,7 +454,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 - **Reading always wins.** No animation may delay a link, hide content that's already in view, or move text while it's being read. Content is visible without JavaScript.
 - **No scroll hijacking.** Scroll speed and direction are never changed. Pinned sections use `position: sticky` only.
 - **One set piece per screen.** M5–M8 never share a viewport.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5, M9 and M10 are off (content shows in its final state), M6 shows a plain list, M7 shows a vertical track, and M8 keeps its line highlighting but jumps instead of animating.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5 and M10 are off (content shows in its final state), M6 shows a plain list, M7 shows a vertical track, and M8 keeps its line highlighting but jumps instead of animating.
 - **Budget:** at most 1 set piece and 12 revealed elements per viewport. No library over 15kB for motion. Everything here is native CSS plus `kw.js`.
 
 ---
@@ -390,7 +470,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 ### Rejected patterns
 
-These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
+These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, gradients, glows and pointer-tracking lights in brand colour (only the transparent hard edges that draw the highlighter stroke are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
 
 ### Copy rules
 
@@ -405,7 +485,7 @@ These were researched and rejected for this site (see [INSPIRATION.md](docs/desi
 ## 10. Accessibility and quality floor
 
 - WCAG 2.2 AA minimum. Body text contrast 7:1.
-- Visible focus on every interactive element: a 3px `ink` outline at 2px offset, plus a 6px marker halo (`.kw-focus` / `:focus-visible`).
+- Visible focus on every interactive element: a 3px `ink` outline at 2px offset, plus an 8px translucent signal halo, `color-mix(in srgb, var(--kw-signal) 70%, transparent)` (`.kw-focus` / `:focus-visible`).
 - Touch targets 44×44px minimum.
 - Use logical properties only (`margin-inline`, `padding-block`, `inset-inline-start`), so RTL works without overrides.
 - Every page has a skip link, landmarks (`header`, `nav`, `main`, `footer`) and a unique `<title>` in the form `Page — Kharbout Works`.

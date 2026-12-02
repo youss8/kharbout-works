@@ -210,7 +210,7 @@
 }
 .kw-journey__stop[data-state='now'] {
     border-color: var(--kw-ink);
-    box-shadow: inset 0 -6px 0 var(--kw-marker);
+    box-shadow: inset 0 -6px 0 var(--kw-signal);
 }
 .kw-journey__where {
     font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
@@ -259,7 +259,6 @@
         background: var(--kw-ink);
         transform-origin: 0 50%;
         transform: scaleX(var(--p, 0));
-        box-shadow: 0 0 0 0 var(--kw-marker);
     }
 }
 
@@ -361,45 +360,6 @@
     }
 }
 
-/* M9 · Spotlight border. */
-@media (hover: hover) and (pointer: fine) {
-    .kw-card::before,
-    .kw-door::before {
-        content: '';
-        position: absolute;
-        inset: -1px;
-        border-radius: inherit;
-        padding: 1px;
-        pointer-events: none;
-        background: radial-gradient(
-            280px circle at var(--mx, -999px) var(--my, -999px),
-            var(--kw-ink),
-            transparent 45%
-        );
-        -webkit-mask:
-            linear-gradient(black 0 0) content-box,
-            linear-gradient(black 0 0);
-        -webkit-mask-composite: xor;
-        mask:
-            linear-gradient(black 0 0) content-box exclude,
-            linear-gradient(black 0 0);
-        opacity: 0;
-        transition: opacity var(--kw-base) var(--kw-ease);
-    }
-    .kw-card:hover::before,
-    .kw-door:hover::before {
-        opacity: 0.7;
-    }
-    .kw-card:hover,
-    .kw-door:hover {
-        background-image: radial-gradient(
-            520px circle at var(--mx, -999px) var(--my, -999px),
-            color-mix(in srgb, var(--kw-marker) 9%, transparent),
-            transparent 50%
-        );
-    }
-}
-
 /* M10 · Count-up keeps width stable. */
 [data-count] {
     font-variant-numeric: tabular-nums;
@@ -412,7 +372,7 @@
     top: 0;
     block-size: 3px;
     z-index: 60;
-    background: var(--kw-marker);
+    background: var(--kw-signal);
     transform-origin: 0 50%;
     transform: scaleX(var(--progress, 0));
     pointer-events: none;
@@ -532,7 +492,7 @@
 }
 html[data-reviewing] main {
     cursor:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 28l3-9 13-13 6 6-13 13z' fill='%23FFE14D' stroke='%2312161F' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M4 28l3-9 6 6z' fill='%2312161F'/%3E%3C/svg%3E")
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 28l3-9 13-13 6 6-13 13z' fill='%23FFD9BF' stroke='%2312304F' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M4 28l3-9 6 6z' fill='%2312304F'/%3E%3C/svg%3E")
             3 29,
         text;
 }

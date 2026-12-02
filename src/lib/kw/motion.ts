@@ -347,31 +347,7 @@ function initStories(doc: Document, reduce: boolean): void {
     });
 }
 
-/** M9: the spotlight border follows the pointer on cards and doors. */
-function initSpotlight(doc: Document): void {
-    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    let pending: PointerEvent | null = null;
-    doc.addEventListener(
-        'pointermove',
-        (event) => {
-            pending = event;
-            requestAnimationFrame(() => {
-                if (!pending) return;
-                const target = pending.target instanceof Element ? pending.target : null;
-                const card = target?.closest<HTMLElement>('.kw-card, .kw-door');
-                if (card) {
-                    const rect = card.getBoundingClientRect();
-                    card.style.setProperty('--mx', `${pending.clientX - rect.left}px`);
-                    card.style.setProperty('--my', `${pending.clientY - rect.top}px`);
-                }
-                pending = null;
-            });
-        },
-        { passive: true },
-    );
-}
-
-/** M2 to M12 and M15 of the Marked Up motion set. Every hidden state is scoped under html.kw-js. */
+/** M2 to M8, M10 to M12 and M15 of the Blueprint motion set. Every hidden state is scoped under html.kw-js. */
 export function initMotion(doc: Document): void {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const main = doc.querySelector('main');
@@ -391,5 +367,4 @@ export function initMotion(doc: Document): void {
     initReveal(doc, reduce);
     initScroll(doc, reduce);
     initStories(doc, reduce);
-    initSpotlight(doc);
 }

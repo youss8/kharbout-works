@@ -59,9 +59,21 @@ for (const [theme, selector] of Object.entries(themes)) {
     for (const tone of ['pass', 'wait', 'fail', 'info'])
         textPairs.push(['kw-' + tone, 'kw-' + tone + '-bg']);
     controls.push(['kw-control', 'kw-paper'], ['kw-control', 'kw-surface']);
+    controls.push(
+        ['kw-signal', 'kw-paper'],
+        ['kw-signal', 'kw-surface'],
+        ['kw-signal', 'kw-marker-tint'],
+        ['kw-signal-strong', 'kw-sunken'],
+        ['kw-signal-on-action', 'kw-action'],
+        ['kw-logo-cursor', 'kw-action'],
+        ['kw-logo-bracket', 'kw-action'],
+        ['kw-logo-fold', 'kw-action'],
+        ['kw-steel', 'kw-paper'],
+    );
+    textPairs.push(['kw-signal-strong', 'kw-paper'], ['kw-signal-strong', 'kw-surface']);
     for (const [name, minimum, pairs] of [
         ['text', 4.5, textPairs],
-        ['Marked Up body text at 7:1', 7, strongTextPairs],
+        ['body text at 7:1', 7, strongTextPairs],
         ['control boundaries', 3, controls],
     ]) {
         test(theme + ' ' + name + ' meet their minimum', (t) => {

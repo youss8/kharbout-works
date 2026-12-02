@@ -138,17 +138,17 @@ const { items, label, labelDe } = Astro.props;
         background: var(--kw-action);
         color: var(--kw-on-action);
         border-color: var(--kw-action);
-        box-shadow: inset 4px 0 0 var(--kw-marker);
+        box-shadow: inset 4px 0 0 var(--kw-signal-on-action);
     }
     /* :dir() reads the inherited direction; a [dir] ancestor selector would be scoped away. */
     .picker-list a[aria-current]:dir(rtl) {
-        box-shadow: inset -4px 0 0 var(--kw-marker);
+        box-shadow: inset -4px 0 0 var(--kw-signal-on-action);
     }
     .picker-list a[aria-current] small {
         color: inherit;
     }
     .picker-list a[aria-current] :global(svg) {
-        color: var(--kw-marker);
+        color: inherit;
     }
     .picker-list a:hover:not([aria-current]) {
         border-color: var(--kw-ink);

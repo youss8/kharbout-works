@@ -1,6 +1,6 @@
 /*
- * The CV page (src/pages/cv.astro): the Marked Up T6 document on screen, one A4 page in print.
- * Marked Up tokens only. Print forces the light palette even when the reader chose dark mode.
+ * The CV page (src/pages/cv.astro): the Blueprint T6 document on screen, one A4 page in print.
+ * Blueprint tokens only. Print forces the light palette even when the reader chose dark mode.
  */
 
 /* ---------- Screen ---------- */
@@ -10,7 +10,7 @@
 .cv-contents a[aria-current] {
     color: var(--kw-ink);
     font-weight: 700;
-    text-decoration-color: var(--kw-marker);
+    text-decoration-color: var(--kw-signal);
     text-decoration-thickness: 3px;
 }
 /* Long German compounds, addresses and URLs wrap inside narrow cards and columns. */

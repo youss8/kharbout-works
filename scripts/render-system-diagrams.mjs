@@ -8,12 +8,12 @@ const output = new URL('rendered/', directory);
 const diagrams = (await readdir(directory)).filter(name => name.endsWith('.mmd')).sort();
 const themes = {
     light: {
-        primaryColor: '#E7F2EE', primaryTextColor: '#101412', primaryBorderColor: '#53786C',
-        lineColor: '#4A5550', background: '#FFFFFF',
+        primaryColor: '#FFFFFF', primaryTextColor: '#12304F', primaryBorderColor: '#74828F',
+        lineColor: '#364C66', background: '#FFFFFF',
     },
     dark: {
-        darkMode: true, primaryColor: '#18201D', primaryTextColor: '#ECF1EE',
-        primaryBorderColor: '#75978D', lineColor: '#A1B0AA', background: '#121816',
+        darkMode: true, primaryColor: '#16273A', primaryTextColor: '#EEF1F4',
+        primaryBorderColor: '#6F8196', lineColor: '#A8B3C2', background: '#16273A',
     },
 };
 const browser = await chromium.launch({

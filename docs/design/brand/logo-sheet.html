@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo and palette - Kharbout Works</title>
+<link rel="stylesheet" href="../redesign/kw.css">
+<style>
+/* Page-scoped layout for the logo sheet: tokens only. Fixed hex lives inside the logo SVGs. */
+.sheet { max-inline-size: 1200px; margin-inline: auto; padding: var(--kw-s7) var(--kw-s6); display: grid; gap: var(--kw-s7); }
+.sheet__head { display: flex; align-items: center; gap: var(--kw-s5); }
+.versions { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--kw-s4); }
+.panel { display: grid; justify-items: center; align-content: start; gap: var(--kw-s3); padding: var(--kw-s5) var(--kw-s3); background: var(--kw-paper); color: var(--kw-ink); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); text-align: center; }
+.panel svg { display: block; }
+.panel h3 { font-size: var(--kw-text-md); }
+.panel p { font-size: var(--kw-text-sm); color: var(--kw-ink-2); }
+.sizes { display: flex; align-items: flex-end; gap: var(--kw-s6); padding: var(--kw-s5); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); background: var(--kw-surface); }
+.sizes figure { display: grid; justify-items: center; gap: var(--kw-s2); margin: 0; font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono); color: var(--kw-ink-2); }
+.lower { display: grid; grid-template-columns: 1fr 2fr; gap: var(--kw-s6); align-items: start; }
+.clear { display: grid; gap: var(--kw-s3); }
+.clear__box { display: inline-grid; padding: calc(160px * 14 / 120); border: 1px dashed var(--kw-signal-strong); inline-size: max-content; background: var(--kw-surface); }
+.clear__box svg { outline: 1px solid var(--kw-line-strong); }
+.swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--kw-s3); }
+.swatch { display: grid; gap: var(--kw-s2); font-size: var(--kw-text-sm); }
+.swatch__chip { block-size: 72px; border-radius: var(--kw-r-md); border: 1px solid var(--kw-line); }
+.swatch code { font-family: var(--kw-font-mono); color: var(--kw-ink-2); }
+.note { font-size: var(--kw-text-sm); color: var(--kw-ink-2); }
+</style>
+</head>
+<body>
+<main class="sheet">
+  <header class="sheet__head">
+    <svg width="72" height="72" viewBox="0 0 120 120" role="img" aria-label="Interlock K, primary"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg>
+    <div>
+      <p class="kw-eyebrow">Blueprint identity</p>
+      <h1>Logo and palette</h1>
+    </div>
+  </header>
+
+  <section class="kw-stack" aria-labelledby="v">
+    <h2 id="v">Five colour versions</h2>
+    <div class="versions">
+      <div class="panel" data-theme="light"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Interlock K, primary"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><h3>Primary</h3><p>Light pages, favicon, share image</p></div>
+      <div class="panel" data-theme="dark"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Interlock K, reversed"><rect width="120" height="120" rx="22" fill="#F4F1EA"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#5F7C9C"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#12304F"/></svg><h3>Reversed</h3><p>Dark pages</p></div>
+      <div class="panel" data-theme="light"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Interlock K, no tile, on light"><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#5F7C9C"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#12304F"/></svg><h3>No tile, on light</h3><p>Print, large display use</p></div>
+      <div class="panel" data-theme="dark"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Interlock K, no tile, on dark"><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><h3>No tile, on dark</h3><p>Dark print or display use</p></div>
+      <div class="panel" data-theme="light"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Interlock K, one colour"><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#12304F" fill-opacity="0.5"/><rect x="38" y="24" width="14" height="72" fill="#12304F"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#12304F"/></svg><h3>One colour</h3><p>Single-ink printing, watermarks</p></div>
+    </div>
+  </section>
+
+  <section class="kw-stack" aria-labelledby="s">
+    <h2 id="s">Sizes</h2>
+    <div class="sizes">
+      <figure><svg width="160" height="160" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 160 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>160</figcaption></figure>
+      <figure><svg width="96" height="96" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 96 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>96</figcaption></figure>
+      <figure><svg width="64" height="64" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 64 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>64</figcaption></figure>
+      <figure><svg width="48" height="48" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 48 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>48</figcaption></figure>
+      <figure><svg width="32" height="32" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 32 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>32</figcaption></figure>
+      <figure><svg width="24" height="24" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 24 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>24</figcaption></figure>
+      <figure><svg width="16" height="16" viewBox="0 0 120 120" role="img" aria-label="Interlock K at 16 pixels"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg><figcaption>16</figcaption></figure>
+    </div>
+    <p class="note">Minimum sizes: tiled icon 16px, no-tile mark 32px.</p>
+  </section>
+
+  <div class="lower">
+    <section class="clear" aria-labelledby="c">
+      <h2 id="c">Clear space</h2>
+      <div class="clear__box"><svg width="160" height="160" viewBox="0 0 120 120" role="img" aria-label="Interlock K with clear space marked"><rect width="120" height="120" rx="22" fill="#12304F"/><polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="#8FA6BF"/><rect x="38" y="24" width="14" height="72" fill="#E8590C"/><polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/><polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="#F4F1EA"/></svg></div>
+      <p class="note">One cursor width, 14 of 120 units, on every side.</p>
+    </section>
+    <section class="kw-stack" aria-labelledby="p">
+      <h2 id="p">Palette</h2>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-action)"></div><strong>Prussian blue</strong><code>#12304F</code></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-paper)"></div><strong>Drafting paper</strong><code>#F4F1EA</code></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-signal)"></div><strong>Signal orange</strong><code>#E8590C</code></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-signal-strong)"></div><strong>Signal shade</strong><code>#B5440A</code></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-steel)"></div><strong>Steel</strong><code>#5F7C9C</code></div>
+        <div class="swatch"><div class="swatch__chip" style="background: var(--kw-logo-fold)"></div><strong>Fold on blue</strong><code>#8FA6BF</code></div>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

@@ -4,7 +4,7 @@
 
 Youssef Kharbout’s engineering portfolio includes two selected Hope Center case studies, six interactive system demonstrations, twenty reusable Vault kits, eleven prompt blueprints, five operations templates, four personal prototypes and English and German CVs.
 
-[Logo concept and palette](docs/design/kharbout-works-logo-concept.png)
+[Logo and palette](docs/design/kharbout-works-logo-concept.png)
 
 The homepage opens with the CV, selected work and a downloadable Laravel approval sample. The system explorer below contains three instruments. Choose a site to inspect retention, a calendar day to price leave, or a device to read its telemetry. Each instrument leads to its working demo and the engineering decisions behind it. The [Workbench](http://127.0.0.1:8000/workbench/) groups more workflow previews, reusable code and resources. [Watch the system explorer](docs/design/workbench-explorer.webp).
 

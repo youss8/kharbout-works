@@ -43,27 +43,25 @@
     white-space: nowrap;
 }
 .kw-brand__mark {
-    position: relative;
-    display: grid;
-    place-items: center;
+    display: block;
+    flex: none;
     inline-size: 36px;
     block-size: 36px;
-    overflow: hidden;
-    border-radius: var(--kw-r-md);
-    background: var(--kw-action);
-    color: var(--kw-on-action);
-    font: 700 var(--kw-text-sm)/1 var(--kw-font-display);
-    font-variation-settings: 'wdth' 80;
-    letter-spacing: -0.02em;
 }
-.kw-brand__mark::after {
-    content: '';
-    position: absolute;
-    inset-inline: 6px;
-    bottom: 7px;
-    block-size: 4px;
-    border-radius: 2px;
-    background: var(--kw-marker);
+.kw-brand__tile {
+    fill: var(--kw-action);
+}
+.kw-brand__bracket {
+    fill: var(--kw-logo-bracket);
+}
+.kw-brand__fold {
+    fill: var(--kw-logo-fold);
+}
+.kw-brand__cursor {
+    fill: var(--kw-logo-cursor);
+}
+.kw-brand__shade {
+    fill: var(--kw-logo-cursor-shade);
 }
 .kw-brand__name {
     display: none;
@@ -102,7 +100,11 @@
     bottom: 6px;
     block-size: 4px;
     border-radius: 2px;
-    background: var(--kw-marker);
+    background: var(--kw-signal);
+}
+/* Hovering the current item puts the underline on sunken, where plain signal is too faint. */
+.kw-nav a[aria-current='page']:hover::after {
+    background: var(--kw-signal-strong);
 }
 
 .kw-header__tools {
@@ -171,7 +173,7 @@ html[data-theme='dark'] .kw-theme__sun {
     font-weight: 600;
 }
 .kw-nojs-nav a[aria-current='page'] {
-    text-decoration-color: var(--kw-marker);
+    text-decoration-color: var(--kw-signal);
     text-decoration-thickness: 4px;
 }
 
@@ -251,10 +253,10 @@ html[data-theme='dark'] .kw-theme__sun {
 }
 .kw-mobile-nav a[aria-current='page'] {
     background: var(--kw-sunken);
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal-strong);
 }
 .kw-mobile-nav a[aria-current='page']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-marker);
+    box-shadow: inset -4px 0 0 var(--kw-signal-strong);
 }
 .kw-mobile-nav .kw-arrow:dir(rtl) {
     scale: -1 1;
