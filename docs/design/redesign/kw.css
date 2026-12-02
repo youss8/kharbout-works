@@ -222,7 +222,7 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
   background-image: linear-gradient(100deg,
     transparent 0.2em,
     var(--kw-marker) 0.25em,
-    color-mix(in srgb, var(--kw-marker) 88%, var(--kw-data-3)) 70%,
+    var(--kw-marker) 70%,
     var(--kw-marker) calc(100% - 0.3em),
     transparent calc(100% - 0.2em));
   background-repeat: no-repeat;
@@ -267,7 +267,13 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
 .kw-mobile-nav[hidden] { display: none; }
 .kw-mobile-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kw-s1); }
 .kw-mobile-nav a { display: flex; justify-content: space-between; min-height: 52px; align-items: center; padding-inline: var(--kw-s3); text-decoration: none; font: 700 var(--kw-text-xl)/1 var(--kw-font-display); font-variation-settings: "wdth" 88; border-radius: var(--kw-r-md); }
-.kw-mobile-nav a[aria-current="page"] { background: var(--kw-sunken); }
+.kw-mobile-nav a[aria-current='page'] {
+    background: var(--kw-sunken);
+    box-shadow: inset 4px 0 0 var(--kw-signal-strong);
+}
+.kw-mobile-nav a[aria-current='page']:dir(rtl) {
+    box-shadow: inset -4px 0 0 var(--kw-signal-strong);
+}
 @media (min-width: 640px) {
   .kw-brand__name { display: inline; }
   .kw-search__label, .kw-search kbd { display: inline; }
@@ -634,7 +640,7 @@ fieldset.kw-stack legend { font-weight: 700; padding: 0; margin-block-end: var(-
   .kw-js .kw-journey__view { position: sticky; top: 0; block-size: 100vh; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: var(--kw-s7); }
   .kw-js .kw-journey__track { grid-auto-flow: column; grid-auto-columns: minmax(24rem, 30rem); gap: var(--kw-s6); padding-inline: var(--kw-gutter) 30vw; transform: translateX(calc(var(--p, 0) * var(--dist, 0px) * -1)); will-change: transform; }
   .kw-js .kw-journey__rail { display: block; position: relative; block-size: 4px; margin-inline: var(--kw-gutter); border-radius: 2px; background: var(--kw-line); }
-  .kw-js .kw-journey__rail::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--kw-ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); box-shadow: 0 0 0 0 var(--kw-signal); }
+  .kw-js .kw-journey__rail::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--kw-ink); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
 }
 
 @media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {

@@ -40,7 +40,7 @@ const dateLabel = new Intl.DateTimeFormat('en', {
     month: 'short',
     timeZone: 'UTC',
 });
-// The pressed reading uses the marker tint, the Marked Up colour for current state.
+// The pressed reading uses the marker tint as a soft wash, and signal shows current state.
 const inputChoice =
     'min-h-11 cursor-pointer rounded-md border border-strong bg-surface px-3 text-sm font-semibold text-ink-secondary hover:border-accent hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent-tint aria-pressed:text-accent';
 const readingValue = 'block font-display text-4xl leading-tight font-bold text-ink';

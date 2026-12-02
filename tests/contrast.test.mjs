@@ -62,6 +62,7 @@ for (const [theme, selector] of Object.entries(themes)) {
     controls.push(
         ['kw-signal', 'kw-paper'],
         ['kw-signal', 'kw-surface'],
+        ['kw-signal', 'kw-marker-tint'],
         ['kw-signal-strong', 'kw-sunken'],
         ['kw-signal-on-action', 'kw-action'],
         ['kw-logo-cursor', 'kw-action'],

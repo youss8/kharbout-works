@@ -9,9 +9,9 @@
       .fold { fill: #5F7C9C; }
     }
   </style>
-  <rect class="tile" width="120" height="120" rx="22"/>
-  <polygon class="fold" points="45.45,60 62.55,60 87.75,96 70.65,96"/>
+  <rect class="tile" fill="#12304F" width="120" height="120" rx="22"/>
+  <polygon class="fold" fill="#8FA6BF" points="45.45,60 62.55,60 87.75,96 70.65,96"/>
   <rect x="38" y="24" width="14" height="72" fill="#E8590C"/>
   <polygon points="48.25,60 52,60 52,64 45.45,64" fill="#B5440A"/>
-  <polygon class="bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"/>
+  <polygon class="bracket" fill="#F4F1EA" points="70.65,24 87.75,24 62.55,60 45.45,60"/>
 </svg>

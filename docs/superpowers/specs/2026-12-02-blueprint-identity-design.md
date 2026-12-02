@@ -1,6 +1,6 @@
 # Blueprint identity: Interlock K logo and Prussian blue palette
 
-Design spec, 2 December 2026. Status: awaiting Youssef's approval. Nothing in this document is built yet.
+Design spec, 2 December 2026. Status: approved by Youssef on 2 December 2026 and implemented on branch feat/blueprint-identity.
 
 ## 1. Intent
 

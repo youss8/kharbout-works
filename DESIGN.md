@@ -166,7 +166,7 @@ Use `.kw-track` **only for content that really is a sequence**: an approval movi
 
 ## 2a. The logo: the Interlock K
 
-The mark is a K made of a vertical cursor in `signal` orange and a bracket folded at the middle. The bracket's upper arm passes in front of the cursor and its lower arm passes behind it, so the two pieces look woven. It reads as a text cursor and a code bracket, which is the site's subject.
+The mark is a K made of a vertical cursor in the fixed logo orange (`--kw-logo-cursor`, `#E8590C` in both themes) and a bracket folded at the middle. The bracket's upper arm passes in front of the cursor and its lower arm passes behind it, so the two pieces look woven. It reads as a text cursor and a code bracket, which is the site's subject.
 
 ### Geometry
 
@@ -228,11 +228,11 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | `line` | Dividers, card borders | 1px only. |
 | `line-strong` | Hovered card borders, table and track rails | Decorative only, never the sole boundary of a control. |
 | `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
-| `signal` | State lines and dots | Lines, dots and the logo cursor only. Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
+| `signal` | State lines and dots | Lines and dots only. (The logo cursor uses the fixed `--kw-logo-cursor`, not `signal`.) Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
 | `signal-strong` | Signal on `sunken`, and rare signal-coloured text | Light `#B5440A`, dark `#FF9457`. Never text on light `sunken` (4.4:1). |
 | `signal-on-action` | Signal line or edge drawn on an action-filled selected item | Selected chips, pressed toggles and the current picker item whose fill is `action`. Light `#E8590C` (3.8:1 on `action`), dark `#B5440A` (4.9:1 on `action`). Plain `signal` reaches only 2.3:1 on the dark `action` fill. |
 | `steel` | Logo fold and quiet secondary graphics | Light `#5F7C9C`, dark `#8FA6BF`. Not for text. |
-| `marker` | Fill behind the key phrase | Highlight fill only: `.kw-mark`, `::selection`, reader marks and the thesis fill. A line or dot that shows state uses `signal`. See section 2. |
+| `marker` | Fill behind the key phrase | Fills behind text only; see section 2 for the full list. |
 | `marker-tint` | Soft marker wash for selected rows and tinted accents | Light `#FFEDE0`, dark `#33200F`. Text on it stays `ink`. |
 | `action` / `on-action` | Primary button fill and its text | One primary button per view. |
 | `pass` / `wait` / `fail` / `info` (+ `-bg`) | Real status only | Approved, tested or synthetic data uses `pass`. Pending, planned or held uses `wait`. Rejected, conflict or error uses `fail`. Neutral notices use `info`. |
@@ -470,7 +470,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 ### Rejected patterns
 
-These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, gradients in brand colour, and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
+These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, colour-to-colour gradients in brand colour (transparent shape edges and the M9 hover light are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
 
 ### Copy rules
 

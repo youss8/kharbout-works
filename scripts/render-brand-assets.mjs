@@ -40,9 +40,9 @@ const fontFaces = [
 // The reversed icon for the dark share card: the favicon's own drawing with its dark-scheme values.
 const reversedIcon = faviconSvg
     .replace(/<style>[\s\S]*?<\/style>/, '')
-    .replace('class="tile"', 'fill="#F4F1EA"')
-    .replace(/class="bracket"/, 'fill="#12304F"')
-    .replace(/class="fold"/, 'fill="#5F7C9C"')
+    .replace('class="tile" fill="#12304F"', 'fill="#F4F1EA"')
+    .replace('class="bracket" fill="#F4F1EA"', 'fill="#12304F"')
+    .replace('class="fold" fill="#8FA6BF"', 'fill="#5F7C9C"')
     .replace('<svg ', '<svg width="132" height="132" ');
 
 const shareCard = `<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
