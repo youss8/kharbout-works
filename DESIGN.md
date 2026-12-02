@@ -17,6 +17,7 @@ colors:
     control: "#74828F"
     signal: "#E8590C"
     signal-strong: "#B5440A"
+    signal-on-action: "#E8590C"
     steel: "#5F7C9C"
     logo-bracket: "#F4F1EA"
     logo-fold: "#8FA6BF"
@@ -51,6 +52,7 @@ colors:
     control: "#6F8196"
     signal: "#FF7A2E"
     signal-strong: "#FF9457"
+    signal-on-action: "#B5440A"
     steel: "#8FA6BF"
     logo-bracket: "#12304F"
     logo-fold: "#5F7C9C"
@@ -148,9 +150,9 @@ The site's one memorable device is a **highlighter stroke** behind a key phrase,
 
 - **Use it at most once per page**, on the phrase that carries the page's point (for example, “TALL stack” in the home headline, or the outcome sentence in a case study). The only exception is the home page's scroll-filled thesis (M14), whose key phrases fill with marker as they're read.
 - It's drawn with `.kw-mark` (a skewed `linear-gradient` background on inline text). It animates once, left to right, over `motion.mark` when it scrolls into view. With `prefers-reduced-motion`, it appears without animation.
-- `marker` is a **fill behind text** only: `.kw-mark`, reader marks (`.kw-mark--reader`), `::selection`, the thesis fill (M14) and the highlighter-wipe page transition (M1).
-- **Current state** is shown by a line or dot in `signal`, never in `marker`: the active nav item underline, the tab and link-switch underline, the selected filter chip's underline, the current step in a status track, the reading-progress bar (M11), the focus halo, the choice-card edge and the outcome rule. On light `sunken` the line uses `signal-strong`. See section 3.
-- **Never** use `marker` for buttons, large fills, backgrounds of cards, icons, charts or decorative shapes, and never use `signal` for text, button fills or backgrounds. Never put body text on `marker` except inside `.kw-mark`.
+- `marker` is a **fill behind text** only. The allowed fills are: `.kw-mark`, reader marks (`.kw-mark--reader`), `::selection`, the thesis fill (M14), the highlighter-wipe page transition (M1), the reviewer-mode surfaces (the pressed highlighter button `.kw-pen[aria-pressed="true"]`, its count badge `.kw-pen__count` and the coach hint `.kw-coach`), the search-match highlight in the command palette (`.ask-match`), the code line under discussion (`.kw-code__line--hit`) and the footer name stripe (`.kw-footer__name em`). Nothing else.
+- **Current state** is shown by a line or dot in `signal`, never in `marker`: the active nav item underline, the tab and link-switch underline, the selected filter chip's underline, the current step in a status track, the reading-progress bar (M11), the focus halo, the choice-card edge and the outcome rule. On light `sunken` the line uses `signal-strong`, and on an `action`-filled selected item it uses `signal-on-action`. See section 3.
+- **Never** use `marker` for any other button, large fill, card background, icon, chart or decorative shape, and never use `signal` for text, button fills or backgrounds. Never put body text on `marker` except inside `.kw-mark`.
 
 ### Reviewer mode (the signature you can hold)
 
@@ -179,6 +181,7 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
 | `signal` | State lines and dots | Lines, dots and the logo cursor only. Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
 | `signal-strong` | Signal on `sunken`, and rare signal-coloured text | Light `#B5440A`, dark `#FF9457`. Never text on light `sunken` (4.4:1). |
+| `signal-on-action` | Signal line or edge drawn on an action-filled selected item | Selected chips, pressed toggles and the current picker item whose fill is `action`. Light `#E8590C` (3.8:1 on `action`), dark `#B5440A` (4.9:1 on `action`). Plain `signal` reaches only 2.3:1 on the dark `action` fill. |
 | `steel` | Logo fold and quiet secondary graphics | Light `#5F7C9C`, dark `#8FA6BF`. Not for text. |
 | `marker` | Fill behind the key phrase | Highlight fill only: `.kw-mark`, `::selection`, reader marks and the thesis fill. A line or dot that shows state uses `signal`. See section 2. |
 | `marker-tint` | Soft marker wash for selected rows and tinted accents | Light `#FFEDE0`, dark `#33200F`. Text on it stays `ink`. |
@@ -292,7 +295,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Evidence tag | `.kw-evidence` + `--tested` / `--recorded` / `--planned` / `--synthetic` / `--guide` | Mono `xs`. Says how much a claim is proven. Every demo, kit, prompt and skill shows one. “Planned” stays until an example runs, as AGENTS.md requires. |
 | Status pill | `.kw-pill` + `--pass` / `--wait` / `--fail` / `--info` | Has a dot and a text label. Never colour alone. |
 | Tag | `.kw-tag` | Neutral metadata (stack, category). Not clickable unless it's a filter chip. |
-| Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `ink` fill and a `signal` underline. |
+| Filter chip | `.kw-chip` with `aria-pressed` | The selected chip uses `action` fill and a `signal-on-action` underline. |
 | Card | `.kw-card` | `surface`, 1px `line`, radius `lg`, padding `s5`/`s6`. The whole card is clickable through a stretched link on its title. Its contents run top to bottom: meta row → title (display `xl`) → description (max 3 lines) → footer cluster. |
 | Work card | `.kw-card--work` | Adds role, ownership, users reached and stack. It's used for case studies only. |
 | Door | `.kw-door` | A Toolbox group entry: name, one sentence, count and three example links. `.kw-door--grid` flows the links into columns (the T5 tool switcher), and a link with `aria-current="page"` gets a `signal` underline. |

@@ -63,6 +63,7 @@ for (const [theme, selector] of Object.entries(themes)) {
         ['kw-signal', 'kw-paper'],
         ['kw-signal', 'kw-surface'],
         ['kw-signal-strong', 'kw-sunken'],
+        ['kw-signal-on-action', 'kw-action'],
         ['kw-logo-cursor', 'kw-action'],
         ['kw-logo-bracket', 'kw-action'],
         ['kw-logo-fold', 'kw-action'],

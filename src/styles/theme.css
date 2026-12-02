@@ -37,6 +37,7 @@
     --kw-control: #74828f;
     --kw-signal: #e8590c;
     --kw-signal-strong: #b5440a;
+    --kw-signal-on-action: #e8590c;
     --kw-steel: #5f7c9c;
     --kw-logo-bracket: #f4f1ea;
     --kw-logo-fold: #8fa6bf;
@@ -143,6 +144,7 @@
     --kw-control: #6f8196;
     --kw-signal: #ff7a2e;
     --kw-signal-strong: #ff9457;
+    --kw-signal-on-action: #b5440a;
     --kw-steel: #8fa6bf;
     --kw-logo-bracket: #12304f;
     --kw-logo-fold: #5f7c9c;

@@ -34,7 +34,7 @@
     background: var(--kw-action);
     color: var(--kw-on-action);
     border-color: var(--kw-action);
-    box-shadow: inset 0 -4px 0 var(--kw-signal);
+    box-shadow: inset 0 -4px 0 var(--kw-signal-on-action);
 }
 .kw-skills__topic-select {
     display: none;
@@ -662,7 +662,7 @@
     background: var(--kw-action);
     color: var(--kw-on-action);
     border-color: var(--kw-action);
-    box-shadow: inset 0 -3px 0 var(--kw-signal);
+    box-shadow: inset 0 -3px 0 var(--kw-signal-on-action);
 }
 .kw-lab__itinerary {
     margin: 0;

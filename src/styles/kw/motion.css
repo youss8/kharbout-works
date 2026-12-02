@@ -390,14 +390,6 @@
     .kw-door:hover::before {
         opacity: 0.7;
     }
-    .kw-card:hover,
-    .kw-door:hover {
-        background-image: radial-gradient(
-            520px circle at var(--mx, -999px) var(--my, -999px),
-            color-mix(in srgb, var(--kw-marker) 9%, transparent),
-            transparent 50%
-        );
-    }
 }
 
 /* M10 · Count-up keeps width stable. */

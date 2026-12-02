@@ -136,7 +136,6 @@ test('state indicators use signal', () => {
         for (const selector of [
             ".kw-nav a[aria-current='page']::after",
             ".kw-tabs [role='tab'][aria-selected='true']::after",
-            ".kw-chip[aria-pressed='true']",
             ".kw-track li[data-state='current']::after",
             '.kw-outcome',
             '.kw-progress',
@@ -146,6 +145,23 @@ test('state indicators use signal', () => {
             assert.ok(body, `${name}: missing ${selector}`);
             assert.match(body, signal, `${name}: ${selector} should use signal`);
             assert.doesNotMatch(body, marker, `${name}: ${selector} should not use marker`);
+        }
+    }
+    // Production-only components (kw.css has no door links or link switch).
+    for (const selector of [".kw-door li a[aria-current='page']", ".kw-switch a[aria-current='page']::after"]) {
+        assert.match(blockFor(all, selector), signal, `production: ${selector} should use signal`);
+    }
+});
+
+test('signal drawn on an action fill uses signal-on-action', () => {
+    for (const [name, text] of Object.entries(sheets)) {
+        const chip = blockFor(text, ".kw-chip[aria-pressed='true']");
+        assert.match(chip, /var\(--kw-signal-on-action\)/, `${name}: selected chip underline`);
+        // Plain dark signal is 2.3:1 on the dark action fill.
+        for (const [selectors, body] of rulesOf(text)) {
+            if (/background:\s*var\(--kw-action\)/.test(body)) {
+                assert.doesNotMatch(body, signal, `${name}: ${selectors.join(', ')} needs signal-on-action`);
+            }
         }
     }
 });
@@ -181,7 +197,11 @@ test('text highlights keep marker', () => {
  * and it requires signal-strong for anything inside .kw-code or a .kw-table header.
  * It can't see a sunken background inherited from an ancestor written in another rule (a chip
  * inside a sunken well), markup that places a component on sunken, or backgrounds set from
- * script. Review those by eye.
+ * script. It only reads the kw stylesheets and kw.css: src/components/tools/*.css,
+ * src/styles/operations-scenarios.css, src/styles/prompt-builder.css and component <style>
+ * blocks (such as WorkbenchPicker.astro) are not covered. Selector lists are split on every
+ * comma, so a selector with a comma inside :is() or :has() is read as broken pieces.
+ * Review all of those by eye.
  */
 test('signal is not used on sunken', () => {
     const sunken = /background:\s*var\(--kw-sunken\)/;

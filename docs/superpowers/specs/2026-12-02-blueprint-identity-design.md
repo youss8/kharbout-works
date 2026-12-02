@@ -126,6 +126,7 @@ Contrast figures were computed with the WCAG formula. "P" is against `paper` and
 | `on-action` | `#FFFFFF` | 13.5 on action | `#12304F` | 11.9 on action | Primary button text |
 | **`signal`** (new) | `#E8590C` | P 3.2, S 3.6 | `#FF7A2E` | P 6.8, S 5.8 | State lines: active nav, current step, progress bar, focus halo, selected-chip underline |
 | **`signal-strong`** (new) | `#B5440A` | P 4.9, S 5.5, sunken 4.4 | `#FF9457` | P 8.1, S 7.0 | Signal lines on `sunken`, and the rare case of signal-coloured text on `paper` or `surface`. Never text on light `sunken` (4.4:1). |
+| **`signal-on-action`** (new) | `#E8590C` | 3.8 on `action` | `#B5440A` | 4.9 on `action` | Signal line or edge drawn on an action-filled selected item (selected chip, pressed toggle, current picker item). Plain dark `signal` reaches only 2.3:1 on the dark `action` fill. |
 | **`steel`** (new) | `#5F7C9C` | P 3.8 | `#8FA6BF` | P 7.0 | Logo fold, quiet secondary graphics |
 | `marker` | `#FFD9BF` | ink on it 10.2 | `#6B3210` | ink on it 8.9 | Highlight fill behind the key phrase, `::selection`, reader marks, thesis fill |
 | `marker-tint` | `#FFEDE0` | ink on it 11.8 | `#33200F` | ink on it 13.7 | Selected rows, tinted accents |
