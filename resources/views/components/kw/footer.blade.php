@@ -10,7 +10,16 @@
     <div class="kw-wrap">
         <div class="kw-footer__grid">
             <div class="kw-footer__about">
-                <a class="kw-brand" href="/"><span class="kw-brand__mark" aria-hidden="true">YK</span><span>Kharbout Works</span></a>
+                <a class="kw-brand" href="/">
+                    <svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                        <rect class="kw-brand__tile" width="120" height="120" rx="22" />
+                        <polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96" />
+                        <rect class="kw-brand__cursor" x="38" y="24" width="14" height="72" />
+                        <polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64" />
+                        <polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60" />
+                    </svg>
+                    <span>Kharbout Works</span>
+                </a>
                 <p class="kw-small" data-de="TALL-Stack-Entwickler für operative Software. Aleppo, Syrien. Remote ab Februar 2027.">TALL stack developer building operations software. Aleppo, Syria. Remote from February 2027.</p>
             </div>
             <div>

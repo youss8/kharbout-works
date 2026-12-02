@@ -5,7 +5,6 @@ const { remote, relocation } = home;
 
 export const profile = {
     fullName: home.fullName,
-    monogram: 'YK',
     headline: home.headline,
     subheadline: home.subheadline,
     pillars: [

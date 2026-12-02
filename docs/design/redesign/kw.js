@@ -53,7 +53,7 @@
 <header class="kw-header" data-kw-head>
   <div class="kw-wrap">
     <div class="kw-header__bar">
-      <a class="kw-brand" href="index.html" aria-label="${t('Kharbout Works, home', 'Kharbout Works, Startseite')}"><span class="kw-brand__mark" aria-hidden="true">YK</span><span class="kw-brand__name">Kharbout Works</span></a>
+      <a class="kw-brand" href="index.html" aria-label="${t('Kharbout Works, home', 'Kharbout Works, Startseite')}"><svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="kw-brand__tile" width="120" height="120" rx="22" /><polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96" /><rect class="kw-brand__cursor" x="38" y="24" width="14" height="72" /><polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64" /><polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60" /></svg><span class="kw-brand__name">Kharbout Works</span></a>
       <nav class="kw-nav" aria-label="${t('Main', 'Hauptnavigation')}"><ul>${nav.map(([k, l, h]) => `<li><a href="${h}"${k === section ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
       <div class="kw-header__tools">
         <button class="kw-search" type="button" data-open-palette aria-haspopup="dialog">${icon.search}<span class="kw-search__label">${t('Search', 'Suche')}</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd><span class="kw-sr">${t('Search the site', 'Website durchsuchen')}</span></button>
@@ -89,7 +89,7 @@
   <div class="kw-wrap">
     <div class="kw-footer__grid">
       <div class="kw-stack" style="--space: var(--kw-s3)">
-        <a class="kw-brand" href="index.html"><span class="kw-brand__mark" aria-hidden="true">YK</span><span>Kharbout Works</span></a>
+        <a class="kw-brand" href="index.html"><svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="kw-brand__tile" width="120" height="120" rx="22" /><polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96" /><rect class="kw-brand__cursor" x="38" y="24" width="14" height="72" /><polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64" /><polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60" /></svg><span>Kharbout Works</span></a>
         <p class="kw-small">${t('Laravel and Livewire developer building operations software. Aleppo, Syria. Remote from February 2027.', 'Laravel- und Livewire-Entwickler für operative Software. Aleppo, Syrien. Remote ab Februar 2027.')}</p>
       </div>
       <div><h2>${t('Site', 'Website')}</h2><ul><li><a href="work.html">${t('Work', 'Projekte')}</a></li><li><a href="toolbox.html">Toolbox</a></li><li><a href="cv.html">${t('CV', 'Lebenslauf')}</a></li><li><a href="sitemap.html">${t('Every page', 'Alle Seiten')}</a></li></ul></div>

@@ -43,27 +43,25 @@
     white-space: nowrap;
 }
 .kw-brand__mark {
-    position: relative;
-    display: grid;
-    place-items: center;
+    display: block;
+    flex: none;
     inline-size: 36px;
     block-size: 36px;
-    overflow: hidden;
-    border-radius: var(--kw-r-md);
-    background: var(--kw-action);
-    color: var(--kw-on-action);
-    font: 700 var(--kw-text-sm)/1 var(--kw-font-display);
-    font-variation-settings: 'wdth' 80;
-    letter-spacing: -0.02em;
 }
-.kw-brand__mark::after {
-    content: '';
-    position: absolute;
-    inset-inline: 6px;
-    bottom: 7px;
-    block-size: 4px;
-    border-radius: 2px;
-    background: var(--kw-marker);
+.kw-brand__tile {
+    fill: var(--kw-action);
+}
+.kw-brand__bracket {
+    fill: var(--kw-logo-bracket);
+}
+.kw-brand__fold {
+    fill: var(--kw-logo-fold);
+}
+.kw-brand__cursor {
+    fill: var(--kw-logo-cursor);
+}
+.kw-brand__shade {
+    fill: var(--kw-logo-cursor-shade);
 }
 .kw-brand__name {
     display: none;

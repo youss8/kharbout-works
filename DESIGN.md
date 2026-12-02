@@ -164,6 +164,55 @@ Use `.kw-track` **only for content that really is a sequence**: an approval movi
 
 ---
 
+## 2a. The logo: the Interlock K
+
+The mark is a K made of a vertical cursor in `signal` orange and a bracket folded at the middle. The bracket's upper arm passes in front of the cursor and its lower arm passes behind it, so the two pieces look woven. It reads as a text cursor and a code bracket, which is the site's subject.
+
+### Geometry
+
+The mark is drawn on a 120 × 120 grid. All pieces sit between a top line at y = 24 and a base line at y = 96, and the bracket folds at y = 60. The paint order is the weave: lower fold, cursor, shade strip, upper fold. Don't reorder it.
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Tile. Leave this rect out for the mark without a tile. -->
+  <rect width="120" height="120" rx="22" fill="TILE"/>
+  <!-- 1. Lower fold, behind the cursor -->
+  <polygon points="45.45,60 62.55,60 87.75,96 70.65,96" fill="FOLD"/>
+  <!-- 2. Cursor -->
+  <rect x="38" y="24" width="14" height="72" fill="CURSOR"/>
+  <!-- 3. The strip where the upper fold shades the cursor -->
+  <polygon points="48.25,60 52,60 52,64 45.45,64" fill="CURSOR-SHADE"/>
+  <!-- 4. Upper fold, in front of the cursor -->
+  <polygon points="70.65,24 87.75,24 62.55,60 45.45,60" fill="BRACKET"/>
+</svg>
+```
+
+The shade strip is the part of the cursor just below the upper fold, drawn as a plain polygon. A clip-path version renders the same to within two pixels at 240px, but it needs an `id`, and the mark appears twice on a page.
+
+### Colour versions
+
+| Version | Tile | Bracket (upper) | Fold (lower) | Cursor | Cursor shade | Use |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primary | `#12304F` | `#F4F1EA` | `#8FA6BF` | `#E8590C` | `#B5440A` | Light pages, favicon, share image |
+| Reversed | `#F4F1EA` | `#12304F` | `#5F7C9C` | `#E8590C` | `#B5440A` | Dark pages |
+| No tile, on light | none | `#12304F` | `#5F7C9C` | `#E8590C` | `#B5440A` | Print, large display use |
+| No tile, on dark | none | `#F4F1EA` | `#8FA6BF` | `#E8590C` | `#B5440A` | Dark print or display use |
+| One colour | none | one colour at 100% | same colour at 50% | same colour at 100% | omit | Single-ink printing, watermarks |
+
+The cursor is `#E8590C` in every colour version, in both themes. It doesn't switch to the brighter dark-mode signal.
+
+### Rules
+
+- **Header and footer use the tiled icon** (primary in light, reversed in dark), drawn inline with tokens. The tile keeps the mark solid at 36px, and the no-tile mark is too faint below 32px.
+- **Inline markup is identical in all four places** (`header.blade.php`, `footer.blade.php`, `Header.astro`, `Footer.astro`) and in `docs/design/redesign/kw.js`. Classes: `.kw-brand__mark` on the `svg`, then `__tile`, `__fold`, `__cursor`, `__shade` and `__bracket`. Fills come from `--kw-action`, `--kw-logo-fold`, `--kw-logo-cursor`, `--kw-logo-cursor-shade` and `--kw-logo-bracket`, so the icon switches with the theme. The SVG stays `aria-hidden="true"`, because the link already has an accessible name. `tests/brand-mark.test.mjs` checks the four copies match.
+- **Minimum sizes:** tiled icon 16px, no-tile mark 32px.
+- **Clear space:** one cursor width (14 units, about 12% of the mark's width) on every side.
+- **Wordmark:** "Kharbout Works" in Bricolage Grotesque 700, `wdth` 88, in `ink`, to the right of the icon.
+- **Never:** rotate, outline, recolour outside the table above, add effects, or redraw the pieces.
+- **The logo is the one place fixed hex values are allowed**, and only inside the standalone SVG and PNG asset files. Inline markup uses tokens.
+
+---
+
 ## 3. Colour
 
 All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex values in components are a review failure.
@@ -305,7 +354,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Tabs | `.kw-tabs` | `role="tablist"`, arrow-key navigation. The active tab has `ink` text and a 3px `signal` underline. |
 | Segmented control | `.kw-seg` | For 2–4 mutually exclusive view options (language, stack, viewport). |
 | Input, select, textarea | `.kw-field` | Label above, helper below, error below in `fail` with an icon. 44px height. Placeholders are never labels. |
-| Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
+| Header | `.kw-header` (`__bar`, `__tools`, `__contact`) with `.kw-brand` and `.kw-nav` | Sticky, a direct child of `body`, with the tiled Interlock K icon (section 2a) beside the name, marked `data-kw-head` for the quiet-header motion. Up to 860px the links move into the navigation drawer. Blade (`<x-kw.header>`) and Astro (`Header.astro`) render the same markup from `src/data/navigation.json`. |
 | Navigation drawer | `dialog.kw-drawer` with `.kw-mobile-nav` | A modal `<dialog>` named “Navigation”, opened by the “Open navigation” button. It holds Work, Toolbox, CV and Contact. Without scripts, the `.kw-nojs-nav` disclosure offers the same links. |
 | Search | `.kw-search` | Opens the command palette. Shows its shortcut as `Ctrl K` (`⌘ K` on macOS). |
 | Command palette | `.kw-palette` | A modal dialog at 640px max width with grouped results, keyboard navigation and Arabic support. Results show the section name in mono `xs`. |
@@ -316,7 +365,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Table | `.kw-table` | `sm` text, mono numbers right-aligned, header row in `sunken`, wrapped in `.kw-scroll`. |
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
 | Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
-| Footer | `.kw-footer` (`__grid`, `__about`, `__base`) | Contact, three nav links, both CV downloads, the MIT licence link, “Back to top”, the synthetic data notice and the footer name. |
+| Footer | `.kw-footer` (`__grid`, `__about`, `__base`) | The Interlock K icon and name, contact, three nav links, both CV downloads, the MIT licence link, “Back to top”, the synthetic data notice and the footer name. |
 | Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
 | Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
 | Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |

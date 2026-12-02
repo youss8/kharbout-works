@@ -244,8 +244,12 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
 .kw-header[data-scrolled] { border-block-end-color: var(--kw-line); }
 .kw-header__bar { display: flex; align-items: center; gap: var(--kw-s5); min-height: 72px; }
 .kw-brand { display: inline-flex; align-items: center; gap: var(--kw-s3); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
-.kw-brand__mark { inline-size: 36px; block-size: 36px; display: grid; place-items: center; border-radius: var(--kw-r-md); background: var(--kw-action); color: var(--kw-on-action); font: 700 15px/1 var(--kw-font-display); font-variation-settings: "wdth" 80; letter-spacing: -0.02em; position: relative; overflow: hidden; }
-.kw-brand__mark::after { content: ""; position: absolute; inset-inline: 6px; bottom: 7px; height: 4px; border-radius: 2px; background: var(--kw-marker); }
+.kw-brand__mark { display: block; flex: none; inline-size: 36px; block-size: 36px; }
+.kw-brand__tile { fill: var(--kw-action); }
+.kw-brand__bracket { fill: var(--kw-logo-bracket); }
+.kw-brand__fold { fill: var(--kw-logo-fold); }
+.kw-brand__cursor { fill: var(--kw-logo-cursor); }
+.kw-brand__shade { fill: var(--kw-logo-cursor-shade); }
 .kw-brand__name { display: none; }
 .kw-nav { display: none; }
 .kw-nav ul { display: flex; gap: var(--kw-s1); list-style: none; padding: 0; margin: 0; }
