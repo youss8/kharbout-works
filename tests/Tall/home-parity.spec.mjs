@@ -35,7 +35,7 @@ test('the Laravel and static home pages render the same story', async ({ browser
         const astro = await page.evaluate(summarise);
 
         expect(tall.caseFiles).toBe(3);
-        expect(tall.h1).toEqual(['I build the Laravel systems operations teams run on']);
+        expect(tall.h1).toEqual(['TALL stack developer for operations teams']);
         expect(astro).toEqual(tall);
     } finally {
         await page.close();

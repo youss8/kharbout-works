@@ -13,7 +13,14 @@
         <meta property="og:title" content="{{ $title ?? config('app.name') }}">
         <meta property="og:description" content="{{ $description ?? 'Youssef Kharbout’s Laravel and Livewire engineering portfolio.' }}">
         <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:site_name" content="Kharbout Works">
         <meta property="og:image" content="{{ asset('portfolio-share.png') }}">
+        <meta property="og:image:type" content="image/png">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Youssef Kharbout, TALL Stack Developer, beside a synthetic-data Tracking retention demo.">
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image:alt" content="Youssef Kharbout, TALL Stack Developer, beside a synthetic-data Tracking retention demo.">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <title>{{ $title ?? config('app.name') }}</title>
         <script>
@@ -22,6 +29,12 @@
                     document.documentElement.dataset.theme = 'dark';
                 }
             } catch {}
+        </script>
+        {{-- Fetch a page's HTML when the reader hovers or presses its link, so the M1 wipe starts at once.
+             Prefetch only: a prerendered page would play its headline rise (M3) before anyone sees it.
+             Downloads, raw files and new-tab links are left alone. Browsers without Speculation Rules skip this. --}}
+        <script type="speculationrules">
+            {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/raw/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.zip"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}
         </script>
         @vite('resources/js/workbench.ts', 'build')
         @livewireStyles

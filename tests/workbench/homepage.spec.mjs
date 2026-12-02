@@ -62,7 +62,7 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await expect(leave.locator('.hr-total')).toHaveText('Quoted hours · 8h');
 });
 
-const headline = 'I build the Laravel systems operations teams run on';
+const headline = 'TALL stack developer for operations teams';
 const win = '200 OK · approved, version 2 · 1 audit event';
 const conflict = '409 Conflict · stale_version · state approved';
 const caseFiles = [
@@ -87,7 +87,7 @@ test('the home page tells the Marked Up story in one pass', async ({ page }) => 
     await expect(body).toHaveAttribute('data-i18n', '');
     await expect(body).toHaveAttribute(
         'data-de-title',
-        'Youssef Kharbout, Laravel-Entwickler · Kharbout Works',
+        'Youssef Kharbout, TALL-Stack-Entwickler · Kharbout Works',
     );
 
     const title = page.getByRole('heading', { level: 1 });
@@ -172,7 +172,7 @@ test('the 60-second brief opens and closes', async ({ page }) => {
     await page.goto('/');
     const open = page.getByRole('button', { name: 'The 60-second version' });
     const brief = page.getByRole('dialog', {
-        name: 'Youssef Kharbout, Laravel and Livewire developer',
+        name: 'Youssef Kharbout, TALL stack developer',
     });
     await expect(brief).toBeHidden();
 
@@ -240,7 +240,7 @@ test('German readers get the race in German, including the waiting state', async
     await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page).toHaveTitle('Youssef Kharbout, Laravel-Entwickler · Kharbout Works');
+    await expect(page).toHaveTitle('Youssef Kharbout, TALL-Stack-Entwickler · Kharbout Works');
     await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
 
     const lanes = page.locator('[data-race] .kw-race__lane');
@@ -256,37 +256,41 @@ test('German readers get the race in German, including the waiting state', async
     expect(errors).toEqual([]);
 });
 
-test('the hero approval card plays the request through to Approved', async ({ page }) => {
-    await page.goto('/');
-    const card = page.locator('[data-approval]');
-    const pill = card.locator('[data-approval-pill]');
-    // The replay advances every 1.5s, so a loaded machine may already be past the first frame.
-    // Read the label and tone together so they come from the same frame.
-    await expect
-        .poll(() => pill.evaluate((el) => `${el.className} | ${el.textContent}`))
-        .toMatch(/\bkw-pill--wait\b.* \| (?:Submitted|Manager review|HR review)$/);
-    await expect(pill).toHaveText('Approved', { timeout: 15_000 });
-    await expect(pill).toHaveClass(/\bkw-pill--pass\b/);
-    const log = card.locator('.kw-log li');
-    await expect(log).toHaveCount(4);
-    await expect(log.last()).toContainText('1 approval · 1 audit event');
-    await expect(card.locator('.kw-track li').last()).toHaveAttribute('data-state', 'current');
-});
-
-test('with reduced motion the approval card shows its final state at once', async ({ page }) => {
+test('the hero shows real screens of the three systems, tracking first', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const card = page.locator('[data-approval]');
-    await expect(page.locator('html')).toHaveClass(/\bkw-js\b/);
-    await expect(card.locator('[data-approval-pill]')).toHaveText('Approved');
-    const log = card.locator('.kw-log li');
-    await expect(log).toHaveCount(4);
-    await expect(log.first()).toContainText('Quote locked · 24 h from balance');
-    await expect(log.nth(2)).toContainText('409 Conflict');
-    await expect(log.last()).toContainText('1 approval · 1 audit event');
-    // Held for a moment: the reduced-motion card never restarts its loop.
-    await page.waitForTimeout(2000);
-    await expect(card.locator('[data-approval-pill]')).toHaveText('Approved');
+    const showcase = page.locator('[data-showcase]');
+    const active = showcase.locator('[data-showcase-panel][data-active]');
+    await expect(active).toHaveCount(1);
+    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
+    await expect(active.locator('img')).toHaveAttribute('src', '/screens/funding-flow.jpg');
+    await expect(active.locator('img')).not.toHaveAttribute('loading', 'lazy');
+    await expect(active.getByRole('link')).toHaveAttribute('href', '/systems/03-portfolio-kpi-engine/');
+
+    const tabs = showcase.getByRole('group', { name: 'Choose a system' });
+    await expect(tabs.getByRole('button')).toHaveText(['Tracking', 'IT helpdesk', 'HR']);
+    await tabs.getByRole('button', { name: 'IT helpdesk' }).click();
+    await expect(active).toHaveAttribute('data-showcase-panel', 'it');
+    await expect(active).toBeVisible();
+    await expect(tabs.getByRole('button', { name: 'IT helpdesk' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(tabs.getByRole('button', { name: 'Tracking' })).toHaveAttribute('aria-pressed', 'false');
+    // Only the screen on show can be reached with the keyboard.
+    await expect(showcase.getByRole('link')).toHaveCount(1);
+    await expect(showcase.getByRole('link')).toHaveAttribute('href', '/systems/01-it-ops-helpdesk/');
+    // With reduced motion the screens never change on their own.
+    await page.waitForTimeout(5600);
+    await expect(active).toHaveAttribute('data-showcase-panel', 'it');
+});
+
+test('the hero screens change on their own until the reader chooses one', async ({ page }) => {
+    await page.goto('/');
+    const active = page.locator('[data-showcase-panel][data-active]');
+    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
+    await expect(active).toHaveAttribute('data-showcase-panel', 'it', { timeout: 9000 });
+    await page.locator('[data-showcase-show="tracking"]').click();
+    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
+    await page.waitForTimeout(5600);
+    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
 });
 
 for (const width of [375, 1280]) {
@@ -411,7 +415,8 @@ test.describe('home without JavaScript', () => {
         }
         await expect(thesis).toHaveCSS('opacity', '1');
 
-        await expect(page.locator('[data-approval-pill]')).toHaveText('Approved');
+        await expect(page.locator('[data-showcase-panel][data-active] img')).toBeVisible();
+        await expect(page.locator('[data-showcase-tabs]')).toBeHidden();
         await expect(page.locator('.kw-code__line')).toHaveCount(68);
         await expect(page.locator('[data-out="a"]')).toHaveText('Waiting');
         await expect(page.getByRole('dialog')).toBeHidden();

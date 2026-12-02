@@ -10,6 +10,7 @@
 import { mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
+import sharp from 'sharp';
 
 const origin = process.env.CAPTURE_URL ?? 'http://127.0.0.1:4811';
 const out = fileURLToPath(new URL('../../../public/screens/', import.meta.url));
@@ -43,6 +44,8 @@ try {
     const box = await panel.boundingBox();
     console.log(name, box && `${Math.round(box.width)}x${Math.round(box.height)}`);
     await panel.screenshot({ path: `${out}${name}.jpg`, type: 'jpeg', quality: 80, style: hideChrome });
+    // The screen components offer this WebP copy first; the JPEG stays as the fallback.
+    await sharp(`${out}${name}.jpg`).webp({ quality: 78, effort: 6 }).toFile(`${out}${name}.webp`);
   }
 } finally {
   await browser.close();

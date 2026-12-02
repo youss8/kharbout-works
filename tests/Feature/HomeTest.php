@@ -21,7 +21,7 @@ final class HomeTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('I build the Laravel systems')
+            ->assertSee('developer for operations teams')
             ->assertSee('The 60-second version')
             ->assertSee('Replaced spreadsheets, email and verbal handoffs for nearly 20 people across five teams.')
             ->assertSee('data-line="49"', false)
@@ -35,7 +35,7 @@ final class HomeTest extends TestCase
 
         $this->get('/')
             ->assertSee('data-i18n', false)
-            ->assertSee('data-de-title="Youssef Kharbout, Laravel-Entwickler — Kharbout Works"', false)
+            ->assertSee('data-de-title="Youssef Kharbout, TALL-Stack-Entwickler — Kharbout Works"', false)
             ->assertSee('data-de="Die 60-Sekunden-Version"', false);
 
         $this->get('/workbench')
