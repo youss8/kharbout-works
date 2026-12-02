@@ -120,7 +120,7 @@
     --ink-secondary: #364c66;
     --ink-muted: #52667c;
     --accent-primary: #12304f;
-    --accent-hover: #1f4468;
+    --accent-hover: #1f4468; /* No Blueprint token matches; set by role. */
     --accent-tint: #ffede0;
     --status-ok: #0b7a55;
     --status-ok-tint: #e1f2ea;
