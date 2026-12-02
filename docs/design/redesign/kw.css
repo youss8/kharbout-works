@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Kharbout Works — "Marked Up" design system
+   Kharbout Works — "Blueprint" design system
    Canonical stylesheet. Rules: /DESIGN.md. Do not add raw values in pages.
    ========================================================================== */
 
@@ -8,26 +8,41 @@
 /* ---------- 1. Tokens ---------- */
 :root, [data-theme="light"] {
   color-scheme: light;
-  --kw-paper: #F6F7F9;
+  --kw-paper: #F4F1EA;
   --kw-surface: #FFFFFF;
-  --kw-sunken: #EDEFF3;
-  --kw-ink: #12161F;
-  --kw-ink-2: #485062;
-  --kw-ink-3: #626A7C;
-  --kw-line: #DDE1E8;
-  --kw-line-strong: #B9BFCB;
-  --kw-control: #7C8496;
-  --kw-marker: #FFE14D;
-  --kw-marker-ink: #12161F;
-  --kw-action: #12161F;
+  --kw-sunken: #EAE6DC;
+  --kw-ink: #12304F;
+  --kw-ink-2: #364C66;
+  --kw-ink-3: #52667C;
+  --kw-line: #DDD8CC;
+  --kw-line-strong: #B9B3A4;
+  --kw-control: #74828F;
+  --kw-signal: #E8590C;
+  --kw-signal-strong: #B5440A;
+  --kw-steel: #5F7C9C;
+  --kw-logo-bracket: #F4F1EA;
+  --kw-logo-fold: #8FA6BF;
+  --kw-logo-cursor: #E8590C;
+  --kw-logo-cursor-shade: #B5440A;
+  --kw-marker: #FFD9BF;
+  --kw-marker-tint: #FFEDE0;
+  --kw-marker-ink: #12304F;
+  --kw-action: #12304F;
   --kw-on-action: #FFFFFF;
-  --kw-pass: #0B7A55;  --kw-pass-bg: #E3F4EC;
-  --kw-wait: #9A4700;  --kw-wait-bg: #FDF0E0;
-  --kw-fail: #B42318;  --kw-fail-bg: #FDECEA;
-  --kw-info: #2B4C9B;  --kw-info-bg: #E8EEFB;
-  --kw-data-1: #2F4B8A; --kw-data-2: #0B7A55; --kw-data-3: #B86E00; --kw-data-4: #7E3A96;
-  --kw-shadow-1: 0 1px 2px rgb(18 22 31 / 0.06), 0 2px 6px -2px rgb(18 22 31 / 0.08);
-  --kw-shadow-2: 0 18px 48px -12px rgb(18 22 31 / 0.28), 0 2px 6px rgb(18 22 31 / 0.08);
+  --kw-pass: #0B7A55;
+  --kw-pass-bg: #E1F2EA;
+  --kw-wait: #7A5E00;
+  --kw-wait-bg: #F6EDCB;
+  --kw-fail: #B3123A;
+  --kw-fail-bg: #FBE3E9;
+  --kw-info: #364C66;
+  --kw-info-bg: #E6EBF1;
+  --kw-data-1: #2F5D8C;
+  --kw-data-2: #0B7A55;
+  --kw-data-3: #9A7400;
+  --kw-data-4: #7E3A96;
+  --kw-shadow-1: 0 1px 2px rgb(18 48 79 / 0.06), 0 2px 6px -2px rgb(18 48 79 / 0.08);
+  --kw-shadow-2: 0 18px 48px -12px rgb(18 48 79 / 0.28), 0 2px 6px rgb(18 48 79 / 0.08);
 
   --kw-font-display: "Bricolage Grotesque", "Atkinson Hyperlegible Next", system-ui, sans-serif;
   --kw-font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -57,33 +72,41 @@
   --kw-enter: 900ms; --kw-page: 650ms; --kw-stagger: 70ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --kw-paper: #0F1217; --kw-surface: #161A21; --kw-sunken: #0B0D11;
-    --kw-ink: #ECEFF4; --kw-ink-2: #A9B1C1; --kw-ink-3: #8C95A7;
-    --kw-line: #262C36; --kw-line-strong: #3A4250; --kw-control: #69728A;
-    --kw-action: #ECEFF4; --kw-on-action: #12161F;
-    --kw-pass: #3DD69A; --kw-pass-bg: #0F2A21;
-    --kw-wait: #F0A04B; --kw-wait-bg: #2D1E0B;
-    --kw-fail: #FF7B6E; --kw-fail-bg: #2F1412;
-    --kw-info: #8FB0FF; --kw-info-bg: #141E36;
-    --kw-data-1: #8FB0FF; --kw-data-2: #3DD69A; --kw-data-3: #F0A04B; --kw-data-4: #D39BF0;
-    --kw-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
-    --kw-shadow-2: 0 24px 60px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
-  }
-}
 [data-theme="dark"] {
   color-scheme: dark;
-  --kw-paper: #0F1217; --kw-surface: #161A21; --kw-sunken: #0B0D11;
-  --kw-ink: #ECEFF4; --kw-ink-2: #A9B1C1; --kw-ink-3: #8C95A7;
-  --kw-line: #262C36; --kw-line-strong: #3A4250; --kw-control: #69728A;
-  --kw-action: #ECEFF4; --kw-on-action: #12161F;
-  --kw-pass: #3DD69A; --kw-pass-bg: #0F2A21;
-  --kw-wait: #F0A04B; --kw-wait-bg: #2D1E0B;
-  --kw-fail: #FF7B6E; --kw-fail-bg: #2F1412;
-  --kw-info: #8FB0FF; --kw-info-bg: #141E36;
-  --kw-data-1: #8FB0FF; --kw-data-2: #3DD69A; --kw-data-3: #F0A04B; --kw-data-4: #D39BF0;
+  --kw-paper: #0F1A26;
+  --kw-surface: #16273A;
+  --kw-sunken: #0A121B;
+  --kw-ink: #EEF1F4;
+  --kw-ink-2: #A8B3C2;
+  --kw-ink-3: #8794A6;
+  --kw-line: #24364A;
+  --kw-line-strong: #3A4F66;
+  --kw-control: #6F8196;
+  --kw-signal: #FF7A2E;
+  --kw-signal-strong: #FF9457;
+  --kw-steel: #8FA6BF;
+  --kw-logo-bracket: #12304F;
+  --kw-logo-fold: #5F7C9C;
+  --kw-logo-cursor: #E8590C;
+  --kw-logo-cursor-shade: #B5440A;
+  --kw-marker: #6B3210;
+  --kw-marker-tint: #33200F;
+  --kw-marker-ink: #EEF1F4;
+  --kw-action: #F4F1EA;
+  --kw-on-action: #12304F;
+  --kw-pass: #3DD69A;
+  --kw-pass-bg: #0E2E26;
+  --kw-wait: #E6B93D;
+  --kw-wait-bg: #33290C;
+  --kw-fail: #FF7B8E;
+  --kw-fail-bg: #3A1420;
+  --kw-info: #A8B3C2;
+  --kw-info-bg: #1D2D40;
+  --kw-data-1: #8FB4E6;
+  --kw-data-2: #3DD69A;
+  --kw-data-3: #E6B93D;
+  --kw-data-4: #D39BF0;
   --kw-shadow-1: 0 1px 2px rgb(0 0 0 / 0.4);
   --kw-shadow-2: 0 24px 60px -12px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(255 255 255 / 0.04);
 }
