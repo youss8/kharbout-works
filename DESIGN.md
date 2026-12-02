@@ -439,7 +439,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M6 | **Folder stack** | `.kw-stack-cards > *` are sticky with an offset of `--i` × 28px, so each card overlaps the one before. A covered card scales down by up to 5% and dims. | Case studies on Home and Work |
 | M7 | **Sideways journey** | `.kw-journey` is a tall section with a sticky viewport, and vertical scroll moves the track sideways. Below 1024px, or with reduced motion, it becomes a vertical track. | The road to Germany on Home. The CV keeps a vertical track because it has to print. |
 | M8 | **Scrollytelling code** | `.kw-story` keeps a sticky code panel on one side. As each step on the other side becomes active, it highlights its real source lines. | The approval race (Home, developer tool) |
-| M9 | **Spotlight border** | Cards track the pointer (`--mx`, `--my`) and show a soft light on the border. It's pointer-only, so touch devices skip it. | `.kw-card`, `.kw-door` |
+| M9 | **Retired** (2 December 2026) | The pointer-tracking spotlight was a radial gradient, which Blueprint rejects. Cards respond to hover only through their `line-strong` border. Don't reuse the ID. | — |
 | M10 | **Count-up** | `[data-count]` numbers count from 0 when revealed, using tabular numerals so the width never jumps. | Real figures only |
 | M11 | **Reading progress and the quiet header** | A 3px `signal` bar shows reading progress. The header slides away while you scroll down and returns when you scroll up. | Every page. The “Dark mode” toggle lives in this header, not the footer. |
 | M12 | **Curtain footer** | From 1024px the footer sits beneath `main`, which lifts away to reveal it. | Every page |
@@ -454,7 +454,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 - **Reading always wins.** No animation may delay a link, hide content that's already in view, or move text while it's being read. Content is visible without JavaScript.
 - **No scroll hijacking.** Scroll speed and direction are never changed. Pinned sections use `position: sticky` only.
 - **One set piece per screen.** M5–M8 never share a viewport.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5, M9 and M10 are off (content shows in its final state), M6 shows a plain list, M7 shows a vertical track, and M8 keeps its line highlighting but jumps instead of animating.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5 and M10 are off (content shows in its final state), M6 shows a plain list, M7 shows a vertical track, and M8 keeps its line highlighting but jumps instead of animating.
 - **Budget:** at most 1 set piece and 12 revealed elements per viewport. No library over 15kB for motion. Everything here is native CSS plus `kw.js`.
 
 ---
@@ -470,7 +470,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 ### Rejected patterns
 
-These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, colour-to-colour gradients in brand colour (transparent shape edges and the M9 hover light are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
+These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait-plus-giant-name hero, purple or neon glows, gradients, glows and pointer-tracking lights in brand colour (only the transparent hard edges that draw the highlighter stroke are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
 
 ### Copy rules
 

@@ -486,24 +486,6 @@
     activate(steps[0]);
   });
 
-  /* M9 · Spotlight border follows the pointer. */
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let pending = null;
-    document.addEventListener('pointermove', (e) => {
-      pending = e;
-      requestAnimationFrame(() => {
-        if (!pending) return;
-        const card = pending.target.closest?.('.kw-card, .kw-door');
-        if (card) {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', pending.clientX - r.left + 'px');
-          card.style.setProperty('--my', pending.clientY - r.top + 'px');
-        }
-        pending = null;
-      });
-    }, { passive: true });
-  }
-
   /* M13 · Reviewer mode: mark what matters, keep notes, send them. */
   const KEY = 'kw-marks';
   const page = location.pathname.split('/').pop() || 'index.html';
