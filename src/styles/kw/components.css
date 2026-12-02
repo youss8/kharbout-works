@@ -101,7 +101,7 @@
 .kw-focus {
     outline: 3px solid var(--kw-ink);
     outline-offset: 2px;
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-marker) 70%, transparent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-signal) 70%, transparent);
 }
 .kw-mono {
     font-family: var(--kw-font-mono);
@@ -535,7 +535,7 @@
     background: var(--kw-action);
     color: var(--kw-on-action);
     border-color: var(--kw-action);
-    box-shadow: inset 0 -4px 0 var(--kw-marker);
+    box-shadow: inset 0 -4px 0 var(--kw-signal);
 }
 .kw-chip .kw-count {
     font-family: var(--kw-font-mono);
@@ -600,7 +600,7 @@
 .kw-card:has(.kw-card__link:focus-visible) {
     outline: 3px solid var(--kw-ink);
     outline-offset: 2px;
-    box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-marker) 70%, transparent);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--kw-signal) 70%, transparent);
 }
 .kw-card__text {
     color: var(--kw-ink-2);
@@ -699,7 +699,7 @@
 }
 .kw-door li a[aria-current='page'] {
     text-decoration: underline;
-    text-decoration-color: var(--kw-marker);
+    text-decoration-color: var(--kw-signal);
     text-decoration-thickness: 4px;
     text-underline-offset: 0.3em;
 }
@@ -807,7 +807,7 @@
     bottom: -1px;
     height: 3px;
     border-radius: 2px 2px 0 0;
-    background: var(--kw-marker);
+    background: var(--kw-signal);
     box-shadow: 0 1px 0 var(--kw-ink);
 }
 .kw-seg {
@@ -1097,9 +1097,9 @@
     font-weight: 700;
 }
 .kw-track li[data-state='current']::after {
-    background: var(--kw-marker);
+    background: var(--kw-signal);
     border-color: var(--kw-ink);
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--kw-marker) 45%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--kw-signal) 45%, transparent);
 }
 .kw-track--vertical {
     grid-auto-flow: row;
@@ -1435,7 +1435,7 @@ fieldset.kw-stack legend {
 }
 .kw-choice:has(input:checked) {
     border-color: var(--kw-ink);
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal);
 }
 .kw-choice:has(input:focus-visible) {
     outline: 3px solid var(--kw-ink);
@@ -1705,7 +1705,7 @@ fieldset.kw-stack legend {
     text-decoration: none;
 }
 .kw-brief__proofs a:hover {
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal-strong);
 }
 .kw-brief__proofs strong {
     display: block;
@@ -1910,7 +1910,7 @@ fieldset.kw-stack legend {
     color: var(--kw-ink);
     max-inline-size: 48ch;
     padding-inline-start: var(--kw-s3);
-    border-inline-start: 4px solid var(--kw-marker);
+    border-inline-start: 4px solid var(--kw-signal);
 }
 
 /* Case file v2: story and facts on one side, the real product on the other */
@@ -2009,7 +2009,7 @@ fieldset.kw-stack legend {
     color: var(--kw-ink);
     box-shadow:
         var(--kw-shadow-1),
-        inset 0 -3px 0 var(--kw-marker);
+        inset 0 -3px 0 var(--kw-signal);
 }
 
 /* U8 · Giant name in the curtain footer */
@@ -2129,7 +2129,7 @@ fieldset.kw-stack legend {
     bottom: -1px;
     block-size: 3px;
     border-radius: 2px 2px 0 0;
-    background: var(--kw-marker);
+    background: var(--kw-signal);
     box-shadow: 0 1px 0 var(--kw-ink);
 }
 .kw-copybar {

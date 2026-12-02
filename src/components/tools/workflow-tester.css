@@ -75,7 +75,7 @@
 .workflow-tester button[aria-pressed='true'] {
     background: var(--kw-marker-tint);
     border-color: var(--kw-ink);
-    box-shadow: inset 0 -3px 0 var(--kw-marker);
+    box-shadow: inset 0 -3px 0 var(--kw-signal);
 }
 
 .workflow-tester button.workflow-tester__primary {

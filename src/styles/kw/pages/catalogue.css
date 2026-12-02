@@ -34,7 +34,7 @@
     background: var(--kw-action);
     color: var(--kw-on-action);
     border-color: var(--kw-action);
-    box-shadow: inset 0 -4px 0 var(--kw-marker);
+    box-shadow: inset 0 -4px 0 var(--kw-signal);
 }
 .kw-skills__topic-select {
     display: none;
@@ -632,7 +632,7 @@
 }
 .kw-lab__result {
     padding: var(--kw-s2) var(--kw-s3);
-    border-inline-start: 4px solid var(--kw-marker);
+    border-inline-start: 4px solid var(--kw-signal);
     border-radius: var(--kw-r-sm);
     background: var(--kw-marker-tint);
     color: var(--kw-ink);
@@ -662,7 +662,7 @@
     background: var(--kw-action);
     color: var(--kw-on-action);
     border-color: var(--kw-action);
-    box-shadow: inset 0 -3px 0 var(--kw-marker);
+    box-shadow: inset 0 -3px 0 var(--kw-signal);
 }
 .kw-lab__itinerary {
     margin: 0;

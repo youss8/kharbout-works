@@ -67,7 +67,9 @@
                 <tr><td><div class="kw-swatch" style="background: var(--kw-ink-3)"></div></td><td class="kw-mono">ink-3</td><td>Captions, timestamps, placeholders</td><td class="kw-mono">#626A7C</td><td class="kw-mono">#8C95A7</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-line)"></div></td><td class="kw-mono">line</td><td>Dividers and card borders, 1px</td><td class="kw-mono">#DDE1E8</td><td class="kw-mono">#262C36</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-line-strong)"></div></td><td class="kw-mono">line-strong</td><td>Input borders, hovered cards (3:1)</td><td class="kw-mono">#B9BFCB</td><td class="kw-mono">#3A4250</td></tr>
-                <tr><td><div class="kw-swatch" style="background: var(--kw-marker)"></div></td><td class="kw-mono">marker</td><td>Signature and current state only</td><td class="kw-mono">#FFE14D</td><td class="kw-mono">#FFE14D</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-marker)"></div></td><td class="kw-mono">marker</td><td>Fill behind the key phrase, selection and reader marks only</td><td class="kw-mono">#FFD9BF</td><td class="kw-mono">#6B3210</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-signal)"></div></td><td class="kw-mono">signal</td><td>State lines and dots: active nav, current step, progress, focus halo</td><td class="kw-mono">#E8590C</td><td class="kw-mono">#FF7A2E</td></tr>
+                <tr><td><div class="kw-swatch" style="background: var(--kw-signal-strong)"></div></td><td class="kw-mono">signal-strong</td><td>Signal lines on sunken</td><td class="kw-mono">#B5440A</td><td class="kw-mono">#FF9457</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-action)"></div></td><td class="kw-mono">action / on-action</td><td>Primary button fill and its text</td><td class="kw-mono">#12161F / #FFFFFF</td><td class="kw-mono">#ECEFF4 / #12161F</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-pass-bg); border-color: var(--kw-pass)"></div></td><td class="kw-mono">pass / pass-bg</td><td>Approved, tested, synthetic data</td><td class="kw-mono">#0B7A55 / #E3F4EC</td><td class="kw-mono">#3DD69A / #0F2A21</td></tr>
                 <tr><td><div class="kw-swatch" style="background: var(--kw-wait-bg); border-color: var(--kw-wait)"></div></td><td class="kw-mono">wait / wait-bg</td><td>Pending, planned, held</td><td class="kw-mono">#9A4700 / #FDF0E0</td><td class="kw-mono">#F0A04B / #2D1E0B</td></tr>
@@ -248,7 +250,7 @@
                 <button role="tab" id="st-2" aria-controls="sp-2" aria-selected="false" tabindex="-1">React</button>
                 <button role="tab" id="st-3" aria-controls="sp-3" aria-selected="false" tabindex="-1">Livewire</button>
               </div>
-              <p id="sp-1" role="tabpanel" aria-labelledby="st-1" class="kw-small" style="padding-block-start: var(--kw-s3)">Tabs use arrow keys. The active tab has <code>ink</code> text and a 3px marker underline.</p>
+              <p id="sp-1" role="tabpanel" aria-labelledby="st-1" class="kw-small" style="padding-block-start: var(--kw-s3)">Tabs use arrow keys. The active tab has <code>ink</code> text and a 3px <code>signal</code> underline.</p>
               <p id="sp-2" role="tabpanel" aria-labelledby="st-2" class="kw-small" style="padding-block-start: var(--kw-s3)" hidden>The React panel.</p>
               <p id="sp-3" role="tabpanel" aria-labelledby="st-3" class="kw-small" style="padding-block-start: var(--kw-s3)" hidden>The Livewire panel.</p>
             </div>
@@ -328,7 +330,7 @@
         <!-- Tracks -->
         <section id="tracks" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="tracks-h">
           <h2 id="tracks-h">Status tracks</h2>
-          <p class="kw-rule">Only for real sequences. Completed steps show <code>ink</code>, the current step <code>marker</code>, and upcoming steps <code>line-strong</code>.</p>
+          <p class="kw-rule">Only for real sequences. Completed steps show <code>ink</code>, the current step <code>signal</code>, and upcoming steps <code>line-strong</code>.</p>
           <div class="kw-well">
             <ol class="kw-track" aria-label="Leave approval steps">
               <li data-state="done"><strong>Submitted</strong><span>09:14</span></li>
@@ -358,7 +360,7 @@
             <div class="kw-well">
               <span class="kw-pill kw-pill--fail">Don’t</span>
               <p class="kw-title-xl"><span class="kw-mark">I build Laravel systems</span> for <span class="kw-mark">operations teams</span></p>
-              <p class="kw-small">Several marks on one page, or a whole sentence marked, and the signal is lost. Never use marker yellow as a button or card fill.</p>
+              <p class="kw-small">Several marks on one page, or a whole sentence marked, and the signal is lost. Never use <code>marker</code> as a button or card fill.</p>
             </div>
           </div>
         </section>

@@ -10,7 +10,7 @@
 .cv-contents a[aria-current] {
     color: var(--kw-ink);
     font-weight: 700;
-    text-decoration-color: var(--kw-marker);
+    text-decoration-color: var(--kw-signal);
     text-decoration-thickness: 3px;
 }
 /* Long German compounds, addresses and URLs wrap inside narrow cards and columns. */

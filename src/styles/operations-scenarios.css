@@ -115,11 +115,11 @@
 
 .scenario-choices button[aria-pressed='true'] {
     background: var(--kw-surface);
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal);
 }
 
 .scenario-choices button[aria-pressed='true']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-marker);
+    box-shadow: inset -4px 0 0 var(--kw-signal);
 }
 
 .scenario-choices span {

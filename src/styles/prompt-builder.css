@@ -188,7 +188,7 @@
 .builder-button[aria-pressed='true'] {
     border-color: var(--kw-ink);
     background: var(--kw-marker-tint);
-    box-shadow: inset 0 -3px 0 var(--kw-marker);
+    box-shadow: inset 0 -3px 0 var(--kw-signal);
 }
 
 .builder-button:disabled {

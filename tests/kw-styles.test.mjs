@@ -78,7 +78,7 @@ test('the shell switches to its compact layout at 860px', () => {
     assert.match(shell, /@media \(min-width: 861px\)/);
 });
 
-test('the command palette uses Marked Up tokens only', () => {
+test('the command palette uses kw tokens only', () => {
     const palette = stripUrls(css['src/styles/ask-palette.css']);
     assert.doesNotMatch(palette, /var\(--(?!kw-)/, 'legacy custom properties');
     assert.doesNotMatch(palette, /\b(?:rgba?|hsla?)\(/, 'raw colours');
@@ -88,5 +88,123 @@ test('the command palette uses Marked Up tokens only', () => {
     assert.match(rule(String.raw`\.ask-dialog`), /box-shadow:\s*var\(--kw-shadow-2\)/);
     const selected = rule(String.raw`\.ask-option\[aria-selected='true'\]`);
     assert.match(selected, /background:\s*var\(--kw-sunken\)/);
-    assert.match(selected, /box-shadow:\s*inset 4px 0 0 var\(--kw-marker\)/);
+    // The selected-option edge shows state, so it is signal. It sits on sunken, so it is the strong step.
+    assert.match(selected, /box-shadow:\s*inset 4px 0 0 var\(--kw-signal-strong\)/);
+});
+
+// ---------- Blueprint: marker is a fill behind text, signal shows state ----------
+
+const canonical = readFileSync(new URL('../docs/design/redesign/kw.css', import.meta.url), 'utf8');
+
+/** Every innermost rule block as [selectors, body], with quotes and whitespace normalised in the selectors. */
+const rulesOf = (text) =>
+    [...stripUrls(text).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]) => [
+        selector
+            .split(',')
+            .map((s) => s.replace(/"/g, "'").replace(/\s+/g, ' ').trim())
+            .filter(Boolean),
+        body,
+    ]);
+
+/** The bodies of every rule whose selector list names `selector` exactly, joined. */
+const blockFor = (text, selector) =>
+    rulesOf(text)
+        .filter(([selectors]) => selectors.includes(selector))
+        .map(([, body]) => body)
+        .join('\n');
+
+const sheets = { production: all, 'kw.css': canonical };
+const signal = /var\(--kw-signal\)/;
+const marker = /var\(--kw-marker\)/;
+
+test('the old yellow is gone', () => {
+    const text = /\.(?:css|astro|html|js|mjs|ts|tsx|jsx|php|json|md|mdx|svg|ya?ml)$/;
+    const walk = (dir) =>
+        readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true }).flatMap((entry) => {
+            const path = `${dir}/${entry.name}`;
+            if (entry.isDirectory()) return entry.name === 'node_modules' ? [] : walk(path);
+            return text.test(entry.name) ? [path] : [];
+        });
+    for (const file of ['src', 'resources', 'docs/design/redesign'].flatMap(walk)) {
+        // Case-insensitive, so the URL-encoded %23FFE14D form is caught too.
+        assert.doesNotMatch(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8'), /ffe14d/i, file);
+    }
+});
+
+test('state indicators use signal', () => {
+    for (const [name, text] of Object.entries(sheets)) {
+        for (const selector of [
+            ".kw-nav a[aria-current='page']::after",
+            ".kw-tabs [role='tab'][aria-selected='true']::after",
+            ".kw-chip[aria-pressed='true']",
+            ".kw-track li[data-state='current']::after",
+            '.kw-outcome',
+            '.kw-progress',
+            ".kw-choice:has(input:checked)",
+        ]) {
+            const body = blockFor(text, selector);
+            assert.ok(body, `${name}: missing ${selector}`);
+            assert.match(body, signal, `${name}: ${selector} should use signal`);
+            assert.doesNotMatch(body, marker, `${name}: ${selector} should not use marker`);
+        }
+    }
+});
+
+test('the focus halo is translucent signal at 8px behind the ink outline', () => {
+    for (const [name, text] of Object.entries(sheets)) {
+        const focus = blockFor(text, ':focus-visible');
+        assert.match(focus, /outline:\s*3px solid var\(--kw-ink\)/, name);
+        assert.match(focus, /0 0 0 8px color-mix\(in srgb, var\(--kw-signal\) 70%, transparent\)/, name);
+    }
+});
+
+test('text highlights keep marker', () => {
+    for (const [name, text] of Object.entries(sheets)) {
+        for (const selector of ['.kw-mark', '::selection', '.kw-thesis__w.is-key']) {
+            assert.match(blockFor(text, selector), marker, `${name}: ${selector} should use marker`);
+        }
+        // Reader marks are `.kw-mark .kw-mark--reader` (src/lib/kw/reviewer.ts), so they take the
+        // .kw-mark fill. Their own block must not paint over it with anything else.
+        const reader = blockFor(text, '.kw-mark--reader');
+        assert.ok(reader, `${name}: missing .kw-mark--reader`);
+        assert.doesNotMatch(reader, /background(?:-image|-color)?:|--kw-signal/, `${name}: .kw-mark--reader`);
+    }
+});
+
+/*
+ * Static check, not a renderer. A selector is read as a base element plus a set of states
+ * (:hover, :focus*, :checked, :dir(), [aria-*], [data-state] and ::before/::after). It fails when
+ *   - one rule block sets both `background: var(--kw-sunken)` and plain signal, or
+ *   - a rule on the same base sets that background in some state (say `.kw-nav a:hover`) while
+ *     another shows plain signal (say `.kw-nav a[aria-current='page']::after`), unless a third
+ *     rule covering both sets of states switches to signal-strong (`...[aria-current='page']:hover::after`),
+ * and it requires signal-strong for anything inside .kw-code or a .kw-table header.
+ * It can't see a sunken background inherited from an ancestor written in another rule (a chip
+ * inside a sunken well), markup that places a component on sunken, or backgrounds set from
+ * script. Review those by eye.
+ */
+test('signal is not used on sunken', () => {
+    const sunken = /background:\s*var\(--kw-sunken\)/;
+    const stateRe = /::?(?:before|after)\b|:(?:hover|focus-visible|focus-within|focus|active|checked|dir\([^)]*\))|\[(?:aria-[a-z]+|data-state)(?:=[^\]]*)?\]/g;
+    const parse = (selector) => ({
+        base: selector.replace(stateRe, '').trim(),
+        states: new Set(selector.match(stateRe) ?? []),
+    });
+    const covers = (outer, inner) => [...inner].every((state) => outer.has(state));
+    for (const [name, text] of Object.entries(sheets)) {
+        const rules = rulesOf(text).flatMap(([selectors, body]) => selectors.map((s) => ({ s, ...parse(s), body })));
+        const onSunken = rules.filter((rule) => sunken.test(rule.body));
+        for (const rule of rules) {
+            if (!signal.test(rule.body)) continue;
+            assert.doesNotMatch(rule.body, sunken, `${name}: ${rule.s} puts signal on sunken`);
+            assert.doesNotMatch(rule.s, /\.kw-code|\.kw-table thead/, `${name}: ${rule.s} needs signal-strong`);
+            for (const well of onSunken.filter((w) => w.base === rule.base)) {
+                const both = new Set([...rule.states, ...well.states]);
+                const fixed = rules.some(
+                    (r) => r.base === rule.base && covers(r.states, both) && /var\(--kw-signal-strong\)/.test(r.body),
+                );
+                assert.ok(fixed, `${name}: ${rule.s} shows signal on sunken under ${well.s}`);
+            }
+        }
+    }
 });

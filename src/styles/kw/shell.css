@@ -102,7 +102,11 @@
     bottom: 6px;
     block-size: 4px;
     border-radius: 2px;
-    background: var(--kw-marker);
+    background: var(--kw-signal);
+}
+/* Hovering the current item puts the underline on sunken, where plain signal is too faint. */
+.kw-nav a[aria-current='page']:hover::after {
+    background: var(--kw-signal-strong);
 }
 
 .kw-header__tools {
@@ -171,7 +175,7 @@ html[data-theme='dark'] .kw-theme__sun {
     font-weight: 600;
 }
 .kw-nojs-nav a[aria-current='page'] {
-    text-decoration-color: var(--kw-marker);
+    text-decoration-color: var(--kw-signal);
     text-decoration-thickness: 4px;
 }
 
@@ -251,10 +255,10 @@ html[data-theme='dark'] .kw-theme__sun {
 }
 .kw-mobile-nav a[aria-current='page'] {
     background: var(--kw-sunken);
-    box-shadow: inset 4px 0 0 var(--kw-marker);
+    box-shadow: inset 4px 0 0 var(--kw-signal-strong);
 }
 .kw-mobile-nav a[aria-current='page']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-marker);
+    box-shadow: inset -4px 0 0 var(--kw-signal-strong);
 }
 .kw-mobile-nav .kw-arrow:dir(rtl) {
     scale: -1 1;
