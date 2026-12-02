@@ -12,9 +12,10 @@ const files = [
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
 function markOf(path) {
-    const match = read(path).match(/<svg class="kw-brand__mark"[\s\S]*?<\/svg>/);
+    // Prettier may wrap the tag and its attributes, so allow any whitespace and compare the collapsed form.
+    const match = read(path).match(/<svg\s+class="kw-brand__mark"[\s\S]*?<\/svg>/);
     assert.ok(match, `${path} has no <svg class="kw-brand__mark">`);
-    return match[0].replace(/\s+/g, ' ').replace(/> </g, '><').trim();
+    return match[0].replace(/\s+/g, ' ').replace(/\s+>/g, '>').replace(/> </g, '><').trim();
 }
 
 test('the four brand marks are identical', () => {
