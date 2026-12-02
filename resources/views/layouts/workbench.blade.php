@@ -22,6 +22,8 @@
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:image:alt" content="Youssef Kharbout, TALL Stack Developer, beside a synthetic-data Tracking retention demo.">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         <title>{{ $title ?? config('app.name') }}</title>
         <script>
             try {
