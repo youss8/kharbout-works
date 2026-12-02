@@ -1,4 +1,3 @@
-import { initApproval } from './approval';
 import { initBrief } from './brief';
 import { initFooterCurtain, initFooterName } from './fit';
 import { applyLanguage, bindLanguageSwitch } from './i18n';
@@ -6,6 +5,7 @@ import { initMotion } from './motion';
 import { runSafely } from './pure';
 import { initReviewer } from './reviewer';
 import { initShell } from './shell';
+import { initShowcase } from './showcase';
 import { initThesis } from './thesis';
 
 /**
@@ -24,7 +24,7 @@ export function initKw(opts: { email: string }): void {
             ['language', () => applyLanguage(document)],
             ['language switch', () => bindLanguageSwitch(document)],
             ['motion', () => initMotion(document)],
-            ['approval', () => initApproval(document)],
+            ['showcase', () => initShowcase(document)],
             ['thesis', () => initThesis(document)],
             ['brief', () => initBrief(document)],
             ['reviewer', () => initReviewer(document, opts)],

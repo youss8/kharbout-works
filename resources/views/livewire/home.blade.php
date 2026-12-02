@@ -14,42 +14,48 @@
             <section class="kw-wrap kw-hero2" aria-labelledby="hero-h">
                 <div class="kw-hero2__grid">
                     <div class="kw-stack" style="--space: var(--kw-s5)">
-                        <p class="kw-eyebrow" data-enter style="--d: 0" data-de="{{ $profile['fullName'] }} · Laravel- &amp; Livewire-Entwickler">{{ $profile['fullName'] }} · Laravel &amp; Livewire developer</p>
-                        <h1 class="kw-hero-title" id="hero-h" data-split data-de='Ich baue die Laravel-Systeme, auf die sich <span class="kw-mark" data-draw>operative Teams</span> verlassen'>I build the Laravel systems <span class="kw-mark" data-draw>operations teams</span> run on</h1>
-                        <p class="kw-lead" data-enter style="--d: 500" data-de="Freigaben, Personalakten, Fördermittel und KPIs. Bei Hope Center habe ich Projektsteuerung und Personalverwaltung aus Tabellen und E-Mails in gemeinsame Webanwendungen überführt, die HR-, Finanz- und Projektteams täglich nutzen.">Approvals, HR records, funding and KPIs. At Hope Center I moved project tracking and HR off spreadsheets and email and into shared web apps used every day by HR, finance and project teams.</p>
+                        <p class="kw-eyebrow" data-enter style="--d: 0" data-de="{{ $profile['fullName'] }} · TALL-Stack-Entwickler">{{ $profile['fullName'] }} · TALL stack developer</p>
+                        <h1 class="kw-hero-title" id="hero-h" data-split data-de='<span class="kw-mark" data-draw>TALL-Stack-Entwickler</span> für operative Teams'><span class="kw-mark" data-draw>TALL stack</span> developer for operations teams</h1>
+                        <p class="kw-lead" data-enter style="--d: 500" data-de="Bei Hope Center habe ich Projektsteuerung, Fördermittel und Personalakten aus Tabellen und E-Mails in gemeinsame Webanwendungen überführt, die Finanz-, Projekt- und HR-Teams täglich nutzen.">At Hope Center I moved project tracking, funding and staff records off spreadsheets and email, into shared web apps used every day by finance, project and HR teams.</p>
                         {{-- U1 · Two doors: the fast path and the full story --}}
                         <div class="kw-cluster" data-enter style="--d: 650">
                             <button class="kw-btn kw-btn--primary" type="button" data-open-brief aria-haspopup="dialog" data-de="Die 60-Sekunden-Version">The 60-second version</button>
                             <a class="kw-btn kw-btn--secondary" href="#work" data-de='Die ganze Geschichte <span class="kw-arrow" aria-hidden="true">↓</span>'>Read the full story <span class="kw-arrow" aria-hidden="true">↓</span></a>
                         </div>
+                        {{-- The four parts of the stack, spelled out. It follows the doors so they stay in the first screen on a phone. --}}
+                        <ul class="kw-tall" data-enter style="--d: 750" aria-label="The TALL stack" data-de-label="Der TALL-Stack">
+                            <li><span class="kw-tall__letter" aria-hidden="true">T</span>Tailwind CSS 4</li>
+                            <li><span class="kw-tall__letter" aria-hidden="true">A</span>Alpine.js 3</li>
+                            <li><span class="kw-tall__letter" aria-hidden="true">L</span>Laravel 13</li>
+                            <li><span class="kw-tall__letter" aria-hidden="true">L</span>Livewire 4</li>
+                        </ul>
                     </div>
 
-                    {{-- The finished sequence of the concept's animated card, so it reads the same without scripts. --}}
-                    <figure class="kw-approval kw-hero2__card" data-approval aria-label="Example: a leave request moving through approval, including a rejected duplicate approval">
-                        <div class="kw-approval__head">
-                            <div><p class="kw-eyebrow">Leave request · LR-2041</p><p style="font-weight:700">Annual leave, 3 days</p></div>
-                            <span class="kw-pill kw-pill--pass" data-approval-pill>Approved</span>
+                    {{-- Real screens of the three systems. The first shows without scripts; src/lib/kw/showcase.ts adds the switcher. --}}
+                    <div class="kw-showcase kw-hero2__card" data-showcase role="group" aria-label="Three systems I built, shown as real screens" data-de-label="Drei Systeme, die ich gebaut habe, als echte Bildschirmansichten">
+                        <div class="kw-showcase__stage">
+                            <x-kw.screen class="kw-showcase__panel" data-showcase-panel="tracking" data-active :eager="true" src="/screens/funding-flow.jpg" focus="30%" url="kharbout-works / systems / funding-flow" alt="The funding flow demo: money flowing from donors to projects by currency, with agreement health">
+                                <a class="kw-showcase__title" href="/systems/03-portfolio-kpi-engine/" data-de="Projekt-, Spender- und Fördermittelverwaltung">Project, donor and funding tracking</a>
+                                <span data-de="Ersetzte Tabellen, E-Mails und mündliche Übergaben für fast 20 Personen in fünf Teams.">Replaced spreadsheets, email and verbal handoffs for nearly 20 people across five teams.</span>
+                            </x-kw.screen>
+                            <x-kw.screen class="kw-showcase__panel" data-showcase-panel="it" src="/screens/estate.jpg" focus="24%" url="kharbout-works / systems / endpoint-estate" alt="The endpoint estate demo: branch devices with health and patch status">
+                                <a class="kw-showcase__title" href="/systems/01-it-ops-helpdesk/" data-de="IT-Betrieb und Asset-Helpdesk">IT operations and asset helpdesk</a>
+                                <span data-de="Ein zentrales System für rund 900–1.000 Geräte und ~150 Mitarbeitende – architektonisch geprüft und mit Tests abgesichert.">One system of record designed for ~900–1,000 assets and ~150 staff, architecture-verified and covered by tests.</span>
+                            </x-kw.screen>
+                            <x-kw.screen class="kw-showcase__panel" data-showcase-panel="hr" src="/screens/attendance.jpg" focus="28%" url="kharbout-works / systems / attendance" alt="The attendance month demo: a calendar of punches with exceptions to resolve before the month is locked">
+                                <a class="kw-showcase__title" href="/systems/02-hr-lifecycle-crm/" data-de="HR-Lebenszyklus-Plattform">HR lifecycle platform</a>
+                                <span data-de="Verträge, Personalakten und Urlaub vom Papier in die Software geholt – für 5 HR-Mitarbeitende und rund 50 Beschäftigte.">Moved contracts, employee records and leave off paper for 5 HR staff and about 50 employees.</span>
+                            </x-kw.screen>
                         </div>
-                        <div class="kw-approval__body">
-                            <ol class="kw-track" aria-label="Approval steps">
-                                <li data-state="done"><strong>Submitted</strong></li>
-                                <li data-state="done"><strong>Manager</strong></li>
-                                <li data-state="done"><strong>HR</strong></li>
-                                <li data-state="current"><strong>Approved</strong></li>
-                            </ol>
-                            <dl>
-                                <div class="kw-approval__row"><dt>Balance after</dt><dd class="kw-mono">9.0 days</dd></div>
-                                <div class="kw-approval__row"><dt>Site calendar</dt><dd>Aleppo · Fri–Sat weekend</dd></div>
-                            </dl>
+                        <div class="kw-showcase__bar">
+                            <div class="kw-seg" role="group" aria-label="Choose a system" data-de-label="System auswählen" data-showcase-tabs hidden>
+                                <button type="button" data-showcase-show="tracking" aria-pressed="true">Tracking</button>
+                                <button type="button" data-showcase-show="it" aria-pressed="false" data-de="IT-Helpdesk">IT helpdesk</button>
+                                <button type="button" data-showcase-show="hr" aria-pressed="false">HR</button>
+                            </div>
+                            <x-kw.evidence kind="synthetic" de="Demo-Ansichten mit synthetischen Daten">Demo screens, synthetic data</x-kw.evidence>
                         </div>
-                        <ol class="kw-log" aria-live="off">
-                            <li><time>09:14:31</time><span>Quote locked · 24 h from balance</span><span class="ok">held</span></li>
-                            <li><time>09:15:08</time><span>Reviewer A approves</span><span class="ok">200 OK</span></li>
-                            <li><time>09:15:08</time><span>Reviewer B approves</span><span class="no">409 Conflict</span></li>
-                            <li><time>09:15:09</time><span>1 approval · 1 audit event</span><span class="ok">saved</span></li>
-                        </ol>
-                        <figcaption class="kw-sr">Two reviewers approve at the same second. Laravel saves one approval and returns 409 Conflict to the other.</figcaption>
-                    </figure>
+                    </div>
                 </div>
 
                 <div class="kw-stack" style="--space: var(--kw-s5); --d: 800" data-enter>
@@ -248,7 +254,7 @@
 
     <section class="kw-wrap" aria-labelledby="contact-h" wire:ignore>
         <div class="kw-contact">
-            <h2 id="contact-h" data-de="Sie suchen 2027 einen Laravel-Entwickler?">Hiring a Laravel developer for 2027?</h2>
+            <h2 id="contact-h" data-de="Sie suchen 2027 einen TALL-Stack-Entwickler?">Hiring a TALL stack developer for 2027?</h2>
             <p data-de="Im Lebenslauf stehen Berufserfahrung, Ausbildung und Sprachen, auf Englisch und Deutsch. Oder markieren Sie mit dem Textmarker, was Ihnen wichtig ist, und schicken Sie mir Ihre Notizen.">The CV has my full work history, education and languages, in English and German. Or mark anything on this site with the highlighter and send me your notes.</p>
             <div class="kw-cluster">
                 <a class="kw-btn kw-btn--primary" href="mailto:{{ $profile['email'] }}" data-de="Youssef schreiben">Email Youssef</a>
@@ -262,8 +268,8 @@
         wire:ignore
         eyebrow="The 60-second version"
         eyebrow-de="Die 60-Sekunden-Version"
-        :title="$profile['fullName'].', Laravel and Livewire developer'"
-        :title-de="$profile['fullName'].', Laravel- und Livewire-Entwickler'"
+        :title="$profile['fullName'].', TALL stack developer'"
+        :title-de="$profile['fullName'].', TALL-Stack-Entwickler'"
         proofs-label="Three proofs"
         proofs-label-de="Drei Belege"
     >

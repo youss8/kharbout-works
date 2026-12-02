@@ -70,11 +70,11 @@ final class Home extends Component
             // The repository at the deployed commit, matching src/pages/index.astro.
             'approvalSource' => $profile['repoUrl'].'/blob/'.rawurlencode((string) config('workbench.source_ref')).'/kit/modules/approval-api',
         ])
-            ->title($profile['fullName'].', Laravel developer — Kharbout Works')
+            ->title($profile['fullName'].', TALL stack developer — Kharbout Works')
             ->layoutData([
-                'description' => $profile['fullName'].' builds Laravel and Livewire systems for operations teams. Case studies, CV and runnable proof.',
+                'description' => $profile['fullName'].' is a TALL stack developer: Tailwind CSS, Alpine.js, Laravel and Livewire systems for operations teams. Case studies, CV and runnable proof.',
                 'translated' => true,
-                'deTitle' => $profile['fullName'].', Laravel-Entwickler — Kharbout Works',
+                'deTitle' => $profile['fullName'].', TALL-Stack-Entwickler — Kharbout Works',
             ]);
     }
 }

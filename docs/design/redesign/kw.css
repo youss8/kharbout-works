@@ -403,6 +403,21 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
 .kw-approval__row dt { color: var(--kw-ink-2); }
 .kw-approval__row dd { font-weight: 700; text-align: end; }
 .kw-approval dl { display: grid; gap: var(--kw-s2); margin: 0; }
+/* The TALL stack, spelled out in the home hero */
+.kw-tall { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--kw-s3) var(--kw-s5); margin: 0; padding: var(--kw-s4) 0 0; border-block-start: 1px solid var(--kw-line); list-style: none; }
+.kw-tall li { display: flex; align-items: baseline; gap: var(--kw-s2); font-weight: 700; font-size: var(--kw-text-sm); }
+.kw-tall__letter { font-family: var(--kw-font-display); font-variation-settings: 'wdth' 88; font-size: var(--kw-text-xl); line-height: 1; }
+@media (min-width: 640px) { .kw-tall { grid-template-columns: repeat(4, auto); justify-content: start; gap: var(--kw-s6); } }
+/* Hero showcase: real screens of the three systems, one at a time */
+.kw-showcase { display: grid; gap: var(--kw-s3); min-inline-size: 0; }
+.kw-showcase__stage { display: grid; }
+.kw-showcase__panel { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity var(--kw-slow) var(--kw-ease), visibility 0s linear var(--kw-slow); }
+.kw-showcase__panel[data-active] { opacity: 1; visibility: visible; transition-delay: 0s; }
+.kw-showcase__panel figcaption { display: grid; gap: var(--kw-s1); }
+.kw-showcase__title { justify-self: start; font-weight: 700; font-size: var(--kw-text-md); color: var(--kw-ink); }
+.kw-showcase__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kw-s3); }
+.kw-showcase .kw-seg button { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .kw-showcase__panel { transition: none; } }
 .kw-log { list-style: none; margin: 0; padding: var(--kw-s4) var(--kw-s5); background: var(--kw-sunken); border-block-start: 1px solid var(--kw-line); font: 400 var(--kw-text-xs)/1.7 var(--kw-font-mono); color: var(--kw-ink-2); min-height: 116px; }
 .kw-log li { display: flex; gap: var(--kw-s3); animation: kw-in var(--kw-base) var(--kw-ease) both; }
 .kw-log time { color: var(--kw-ink-3); }

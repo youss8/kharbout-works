@@ -232,6 +232,36 @@
     line-height: 0.96;
     letter-spacing: -0.035em;
 }
+/* The TALL stack, spelled out in the home hero */
+.kw-tall {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--kw-s3) var(--kw-s5);
+    margin: 0;
+    padding: var(--kw-s4) 0 0;
+    border-block-start: 1px solid var(--kw-line);
+    list-style: none;
+}
+.kw-tall li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--kw-s2);
+    font-weight: 700;
+    font-size: var(--kw-text-sm);
+}
+.kw-tall__letter {
+    font-family: var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    font-size: var(--kw-text-xl);
+    line-height: 1;
+}
+@media (min-width: 640px) {
+    .kw-tall {
+        grid-template-columns: repeat(4, auto);
+        justify-content: start;
+        gap: var(--kw-s6);
+    }
+}
 .kw-lead {
     font-size: var(--kw-text-lg);
     line-height: 1.45;
@@ -1822,6 +1852,54 @@ fieldset.kw-stack legend {
 }
 .kw-js .kw-screen.kw-reveal.is-in {
     transform: none;
+}
+
+/* Hero showcase: real screens of the three systems, one at a time */
+.kw-showcase {
+    display: grid;
+    gap: var(--kw-s3);
+    min-inline-size: 0;
+}
+.kw-showcase__stage {
+    display: grid;
+}
+.kw-showcase__panel {
+    grid-area: 1 / 1;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity var(--kw-slow) var(--kw-ease),
+        visibility 0s linear var(--kw-slow);
+}
+.kw-showcase__panel[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+}
+.kw-showcase__panel figcaption {
+    display: grid;
+    gap: var(--kw-s1);
+}
+.kw-showcase__title {
+    justify-self: start;
+    font-weight: 700;
+    font-size: var(--kw-text-md);
+    color: var(--kw-ink);
+}
+.kw-showcase__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s3);
+}
+.kw-showcase .kw-seg button {
+    min-height: 44px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-showcase__panel {
+        transition: none;
+    }
 }
 
 /* U4 · Outcome-first line */

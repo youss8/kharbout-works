@@ -11,7 +11,7 @@
         <div class="kw-footer__grid">
             <div class="kw-footer__about">
                 <a class="kw-brand" href="/"><span class="kw-brand__mark" aria-hidden="true">YK</span><span>Kharbout Works</span></a>
-                <p class="kw-small" data-de="Laravel- und Livewire-Entwickler für operative Software. Aleppo, Syrien. Remote ab Februar 2027.">Laravel and Livewire developer building operations software. Aleppo, Syria. Remote from February 2027.</p>
+                <p class="kw-small" data-de="TALL-Stack-Entwickler für operative Software. Aleppo, Syrien. Remote ab Februar 2027.">TALL stack developer building operations software. Aleppo, Syria. Remote from February 2027.</p>
             </div>
             <div>
                 <h2 data-de="Website">Site</h2>

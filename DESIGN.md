@@ -122,7 +122,7 @@ The top navigation has exactly three destinations, plus search and contact:
 
 The site's one memorable device is a **yellow highlighter stroke** behind a key phrase, the mark a reviewer makes on a CV. It says “this is the part that matters.”
 
-- **Use it at most once per page**, on the phrase that carries the page's point (for example, “operations teams” in the home headline, or the outcome sentence in a case study). The only exception is the home page's scroll-filled thesis (M14), whose key phrases fill with marker as they're read.
+- **Use it at most once per page**, on the phrase that carries the page's point (for example, “TALL stack” in the home headline, or the outcome sentence in a case study). The only exception is the home page's scroll-filled thesis (M14), whose key phrases fill with marker as they're read.
 - It's drawn with `.kw-mark` (a skewed `linear-gradient` background on inline text). It animates once, left to right, over `motion.mark` when it scrolls into view. With `prefers-reduced-motion`, it appears without animation.
 - The marker colour may also show **selection and current state**: the active nav item underline, the selected filter chip, the current step in a status track and `::selection`.
 - **Never** use marker yellow for buttons, large fills, backgrounds of cards, icons, charts or decorative shapes. Never put body text on it except inside `.kw-mark`.
@@ -242,7 +242,7 @@ Every page uses exactly one of these six templates. Before building a page, look
 
 | Template | Used by | Skeleton |
 | --- | --- | --- |
-| **T1 Story** | Home | Hero (headline + lead + **two doors**: “The 60-second version” opens the brief, and “Read the full story” scrolls on + live approval card) → facts strip → case files with real product screens → scroll-filled thesis → proof you can run → how I work → the road to Germany → toolbox doors → contact band |
+| **T1 Story** | Home | Hero (headline that names the TALL stack + lead + **two doors**: “The 60-second version” opens the brief, and “Read the full story” scrolls on + TALL strip + product showcase) → facts strip → case files with real product screens → scroll-filled thesis → proof you can run → how I work → the road to Germany → toolbox doors → contact band |
 | **T2 Index** | Work, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
 | **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
 | **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
@@ -298,8 +298,10 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Reader panel | `.kw-reader` | A T4 reading view shown inside another page (for example, a template opened from its catalogue). |
 | Document | `.kw-doc` | The T6 column: 68ch, sections spaced `s8`. It has its own print rules. |
 | 60-second brief | `dialog.kw-brief` | A native `<dialog>` opened from the hero's first door (`[data-open-brief]`). It holds the role, stack, education, languages, availability pills, three proofs as links, and Download CV, Email and Read the full story. Everything a recruiter needs fits on one screen without scrolling at 1280×800. |
+| TALL strip | `ul.kw-tall` with `.kw-tall__letter` | The home hero only, under the two doors: Tailwind CSS, Alpine.js, Laravel and Livewire, each with its initial in the display face and its major version. Two columns on phones, one row from 640px. It follows the doors so they stay in the first screen on a phone. The initials are the one place the display face appears outside a heading. |
+| Showcase | `.kw-showcase` (`__stage`, `__panel`, `__title`, `__bar`) with `.kw-screen` and `.kw-seg` | The home hero only: real screens of the three systems, one at a time, each captioned with the system name (a link to its case study) and its recorded outcome. Tracking comes first. The first screen is server-rendered and loads eagerly; the script adds the switcher and changes screens every five seconds until the reader presses a system, focuses the showcase or prefers reduced motion. Hovering pauses it. It carries one `--synthetic` evidence tag. |
 | Thesis | `.kw-thesis` > `.kw-thesis__text` with `.kw-thesis__key` | One statement per site (home). Words darken as they're read, and the key phrases fill with marker (M14). |
-| Product screen | `figure.kw-screen` (`__bar`, `__dots`, `__url`, `img`, `figcaption`) | A **real** capture of a runnable demo in a browser frame. Use `--focus` to crop to the working area and `--ratio` for shape. Captures come from `docs/design/redesign/capture-screens.mjs`. Never use mock-ups or stock imagery. |
+| Product screen | `figure.kw-screen` (`__bar`, `__dots`, `__url`, `img`, `figcaption`) | A **real** capture of a runnable demo in a browser frame. Use `--focus` to crop to the working area and `--ratio` for shape. Captures come from `docs/design/redesign/capture-screens.mjs`, which writes a JPEG and a WebP copy; the component offers the WebP first through `<picture>`. Never use mock-ups or stock imagery. |
 | Outcome line | `.kw-outcome` | The first line under every case title: the result in one sentence, with a marker rule on the leading edge. State only outcomes recorded in the case-study source. |
 | Case file | `.kw-card.kw-casefile` (`__main`, `__facts`) | A work card with story, outcome and facts on one side and a product screen on the other. Used in folder stacks (M6). It must stay shorter than the viewport on desktop. |
 | Language switch | `.kw-lang` in the header | Appears only on pages with `body[data-i18n]`. See section 9. |
@@ -349,7 +351,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 | ID | Pattern | How | Where |
 | --- | --- | --- | --- |
-| M1 | **Highlighter wipe page transition** | Cross-document View Transitions (`@view-transition { navigation: auto }`). The new page is revealed by a skewed clip-path swipe while the old page sinks slightly. The header stays still (`view-transition-name: kw-header`). | Every page |
+| M1 | **Highlighter wipe page transition** | Cross-document View Transitions (`@view-transition { navigation: auto }`). The new page is revealed by a skewed clip-path swipe while the old page sinks slightly. The header stays still (`view-transition-name: kw-header`). Both layouts carry Speculation Rules that prefetch a same-site page when its link is hovered or pressed, so the wipe starts without a wait. Prefetch only, never prerender: a prerendered page would play M3 before the reader arrives. | Every page |
 | M2 | **Title morph** | The clicked card's title gets `view-transition-name: kw-title` before navigation, and the destination `h1` carries the same name. | Card → detail pages |
 | M3 | **Headline rise** | `[data-split]` headings are split into lines, and each line rises through a mask with a stagger. The highlighter draws afterwards. | Page `h1` and hero, once per load |
 | M4 | **Reveal on reading** | `.kw-reveal` elements rise 24px and fade in as they enter the viewport. Use the scroll-driven `animation-timeline: view()` where supported, with an IntersectionObserver fallback. Grid children stagger by `--i`. | Section heads, cards, doors, facts |
@@ -364,6 +366,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M13 | **Reviewer mode** | See section 2. Selected text becomes a highlighter mark that's collected in the notes panel. | Every page |
 | M14 | **Thesis fill** | As `.kw-thesis__text` scrolls through the viewport, words go from `ink-3` to `ink` and the key phrases fill with marker. | Home only |
 | M15 | **Screen rise** | `.kw-screen` tilts up from a 9° perspective and settles as it's revealed. | Product screens |
+| M16 | **Screen change** | `.kw-showcase__panel` cross-fades over `--kw-slow` when the system changes. Only opacity moves, and with reduced motion the change is instant and never automatic. | Home hero showcase |
 
 ### Rules
 

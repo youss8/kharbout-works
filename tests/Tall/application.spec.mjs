@@ -22,7 +22,7 @@ test('the homepage opens the brief and runs the approval race through Livewire',
     await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
 
     const title = page.getByRole('heading', { level: 1 });
-    await expect(title).toHaveText('I build the Laravel systems operations teams run on');
+    await expect(title).toHaveText('TALL stack developer for operations teams');
     await expect(title.locator('.kw-w')).not.toHaveCount(0);
     await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
     expect((await request.get('/screens/kpi-cockpit.jpg')).ok()).toBe(true);
@@ -30,7 +30,7 @@ test('the homepage opens the brief and runs the approval race through Livewire',
     const opener = page.getByRole('button', { name: 'The 60-second version' });
     await opener.click();
     const brief = page.getByRole('dialog', {
-        name: 'Youssef Kharbout, Laravel and Livewire developer',
+        name: 'Youssef Kharbout, TALL stack developer',
     });
     await expect(brief).toBeVisible();
     await page.keyboard.press('Escape');
@@ -76,7 +76,7 @@ test('the homepage opens the brief and runs the approval race through Livewire',
 
     // Livewire morphed the race twice; the split headline outside it must survive.
     await expect(title.locator('.kw-w')).not.toHaveCount(0);
-    await expect(title).toHaveText('I build the Laravel systems operations teams run on');
+    await expect(title).toHaveText('TALL stack developer for operations teams');
     // So must the motion state that kw scripts put on Livewire-rendered markup.
     await expect(race).toContainClass('is-in');
     await expect(page.locator('.kw-story')).toHaveAttribute('data-active', /.+/);
