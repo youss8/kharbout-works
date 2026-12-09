@@ -12,51 +12,54 @@ const collectErrors = (page) => {
     return errors;
 };
 
-test('the homepage opens the brief and runs the approval race through Livewire', async ({
+test('the homepage runs the approval race through Livewire and keeps what the film built', async ({
     page,
-    request,
 }) => {
     const errors = collectErrors(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
-    await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
+    await expect(page.locator('body')).not.toHaveAttribute('data-i18n');
 
     const title = page.getByRole('heading', { level: 1 });
-    await expect(title).toHaveText('TALL stack developer for operations teams');
-    await expect(title.locator('.kw-w')).not.toHaveCount(0);
-    await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
-    expect((await request.get('/screens/kpi-cockpit.jpg')).ok()).toBe(true);
+    await expect(title).toHaveAccessibleName('Youssef Kharbout');
+    await expect(title).toHaveCount(1);
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    const opener = page.getByRole('button', { name: 'The 60-second version' });
-    await opener.click();
-    const brief = page.getByRole('dialog', {
-        name: 'Youssef Kharbout, TALL stack developer',
+    // src/lib/kw/film-scenes.ts lifts the cover, then pins two scenes, splits the headings into
+    // lines and the name into letters, and adds its layers to <body>. All of that changes the DOM
+    // inside or around a Livewire component, so it is measured before and after each round trip.
+    await expect(page.locator('.cine-pre')).toHaveCount(0);
+    const built = () =>
+        page.evaluate(() => ({
+            pinned: [...document.querySelectorAll('.pin-spacer > section')].map((scene) => scene.id),
+            driven: document.querySelector('.cine-work').classList.contains('is-driven'),
+            letters: document.querySelectorAll('.cine-hero__name [data-cine-chars] > *').length,
+            headings: [...document.querySelectorAll('main h2[data-cine-rise]')].map(
+                (heading) => heading.childElementCount > 0,
+            ),
+            thesisWords: document.querySelector('[data-cine-fill]').childElementCount > 2,
+            layers: document.querySelectorAll('body > .cine-scene, body > .cine-grain').length,
+            reels: document.querySelectorAll('.cine > .cine__reel').length,
+        }));
+    await expect.poll(async () => (await built()).pinned).toEqual(['cutover', 'work']);
+    const before = await built();
+    expect(before).toEqual({
+        pinned: ['cutover', 'work'],
+        driven: true,
+        letters: 30,
+        headings: [true, true, true, true, true],
+        thesisWords: true,
+        layers: 2,
+        reels: 2,
     });
-    await expect(brief).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(brief).toBeHidden();
-    await expect(opener).toBeFocused();
-
-    // The pinned hero is taller than this 720px viewport. Scrolled until its bottom meets the
-    // viewport's, its last row is on screen and the work sheet has not covered it yet.
-    await page.evaluate(() => {
-        const pin = document.querySelector('.kw-pin');
-        scrollTo(0, scrollY + pin.getBoundingClientRect().bottom - innerHeight);
-    });
-    const cue = page.getByRole('link', { name: 'Scroll to read the work' });
-    expect(
-        await cue.evaluate((el) => {
-            const box = el.getBoundingClientRect();
-            return el.contains(document.elementFromPoint(box.x + 8, box.y + box.height / 2));
-        }),
-    ).toBe(true);
 
     const race = page.locator('[data-race]');
     const approve = (reviewer) =>
-        race
-            .locator('.kw-race__lane')
-            .filter({ hasText: reviewer })
-            .getByRole('button', { name: 'Approve v1' });
+        race.locator('.cine-lane').filter({ hasText: reviewer }).getByRole('button', { name: 'Approve' });
+    const log = race.locator('.cine-term li:visible');
+    await expect(log).toHaveCount(1);
 
     const first = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer A').click();
@@ -65,6 +68,11 @@ test('the homepage opens the brief and runs the approval race through Livewire',
         '200 OK · approved, version 2 · 1 audit event',
     );
     await expect(approve('Reviewer A')).toBeDisabled();
+    await expect(race.locator('.cine-pill')).toHaveText('Approved');
+    await expect(race.locator('[data-version]')).toHaveText('2');
+    await expect(log).toHaveCount(3);
+    // Livewire morphed the rig; everything the film built is exactly as it was.
+    expect(await built()).toEqual(before);
 
     const second = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer B').click();
@@ -73,45 +81,34 @@ test('the homepage opens the brief and runs the approval race through Livewire',
         '409 Conflict · stale_version · state approved',
     );
     await expect(approve('Reviewer B')).toBeDisabled();
+    await expect(log).toHaveCount(4);
+    expect(await built()).toEqual(before);
+    await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
+        'aria-label',
+        'Have a system that needs a future?',
+    );
 
-    // Livewire morphed the race twice; the split headline outside it must survive.
-    await expect(title.locator('.kw-w')).not.toHaveCount(0);
-    await expect(title).toHaveText('TALL stack developer for operations teams');
-    // So must the motion state that kw scripts put on Livewire-rendered markup.
-    await expect(race).toContainClass('is-in');
-    await expect(page.locator('.kw-story')).toHaveAttribute('data-active', /.+/);
-    await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
-    expect(errors).toEqual([]);
-});
-
-test('the race keeps the German copy through Livewire updates', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
-    await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
-
-    const lanes = page.locator('[data-race] .kw-race__lane');
-    const update = page.waitForResponse(isLivewireUpdate);
-    await lanes.nth(0).getByRole('button', { name: 'v1 freigeben' }).click();
-    expect((await update).ok()).toBe(true);
-    await expect(page.locator('[data-out="a"]')).toHaveText(/^200 OK/);
-    await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
-    await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
-
-    const conflict = page.waitForResponse(isLivewireUpdate);
-    await lanes.nth(1).getByRole('button', { name: 'v1 freigeben' }).click();
-    expect((await conflict).ok()).toBe(true);
-    await expect(page.locator('[data-out="b"]')).toHaveText(/^409 Conflict/);
-
-    // Reset is another round trip: both lanes return to the German waiting label.
+    // Reset is another round trip.
     const reset = page.waitForResponse(isLivewireUpdate);
-    await page.locator('[data-race]').getByRole('button', { name: 'Zurücksetzen' }).click();
+    await race.getByRole('button', { name: 'Reset the race' }).click();
     expect((await reset).ok()).toBe(true);
-    await expect(page.locator('[data-out="a"]')).toHaveText('Wartet');
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
-    await expect(lanes.nth(0).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
+    await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
+    await expect(race.locator('[data-out="b"]')).toHaveText('Waiting');
+    await expect(approve('Reviewer A')).toBeEnabled();
+    await expect(log).toHaveCount(1);
+    await expect(race.getByRole('button', { name: 'Reset the race' })).toBeHidden();
+    expect(await built()).toEqual(before);
+
+    // The pinned scenes still play after three round trips: the cutover finishes its migration.
+    await page.locator('.cine-cut').evaluate((scene) => {
+        const spacer = scene.closest('.pin-spacer');
+        scrollTo({
+            top: spacer.getBoundingClientRect().top + scrollY + spacer.offsetHeight - innerHeight - 2,
+            behavior: 'instant',
+        });
+    });
+    await expect(page.locator('[data-cine-pct]')).toHaveText('100');
+    await expect(page.locator('[data-cine-left]')).toHaveText('0');
     expect(errors).toEqual([]);
 });
 
@@ -175,7 +172,10 @@ test('Laravel and static pages share one header and footer', async ({ page, requ
     await expect(theme).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await page.evaluate(() => localStorage.getItem('yok-theme'))).toBe('dark');
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await expect(theme).toHaveClass(/\bkw-themeswitch\b/);
+    // The header no longer carries a search button; the Toolbox opens the palette from its own.
+    await expect(page.locator('.kw-header [data-ask-open]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Search the Toolbox' }).click();
     await expect(
         page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }),
     ).toBeFocused();

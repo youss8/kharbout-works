@@ -29,10 +29,9 @@ test('CV keeps shared search without loading unrelated feature modules', async (
         if (request.resourceType() === 'script') scripts.push(new URL(request.url()).pathname);
     });
     await page.goto('/cv/');
-    const search = page.getByRole('button', { name: 'Open command search' });
-    await expect(search).toContainText('Search');
-    await expect(search).toHaveAccessibleName(/search/i);
-    await search.click();
+    // The header search button is retired; the shortcut still opens the shared palette.
+    await expect(page.locator('.kw-header [data-ask-open]')).toHaveCount(0);
+    await page.keyboard.press('Control+k');
     await expect(page.getByRole('combobox', { name: /search pages/i })).toBeFocused();
     expect(scripts.filter(url => /(?:hr-alpine|portfolio-alpine|pt-funding-flow|prototypes|workspace)\..+\.js$/i.test(url))).toEqual([]);
 });
@@ -64,32 +63,37 @@ test('theme is established in the head and the user choice survives reload', asy
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the case files name each system and link to the matching case studies', async ({ page }) => {
+test('the reel of work names each problem and links to the matching demo', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const files = page.locator('#work .kw-casefile');
+    const reel = page.locator('#work .cine-work__track');
     const cases = [
-        { code: 'SYS-03', caseStudy: '/systems/03-portfolio-kpi-engine/', challenge: /pooled ratio calculated identically in PHP and SQL/i },
-        { code: 'SYS-02', caseStudy: '/systems/02-hr-lifecycle-crm/', challenge: /signed contract terms/i },
-        { code: 'SYS-01', caseStudy: '/systems/01-it-ops-helpdesk/', challenge: /one trigger captures every field change/i },
+        { id: 'race', demo: '/developer/request-trace/', move: /idempotency key is reserved inside the transaction/i },
+        { id: 'ratio', demo: /^\/systems\/03-portfolio-kpi-engine\//, move: /pooled ratio once/i },
+        { id: 'snapshot', demo: /^\/systems\/02-hr-lifecycle-crm\//, move: /asSigned\(\) rebuilds the original terms/i },
     ];
-    await expect(files).toHaveCount(3);
-    for (const [index, { code, caseStudy, challenge }] of cases.entries()) {
-        const file = files.nth(index);
-        await expect(file.locator('.kw-card__meta .kw-eyebrow')).toContainText(code);
-        await expect(file.locator('.kw-card__link')).toHaveAttribute('href', caseStudy);
-        await expect(file.locator('.kw-casefile__facts')).toContainText(challenge);
+    await expect(reel.locator('.cine-card:not(.cine-card--end)')).toHaveCount(6);
+    for (const { id, demo, move } of cases) {
+        const card = reel.locator(`#craft-${id}`);
+        await card.scrollIntoViewIfNeeded();
+        await expect(card).toBeVisible();
+        await expect(card.locator('.cine-card__kind')).not.toBeEmpty();
+        await expect(card.getByRole('link')).toHaveAttribute('href', demo);
+        await expect(card.locator('.cine-card__body')).toContainText(move);
     }
-    await files.nth(1).locator('.kw-card__link').focus();
+    // The piece's link takes focus and Enter follows it.
+    await reel.locator('#craft-snapshot').getByRole('link').focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/systems\/02-hr-lifecycle-crm\/$/);
+    await expect(page).toHaveURL(/\/systems\/02-hr-lifecycle-crm\//);
 });
 
-test('mobile search keeps its visible label and shortcut at 320px', async ({ page }) => {
+test('at 320px the header keeps the theme switch and the menu, and Ctrl K still searches', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.goto('/');
-    const search = page.getByRole('button', { name: 'Open command search' });
-    await expect(search.getByText('Search', { exact: true })).toBeVisible();
-    await expect(search).toHaveAttribute('aria-keyshortcuts', 'Control+K Meta+K');
+    const header = page.locator('.kw-header');
+    await expect(header.getByRole('button', { name: 'Dark mode' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+    await expect(header.locator('.kw-search, .kw-lang')).toHaveCount(0);
     await page.keyboard.press('Control+k');
     await expect(page.getByRole('combobox')).toBeFocused();
 });
@@ -184,7 +188,7 @@ test('CV modes and private employer override update the printable document', asy
     await page.reload();
     await expect(employer).toHaveValue(defaultEmployer);
 
-    // The header's Contact link and the reviewer dock's CV link land on these anchors.
+    // The header's Contact link lands on #contact, and the hiring brief on #downloads.
     const contents = page.getByRole('navigation', { name: 'In this CV' });
     await expect(contents.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute('href', '#contact');
     await expect(contents.getByRole('link', { name: 'Downloads', exact: true })).toHaveAttribute('href', '#downloads');
@@ -197,94 +201,44 @@ test('CV modes and private employer override update the printable document', asy
     await expect(contents.getByRole('link', { name: 'Experience', exact: true })).toHaveAttribute('aria-current', 'location');
     await expect(contents.locator('[aria-current]')).toHaveCount(1);
 
-    // The site language presses the DACH mode on load; the CV mode can still be switched back.
+    // The site-wide German switch is retired: a stored preference no longer presses the DACH mode.
     await page.evaluate(() => localStorage.setItem('yok-lang', 'de'));
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page).toHaveTitle(/^Lebenslauf · Youssef Kharbout/);
-    await expect(dach).toHaveAttribute('aria-pressed', 'true');
-    await expect(standard).toHaveAttribute('aria-pressed', 'false');
-    await expect(sheet).toHaveAttribute('lang', 'de');
-    await expect(sheet.getByRole('heading', { name: 'Berufserfahrung' })).toBeVisible();
-    await expect(page.getByRole('navigation', { name: 'In diesem Lebenslauf' })).toBeVisible();
-    const germanBrief = sheet.getByRole('region', { name: 'Kurzprofil für Recruiter' });
-    await expect(germanBrief).toHaveAttribute('lang', 'de');
-    await standard.click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('.kw-lang')).toHaveCount(0);
+    await expect(standard).toHaveAttribute('aria-pressed', 'true');
+    await expect(dach).toHaveAttribute('aria-pressed', 'false');
     await expect(sheet).toHaveAttribute('lang', 'en');
     await expect(sheet.getByRole('heading', { name: 'Professional experience' })).toBeVisible();
-    await expect(germanBrief).toHaveAttribute('lang', 'de');
+    await expect(page.getByRole('navigation', { name: 'In this CV' })).toBeVisible();
+    // The CV mode is still the way to read the document in German.
+    await dach.click();
+    await expect(sheet).toHaveAttribute('lang', 'de');
+    await expect(sheet.getByRole('heading', { name: 'Berufserfahrung' })).toBeVisible();
+    await page.evaluate(() => localStorage.removeItem('yok-lang'));
 });
 
-test('reviewer mode marks text only when switched on', async ({ page }) => {
+test('the reviewer dock is retired: selecting text marks nothing and Ctrl K still searches', async ({ page }) => {
     await page.goto('/cv/');
     const lead = page.getByRole('main').getByText('TALL Stack Developer', { exact: true });
     const employer = page.getByRole('textbox', { name: /Employer/ });
-    const marks = page.locator('main .kw-mark--reader');
-    const highlighter = page.getByRole('button', { name: /^Highlight/ });
-    const notes = page.getByRole('button', { name: /^Notes/ });
-    const count = notes.locator('[data-count-marks]');
-    // Reviewer mode reads the selection when the mouse is released inside main.
-    const select = async (target) => {
-        await target.selectText();
-        await target.dispatchEvent('mouseup');
-        await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)));
-    };
+    await expect(page.locator('.kw-dock, .kw-pen, .kw-notes')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /^(Highlight|Notes)/ })).toHaveCount(0);
 
-    await expect(highlighter).toHaveAttribute('aria-pressed', 'false');
-    await select(lead);
-    await expect(marks).toHaveCount(0);
+    await lead.selectText();
+    await lead.dispatchEvent('mouseup');
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 50)));
+    await expect(page.locator('main .kw-mark--reader')).toHaveCount(0);
     expect(await page.evaluate(() => getSelection().toString().trim())).toBe('TALL Stack Developer');
-    await expect(count).toHaveText('0');
 
-    await highlighter.click();
-    await expect(highlighter).toHaveAttribute('aria-pressed', 'true');
-    await select(lead);
-    await expect(marks).toHaveCount(1);
-    await expect(marks).toHaveText('TALL Stack Developer');
-    await expect(count).toHaveText('1');
-
-    await select(employer);
-    await expect(marks).toHaveCount(1);
-    await expect(count).toHaveText('1');
-    await expect(employer).toBeFocused();
+    // The shortcut works from inside a form field, and closing returns focus to it.
+    await employer.focus();
     await page.keyboard.press('Control+k');
     const search = page.getByRole('dialog', { name: 'Search Kharbout Works' });
     await expect(search).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(search).toBeHidden();
-
-    await page.reload();
-    await expect(marks).toHaveCount(1);
-    await expect(marks).toHaveText('TALL Stack Developer');
-    await expect(count).toHaveText('1');
-    await notes.click();
-    await page.getByRole('button', { name: 'Clear all marks' }).click();
-    await expect(marks).toHaveCount(0);
-    await expect(count).toHaveText('0');
-});
-
-test('removing a note with the keyboard keeps focus in the notes panel', async ({ page }) => {
-    await page.goto('/cv/');
-    const lead = page.getByRole('main').getByText('TALL Stack Developer', { exact: true });
-    const marks = page.locator('main .kw-mark--reader');
-    const notes = page.getByRole('button', { name: /^Notes/ });
-    const panel = page.getByRole('dialog', { name: 'What you marked' });
-    await page.getByRole('button', { name: /^Highlight/ }).click();
-    await lead.selectText();
-    await lead.dispatchEvent('mouseup');
-    await expect(marks).toHaveCount(1);
-
-    await notes.focus();
-    await page.keyboard.press('Enter');
-    await expect(panel).toBeVisible();
-    await panel.getByRole('button', { name: 'Remove this mark' }).focus();
-    await page.keyboard.press('Enter');
-    await expect(marks).toHaveCount(0);
-    // The list is rebuilt; focus stays in the panel instead of falling to <body>.
-    await expect(panel.getByRole('button', { name: 'Close notes' })).toBeFocused();
-    await page.keyboard.press('Escape');
-    await expect(panel).toBeHidden();
-    await expect(notes).toBeFocused();
+    await expect(employer).toBeFocused();
 });
 
 for (const format of ['international', 'dach']) {
@@ -293,17 +247,11 @@ for (const format of ['international', 'dach']) {
         if (format === 'dach') await page.getByRole('button', { name: /DACH/ }).click();
         await page.getByRole('textbox', { name: /Employer/ }).fill('Fictional Works Group');
         await page.getByRole('button', { name: 'Dark mode' }).click();
-        const dock = page.locator('.kw-dock');
-        await expect(dock).toBeVisible();
-        const dockLabels = await dock.evaluate((root) =>
-            [...root.querySelectorAll('button, a')].map((el) => el.textContent.replace(/\s+/g, ' ').trim()),
-        );
-        expect(dockLabels.length).toBeGreaterThan(0);
         await page.emulateMedia({ media: 'print' });
         await page.evaluate(() => document.fonts.ready);
         await expect(page.getByRole('button', { name: /Print \/ Save PDF/ })).toBeHidden();
         await expect(page.getByRole('textbox', { name: /Employer/ })).toBeHidden();
-        await expect(dock).toBeHidden();
+        await expect(page.locator('.kw-header')).toBeHidden();
         await expect(page.locator('.kw-progress')).toBeHidden();
         await expect(page.getByRole('navigation', { name: 'In this CV' })).toBeHidden();
         // Print shows the settled document: nothing waits on a reveal or an entrance animation.
@@ -330,8 +278,7 @@ for (const format of ['international', 'dach']) {
             expect(text.toLowerCase()).toContain(term.toLowerCase());
         }
         expect(text).not.toMatch(/(?:GPA|72\s*%|Employer for private PDF|Print \/ Save PDF)/i);
-        // Screen-only parts stay out of the PDF: the dock, contents, brief, downloads, header and footer.
-        for (const label of dockLabels) expect(text, 'reviewer dock text').not.toContain(label);
+        // Screen-only parts stay out of the PDF: the contents, brief, downloads, header and footer.
         expect(text).not.toMatch(/(?:In this CV|Hiring brief|Download the CV|Skip to content|Back to top|MIT licence)/i);
         // Self-hosted body face, embedded as TrueType: CV parsers can skip Type 3 fonts.
         const fonts = execFileSync('pdffonts', [filename], { encoding: 'utf8' });

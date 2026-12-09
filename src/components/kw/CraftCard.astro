@@ -1,0 +1,50 @@
+---
+/*
+ * One piece of selected work, as a panel of the work stage (.kw-stage): the kind, a large figure,
+ * the problem, the move that solved it and a link to something runnable.
+ * resources/views/components/kw/craft-card.blade.php renders the same markup for Laravel.
+ */
+import Fig from './Fig.astro';
+
+interface Props {
+    item: {
+        id: string;
+        kind: string;
+        title: string;
+        problem: string;
+        move: string;
+        tags: string[];
+        href: string;
+        cta: string;
+        fig: { caption: string; rows: { k: string; t?: string }[][] };
+    };
+}
+const { item } = Astro.props;
+---
+
+<article
+    class="kw-craft kw-stage__panel"
+    id={`craft-${item.id}`}
+    role="tabpanel"
+    aria-labelledby={`craft-tab-${item.id}`}
+>
+    <p class="kw-craft__kind">{item.kind}</p>
+    <Fig caption={item.fig.caption} rows={item.fig.rows} />
+    <div class="kw-craft__body">
+        <p>{item.problem}</p>
+        <p>{item.move}</p>
+    </div>
+    <div class="kw-craft__foot">
+        <span class="kw-craft__tags">
+            {item.tags.map((tag) => (
+                <span class="kw-tag">{tag}</span>
+            ))}
+        </span>
+        <a class="kw-btn kw-btn--secondary" href={item.href}>
+            {item.cta}{' '}
+            <span class="kw-arrow" aria-hidden="true">
+                →
+            </span>
+        </a>
+    </div>
+</article>

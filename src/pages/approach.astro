@@ -1,0 +1,48 @@
+---
+/*
+ * Approach (T2 Index): how Youssef works on a team, as the playbook, and what the team gains.
+ * Copy comes from src/data/home.json.
+ */
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHead from '../components/kw/PageHead.astro';
+import Playbook from '../components/kw/Playbook.astro';
+import content from '../data/home.json';
+---
+
+<BaseLayout
+    title="How I work"
+    description="How Youssef Kharbout works on a team: shared resources, careful handling of confidential data, disciplined Git, plans for several developers, AI automation and retiring legacy processes."
+>
+    <div class="kw-wrap">
+        <PageHead
+            eyebrow="Approach"
+            title="What changes on a team when I join it"
+            lead="Good code is the minimum. These are the habits I bring with it, each one backed by something on this site you can open."
+        />
+        <section class="kw-section" aria-label="Working practices">
+            <Playbook items={content.playbook} />
+        </section>
+        <section class="kw-section" aria-labelledby="gain-h">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow">The result</p>
+                    <h2 id="gain-h">What a team gains</h2>
+                </div>
+                <a class="kw-btn kw-btn--ghost" href="/systems/">
+                    See it in the work{' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        →
+                    </span>
+                </a>
+            </div>
+            <ul class="kw-values" role="list">
+                {content.values.map((value) => (
+                    <li>
+                        <h3>{value.title}</h3>
+                        <p>{value.text}</p>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </div>
+</BaseLayout>

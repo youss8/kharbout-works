@@ -22,7 +22,8 @@ test('directory cards and shared search index include every catalogue record', a
     expect(indexed.map(entry => entry.href).sort()).toEqual(guides.map(guide => pathFor(guide.slug)).sort());
 
     await page.goto(directory);
-    await expect(page.getByRole('heading', { level: 3 })).toHaveCount(guides.length);
+    // Counted inside main: the footer's three row labels are level 3 headings too.
+    await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(guides.length);
     await expect(page.locator('[data-group] li').filter({ has: page.locator('.agent-tag', { hasText: /^Codex · / }) })).toHaveCount(guides.length);
     // Evidence tags are honest: only a recorded example run earns Tested.
     await expect(page.locator('[data-group] li .kw-evidence', { hasText: /^Tested$/ })).toHaveCount(guides.filter(guide => guide.exampleRun).length);
@@ -149,7 +150,7 @@ test('command search opens an aliased guide and clipboard denial selects its exa
         });
     });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }).fill('docx');
     await page.getByRole('option').filter({ hasText: 'Word Document Creation' }).click();
     await expect(page).toHaveURL(pathFor('anthropic-docx'));
@@ -243,9 +244,10 @@ test.describe('static guides', () => {
     test.use({ javaScriptEnabled: false });
     test('the Workbench and guide category links work without JavaScript', async ({ page }) => {
         await page.goto('/');
+        // The home page reaches the Toolbox through the header; its own Toolbox section is gone.
         await page
-            .getByRole('region', { name: 'Code and tools you can take with you' })
-            .getByRole('link', { name: 'All six groups' })
+            .getByRole('navigation', { name: 'Primary navigation' })
+            .getByRole('link', { name: 'Toolbox' })
             .click();
         await expect(page).toHaveURL(/\/workbench\/$/);
         await page.locator('#directory-claude-code-skills').click();

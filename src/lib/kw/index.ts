@@ -1,18 +1,19 @@
 import { initBrief } from './brief';
+import { initFilm } from './film';
 import { initFooterCurtain, initFooterName } from './fit';
-import { applyLanguage, bindLanguageSwitch } from './i18n';
+import { initHome } from './home';
 import { initMotion } from './motion';
 import { runSafely } from './pure';
-import { initReviewer } from './reviewer';
 import { initShell } from './shell';
-import { initShowcase } from './showcase';
 import { initThesis } from './thesis';
 
 /**
  * Start the Marked Up behaviour. Safe to call twice: the second call does nothing. Each part starts
  * on its own, so one that throws is logged and the others (and Alpine or Livewire after them) still run.
  */
-export function initKw(opts: { email: string }): void {
+/* `opts` is kept for the callers that still pass the contact address; nothing here reads it now. */
+export function initKw(opts?: { email: string }): void {
+    void opts;
     const root = document.documentElement;
     if (root.dataset.kwInit) return;
     root.dataset.kwInit = '1';
@@ -21,13 +22,11 @@ export function initKw(opts: { email: string }): void {
     runSafely(
         [
             ['shell', () => initShell(document)],
-            ['language', () => applyLanguage(document)],
-            ['language switch', () => bindLanguageSwitch(document)],
             ['motion', () => initMotion(document)],
-            ['showcase', () => initShowcase(document)],
             ['thesis', () => initThesis(document)],
             ['brief', () => initBrief(document)],
-            ['reviewer', () => initReviewer(document, opts)],
+            ['home', () => initHome(document)],
+            ['film', () => initFilm(document)],
             ['footer name', () => initFooterName(document)],
             ['footer curtain', () => initFooterCurtain(document)],
         ],

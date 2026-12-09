@@ -20,6 +20,7 @@ for (const name of [
     'robots.txt',
     'portfolio-share.png',
     'photo.jpg',
+    'portrait.webp',
     'cv-international.pdf',
     'cv-dach.pdf',
     'screens/',

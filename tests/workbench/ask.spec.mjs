@@ -123,7 +123,8 @@ test('command palette resolves every intent, navigates options and restores focu
     page,
 }) => {
     await page.goto('/');
-    const trigger = page.getByRole('button', { name: 'Open command search' });
+    // The header has no search button any more: Ctrl K opens the palette from wherever focus is.
+    const trigger = page.getByRole('button', { name: 'Dark mode' });
     const dialog = page.getByRole('dialog', { name: 'Search Kharbout Works' });
     await trigger.focus();
     await page.keyboard.press('Control+k');
@@ -162,7 +163,7 @@ test('command palette resolves every intent, navigates options and restores focu
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(trigger).toBeFocused();
-    await trigger.click();
+    await page.keyboard.press('Control+k');
     await search(page).fill('cv');
     await expect(search(page)).toHaveAttribute('aria-activedescendant', 'ask-option-0');
     await page.keyboard.press('ArrowDown');
@@ -189,7 +190,7 @@ test('command actions persist the theme and navigate to live indexed assets', as
     await page.setViewportSize({ width: 375, height: 820 });
     await page.goto('/systems/');
     const dialog = page.getByRole('dialog', { name: 'Search Kharbout Works' });
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await search(page).fill('dark');
     await dialog.getByRole('option').filter({ hasText: 'Switch to dark mode' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

@@ -4,21 +4,25 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 
-test('the homepage links directly to the Laravel replay, source, tests and runnable sample', async ({
+test('the homepage links directly to the Laravel replay and runnable sample, and Proof to the source', async ({
     page,
     request,
 }) => {
+    // The source link moved from the home page to the Proof page with the redesign.
+    await page.goto('/proof/');
+    await expect(page.getByRole('link', { name: 'Open the source on GitHub' })).toHaveAttribute(
+        'href',
+        /\/kit\/modules\/approval-api$/,
+    );
     await page.goto('/');
-    const sample = page.getByRole('region', { name: 'Two reviewers press Approve at the same second' });
-    await expect(sample).toContainText('One approval is saved, one audit event is written');
-    await expect(sample.getByRole('link', { name: 'Read the PHP source' })).toHaveAttribute(
-        'href',
-        /\/kit\/modules\/approval-api\/app\/ApproveRequest\.php$/,
-    );
-    await expect(sample.getByRole('link', { name: 'Read the acceptance tests' })).toHaveAttribute(
-        'href',
-        /\/kit\/modules\/approval-api\/tests\/ApprovalTest\.php$/,
-    );
+    // The home page runs one proof live, in its own scene, with the log of what the server did.
+    const sample = page.locator('#proof');
+    await expect(sample.getByRole('heading', { level: 2 })).toHaveText('Run the code before you read the CV');
+    await expect(sample).toContainText('one approval is saved and the other reviewer is told the truth');
+    const run = sample.locator('.cine-term > li');
+    await expect(run).toHaveCount(4);
+    await expect(run.first()).toHaveText('two reviewers loaded request #41 at version 1');
+    await expect(run.filter({ hasText: 'stale_version' })).toHaveAttribute('data-k', 'warn');
     const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
     await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
     await expect(runnable).toHaveAttribute('download', '');
@@ -135,7 +139,7 @@ test('developer tools are discoverable from the directory and command search', a
     const tools = page.getByRole('navigation', { name: 'Open a developer tool' });
     await expect(tools.getByRole('link')).toHaveCount(5);
     await expect(tools.locator('.kw-card')).toHaveCount(5);
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await page.getByRole('combobox').fill('SQL Result Lab');
     await page.getByRole('option', { name: /SQL Result Lab/ }).click();
     await expect(page.getByRole('heading', { name: 'SQL Result Lab' })).toBeVisible();

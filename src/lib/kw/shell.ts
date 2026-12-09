@@ -1,12 +1,12 @@
 /**
- * Header behaviour shared by the Astro and Laravel pages: the theme toggle, the search opener,
- * the shortcut label and the mobile navigation drawer.
+ * Shell behaviour shared by the Astro and Laravel pages: the theme switch, the Toolbox search
+ * opener, copy buttons and the mobile navigation drawer.
  *
  * Listeners sit on the document, so the header keeps working when Livewire swaps the page body.
  */
 
 const THEME_KEY = 'yok-theme';
-const COMPACT = '(max-width: 860px)';
+const COMPACT = '(max-width: 1023px)';
 
 function syncThemeButtons(doc: Document): void {
     const pressed = String(doc.documentElement.dataset.theme === 'dark');
@@ -15,8 +15,7 @@ function syncThemeButtons(doc: Document): void {
     );
 }
 
-function toggleTheme(doc: Document): void {
-    const theme = doc.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+function applyTheme(doc: Document, theme: string): void {
     doc.documentElement.dataset.theme = theme;
     try {
         localStorage.setItem(THEME_KEY, theme);
@@ -25,6 +24,42 @@ function toggleTheme(doc: Document): void {
     }
     syncThemeButtons(doc);
     window.dispatchEvent(new CustomEvent('yok-theme-change', { detail: { theme } }));
+}
+
+/**
+ * M17 theme sweep: the new theme opens as a circle from the switch that was pressed. Browsers
+ * without same-document view transitions, and readers who prefer reduced motion, get the change at once.
+ */
+function toggleTheme(doc: Document, origin: Element | null): void {
+    const root = doc.documentElement;
+    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || typeof doc.startViewTransition !== 'function' || !origin) {
+        applyTheme(doc, theme);
+        return;
+    }
+    const box = origin.getBoundingClientRect();
+    root.style.setProperty('--kw-sweep-x', `${box.left + box.width / 2}px`);
+    root.style.setProperty('--kw-sweep-y', `${box.top + box.height / 2}px`);
+    root.classList.add('kw-theming');
+    const done = () => root.classList.remove('kw-theming');
+    try {
+        doc.startViewTransition(() => applyTheme(doc, theme)).finished.then(done, done);
+    } catch {
+        done();
+        applyTheme(doc, theme);
+    }
+}
+
+/** Copy buttons ([data-copy-text]) put their value on the clipboard and confirm in place. */
+function copyFrom(button: HTMLElement): void {
+    const value = button.dataset.copyText ?? '';
+    const label = button.dataset.label ?? button.textContent ?? '';
+    button.dataset.label = label;
+    void navigator.clipboard?.writeText(value).then(() => {
+        button.textContent = button.dataset.copied ?? 'Copied';
+        setTimeout(() => (button.textContent = label), 2000);
+    });
 }
 
 /** Show the macOS shortcut where Cmd, not Ctrl, opens the search. */
@@ -50,7 +85,10 @@ export function initShell(doc: Document): void {
     doc.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
-        if (target.closest('[data-theme-toggle]')) toggleTheme(doc);
+        const themeSwitch = target.closest('[data-theme-toggle]');
+        if (themeSwitch) toggleTheme(doc, themeSwitch);
+        const copy = target.closest<HTMLElement>('[data-copy-text]');
+        if (copy) copyFrom(copy);
         if (target.closest('[data-ask-open]'))
             window.dispatchEvent(new CustomEvent('yok-open-ask'));
 

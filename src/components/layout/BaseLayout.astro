@@ -13,12 +13,12 @@ interface Props {
     /** The German page title, without the site name; src/lib/kw/i18n.ts swaps it in. */
     deTitle?: string;
 }
-const { title, description = profile.subheadline, translated = false, deTitle } = Astro.props;
+const { title, description = profile.subheadline } = Astro.props;
 const canonicalUrl = new URL(
     Astro.url.pathname.replace(/\/?$/, '/'),
     Astro.site ?? profile.contact.portfolioUrl,
 ).href;
-const socialDescription = Astro.url.pathname === '/' ? profile.subheadline : description;
+const socialDescription = description;
 const socialImage = new URL('/portfolio-share.png', canonicalUrl).href;
 const speculationRules = {
     prefetch: [
@@ -37,7 +37,7 @@ const speculationRules = {
     ],
 };
 const socialImageAlt =
-    'Kharbout Works logo beside the headline: TALL stack developer for operations teams.';
+    'Kharbout Works logo beside the headline: TALL stack developer who modernizes legacy systems.';
 ---
 
 <!doctype html>
@@ -84,13 +84,8 @@ const socialImageAlt =
         <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
         <title>{title} · {siteName}</title>
     </head>
-    <body
-        id="page-top"
-        class="kw-curtain"
-        data-i18n={translated ? '' : undefined}
-        data-de-title={translated && deTitle ? `${deTitle} · ${siteName}` : undefined}
-    >
-        <Header translated={translated} />
+    <body id="page-top" class="kw-curtain">
+        <Header />
         <main id="main-content" tabindex="-1">
             <slot />
         </main>

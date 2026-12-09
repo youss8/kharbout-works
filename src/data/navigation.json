@@ -1,10 +1,35 @@
 {
     "primary": [
-        { "key": "work", "label": "Work", "de": "Projekte", "href": "/systems/" },
-        { "key": "toolbox", "label": "Toolbox", "de": "Toolbox", "href": "/workbench/" },
-        { "key": "cv", "label": "CV", "de": "Lebenslauf", "href": "/cv/" }
+        {
+            "key": "work",
+            "label": "Work",
+            "href": "/systems/"
+        },
+        {
+            "key": "proof",
+            "label": "Proof",
+            "href": "/proof/"
+        },
+        {
+            "key": "approach",
+            "label": "Approach",
+            "href": "/approach/"
+        },
+        {
+            "key": "toolbox",
+            "label": "Toolbox",
+            "href": "/workbench/"
+        },
+        {
+            "key": "cv",
+            "label": "CV",
+            "href": "/cv/"
+        }
     ],
-    "contact": { "label": "Contact", "de": "Kontakt", "href": "/cv/#contact" },
+    "contact": {
+        "label": "Contact",
+        "href": "/cv/#contact"
+    },
     "sections": {
         "": "home",
         "systems": "work",
@@ -16,6 +41,8 @@
         "lab": "toolbox",
         "developer": "toolbox",
         "scenarios": "toolbox",
-        "cv": "cv"
+        "cv": "cv",
+        "proof": "proof",
+        "approach": "approach"
     }
 }

@@ -76,9 +76,11 @@ test('a problem selection exposes its two workflows and follows browser history'
     await expect.poll(contrast).toBeGreaterThanOrEqual(4.5);
 });
 
-test('the Work index presents three case files with real screens and German copy', async ({ page }) => {
+test('the Work index presents three case files with real screens', async ({ page }) => {
     await page.goto('/systems/');
-    await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
+    // The site-wide German switch is retired, so the page no longer opts in to it.
+    await expect(page.locator('body')).not.toHaveAttribute('data-i18n');
+    await expect(page.locator('.kw-lang')).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three systems and what I owned in each');
     const files = page.locator('.kw-casefile');
     await expect(files).toHaveCount(3);
@@ -87,10 +89,11 @@ test('the Work index presents three case files with real screens and German copy
         await expect(file.locator('.kw-screen img')).toHaveAttribute('src', /^\/screens\/.+\.jpg$/);
     }
     await expect(page.locator('.kw-stack-cards > .kw-casefile')).toHaveCount(2);
+    // A stored German preference from before the switch was retired changes nothing.
     await page.evaluate(() => localStorage.setItem('yok-lang', 'de'));
     await page.reload();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Drei Systeme und was ich in jedem verantwortet habe');
-    await expect(page).toHaveTitle(/^Projekte/);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Three systems and what I owned in each');
     await page.evaluate(() => localStorage.removeItem('yok-lang'));
 });
 
@@ -109,7 +112,21 @@ test('expanded demo retains the edited leave quote and returns to its launch con
     const demo = page.locator('#leave-engine');
     const expand = demo.getByRole('button', { name: 'Expand demo' });
     await expand.focus();
-    const start = await page.evaluate(() => scrollY);
+    // The page scrolls smoothly to the fragment now, so read the position once it has come to rest.
+    const start = await page.evaluate(
+        () =>
+            new Promise((resolve) => {
+                let last = scrollY;
+                let still = 0;
+                const tick = () => {
+                    still = scrollY === last ? still + 1 : 0;
+                    last = scrollY;
+                    if (still >= 12) resolve(last);
+                    else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }),
+    );
     await expand.press('Enter');
     await expect.poll(() => page.evaluate(() => document.fullscreenElement?.id)).toBe('leave-engine');
     await expect(page.locator('.section-rail')).toHaveJSProperty('inert', true);

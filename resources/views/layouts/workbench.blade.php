@@ -18,9 +18,9 @@
         <meta property="og:image:type" content="image/png">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer for operations teams.">
+        <meta property="og:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer who modernizes legacy systems.">
         <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer for operations teams.">
+        <meta name="twitter:image:alt" content="Kharbout Works logo beside the headline: TALL stack developer who modernizes legacy systems.">
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -41,9 +41,8 @@
         @vite('resources/js/workbench.ts', 'build')
         @livewireStyles
     </head>
-    {{-- Pages with German copy pass translated and deTitle through ->layoutData(); the rest render without them. --}}
-    <body id="page-top" class="kw-curtain flex min-h-dvh flex-col" @if ($translated ?? false) data-i18n @endif @isset($deTitle) data-de-title="{{ $deTitle }}" @endisset>
-        <x-kw.header :translated="$translated ?? false" />
+    <body id="page-top" class="kw-curtain flex min-h-dvh flex-col">
+        <x-kw.header />
         <main id="main-content" tabindex="-1" class="min-w-0 flex-1">
             {{ $slot }}
         </main>

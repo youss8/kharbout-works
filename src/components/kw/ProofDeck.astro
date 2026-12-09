@@ -1,0 +1,82 @@
+---
+/*
+ * The proof deck (.kw-deck): every proof in src/data/home.json as a tab, in one fixed stage. The
+ * approval race is live: src/lib/home-race.ts answers each lane with Home::approve()'s strings.
+ * resources/views/components/kw/proof-deck.blade.php renders the same markup for Laravel, where
+ * Livewire answers the race.
+ */
+import Evidence from './Evidence.astro';
+import ProofPanel from './ProofPanel.astro';
+
+interface Props {
+    proofs: any[];
+}
+const { proofs } = Astro.props;
+const lanes = [
+    ['a', 'Reviewer A'],
+    ['b', 'Reviewer B'],
+] as const;
+---
+
+<div class="kw-deck" data-tabs>
+    <div class="kw-tabs" role="tablist" aria-label="Proofs">
+        {proofs.map((proof, i) => (
+            <button
+                type="button"
+                role="tab"
+                id={`proof-tab-${proof.id}`}
+                aria-controls={`proof-${proof.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+            >
+                {proof.tab}
+            </button>
+        ))}
+    </div>
+    {proofs.map((proof) => (
+        <ProofPanel proof={proof} tabbed>
+            {proof.live === 'race' && (
+                <Fragment>
+                    {/* Live: src/lib/home-race.ts answers each lane with Home::approve()'s strings. */}
+                    <div class="kw-race" data-race x-data="homeRace">
+                        <div class="kw-race__lanes">
+                            {lanes.map(([lane, reviewer]) => (
+                                <div class="kw-race__lane">
+                                    <strong>{reviewer}</strong>
+                                    <button
+                                        class="kw-btn kw-btn--secondary kw-btn--sm"
+                                        type="button"
+                                        data-lane={lane}
+                                        x-on:click={`approve('${lane}')`}
+                                        x-bind:disabled={`answered('${lane}')`}
+                                    >
+                                        Approve v1
+                                    </button>
+                                    <p
+                                        class="kw-race__out"
+                                        data-out={lane}
+                                        aria-live="polite"
+                                        x-text={`text('${lane}')`}
+                                        x-bind:data-status={`status('${lane}')`}
+                                    >
+                                        Waiting
+                                    </p>
+                                </div>
+                            ))}
+                        </div>
+                        <div class="kw-cluster">
+                            <Evidence kind="recorded">Matches the recorded test</Evidence>
+                            <button
+                                class="kw-btn kw-btn--ghost kw-btn--sm"
+                                type="button"
+                                data-race-reset
+                                x-on:click="reset()"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </Fragment>
+            )}
+        </ProofPanel>
+    ))}
+</div>

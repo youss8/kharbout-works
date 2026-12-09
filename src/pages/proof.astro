@@ -1,0 +1,80 @@
+---
+/*
+ * Proof (T2 Index): the claims on this site that a reviewer can run, in one deck, and three ways
+ * to check the work independently. Copy comes from src/data/home.json.
+ */
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import PageHead from '../components/kw/PageHead.astro';
+import ProofDeck from '../components/kw/ProofDeck.astro';
+import content from '../data/home.json';
+import home from '../data/portfolio-home.json';
+
+const approval = `${home.repoUrl}/tree/main/kit/modules/approval-api`;
+const checks = [
+    {
+        title: 'Download it and run the tests',
+        text: 'The approval API is a small Laravel app with its acceptance tests. Run composer install, then composer test.',
+        href: '/developer/kharbout-approval-api.zip',
+        label: 'Download the app and tests',
+        arrow: '↓',
+        download: true,
+    },
+    {
+        title: 'Read the source',
+        text: 'Every proof links to the code behind it. Start with the action that settles the approval race.',
+        href: approval,
+        label: 'Open the source on GitHub',
+        arrow: '↗',
+    },
+    {
+        title: 'Use the tools on your own case',
+        text: 'The developer tools take your input: your SQL, your CSV edge cases, your workflow policy.',
+        href: '/developer/',
+        label: 'Open the developer tools',
+        arrow: '→',
+    },
+];
+---
+
+<BaseLayout
+    title="Proof you can run"
+    description="Runnable proof of Youssef Kharbout’s Laravel and Livewire work: a race-safe approval, workflow regression tests, SQL checks and stack parity."
+>
+    <div class="kw-wrap">
+        <PageHead
+            eyebrow="Proof"
+            title="Run the code before you read the CV"
+            lead="Four things I claim about my work, each with code that runs in your browser. Pick one and try to break it."
+        />
+        <section class="kw-section" aria-label="Runnable proof">
+            <ProofDeck proofs={content.proofs} />
+        </section>
+        <section class="kw-section" aria-labelledby="check-h">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow">Check it yourself</p>
+                    <h2 id="check-h">Three ways to verify the work</h2>
+                </div>
+            </div>
+            <ul class="kw-values" role="list">
+                {checks.map((check) => (
+                    <li>
+                        <h3>{check.title}</h3>
+                        <p>{check.text}</p>
+                        <a
+                            class="kw-btn kw-btn--secondary"
+                            style="justify-self: start"
+                            href={check.href}
+                            download={check.download}
+                        >
+                            {check.label}{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                {check.arrow}
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    </div>
+</BaseLayout>
