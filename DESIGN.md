@@ -340,7 +340,7 @@ The home page is the one page that does not use the `kw-` component set for its 
 - **Scenes, in order:** Intro (portrait inside the TALL letters, the name as the `h1`) → Thesis (band) → The cutover (the legacy sheet wipes into the application as the reader scrolls) → Selected work (a reel of six cards) → Proof (the live approval race) → Reach (four numbers, band) → Approach (six stacked habits) → Contact.
 - **Files:** `src/styles/kw/film.css` (classes prefixed `cine-`), `src/lib/kw/film.ts` and `film-scenes.ts` (GSAP ScrollTrigger and SplitText, Lenis), `resources/views/livewire/home.blade.php` and `src/pages/index.astro`. Copy lives in `src/data/home.json` under `film`.
 - **Still binding on the film:** colours come only from `--kw-*` tokens, so both themes work and the bands invert; the three site fonts; the CSS is the resting state, so the page reads in full with scripts off and with reduced motion; one `h1`; no sideways page scroll from 320px.
-- **Livewire:** only the race rig is live. Every scene the script pins, splits or wraps sits in a `wire:ignore` block, and the layers the script creates (grain, cursor, scene counter) go on `<body>`.
+- **Livewire:** only the race rig is live. Every scene the script pins, splits or wraps sits in a `wire:ignore` block, and the layers the script creates (cursor, scene counter) go on `<body>`.
 - Other pages keep T2 to T6 and the motion catalogue in section 8. Do not reuse `cine-` classes outside the home page.
 
 Every page header (`.kw-pagehead`) has: an optional mono eyebrow giving the **section name** (for example, `Toolbox · Developer tools`), the `h1`, one lead sentence that says what the reader can do here, and an optional action cluster.

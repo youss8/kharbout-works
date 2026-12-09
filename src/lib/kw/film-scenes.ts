@@ -9,8 +9,11 @@ import Lenis from 'lenis';
  * file only ever adds motion: with reduced motion it keeps the scene counter and nothing else.
  *
  * The page is a Livewire component on Laravel. Everything animated here sits inside a wire:ignore
- * block, and the layers this script creates (grain, cursor, scene counter) go on <body>, so a
+ * block, and the layers this script creates (cursor, scene counter) go on <body>, so a
  * round trip from the approval race never undoes them.
+ *
+ * Two effects were tried and removed for cost: a full-page film grain and a blend-mode counter.
+ * Together they cut WebKit from 60 to about 23 frames a second on this page.
  */
 
 const SEEN = 'kw-film-seen';
@@ -52,7 +55,6 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         }),
     );
 
-    grain();
     cursor();
     magnets();
     scenes();
@@ -357,32 +359,10 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             current = at;
             number.textContent = String(at + 1).padStart(2, '0');
             name.textContent = sections[at].dataset.scene ?? '';
-            // Blend mode turns the counter blue over the orange last scene, so it goes plain there.
-            hud.classList.toggle('is-plain', sections[at].classList.contains('cine-contact'));
         };
         update();
         addEventListener('scroll', update, { passive: true });
         addEventListener('resize', update, { passive: true });
-    }
-
-    /** Film grain: one small canvas of random specks, tiled over the page. */
-    function grain(): void {
-        const canvas = doc.createElement('canvas');
-        canvas.width = canvas.height = 160;
-        const context = canvas.getContext('2d');
-        if (!context) return;
-        const image = context.createImageData(canvas.width, canvas.height);
-        for (let i = 0; i < image.data.length; i += 4) {
-            const shade = Math.random() * 255;
-            image.data[i] = image.data[i + 1] = image.data[i + 2] = shade;
-            image.data[i + 3] = 255;
-        }
-        context.putImageData(image, 0, 0);
-        const layer = doc.createElement('div');
-        layer.className = 'cine-grain';
-        layer.setAttribute('aria-hidden', 'true');
-        layer.style.backgroundImage = `url(${canvas.toDataURL()})`;
-        doc.body.append(layer);
     }
 
     /** The logo's cursor, loose on the page: a dot that grows a verb over anything actionable in the film. */
