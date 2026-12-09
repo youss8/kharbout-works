@@ -26,7 +26,7 @@ const sections = [
     description="Run an approval workflow with a React status gate, scoped inbox and audit history. Download the tested starter and its permission matrix."
 >
     <div class="kw-wrap">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -69,7 +69,7 @@ const sections = [
         </header>
 
         <div class="kw-with-aside kw-with-aside--end">
-            <div class="kw-stack" style="--space: var(--kw-s8)">
+            <div class="kw-stack vx-recipe" style="--space: var(--kw-s8)">
                 <section class="kw-stack" id="try" aria-labelledby="try-heading">
                     <h2 id="try-heading">Try the approval desk</h2>
                     <p class="kw-muted kw-prose">
@@ -128,7 +128,12 @@ npm run dev</code></pre>
                 aria-label="About this recipe"
                 style="--space: var(--kw-s5)"
             >
-                <nav class="kw-stack" aria-labelledby="recipe-toc" style="--space: var(--kw-s2)">
+                <nav
+                    class="kw-stack vx-toc"
+                    aria-labelledby="recipe-toc"
+                    style="--space: var(--kw-s2)"
+                    data-spy
+                >
                     <p class="kw-eyebrow" id="recipe-toc">
                         On this page
                     </p>
@@ -162,7 +167,12 @@ npm run dev</code></pre>
         </div>
     </div>
 
-    <section class="kw-section" id="related" aria-labelledby="related-heading">
+    <section
+        class="kw-band vx-join"
+        id="related"
+        aria-labelledby="related-heading"
+        data-scrub="view"
+    >
         <div class="kw-wrap">
             <div class="kw-sechead">
                 <div>
@@ -176,7 +186,7 @@ npm run dev</code></pre>
                     </span>
                 </a>
             </div>
-            <ul class="kw-cards" role="list">
+            <ul class="kw-cards vx-join__parts" role="list">
                 {kits.map((item) => {
                     const evidence = kitEvidence(item.id);
                     return (
@@ -196,6 +206,9 @@ npm run dev</code></pre>
                             </h3>
                             <p class="kw-card__text">{item.data.summary}</p>
                             <p class="kw-small kw-mono">{item.data.sourceIds.join(' · ')}</p>
+                            <span class="vx-no" aria-hidden="true">
+                                {String(item.data.order).padStart(2, '0')}
+                            </span>
                         </li>
                     );
                 })}

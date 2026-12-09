@@ -29,6 +29,14 @@ const sources = (['SYS-01', 'SYS-02', 'SYS-03', 'Cross-System'] as const).map((k
 ]);
 const citedIds = new Set(items.flatMap((item) => item.data.sourceIds)).size;
 const stacks = ['Alpine', 'React', 'Livewire'];
+// The catalogue as an exploded drawing: one tray per tier, flagship tray on top.
+const trays = [...tiers].reverse().map((tier) => ({
+    ...tier,
+    code: tier.label.slice(0, 2),
+    name: tier.label.slice(3),
+    kits: gallery.filter((item) => String(item.data.tier) === tier.value),
+}));
+const pad = (order: number) => String(order).padStart(2, '0');
 ---
 
 <BaseLayout
@@ -41,7 +49,7 @@ const stacks = ['Alpine', 'React', 'Livewire'];
 >
     <div class="kw-wrap">
         <component-vault data-aliases={JSON.stringify(supersededBy)}>
-            <header class="kw-pagehead">
+            <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
                 <nav class="kw-crumbs" aria-label="Breadcrumb">
                     <ol>
                         <li>
@@ -70,6 +78,37 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                         </span>
                     </a>
                 </div>
+                <nav class="vx-stack" aria-label="Filter the catalogue by tier">
+                    <div class="vx-stack__rig" aria-hidden="true">
+                        <div class="vx-stack__iso">
+                            {trays.map((tray) => (
+                                <span
+                                    class="vx-plate"
+                                    data-t={tray.value}
+                                    style={'--i: ' + (Number(tray.value) - 1)}
+                                >
+                                    {tray.kits.map(() => (
+                                        <i />
+                                    ))}
+                                </span>
+                            ))}
+                        </div>
+                        <span class="vx-stack__axis" />
+                    </div>
+                    <ol class="vx-stack__tags">
+                        {trays.map((tray) => (
+                            <li data-t={tray.value} style={'--i: ' + (Number(tray.value) - 1)}>
+                                <a href={'/vault/?tier=' + tray.value} data-tier-jump={tray.value}>
+                                    <b>{tray.name}</b>
+                                    <span>
+                                        {tray.code} · {tray.count} kits
+                                    </span>
+                                </a>
+                            </li>
+                        ))}
+                    </ol>
+                    <p class="vx-stack__fig">Fig. 1 · Pick a tier to filter</p>
+                </nav>
             </header>
 
             <section aria-label="Kit gallery" data-gallery>
@@ -176,71 +215,94 @@ const stacks = ['Alpine', 'React', 'Livewire'];
 
                 <nav aria-label="Component patterns">
                     <ul class="kw-cards" role="list" style="--min: 20rem" data-kits>
-                        {gallery.map((item) => {
-                            const evidence = kitEvidence(item.id);
-                            const systems = kitSystems(item.data.sourceSystems);
-                            return (
-                                <li
-                                    class="kw-card"
-                                    data-id={item.id}
-                                    data-order={item.data.order}
-                                    data-tier={item.data.tier}
-                                    data-sources={item.data.sourceSystems.join(' ')}
-                                    data-category={item.data.category}
-                                    data-keywords={[
-                                        item.id,
-                                        item.data.title,
-                                        item.data.category,
-                                        item.data.sourceSystem,
-                                        systems,
-                                        tierLabels[item.data.tier],
-                                        item.data.summary,
-                                        ...item.data.sourceIds,
-                                        ...item.data.interactionSpecs,
-                                    ]
-                                        .join(' ')
-                                        .toLowerCase()}
-                                >
-                                    <div class="kw-card__meta">
-                                        <span class="kw-eyebrow">
-                                            {kitNumber(item.data.order)} ·{' '}
-                                            {tierLabels[item.data.tier]}
-                                        </span>
-                                        <span
-                                            class={'kw-evidence kw-evidence--' + evidence.modifier}
-                                        >
-                                            {evidence.label}
-                                        </span>
-                                    </div>
-                                    <h2 class="kw-card__title">
-                                        <a
-                                            class="kw-card__link"
-                                            href={'#' + item.id}
-                                            data-id={item.id}
-                                        >
-                                            {item.data.title}
-                                        </a>
-                                    </h2>
-                                    <p class="kw-card__text">{item.data.summary}</p>
-                                    <p class="kw-small">
-                                        <span class="kw-sr">Source entries: </span>
-                                        <span class="kw-mono">
-                                            {item.data.sourceIds.join(' · ')}
-                                        </span>
+                        {trays.map((tray) => (
+                            <Fragment>
+                                <li class="vx-floor" data-floor={tray.value} data-scrub="view">
+                                    <span class="vx-floor__no" aria-hidden="true">
+                                        {tray.code}
+                                    </span>
+                                    <p class="vx-floor__name">
+                                        <span class="kw-sr">Tier {tray.value}: </span>
+                                        {tray.name}
                                     </p>
-                                    <div class="kw-card__foot">
-                                        {stacks.map((stack) => (
-                                            <span class="kw-tag">{stack}</span>
-                                        ))}
-                                        <span class="kw-small">
-                                            {systems}
-                                            {item.data.provenance === 'observed-plus-spec' &&
-                                                ' · with clean-room addition'}
-                                        </span>
-                                    </div>
+                                    <p class="vx-floor__count" data-floor-count={tray.count}>
+                                        {tray.count} kits
+                                    </p>
                                 </li>
-                            );
-                        })}
+                                {tray.kits.map((item) => {
+                                    const evidence = kitEvidence(item.id);
+                                    const systems = kitSystems(item.data.sourceSystems);
+                                    return (
+                                        <li
+                                            class="kw-card"
+                                            data-id={item.id}
+                                            data-order={item.data.order}
+                                            data-tier={item.data.tier}
+                                            data-sources={item.data.sourceSystems.join(' ')}
+                                            data-category={item.data.category}
+                                            data-keywords={[
+                                                item.id,
+                                                item.data.title,
+                                                item.data.category,
+                                                item.data.sourceSystem,
+                                                systems,
+                                                tierLabels[item.data.tier],
+                                                item.data.summary,
+                                                ...item.data.sourceIds,
+                                                ...item.data.interactionSpecs,
+                                            ]
+                                                .join(' ')
+                                                .toLowerCase()}
+                                        >
+                                            <div class="kw-card__meta">
+                                                <span class="kw-eyebrow">
+                                                    {kitNumber(item.data.order)} ·{' '}
+                                                    {tierLabels[item.data.tier]}
+                                                </span>
+                                                <span
+                                                    class={
+                                                        'kw-evidence kw-evidence--' +
+                                                        evidence.modifier
+                                                    }
+                                                >
+                                                    {evidence.label}
+                                                </span>
+                                            </div>
+                                            <h2 class="kw-card__title">
+                                                <a
+                                                    class="kw-card__link"
+                                                    href={'#' + item.id}
+                                                    data-id={item.id}
+                                                >
+                                                    {item.data.title}
+                                                </a>
+                                            </h2>
+                                            <p class="kw-card__text">{item.data.summary}</p>
+                                            <p class="kw-small">
+                                                <span class="kw-sr">Source entries: </span>
+                                                <span class="kw-mono">
+                                                    {item.data.sourceIds.join(' · ')}
+                                                </span>
+                                            </p>
+                                            <div class="kw-card__foot">
+                                                {stacks.map((stack) => (
+                                                    <span class="kw-tag">{stack}</span>
+                                                ))}
+                                                <span class="kw-small">
+                                                    {systems}
+                                                    {item.data.provenance ===
+                                                        'observed-plus-spec' &&
+                                                        ' · with clean-room addition'}
+                                                </span>
+                                            </div>
+                                            <span class="vx-no" aria-hidden="true">
+                                                {pad(item.data.order)}
+                                            </span>
+                                        </li>
+                                    );
+                                })}
+                            </Fragment>
+                        ))}
                     </ul>
                 </nav>
                 <div class="kw-empty" hidden data-empty>
@@ -259,7 +321,7 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                     </span>{' '}
                     Back to kit gallery
                 </a>
-                {items.map((item) => {
+                {items.map((item, index) => {
                     const evidence = kitEvidence(item.id);
                     const spec = kitTests(item.id);
                     const earlier = Object.entries(supersededBy).filter(([, id]) => id === item.id);
@@ -271,6 +333,9 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                             aria-labelledby={item.id + '-title'}
                         >
                             <header class="kw-kit__head">
+                                <span class="vx-no" aria-hidden="true">
+                                    {pad(item.data.order)}
+                                </span>
                                 <p class="kw-eyebrow">
                                     {kitNumber(item.data.order)} · {tierLabels[item.data.tier]} ·{' '}
                                     {item.data.category}
@@ -369,6 +434,26 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                                     </dl>
                                 </aside>
                             </div>
+                            <nav class="vx-pager" aria-label="Neighbouring kits">
+                                {[
+                                    ['Previous', items[index - 1]] as const,
+                                    ['Next', items[index + 1]] as const,
+                                ].map(
+                                    ([label, other]) =>
+                                        other && (
+                                            <a
+                                                class={'vx-pager__' + label.toLowerCase()}
+                                                href={'#' + other.id}
+                                                data-id={other.id}
+                                            >
+                                                <span>
+                                                    {label} · {kitNumber(other.data.order)}
+                                                </span>
+                                                <b>{other.data.title}</b>
+                                            </a>
+                                        ),
+                                )}
+                            </nav>
                         </article>
                     );
                 })}
@@ -400,6 +485,8 @@ const stacks = ['Alpine', 'React', 'Livewire'];
             const empty = gallery.querySelector<HTMLElement>('[data-empty]')!;
             const emptyText = empty.querySelector<HTMLElement>('[data-empty-text]')!;
             const clears = [...gallery.querySelectorAll<HTMLButtonElement>('[data-clear]')];
+            const floors = [...list.querySelectorAll<HTMLElement>('[data-floor]')];
+            const jumps = [...this.querySelectorAll<HTMLAnchorElement>('a[data-tier-jump]')];
             const aliases: Record<string, string> = JSON.parse(this.dataset.aliases!);
             let tier = '',
                 lastOrder = '',
@@ -449,6 +536,17 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                             : cards;
                     list.append(...sequence);
                     lastOrder = sort.value;
+                }
+                // The tier floors follow the chosen order (vault.css) and count what is showing.
+                this.dataset.order = sort.value;
+                for (const floor of floors) {
+                    const all = cards.filter((card) => card.dataset.tier === floor.dataset.floor);
+                    const showing = all.filter((card) => !card.hidden).length;
+                    floor.hidden = showing === 0;
+                    floor.querySelector('[data-floor-count]')!.textContent =
+                        showing === all.length
+                            ? all.length + ' kits'
+                            : showing + ' of ' + all.length + ' kits';
                 }
                 tiers.forEach((button) =>
                     button.setAttribute('aria-pressed', String(button.dataset.tierFilter === tier)),
@@ -535,6 +633,25 @@ const stacks = ['Alpine', 'React', 'Livewire'];
                 button.addEventListener('click', () => {
                     tier = button.dataset.tierFilter!;
                     filtersChanged(true);
+                }),
+            );
+            // A tray in the title drawing filters the catalogue to its tier and brings it into view.
+            jumps.forEach((jump) =>
+                jump.addEventListener('click', (event) => {
+                    if (event.button || event.altKey || event.ctrlKey || event.metaKey) return;
+                    if (event.shiftKey) return;
+                    event.preventDefault();
+                    tier = jump.dataset.tierJump!;
+                    filtersChanged(true);
+                    gallery.scrollIntoView({
+                        block: 'start',
+                        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches
+                            ? 'auto'
+                            : 'smooth',
+                    });
+                    tiers
+                        .find((button) => button.dataset.tierFilter === tier)
+                        ?.focus({ preventScroll: true });
                 }),
             );
             refine.addEventListener('click', () => {

@@ -3,6 +3,7 @@ import OperationsScenario from '../../components/demos/OperationsScenario';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import WorkspaceHead from '../../components/layout/WorkspaceHead.astro';
 import { profile } from '../../data/profile';
+import { timesheetActions } from '../../lib/operations-scenarios';
 import '../../styles/operations-scenarios.css';
 
 export function getStaticPaths() {
@@ -19,6 +20,12 @@ export function getStaticPaths() {
                 demo: '#kpi-cockpit',
                 source: 'src/lib/kernels/pooledRatio.ts',
                 test: 'tests/workbench/sys03.spec.mjs#L14',
+                acts: [
+                    'Site returns',
+                    'Choose a calculation',
+                    'A return arrives after the cutoff',
+                    'Decision record',
+                ],
             },
         },
         {
@@ -33,12 +40,13 @@ export function getStaticPaths() {
                 demo: '#attendance-amend',
                 source: 'src/components/demos/hr-alpine.js',
                 test: 'tests/workbench/sys02.spec.mjs#L60',
+                acts: [...timesheetActions.map(({ label }) => label), 'Decision record'],
             },
         },
     ];
 }
 
-const { kind, title, crumb, description, system, demo, source, test } = Astro.props;
+const { kind, title, crumb, description, system, demo, source, test, acts } = Astro.props;
 const sourceRef =
     import.meta.env.PUBLIC_SOURCE_REF ||
     process.env.VERCEL_GIT_COMMIT_SHA ||
@@ -54,19 +62,28 @@ const evidence = [
 ---
 
 <BaseLayout title={title} description={description}>
-    <div class="scenario-page kw-wrap kw-wrap--wide">
+    <div class="scenario-page kw-wrap kw-wrap--wide" data-kind={kind}>
         <WorkspaceHead
             {title}
             {description}
             crumbs={[{ label: 'Toolbox', href: '/workbench/' }]}
             current={crumb}
+            slate="?"
         >
             <span class="kw-evidence kw-evidence--synthetic">Fictional data</span>
             <a class="kw-small" href={system}>
                 Read the case study
             </a>
         </WorkspaceHead>
-        <div class="kw-workspace">
+        <div class="kw-workspace sc-stage">
+            <!-- The storyboard: the scenario's steps in order. CSS lights the one the reader has reached. -->
+            <ol class="sc-acts" aria-label="Steps in this scenario">
+                {acts.map((act) => (
+                    <li>
+                        <span>{act}</span>
+                    </li>
+                ))}
+            </ol>
             <OperationsScenario client:load {kind} {evidence} />
             <noscript>
                 <p class="kw-callout">

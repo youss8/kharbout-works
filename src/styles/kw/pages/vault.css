@@ -76,7 +76,8 @@ component-vault[data-view='kit'] .kw-pagehead > :not(h1, .kw-crumbs) {
 }
 .kw-kit:focus-visible {
     box-shadow: none;
-    outline-offset: var(--kw-s2);
+    outline: 2px solid color-mix(in srgb, var(--kw-ink) 45%, transparent);
+    outline-offset: var(--kw-s3);
 }
 .kw-kit__head {
     display: grid;
@@ -199,4 +200,654 @@ vault-code-tabs [data-source][data-loading]::before {
         max-block-size: 12rem;
         overflow: auto;
     }
+}
+
+/* =====================================================================================
+   The exploded drawing: the Vault's own set piece.
+
+   A kit is a box of parts, so the family is drawn the way a kit's instructions are: as an
+   exploded view. On the catalogue the four tiers stand as four trays in axonometric projection
+   beside the title, and they lift apart as the page starts to scroll. The catalogue below is the
+   same four trays laid flat: one floor per tier, each kit a numbered part. An open kit takes its
+   part number as its title card, and the recipe ends with its three parts sliding together.
+
+   Rules outside `.kw-scrub` and outside the scroll-timeline block are the resting drawing.
+   ===================================================================================== */
+
+/* The distance between two trays, in px. Registered so one scroll animation can drive every part. */
+@property --vx-gap {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 58;
+}
+
+/* A part number, outlined: on a card, on an open kit and on the recipe's parts. */
+.vx-no {
+    position: absolute;
+    z-index: -1;
+    color: var(--kw-surface);
+    font: 800 clamp(5rem, 3rem + 5vw, 7.5rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 16%, var(--kw-surface));
+    paint-order: stroke fill;
+    pointer-events: none;
+    user-select: none;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-reel-ease);
+}
+
+/* ---------- 1. The title drawing: four trays ---------- */
+.vx-stack {
+    display: none;
+}
+@media (min-width: 1024px) {
+    component-vault:not([data-view='kit']) .kw-pagehead[data-reel] {
+        --vx-s: clamp(9rem, 14.5vw, 13.5rem);
+        --vx-dw: calc(var(--vx-s) * 1.4142);
+        --vx-dh: calc(var(--vx-s) * 0.7494);
+        --vx-tags: 13.25rem;
+        --vx-rest: calc(var(--vx-dh) + 3 * 58 * 0.848px);
+        --vx-w: calc(var(--vx-dw) + var(--vx-tags));
+        --vx-room: calc(100% - var(--vx-w) - var(--kw-s6));
+        min-height: calc(var(--vx-rest) + 15rem);
+    }
+    /* The drawing takes the place of the destination's outlined name. */
+    component-vault:not([data-view='kit'])
+        .kw-pagehead[data-reel]:not(.kw-pagehead--compact)::before {
+        display: none;
+    }
+    component-vault:not([data-view='kit']) .kw-pagehead[data-reel]:not(.kw-pagehead--compact) h1 {
+        max-width: min(20ch, var(--vx-room));
+    }
+    component-vault:not([data-view='kit'])
+        .kw-pagehead[data-reel]:not(.kw-pagehead--compact)
+        > .kw-lead {
+        max-width: min(46ch, var(--vx-room));
+    }
+    /* The stack stands above the row of actions, which keeps the full width. */
+    .vx-stack {
+        position: absolute;
+        inset-inline-end: 0;
+        inset-block-end: calc(clamp(2.5rem, 6vh, 4rem) + 48px + var(--kw-s5));
+        display: block;
+        width: var(--vx-w);
+    }
+    .vx-stack__rig {
+        position: relative;
+        width: var(--vx-dw);
+        height: var(--vx-rest);
+    }
+    /* A square seen from above and from one corner: 58 degrees of tilt, 45 of turn, no perspective. */
+    .vx-stack__iso {
+        position: absolute;
+        inset-inline-start: calc((var(--vx-dw) - var(--vx-s)) / 2);
+        inset-block-end: calc((var(--vx-dh) - var(--vx-s)) / 2);
+        width: var(--vx-s);
+        height: var(--vx-s);
+        transform: rotateX(58deg) rotateZ(-45deg);
+        transform-style: preserve-3d;
+    }
+    .vx-plate {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 9%;
+        padding: 13%;
+        border: 2px solid var(--kw-ink);
+        border-radius: 12px;
+        background: var(--kw-surface);
+        /* An offset along the tray's own diagonal reads as its thickness, straight down the page. */
+        box-shadow: -7px 7px 0 0 var(--kw-ink);
+        transform: translateZ(calc(var(--i) * var(--vx-gap) * 1px));
+        transform-style: preserve-3d;
+        transition: background-color var(--kw-base) var(--kw-ease);
+    }
+    /* One block per kit in the tier; the parts lift off their tray as the stack opens. */
+    .vx-plate i {
+        border-radius: 4px;
+        background: var(--kw-signal);
+        transform: translateZ(calc((var(--vx-gap) - 58) * 0.5px));
+        transition: background-color var(--kw-base) var(--kw-ease);
+    }
+    /* The construction line through the trays' left corners. */
+    .vx-stack__axis {
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-end: calc(var(--vx-dh) / 2);
+        width: 1px;
+        height: calc(3 * 112 * 0.848px);
+        background: repeating-linear-gradient(to top, var(--kw-ink-3) 0 4px, transparent 4px 9px);
+        clip-path: inset(calc((112 - var(--vx-gap)) * 3 * 0.848px) 0 0 0);
+    }
+    .vx-stack__tags {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: var(--vx-dw);
+        width: var(--vx-tags);
+        height: var(--vx-rest);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    /* Each label hangs off the right corner of its tray and rises with it. */
+    .vx-stack__tags li {
+        position: absolute;
+        inset-inline-start: 0;
+        inset-block-end: calc(var(--vx-dh) / 2);
+        display: flex;
+        align-items: center;
+        gap: var(--kw-s2);
+        transform: translateY(calc(50% - var(--i) * var(--vx-gap) * 0.848px));
+        white-space: nowrap;
+    }
+    .vx-stack__tags li::before {
+        content: '';
+        flex: none;
+        width: 1.25rem;
+        height: 1px;
+        background: var(--kw-ink);
+        transform-origin: 0 50%;
+        transition: transform var(--kw-slow) var(--kw-reel-ease);
+    }
+    .vx-stack__tags a {
+        display: grid;
+        gap: 1px;
+        padding: var(--kw-s1) var(--kw-s2);
+        border-radius: var(--kw-r-md);
+        color: var(--kw-ink);
+        text-decoration: none;
+    }
+    .vx-stack__tags b {
+        font: 800 1.15rem / 1 var(--kw-font-display);
+        font-stretch: 78%;
+        font-variation-settings: 'wdth' 78;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        transition: color var(--kw-base) var(--kw-ease);
+    }
+    .vx-stack__tags span {
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.3 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .vx-stack__tags a:hover b {
+        color: var(--kw-signal-strong);
+    }
+    .vx-stack__tags li:has(a:is(:hover, :focus-visible))::before {
+        transform: scaleX(1.6);
+    }
+    /* The caption sits under the labels, in the corner the lowest tray leaves free. */
+    .vx-stack__fig {
+        position: absolute;
+        display: none;
+        inset-block-end: 0;
+        inset-inline-start: calc(var(--vx-dw) + 1.25rem + var(--kw-s2) + var(--kw-s2));
+        inset-inline-end: 0;
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.5 var(--kw-font-mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+    @media (min-width: 1280px) {
+        .vx-stack__fig {
+            display: block;
+        }
+    }
+    /* The tray being pointed at, and the tier the catalogue is filtered to, are filled in signal. */
+    .vx-stack:has(li[data-t='1'] a:is(:hover, :focus-visible)) .vx-plate[data-t='1'],
+    .vx-stack:has(li[data-t='2'] a:is(:hover, :focus-visible)) .vx-plate[data-t='2'],
+    .vx-stack:has(li[data-t='3'] a:is(:hover, :focus-visible)) .vx-plate[data-t='3'],
+    .vx-stack:has(li[data-t='4'] a:is(:hover, :focus-visible)) .vx-plate[data-t='4'],
+    component-vault:has([data-tier-filter='1'][aria-pressed='true']) .vx-plate[data-t='1'],
+    component-vault:has([data-tier-filter='2'][aria-pressed='true']) .vx-plate[data-t='2'],
+    component-vault:has([data-tier-filter='3'][aria-pressed='true']) .vx-plate[data-t='3'],
+    component-vault:has([data-tier-filter='4'][aria-pressed='true']) .vx-plate[data-t='4'] {
+        background: var(--kw-signal);
+    }
+    .vx-stack:has(li[data-t='1'] a:is(:hover, :focus-visible)) .vx-plate[data-t='1'] i,
+    .vx-stack:has(li[data-t='2'] a:is(:hover, :focus-visible)) .vx-plate[data-t='2'] i,
+    .vx-stack:has(li[data-t='3'] a:is(:hover, :focus-visible)) .vx-plate[data-t='3'] i,
+    .vx-stack:has(li[data-t='4'] a:is(:hover, :focus-visible)) .vx-plate[data-t='4'] i,
+    component-vault:has([data-tier-filter='1'][aria-pressed='true']) .vx-plate[data-t='1'] i,
+    component-vault:has([data-tier-filter='2'][aria-pressed='true']) .vx-plate[data-t='2'] i,
+    component-vault:has([data-tier-filter='3'][aria-pressed='true']) .vx-plate[data-t='3'] i,
+    component-vault:has([data-tier-filter='4'][aria-pressed='true']) .vx-plate[data-t='4'] i {
+        background: var(--kw-ink);
+    }
+    component-vault:has([data-tier-filter='1'][aria-pressed='true']) .vx-stack__tags [data-t='1'] b,
+    component-vault:has([data-tier-filter='2'][aria-pressed='true']) .vx-stack__tags [data-t='2'] b,
+    component-vault:has([data-tier-filter='3'][aria-pressed='true']) .vx-stack__tags [data-t='3'] b,
+    component-vault:has([data-tier-filter='4'][aria-pressed='true'])
+        .vx-stack__tags
+        [data-t='4']
+        b {
+        color: var(--kw-signal-strong);
+    }
+
+    /* The stack opens over the first two thirds of a screen of scrolling. */
+    @supports (animation-timeline: scroll()) {
+        @media (prefers-reduced-motion: no-preference) {
+            .vx-stack__rig,
+            .vx-stack__tags {
+                animation: vx-open linear both;
+                animation-timeline: scroll(root);
+                animation-range: 0 62vh;
+            }
+        }
+    }
+}
+@keyframes vx-open {
+    to {
+        --vx-gap: 112;
+    }
+}
+
+/* ---------- 2. The catalogue: the trays laid flat ---------- */
+[data-gallery] {
+    scroll-margin-block-start: calc(72px + var(--kw-s4));
+}
+@media (min-width: 1360px) {
+    component-vault .kw-filterbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        column-gap: var(--kw-s6);
+    }
+    component-vault .kw-vault__refine {
+        grid-column: 1 / -1;
+    }
+    component-vault .kw-vault__query > .kw-field {
+        flex-basis: 11rem;
+    }
+    component-vault .kw-vault__query {
+        flex-wrap: nowrap;
+        align-items: start;
+    }
+    component-vault .kw-vault__query > [data-refine] {
+        margin-block-start: calc(var(--kw-text-sm) * 1.5 + var(--kw-s1));
+    }
+}
+
+/* A floor opens each tier. The floors and their kits keep the order the reader chose. */
+.vx-floor {
+    position: relative;
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: var(--kw-s2) var(--kw-s5);
+    margin-inline: -4px;
+    padding: var(--kw-s7) 4px var(--kw-s4);
+    overflow: clip;
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.vx-floor__no {
+    grid-row: span 2;
+    color: var(--kw-paper);
+    font: 800 clamp(4.75rem, 2rem + 10vw, 11rem) / 0.78 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 38%, var(--kw-paper));
+    paint-order: stroke fill;
+}
+.vx-floor__name {
+    align-self: end;
+    font: 800 clamp(1.75rem, 0.9rem + 3.4vw, 4rem) / 0.9 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.vx-floor__count {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.vx-floor__count::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+[data-kits] > [data-floor='4'] {
+    order: 1;
+}
+[data-kits] > [data-tier='4'] {
+    order: 2;
+}
+[data-kits] > [data-floor='3'] {
+    order: 3;
+}
+[data-kits] > [data-tier='3'] {
+    order: 4;
+}
+[data-kits] > [data-floor='2'] {
+    order: 5;
+}
+[data-kits] > [data-tier='2'] {
+    order: 6;
+}
+[data-kits] > [data-floor='1'] {
+    order: 7;
+}
+[data-kits] > [data-tier='1'] {
+    order: 8;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-floor='1'] {
+    order: 1;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-tier='1'] {
+    order: 2;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-floor='2'] {
+    order: 3;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-tier='2'] {
+    order: 4;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-floor='3'] {
+    order: 5;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-tier='3'] {
+    order: 6;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-floor='4'] {
+    order: 7;
+}
+component-vault[data-order='catalogue'] [data-kits] > [data-tier='4'] {
+    order: 8;
+}
+
+/* A kit in the catalogue is a numbered part. */
+[data-kits] > .kw-card,
+.vx-join__parts > .kw-card {
+    isolation: isolate;
+    overflow: hidden;
+}
+[data-kits] > .kw-card > .vx-no,
+.vx-join__parts > .kw-card > .vx-no {
+    inset-inline-end: var(--kw-s4);
+    inset-block-end: -0.1em;
+}
+[data-kits] .kw-card__foot > .kw-small {
+    flex-basis: 100%;
+    max-width: calc(100% - 7.5rem);
+}
+[data-kits] .kw-card__title {
+    font-size: clamp(1.5rem, 1.25rem + 0.7vw, 1.9rem);
+    font-variation-settings: 'wdth' 86;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+}
+[data-kits] > .kw-card:has(.kw-card__link:is(:hover, :focus-visible)) > .vx-no,
+.vx-join__parts > .kw-card:has(.kw-card__link:is(:hover, :focus-visible)) > .vx-no {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+    transform: translateY(-0.06em);
+}
+
+/* The floor's numeral and name arrive from either side and its rule is drawn as it is reached. */
+.vx-floor::after {
+    content: '';
+    position: absolute;
+    inset-inline: 4px;
+    inset-block-end: 0;
+    height: 2px;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+}
+.kw-scrub .vx-floor {
+    --vx-in: clamp(0, calc((0.3 - var(--p, 1)) * 4.2), 1);
+}
+.kw-scrub .vx-floor__no {
+    opacity: calc(1 - var(--vx-in) * 0.7);
+    transform: translate3d(calc(var(--vx-in) * -2.5rem), 0, 0);
+}
+.kw-scrub .vx-floor__name,
+.kw-scrub .vx-floor__count {
+    opacity: calc(1 - var(--vx-in));
+    transform: translate3d(calc(var(--vx-in) * 5rem), 0, 0);
+}
+.kw-scrub .vx-floor::after {
+    transform: scaleX(clamp(0, calc((var(--p, 1) - 0.06) * 3.4), 1));
+}
+/* Each part is seated as it comes onto the screen. Once it is fully in view the page is at rest. */
+@supports (animation-timeline: view()) {
+    .kw-scrub [data-kits] > .kw-card {
+        animation: vx-seat linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+    }
+}
+@keyframes vx-seat {
+    from {
+        opacity: 0.15;
+        transform: perspective(1400px) translate3d(0, 3.5rem, 0) rotateX(-16deg) scale(0.95);
+    }
+}
+
+/* ---------- 3. An open kit: the part on its own sheet ---------- */
+component-vault[data-view='kit'] .kw-pagehead[data-reel]:not(.kw-pagehead--compact) {
+    min-height: 0;
+    padding-block: var(--kw-s5) var(--kw-s3);
+}
+component-vault[data-view='kit'] .kw-pagehead[data-reel]:not(.kw-pagehead--compact) h1 {
+    max-width: none;
+    font-size: var(--kw-text-xl);
+    font-variation-settings: normal;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+.kw-kit__head {
+    position: relative;
+    isolation: isolate;
+    gap: var(--kw-s4);
+    padding-block: var(--kw-s5) var(--kw-s6);
+    overflow: clip;
+}
+.kw-kit__head > .vx-no {
+    inset-block-start: var(--kw-s3);
+    inset-inline-end: 0;
+    color: var(--kw-paper);
+    font-size: clamp(7rem, 2rem + 19vw, 18rem);
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 15%, var(--kw-paper));
+}
+.kw-kit__head > .kw-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    letter-spacing: 0.08em;
+}
+.kw-kit__head > .kw-eyebrow::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.kw-kit__head h2 {
+    max-width: 17ch;
+    font-size: clamp(2.25rem, 1.3rem + 4vw, 5rem);
+    font-variation-settings: 'wdth' 82;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.kw-kit__head > .kw-lead {
+    max-width: 48ch;
+}
+/* The part before and the part after, so a reader can leaf through the kits without the gallery. */
+.vx-pager {
+    display: grid;
+    gap: var(--kw-s4);
+    padding-block-start: var(--kw-s6);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.vx-pager a {
+    display: grid;
+    gap: var(--kw-s2);
+    align-content: start;
+    padding: var(--kw-s5);
+    border: 1px solid var(--kw-line);
+    border-radius: 20px;
+    background: var(--kw-surface);
+    color: var(--kw-ink);
+    text-decoration: none;
+    transition:
+        border-color var(--kw-base) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-reel-ease);
+}
+.vx-pager span {
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.vx-pager b {
+    font: 700 clamp(1.25rem, 1rem + 1vw, 1.75rem) / 1.05 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.vx-pager a:hover {
+    border-color: var(--kw-ink);
+}
+@media (min-width: 640px) {
+    .vx-pager {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vx-pager__next {
+        grid-column: 2;
+        justify-items: end;
+        text-align: end;
+    }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .vx-pager__previous:hover {
+        transform: translateX(-4px);
+    }
+    .vx-pager__next:hover {
+        transform: translateX(4px);
+    }
+}
+
+/* ---------- 4. The recipe: three parts, joined ---------- */
+.vx-recipe {
+    counter-reset: vx-step;
+}
+.vx-recipe > section > h2 {
+    counter-increment: vx-step;
+    padding-block-start: var(--kw-s5);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.vx-recipe > section > h2::before {
+    content: counter(vx-step, decimal-leading-zero);
+    display: block;
+    margin-block-end: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+.vx-toc a[aria-current='true'],
+.kw-source-outline a[aria-current='true'] {
+    color: var(--kw-ink);
+    font-weight: 700;
+    box-shadow: inset 2px 0 0 var(--kw-signal);
+}
+.vx-join {
+    margin-block-start: var(--kw-section);
+    overflow: clip;
+}
+.vx-join__parts > .kw-card {
+    border-color: var(--kw-line-strong);
+    padding-block-end: var(--kw-s8);
+}
+.vx-join__parts .kw-card__title {
+    font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+@media (min-width: 1024px) {
+    .vx-join__parts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    /* The three parts start apart, as in the drawing, and close into one piece as they are read. */
+    .kw-scrub .vx-join {
+        --vx-apart: clamp(0, calc((0.46 - var(--p, 1)) * 3.6), 1);
+    }
+    .kw-scrub .vx-join__parts {
+        gap: 0;
+    }
+    .kw-scrub .vx-join__parts > .kw-card {
+        border-radius: 0;
+        transform: translate3d(
+                calc(var(--vx-apart) * var(--dx)),
+                calc(var(--vx-apart) * var(--dy)),
+                0
+            )
+            rotate(calc(var(--vx-apart) * var(--turn)));
+        transition: none;
+        will-change: transform;
+    }
+    .kw-scrub .vx-join__parts > .kw-card:nth-child(1) {
+        --dx: -7vw;
+        --dy: 4rem;
+        --turn: -4deg;
+        border-start-start-radius: 20px;
+        border-end-start-radius: 20px;
+    }
+    .kw-scrub .vx-join__parts > .kw-card:nth-child(2) {
+        --dx: 0vw;
+        --dy: -3rem;
+        --turn: 1.5deg;
+        margin-inline: -1px;
+    }
+    .kw-scrub .vx-join__parts > .kw-card:nth-child(3) {
+        --dx: 7vw;
+        --dy: 5rem;
+        --turn: 4deg;
+        border-start-end-radius: 20px;
+        border-end-end-radius: 20px;
+    }
+}
+
+/* ---------- 5. Source sheets ---------- */
+[data-source-files] {
+    counter-reset: vx-sheet;
+}
+[data-source-files] > .kw-source-file {
+    counter-increment: vx-sheet;
+}
+[data-source-files] > .kw-source-file > .kw-code__bar::before {
+    content: counter(vx-sheet, decimal-leading-zero);
+    flex: none;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+[data-source-files] > .kw-source-file > .kw-code__bar > .file-label {
+    margin-inline-end: auto;
 }

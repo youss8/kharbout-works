@@ -1,20 +1,231 @@
-/* Decision scenarios in the T5 workspace. The page shell uses kw-wrap, kw-pagehead--compact,
-   kw-workspace and kw-statusbar; these rules give the OperationsScenario island the look of
-   kw-pane, kw-choice, kw-facts and kw-callout without changing its markup. */
+/* Decision scenarios in the T5 workspace, told as a storyboard. The page shell uses kw-wrap, the
+   workspace slate (ws-head), kw-workspace and kw-statusbar. The page asks one question as large
+   as a title card; a storyboard (sc-acts) lists the steps and lights the one the reader has
+   reached; and each part of the OperationsScenario island enters as its own scene, without
+   changing the island's markup. Every state comes from that markup through :has(), so the
+   storyboard needs no script, and with motion reduced nothing here moves. */
 .scenario-page {
     min-inline-size: 0;
 }
 
+/* ---------- The question ---------- */
+.scenario-page .ws-head.kw-pagehead--compact {
+    gap: var(--kw-s4);
+    padding-block-start: clamp(1.5rem, 7vh, 4.5rem);
+}
+.scenario-page .ws-head.kw-pagehead--compact h1 {
+    max-width: 13ch;
+    font-size: clamp(2.75rem, 1rem + 6.8vw, 7.25rem);
+    font-weight: 800;
+    font-variation-settings: 'wdth' 78;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+}
+.scenario-page .ws-head > .kw-muted {
+    max-width: 50ch;
+    color: var(--kw-ink-2);
+    font-size: clamp(1.0625rem, 0.95rem + 0.6vw, 1.4rem);
+    line-height: 1.4;
+}
+.scenario-page .ws-head__slate {
+    inset-block-start: 0;
+}
+.scenario-page .ws-head__slate b {
+    font-size: clamp(11rem, 3rem + 30vw, 31rem);
+    -webkit-text-stroke-color: color-mix(in srgb, var(--kw-signal) 62%, var(--kw-paper));
+}
+
+/* ---------- The stage: storyboard beside the scenario ---------- */
+.sc-stage {
+    gap: var(--kw-s5);
+    margin-block-start: var(--kw-s5);
+}
+.scenario-page[data-kind='sponsor-report'] {
+    --sc-step: 1;
+    --sc-last: 3;
+}
+.scenario-page[data-kind='sponsor-report']:has(.scenario-next) {
+    --sc-step: 2;
+}
+.scenario-page[data-kind='sponsor-report']:has(.scenario-record) {
+    --sc-step: 3;
+}
+.scenario-page[data-kind='close-timesheet'] {
+    --sc-step: 0;
+    --sc-last: 6;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(1)) {
+    --sc-step: 1;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(2)) {
+    --sc-step: 2;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(3)) {
+    --sc-step: 3;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(4)) {
+    --sc-step: 4;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(5)) {
+    --sc-step: 5;
+}
+.scenario-page:has(#attendance-log + ol > li:nth-child(6)) {
+    --sc-step: 6;
+}
+
+/* The storyboard. Each step knows its place (--n); the page knows the step reached (--sc-step). */
+.sc-acts {
+    position: relative;
+    display: flex;
+    gap: var(--kw-s4);
+    margin: 0;
+    padding: var(--kw-s4) 0 2.25rem;
+    list-style: none;
+    counter-reset: sc-act;
+}
+/* The line under the steps, and how much of it has been walked. */
+.sc-acts::before,
+.sc-acts::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 2px;
+    background: var(--kw-line-strong);
+}
+.sc-acts::after {
+    background: var(--kw-signal);
+    transform: scaleX(calc((var(--sc-step, 0) + 1) / (var(--sc-last, 1) + 1)));
+    transform-origin: 0 50%;
+    transition: transform 0.7s var(--kw-reel-ease);
+}
+.sc-acts:dir(rtl)::after {
+    transform-origin: 100% 50%;
+}
+.sc-acts li {
+    --done: clamp(0, var(--sc-step, 0) - var(--n, 0), 1);
+    --cur: clamp(0, 1 - max(var(--sc-step, 0) - var(--n, 0), var(--n, 0) - var(--sc-step, 0)), 1);
+    counter-increment: sc-act;
+    color: var(--kw-ink-2);
+}
+.sc-acts li:nth-child(2) {
+    --n: 1;
+}
+.sc-acts li:nth-child(3) {
+    --n: 2;
+}
+.sc-acts li:nth-child(4) {
+    --n: 3;
+}
+.sc-acts li:nth-child(5) {
+    --n: 4;
+}
+.sc-acts li:nth-child(6) {
+    --n: 5;
+}
+.sc-acts li:nth-child(7) {
+    --n: 6;
+}
+.sc-acts li::before {
+    content: counter(sc-act, decimal-leading-zero);
+    color: var(--kw-ink-3);
+    color: color-mix(
+        in srgb,
+        var(--kw-signal-strong) calc(var(--cur) * 100%),
+        color-mix(in srgb, var(--kw-pass) calc(var(--done) * 100%), var(--kw-ink-3))
+    );
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    transition: color var(--kw-slow) var(--kw-ease);
+}
+/* On a narrow screen only the step reached shows its name, under the numbers. */
+.sc-acts span {
+    position: absolute;
+    inset: auto 0 0;
+    overflow: hidden;
+    color: var(--kw-ink);
+    font: 700 var(--kw-text-md) / 1.3 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.015em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: var(--cur);
+    transition: opacity var(--kw-slow) var(--kw-ease);
+}
+@media (min-width: 1024px) {
+    .sc-stage {
+        grid-template-columns: minmax(13rem, 17rem) minmax(0, 1fr);
+        column-gap: clamp(2rem, 4vw, 4.5rem);
+        align-items: start;
+    }
+    .sc-stage > :not(.sc-acts, .scenario-run) {
+        grid-column: 1 / -1;
+    }
+    .sc-acts {
+        position: sticky;
+        inset-block-start: 6.5rem;
+        display: grid;
+        gap: 0;
+        padding: 0 0 0 var(--kw-s5);
+    }
+    .sc-acts:dir(rtl) {
+        padding: 0 var(--kw-s5) 0 0;
+    }
+    .sc-acts::before,
+    .sc-acts::after {
+        inset: 0 auto 0 0;
+        inline-size: 2px;
+        block-size: auto;
+    }
+    .sc-acts:dir(rtl)::before,
+    .sc-acts:dir(rtl)::after {
+        inset: 0 0 0 auto;
+    }
+    .sc-acts::after {
+        transform: scaleY(calc((var(--sc-step, 0) + 1) / (var(--sc-last, 1) + 1)));
+        transform-origin: 50% 0;
+    }
+    .sc-acts:dir(rtl)::after {
+        transform-origin: 50% 0;
+    }
+    .sc-acts li {
+        display: grid;
+        gap: var(--kw-s1);
+        align-content: center;
+        min-block-size: 4.5rem;
+        padding-block: var(--kw-s3);
+    }
+    .sc-acts span {
+        position: static;
+        overflow: visible;
+        color: var(--kw-ink-3);
+        color: color-mix(
+            in srgb,
+            var(--kw-ink) calc((var(--cur) + var(--done) * 0.72) * 100%),
+            var(--kw-ink-3)
+        );
+        font-size: clamp(1.15rem, 0.9rem + 0.6vw, 1.45rem);
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+        white-space: normal;
+        opacity: 1;
+        transition: color var(--kw-slow) var(--kw-ease);
+    }
+}
+
+/* ---------- The scenario island ---------- */
 .scenario-run {
     display: grid;
-    gap: var(--kw-s4);
+    gap: var(--kw-s5);
     min-inline-size: 0;
 }
 
 .scenario-run h2 {
-    margin-block: 0 var(--kw-s3);
-    font: 700 var(--kw-text-md) / 1.3 var(--kw-font-body);
-    letter-spacing: 0;
+    margin-block: 0 var(--kw-s4);
+    font: 700 clamp(1.4rem, 1.15rem + 1vw, 2rem) / 1.02 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 }
 
 .scenario-run p {
@@ -29,17 +240,17 @@
 
 .scenario-board {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
     gap: var(--kw-s4);
 }
 
 .scenario-board > section,
 .scenario-next {
     min-inline-size: 0;
-    padding: var(--kw-s4);
-    border: 1px solid var(--kw-line);
-    border-radius: var(--kw-r-lg);
+    padding: var(--kw-s5);
+    border-radius: 20px;
     background: var(--kw-surface);
+    box-shadow: 0 0 0 1px var(--kw-line);
 }
 
 .scenario-rows {
@@ -49,14 +260,17 @@
 .scenario-rows > div {
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
     gap: var(--kw-s1) var(--kw-s4);
-    padding-block: var(--kw-s3);
+    padding-block: var(--kw-s4);
     border-block-start: 1px solid var(--kw-line);
 }
 
 .scenario-rows dt {
-    font-weight: 700;
+    font: 700 var(--kw-text-lg) / 1.2 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.015em;
 }
 
 .scenario-rows dd {
@@ -66,6 +280,8 @@
 }
 
 .scenario-state {
+    color: var(--kw-signal-strong);
+    font-weight: 700;
     text-transform: capitalize;
 }
 
@@ -81,7 +297,8 @@
     cursor: pointer;
     transition:
         border-color var(--kw-fast) var(--kw-ease),
-        background-color var(--kw-fast) var(--kw-ease);
+        background-color var(--kw-fast) var(--kw-ease),
+        color var(--kw-fast) var(--kw-ease);
 }
 
 .scenario-run button:hover:not(:disabled) {
@@ -90,7 +307,8 @@
 
 .scenario-run button[aria-pressed='true'] {
     border-color: var(--kw-ink);
-    background: var(--kw-marker-tint);
+    background: var(--kw-ink);
+    color: var(--kw-paper);
 }
 
 .scenario-run button:disabled {
@@ -98,7 +316,17 @@
     opacity: 0.5;
 }
 
-/* Calculation choices read like kw-card kw-choice. */
+/* The next action of the timesheet is the one thing to do, so it is the filled button. */
+.scenario-board .scenario-actions button {
+    min-block-size: 52px;
+    padding-inline: var(--kw-s5);
+    border-color: var(--kw-action);
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+    font-size: var(--kw-text-md);
+}
+
+/* The two calculations: large choices, and the chosen one takes the opposite theme. */
 .scenario-choices {
     display: grid;
     gap: var(--kw-s3);
@@ -107,19 +335,24 @@
 .scenario-choices button {
     display: grid;
     gap: var(--kw-s1);
-    padding: var(--kw-s4);
-    border-color: var(--kw-line);
-    border-radius: var(--kw-r-lg);
+    padding: var(--kw-s4) var(--kw-s5);
+    border-color: var(--kw-line-strong);
+    border-radius: 14px;
     text-align: start;
 }
 
+.scenario-choices strong {
+    font: 700 clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem) / 1.1 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.02em;
+}
+
 .scenario-choices button[aria-pressed='true'] {
-    background: var(--kw-surface);
-    box-shadow: inset 4px 0 0 var(--kw-signal);
+    box-shadow: inset 6px 0 0 var(--kw-signal);
 }
 
 .scenario-choices button[aria-pressed='true']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-signal);
+    box-shadow: inset -6px 0 0 var(--kw-signal);
 }
 
 .scenario-choices span {
@@ -127,31 +360,44 @@
     font-weight: 400;
 }
 
-/* The figures read like kw-facts with a kw-bar under each rate. */
+.scenario-choices button[aria-pressed='true'] span {
+    color: color-mix(in srgb, var(--kw-paper) 82%, var(--kw-ink));
+}
+
+/* The answer to the page's question: both rates, set as large as the question itself. */
 .scenario-comparison {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-    gap: var(--kw-s4) var(--kw-s5);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--kw-s5) clamp(1.5rem, 4vw, 4rem);
 }
 
 .scenario-comparison:not(:empty) {
-    padding: var(--kw-s4) var(--kw-s5);
-    border: 1px solid var(--kw-line);
-    border-radius: var(--kw-r-lg);
-    background: var(--kw-surface);
+    padding-block: var(--kw-s5) var(--kw-s4);
+    border-block-start: 2px solid var(--kw-ink);
 }
 
 .scenario-comparison > div {
     display: grid;
     align-content: start;
-    gap: var(--kw-s2);
+    gap: var(--kw-s3);
 }
 
 .scenario-comparison span {
-    color: var(--kw-ink-3);
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-ink-2);
     font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.scenario-comparison span::before {
+    content: '';
+    flex: none;
+    inline-size: 2rem;
+    block-size: 1px;
+    background: currentColor;
 }
 
 .scenario-comparison small {
@@ -161,19 +407,34 @@
 
 .scenario-comparison strong {
     color: var(--kw-ink);
-    font: 700 var(--kw-text-2xl) / 1 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    animation: scenario-update var(--kw-slow) var(--kw-ease-out);
+    font: 800 clamp(3.75rem, 1.6rem + 8.4vw, 9rem) / 0.84 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    animation: scenario-update 0.7s var(--kw-reel-ease) both;
+}
+
+/* The rate the reader chose is the one in signal. */
+.scenario-run:has(.scenario-choices button:first-child[aria-pressed='true'])
+    .scenario-comparison
+    > div:nth-child(1)
+    strong,
+.scenario-run:has(.scenario-choices button:last-child[aria-pressed='true'])
+    .scenario-comparison
+    > div:nth-child(2)
+    strong {
+    color: var(--kw-signal-strong);
 }
 
 .scenario-comparison progress {
     inline-size: 100%;
-    block-size: 8px;
+    block-size: 6px;
     appearance: none;
     border: 0;
     border-radius: var(--kw-r-pill);
     overflow: hidden;
-    accent-color: var(--kw-data-1);
+    accent-color: var(--kw-ink);
     background: var(--kw-sunken);
 }
 
@@ -182,11 +443,11 @@
 }
 
 .scenario-comparison progress::-webkit-progress-value {
-    background: var(--kw-data-1);
+    background: var(--kw-ink);
 }
 
 .scenario-comparison progress::-moz-progress-bar {
-    background: var(--kw-data-1);
+    background: var(--kw-ink);
 }
 
 .scenario-comparison p {
@@ -195,14 +456,92 @@
     font-size: var(--kw-text-sm);
 }
 
-/* The decision record reads like kw-callout--pass. */
+/* The turn and the ending wear the opposite theme, as a band does. */
+@media screen {
+    .scenario-next:not(:has(ol)),
+    .scenario-record {
+        --kw-paper: var(--kw0-ink);
+        --kw-ink: var(--kw0-paper);
+        --kw-surface: color-mix(in srgb, var(--kw0-ink) 90%, var(--kw0-paper));
+        --kw-sunken: color-mix(in srgb, var(--kw0-ink) 82%, black);
+        --kw-ink-2: color-mix(in srgb, var(--kw0-paper) 84%, var(--kw0-ink));
+        --kw-ink-3: color-mix(in srgb, var(--kw0-paper) 72%, var(--kw0-ink));
+        --kw-line: color-mix(in srgb, var(--kw0-paper) 18%, var(--kw0-ink));
+        --kw-line-strong: color-mix(in srgb, var(--kw0-paper) 36%, var(--kw0-ink));
+        --kw-control: color-mix(in srgb, var(--kw0-paper) 56%, var(--kw0-ink));
+        --kw-signal-strong: color-mix(in srgb, var(--kw0-signal) 72%, var(--kw0-paper));
+        background: var(--kw-paper);
+        color: var(--kw-ink);
+        box-shadow: none;
+    }
+}
+
+.scenario-next:not(:has(ol)),
+.scenario-record {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 24px;
+}
+
+/* The late return: the scene that changes the question. */
+.scenario-next:not(:has(ol)) h2 {
+    max-inline-size: 16ch;
+    font-size: clamp(1.9rem, 1.2rem + 3vw, 3.5rem);
+    font-variation-settings: 'wdth' 80;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+}
+
+.scenario-next p {
+    margin-block: 0 var(--kw-s4);
+    font-size: var(--kw-text-lg);
+    line-height: 1.4;
+}
+
+/* The activity log reads like a run: one numbered line per action taken. */
+.scenario-next:has(ol) {
+    background: var(--kw-sunken);
+    box-shadow: none;
+}
+
+.scenario-next ol {
+    display: grid;
+    gap: var(--kw-s2);
+    padding: 0;
+    list-style: none;
+    counter-reset: sc-log;
+    font: 500 var(--kw-text-sm) / 1.5 var(--kw-font-mono);
+}
+
+.scenario-next ol li {
+    display: grid;
+    grid-template-columns: 2.25em minmax(0, 1fr);
+    align-items: baseline;
+    counter-increment: sc-log;
+    color: var(--kw-ink-2);
+}
+
+.scenario-next ol li + li {
+    margin-block-start: 0;
+}
+
+.scenario-next ol li::before {
+    content: counter(sc-log, decimal-leading-zero);
+    color: var(--kw-ink-3);
+}
+
+.scenario-next ol li:last-child {
+    color: var(--kw-ink);
+    font-weight: 700;
+}
+
+.scenario-next ol li:last-child::before {
+    color: var(--kw-signal-strong);
+}
+
+/* The decision record: the line the reader leaves with, set as a statement. */
 .scenario-record {
     display: grid;
-    gap: var(--kw-s3);
-    padding: var(--kw-s4) var(--kw-s5);
-    border-inline-start: 4px solid var(--kw-pass);
-    border-radius: var(--kw-r-md);
-    background: var(--kw-pass-bg);
+    gap: var(--kw-s4);
 }
 
 .scenario-run > *,
@@ -211,12 +550,43 @@
 }
 
 .scenario-record h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
     margin: 0;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    font-variation-settings: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.scenario-record h2::before {
+    content: '';
+    flex: none;
+    inline-size: 2rem;
+    block-size: 1px;
+    background: currentColor;
+}
+
+.scenario-record > p:first-of-type {
+    max-inline-size: 34ch;
+    margin: 0;
+    color: var(--kw-ink);
+    font: 700 clamp(1.3rem, 1rem + 1.5vw, 2.25rem) / 1.14 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
 }
 
 .scenario-record p {
     margin: 0;
     color: var(--kw-ink);
+}
+
+.scenario-feedback:empty {
+    display: none;
 }
 
 .scenario-actions,
@@ -229,6 +599,12 @@
 
 .scenario-footer {
     justify-content: space-between;
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid var(--kw-line);
+}
+
+.scenario-footer a {
+    font-weight: 700;
 }
 
 .scenario-run ol,
@@ -252,21 +628,36 @@
     cursor: pointer;
 }
 
-.scenario-next p {
-    margin-block: 0 var(--kw-s3);
-}
-
 @keyframes scenario-update {
     from {
-        transform: translateY(0.08em);
+        clip-path: inset(0 0 100% 0);
+        transform: translate3d(0, 0.3em, 0);
     }
     to {
+        clip-path: inset(-0.2em -0.5em);
         transform: none;
+    }
+}
+
+@keyframes scenario-enter {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 1.5rem, 0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scenario-next,
+    .scenario-record {
+        animation: scenario-enter 0.6s var(--kw-reel-ease) both;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .scenario-comparison strong {
         animation: none;
+    }
+    .sc-acts::after {
+        transition: none;
     }
 }

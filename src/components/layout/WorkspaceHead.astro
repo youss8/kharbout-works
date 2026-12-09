@@ -1,8 +1,15 @@
 ---
 /**
- * The T5 workspace's compact page head: breadcrumb trail, the page's only h1, one line of
- * description and an optional cluster of evidence, runtime facts and actions.
+ * The T5 workspace's page head: breadcrumb trail, the page's only h1, one line of description and
+ * an optional cluster of evidence, runtime facts and actions.
+ *
+ * `slate` turns the head into the opening of a tool: a large outlined mark stands behind the title
+ * (a tool's number, or a sign for what the page asks), with `slateNote` as its small caption.
+ * The `strip` slot holds one line of page-specific framing under the head.
+ * src/styles/kw/pages/workspace.css styles all of it.
  */
+import '../../styles/kw/pages/workspace.css';
+
 interface Crumb {
     label: string;
     href: string;
@@ -14,13 +21,17 @@ interface Props {
     crumbs: Crumb[];
     /** The last breadcrumb, when the h1 is too long to repeat there. */
     current?: string;
+    /** The outlined mark behind the title, for example "01" or "?". Decorative. */
+    slate?: string;
+    /** The small caption beside the mark, for example "/ 06". Decorative. */
+    slateNote?: string;
 }
 
-const { title, description, crumbs, current = title } = Astro.props;
+const { title, description, crumbs, current = title, slate, slateNote } = Astro.props;
 const hasCluster = Astro.slots.has('default');
 ---
 
-<header class="kw-pagehead kw-pagehead--compact">
+<header class="kw-pagehead kw-pagehead--compact ws-head" data-slate={slate ? '' : undefined}>
     <nav class="kw-crumbs" aria-label="Breadcrumb">
         <ol>
             {crumbs.map(({ label, href }) => (
@@ -31,6 +42,12 @@ const hasCluster = Astro.slots.has('default');
             <li aria-current="page">{current}</li>
         </ol>
     </nav>
+    {slate && (
+        <p class="ws-head__slate" aria-hidden="true">
+            <b>{slate}</b>
+            {slateNote && <span>{slateNote}</span>}
+        </p>
+    )}
     <h1>{title}</h1>
     <p class="kw-muted">{description}</p>
     {hasCluster && (
@@ -38,4 +55,5 @@ const hasCluster = Astro.slots.has('default');
             <slot />
         </div>
     )}
+    <slot name="strip" />
 </header>

@@ -1,5 +1,17 @@
-/* Workspace family (T5): developer tools, the Prompt Builder, scenarios and template tools.
-   The shared workspace, door, disclosure and kit stage rules live in ../components.css. */
+/*
+ * Workspace family (T5): developer tools, the Prompt Builder, scenarios and template tools.
+ * The shared workspace, door, disclosure and kit stage rules live in ../components.css, and the
+ * reel's workspace rules in ../reel.css. This file gives each kind of tool page its own frame:
+ *
+ *   .ws-head        the slate: a tool page's opening, with an outlined mark behind the title
+ *   .ws-bench       developer tools: the tool stands in a tray with a labelled bezel and a readout
+ *   .ws-strip       one line of framing under a head: a ledger of steps, or a rail of nodes
+ *   .dv-race        /developer/: two lanes that run as the page scrolls, and only one finishes
+ *   .dv-rack        /developer/: the other five tools as numbered slots in a rack
+ *
+ * Every rule outside `.kw-scrub` and outside a no-preference motion query is the resting layout.
+ * The frame never moves, covers or delays a tool's own controls.
+ */
 
 /* A React kit example in a pane. Only the example's trigger is styled; the kit keeps its own CSS. */
 .kw-kit-preview {
@@ -12,9 +24,643 @@
     border-radius: var(--kw-r-md);
     background: var(--kw-surface);
     color: var(--kw-ink);
-    font: 700 var(--kw-text-sm)/1.4 var(--kw-font-body);
+    font: 700 var(--kw-text-sm) / 1.4 var(--kw-font-body);
     cursor: pointer;
 }
 .kw-kit-preview .recipe-demo > button:hover {
     border-color: var(--kw-ink);
+}
+
+/* ================= 1. The slate ================= */
+.ws-head.kw-pagehead--compact {
+    position: relative;
+    isolation: isolate;
+    gap: var(--kw-s3);
+    padding-block: clamp(1.25rem, 4.5vh, 3rem) var(--kw-s5);
+    border-block-end: 0;
+}
+.ws-head.kw-pagehead--compact h1 {
+    max-width: 18ch;
+    font-size: clamp(2.25rem, 1.3rem + 3.9vw, 4.75rem);
+    font-variation-settings: 'wdth' 80;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.ws-head > .kw-muted {
+    max-width: 62ch;
+    font-size: clamp(1rem, 0.94rem + 0.3vw, 1.2rem);
+    line-height: 1.45;
+}
+/* Evidence, runtime facts and downloads sit on a ruled line, like the controls under a title. */
+.ws-head > .kw-cluster {
+    margin-block-start: var(--kw-s3);
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.ws-head__slate {
+    position: absolute;
+    inset-block-start: clamp(0.75rem, 3vh, 2rem);
+    inset-inline-end: var(--kw-s3);
+    z-index: -1;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--kw-s3);
+    margin: 0;
+    pointer-events: none;
+    user-select: none;
+}
+.ws-head__slate b {
+    display: block;
+    color: var(--kw-paper);
+    font: 800 clamp(5.5rem, 2rem + 13vw, 13.5rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 22%, var(--kw-paper));
+    paint-order: stroke fill;
+}
+.ws-head__slate span {
+    padding-block-start: 0.4em;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+@media (max-width: 767px) {
+    .ws-head__slate b {
+        -webkit-text-stroke-width: 2px;
+        -webkit-text-stroke-color: color-mix(in srgb, var(--kw-ink) 13%, var(--kw-paper));
+    }
+    .ws-head__slate span {
+        display: none;
+    }
+}
+@media (prefers-reduced-motion: no-preference) {
+    /* The opening: the title rises out of its own line while the mark settles behind it. */
+    .ws-head.kw-pagehead--compact h1 {
+        animation: ws-rise 0.9s var(--kw-reel-ease) both;
+    }
+    .ws-head__slate b {
+        animation: ws-settle 1.3s var(--kw-reel-ease) both;
+    }
+    .ws-head > .kw-muted,
+    .ws-head > .kw-cluster,
+    .ws-head > .ws-strip {
+        animation: ws-fade 0.7s 0.18s var(--kw-ease) both;
+    }
+    @supports (animation-timeline: scroll()) {
+        .ws-head__slate {
+            animation: ws-drift linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 70vh;
+        }
+    }
+}
+@keyframes ws-rise {
+    from {
+        clip-path: inset(0 0 100% 0);
+        transform: translate3d(0, 0.4em, 0);
+    }
+    to {
+        clip-path: inset(-0.3em -1em);
+        transform: none;
+    }
+}
+@keyframes ws-settle {
+    from {
+        opacity: 0;
+        transform: translate3d(8%, 0, 0);
+    }
+}
+@keyframes ws-fade {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 0.6rem, 0);
+    }
+}
+@keyframes ws-drift {
+    to {
+        transform: translate3d(-6%, 22%, 0);
+    }
+}
+
+/* ================= 2. The readout: a status bar in the opposite theme ================= */
+.ws-page .kw-statusbar,
+.sc-stage > .kw-statusbar {
+    gap: var(--kw-s2) var(--kw-s5);
+    padding: var(--kw-s3) var(--kw-s4);
+    border: 0;
+    border-radius: 14px;
+    background: var(--kw-ink);
+    color: color-mix(in srgb, var(--kw-paper) 86%, var(--kw-ink));
+    letter-spacing: 0.02em;
+}
+.ws-page .kw-statusbar > *,
+.sc-stage > .kw-statusbar > * {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--kw-s2);
+}
+.ws-page .kw-statusbar > *::before,
+.sc-stage > .kw-statusbar > *::before {
+    content: '/';
+    color: color-mix(in srgb, var(--kw-signal) 72%, var(--kw-paper));
+}
+.ws-page .kw-statusbar > :first-child::before,
+.sc-stage > .kw-statusbar > :first-child::before {
+    content: '';
+    flex: none;
+    align-self: center;
+    inline-size: 8px;
+    block-size: 8px;
+    border-radius: 50%;
+    background: var(--kw-signal);
+}
+
+/* ================= 3. The bench: developer tools ================= */
+.ws-bench {
+    gap: var(--kw-s4);
+    margin-block-end: var(--kw-s7);
+    padding-block-end: 0;
+}
+/* The bezel: which tool is on the bench. */
+.ws-bench::before {
+    content: attr(data-bench);
+    display: block;
+    padding-block: var(--kw-s1);
+    padding-inline-start: 1.25rem;
+    background: radial-gradient(circle at 4px 50%, var(--kw-signal-strong) 0 4px, transparent 4.5px)
+        no-repeat;
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.6 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+@media (min-width: 640px) {
+    .ws-bench {
+        padding: var(--kw-s4);
+        border-radius: 26px;
+        background: var(--kw-sunken);
+        box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--kw-ink) 8%, transparent);
+    }
+    .ws-bench::before {
+        padding-inline: calc(var(--kw-s2) + 1.25rem) var(--kw-s2);
+        background-position: var(--kw-s2) 0;
+    }
+    /* The readout closes the tray, edge to edge. */
+    .ws-bench > .kw-statusbar {
+        margin: var(--kw-s2) calc(-1 * var(--kw-s4)) 0;
+        padding: var(--kw-s4) var(--kw-s5);
+        border-radius: 0 0 26px 26px;
+    }
+}
+@media (min-width: 1024px) {
+    .ws-bench {
+        padding: var(--kw-s5);
+    }
+    .ws-bench > .kw-statusbar {
+        margin-inline: calc(-1 * var(--kw-s5));
+        padding-inline: var(--kw-s6);
+    }
+}
+
+/* The tool switcher under a tool: larger, and the current tool carries a lamp. */
+.ws-page > .kw-door.kw-band--panel {
+    border-radius: 26px;
+}
+.ws-page > .kw-door.kw-band--panel .kw-door__head {
+    align-items: end;
+    padding-block-end: var(--kw-s2);
+}
+.ws-page > .kw-door.kw-band--panel .kw-title-xl {
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+    font-variation-settings: 'wdth' 80;
+    line-height: 0.94;
+    letter-spacing: -0.04em;
+}
+.ws-page > .kw-door.kw-band--panel .kw-door__count {
+    color: var(--kw-signal-strong);
+    font-size: var(--kw-text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ws-page > .kw-door.kw-band--panel li a[aria-current='page'] .kw-arrow {
+    inline-size: 10px;
+    block-size: 10px;
+    align-self: center;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--kw-signal);
+    color: transparent;
+}
+
+/* ================= 4. Strips: one line of framing under a head ================= */
+.ws-strip {
+    margin: var(--kw-s4) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: ws-strip;
+}
+.ws-strip li {
+    counter-increment: ws-strip;
+}
+/* The ledger: numbered columns under a heavy rule, like the head of a report sheet. */
+.ws-strip--ledger {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    border-block-start: 2px solid var(--kw-ink);
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.ws-strip--ledger li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--kw-s4);
+    align-items: center;
+    padding: var(--kw-s4) var(--kw-s5) var(--kw-s4) 0;
+    font: 700 clamp(1.05rem, 0.95rem + 0.5vw, 1.35rem) / 1.15 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+.ws-strip--ledger li::before {
+    content: counter(ws-strip, decimal-leading-zero);
+    color: var(--kw-paper);
+    font: 800 clamp(2.5rem, 2rem + 1.8vw, 3.75rem) / 0.85 var(--kw-font-display);
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 44%, var(--kw-paper));
+    paint-order: stroke fill;
+}
+.ws-strip--ledger li:last-child::before {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+@media (max-width: 639px) {
+    .ws-strip--ledger li {
+        gap: var(--kw-s3);
+        padding-block: var(--kw-s2);
+        font-size: var(--kw-text-md);
+    }
+    .ws-strip--ledger li::before {
+        font-size: 1.75rem;
+        -webkit-text-stroke-width: 1.5px;
+    }
+}
+@media (min-width: 1024px) {
+    .ws-strip--ledger li + li {
+        padding-inline-start: var(--kw-s5);
+        border-inline-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    }
+}
+/* The rail: the nodes one test passes through, joined by a line that ends lit. */
+.ws-strip--rail {
+    display: grid;
+    gap: var(--kw-s3);
+}
+.ws-strip--rail li {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--kw-s3);
+    align-items: center;
+    font-weight: 700;
+    line-height: 1.25;
+}
+.ws-strip--rail li::before {
+    content: counter(ws-strip);
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border: 2px solid var(--kw-ink);
+    border-radius: 50%;
+    background: var(--kw-paper);
+    font: 700 var(--kw-text-xs) / 1 var(--kw-font-mono);
+}
+.ws-strip--rail li:last-child::before {
+    border-color: var(--kw-signal);
+    background: var(--kw-signal);
+    color: var(--kw-reel-deep);
+}
+@media (min-width: 900px) {
+    .ws-strip--rail {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0;
+        padding-block: var(--kw-s2);
+    }
+    .ws-strip--rail li {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--kw-s3);
+        align-content: start;
+        justify-items: start;
+        padding-inline-end: var(--kw-s5);
+    }
+    .ws-strip--rail li::before {
+        position: relative;
+        z-index: 1;
+    }
+    /* The line from this node to the next. */
+    .ws-strip--rail li:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        inset-block-start: calc(1rem - 1px);
+        inset-inline: 2rem 0;
+        block-size: 2px;
+        background: var(--kw-ink);
+        transform-origin: 0 50%;
+    }
+    .ws-strip--rail li:not(:last-child):dir(rtl)::after {
+        transform-origin: 100% 50%;
+    }
+    .ws-strip--rail li:nth-last-child(2)::after {
+        background: linear-gradient(to right, var(--kw-ink), var(--kw-signal));
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .ws-strip--rail li:not(:last-child)::after {
+            animation: ws-draw 0.55s var(--kw-reel-ease) both;
+        }
+        .ws-strip--rail li:nth-child(1)::after {
+            animation-delay: 0.35s;
+        }
+        .ws-strip--rail li:nth-child(2)::after {
+            animation-delay: 0.7s;
+        }
+        .ws-strip--rail li:nth-child(3)::after {
+            animation-delay: 1.05s;
+        }
+    }
+}
+@keyframes ws-draw {
+    from {
+        transform: scaleX(0);
+    }
+}
+
+/* ================= 5. /developer/: the race ================= */
+.dv-race.kw-band {
+    padding-block: clamp(4rem, 11vh, 7.5rem);
+    overflow: clip;
+}
+.dv-race__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vh, 4rem);
+}
+.dv-race__copy {
+    gap: var(--kw-s5);
+}
+.dv-race h2 {
+    font: 800 clamp(2.9rem, 0.6rem + 10.4vw, 10rem) / 0.84 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+.dv-race h2 span {
+    display: block;
+    color: var(--kw-signal-strong);
+}
+.dv-race .kw-lead {
+    max-width: 42ch;
+    font-size: clamp(1.125rem, 1rem + 0.5vw, 1.4rem);
+    line-height: 1.4;
+}
+/* The band lets links inherit its text colour; a filled button keeps its own. */
+.dv-race .kw-btn--primary {
+    color: var(--kw-on-action);
+}
+/* The result card becomes the track: two lanes under one rule, and the audit trail as the finish. */
+.dv-track.kw-approval {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.dv-track .kw-approval__head {
+    padding: 0 0 var(--kw-s3);
+    border-block-end: 1px solid var(--kw-line-strong);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.dv-track .kw-approval__head strong {
+    font-weight: 500;
+}
+.dv-track .kw-approval__head .kw-small {
+    color: var(--kw-signal-strong);
+    font-size: inherit;
+}
+.dv-track .kw-approval__body {
+    padding: 0;
+}
+.dv-track dl {
+    gap: 0;
+}
+.dv-track .kw-approval__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kw-s2);
+    padding-block: var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
+    font-size: var(--kw-text-md);
+}
+.dv-track .kw-approval__row dt {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.dv-lane dd {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    text-align: start;
+}
+/* A lane, and the request running along it. */
+.dv-lane__run {
+    position: relative;
+    flex: 1;
+    min-inline-size: 3rem;
+    block-size: 1.75rem;
+    overflow: hidden;
+    border-radius: 6px;
+    background: var(--kw-surface);
+}
+.dv-lane__run::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--kw-pass);
+    transform-origin: 0 50%;
+}
+/* Reviewer B never reaches the line: the last stretch of the lane stays shut. */
+.dv-lane[data-lane='b'] .dv-lane__run {
+    background:
+        repeating-linear-gradient(
+                -45deg,
+                transparent 0 6px,
+                color-mix(in srgb, var(--kw-wait) 55%, transparent) 6px 8px
+            )
+            100% 0 / 18% 100% no-repeat,
+        var(--kw-surface);
+}
+.dv-lane[data-lane='b'] .dv-lane__run::after {
+    background: var(--kw-wait);
+    transform: scaleX(0.82);
+}
+.dv-lane .kw-pill {
+    flex: none;
+}
+.dv-audit dd {
+    font: 800 clamp(2.25rem, 1.4rem + 3.4vw, 4.5rem) / 0.9 var(--kw-font-display);
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-align: start;
+    text-transform: uppercase;
+}
+.dv-track .dv-audit {
+    border-block-end: 0;
+}
+@media (min-width: 640px) {
+    .dv-track .kw-approval__row {
+        grid-template-columns: 8rem minmax(0, 1fr);
+        gap: var(--kw-s4);
+        align-items: center;
+        padding-block: var(--kw-s5);
+    }
+    .dv-lane__run {
+        block-size: 2.5rem;
+    }
+}
+@media (min-width: 1024px) {
+    .dv-race__grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        grid-template-areas:
+            'tag tag'
+            'title title'
+            'lead track'
+            'cta track';
+        grid-template-rows: auto auto auto 1fr;
+        column-gap: clamp(2.5rem, 6vw, 6rem);
+        row-gap: var(--kw-s6);
+    }
+    /* The copy's parts take their own cells, so the title can run the width of the band. */
+    .dv-race__copy {
+        display: contents;
+    }
+    .dv-race__copy > .kw-cluster:first-child {
+        grid-area: tag;
+    }
+    .dv-race__copy > h2 {
+        grid-area: title;
+        margin-block-end: var(--kw-s5);
+    }
+    .dv-race__copy > .kw-lead {
+        grid-area: lead;
+    }
+    .dv-race__copy > .kw-cluster:last-child {
+        grid-area: cta;
+        align-self: start;
+    }
+    .dv-track {
+        grid-area: track;
+    }
+}
+/* Scroll runs the race: A commits, B arrives second and is turned away, one event is written. */
+.kw-scrub .dv-lane[data-lane='a'] .dv-lane__run::after {
+    transform: scaleX(clamp(0, calc((var(--p, 0) - 0.14) * 4), 1));
+}
+.kw-scrub .dv-lane[data-lane='b'] .dv-lane__run::after {
+    transform: scaleX(clamp(0, calc((var(--p, 0) - 0.14) * 3), 0.82));
+}
+.kw-scrub .dv-lane[data-lane='a'] .kw-pill {
+    opacity: clamp(0.001, calc((var(--p, 0) - 0.385) * 40), 1);
+}
+.kw-scrub .dv-lane[data-lane='b'] .kw-pill {
+    opacity: clamp(0.001, calc((var(--p, 0) - 0.41) * 40), 1);
+}
+.kw-scrub .dv-audit dd {
+    opacity: clamp(0.001, calc((var(--p, 0) - 0.42) * 16), 1);
+    transform: translate3d(
+        0,
+        calc((1 - clamp(0, calc((var(--p, 0) - 0.42) * 16), 1)) * 1.25rem),
+        0
+    );
+}
+
+/* ================= 6. /developer/: the rack ================= */
+.dv-rack.kw-cards {
+    counter-reset: dv-tool 1;
+    gap: var(--kw-s4);
+}
+.dv-rack > .kw-card {
+    counter-increment: dv-tool;
+    gap: var(--kw-s3);
+    min-block-size: 19rem;
+    padding: var(--kw-s5);
+    overflow: hidden;
+}
+/* The slot's number, outlined until the slot is pointed at. */
+.dv-rack > .kw-card::before {
+    content: counter(dv-tool, decimal-leading-zero);
+    margin-block-end: auto;
+    padding-block-end: var(--kw-s6);
+    color: var(--kw-surface);
+    font: 800 clamp(4.5rem, 3rem + 4.5vw, 7.5rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 34%, var(--kw-surface));
+    paint-order: stroke fill;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+.dv-rack > .kw-card:has(.kw-card__link:hover)::before,
+.dv-rack > .kw-card:has(.kw-card__link:focus-visible)::before {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+.dv-rack .kw-card__meta {
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line);
+}
+.dv-rack .kw-card__title {
+    font-size: clamp(1.4rem, 1.15rem + 0.9vw, 1.85rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.dv-rack .kw-card__text {
+    display: block;
+    -webkit-line-clamp: unset;
+}
+@media (min-width: 1180px) {
+    .dv-rack.kw-cards {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: var(--kw-s3);
+    }
+    .dv-rack > .kw-card {
+        min-block-size: 27rem;
+    }
+    .dv-rack .kw-card__meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    /* The slots are pushed into the rack one after another as it comes into view. */
+    .kw-scrub .dv-rack > .kw-card:not(:has(.kw-card__link:hover)) {
+        transform: translate3d(
+            0,
+            calc((1 - clamp(0, calc(var(--p, 1) * 4.2 - 0.5 - var(--i, 0) * 0.16), 1)) * 7rem),
+            0
+        );
+        transition: none;
+    }
 }

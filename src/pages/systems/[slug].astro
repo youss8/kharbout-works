@@ -1,14 +1,15 @@
 ---
 /*
- * One case study. Flagships (an mdx `presentation`) render FlagshipCaseStudy; SYS-01 keeps its
- * own order (scope, sandboxes, then the technical reference) in the same Marked Up layout: the
- * pinned header, the sheet with the contents aside, and a real screen.
+ * One case study, cut like a short documentary: title card, the cut (CaseCut), the scenes beside
+ * a chapter list, then the credits. Flagships (an mdx `presentation`) render FlagshipCaseStudy;
+ * SYS-01 keeps its own order (scope, sandboxes, then the technical reference) in the same film.
  */
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Evidence from '../../components/kw/Evidence.astro';
 import PageHead from '../../components/kw/PageHead.astro';
 import Screen from '../../components/kw/Screen.astro';
+import CaseCut from '../../components/ui/CaseCut.astro';
 import FlagshipCaseStudy from '../../components/ui/FlagshipCaseStudy.astro';
 import SectionRail from '../../components/ui/SectionRail.astro';
 import SystemSandboxes from '../../components/ui/SystemSandboxes.astro';
@@ -54,6 +55,10 @@ const prose = [
 const minutes = Math.max(1, Math.round(prose.split(/\s+/).filter(Boolean).length / 220));
 const readingTime = `${minutes} min read`;
 const [firstDemo, ...otherDemos] = data.demoIds;
+// SYS-01's two takes are its scope note: what was built, then the sentence on the held rollout.
+const scopeSentences = data.scopeNote.split(/(?<=\.)\s+/);
+const built = scopeSentences.slice(0, -1).join(' ') || data.scopeNote;
+const held = scopeSentences.length > 1 ? scopeSentences.at(-1)! : data.realWorldScale;
 ---
 
 <BaseLayout title={copy.title} description={data.scopeNote}>
@@ -74,10 +79,11 @@ const [firstDemo, ...otherDemos] = data.demoIds;
             <Content />
         </FlagshipCaseStudy>
     ) : (
-        <div class="kw-pinwrap">
-            <div class="kw-pin">
+        <div class="cs-film">
+            <div class="cs-title">
                 <PageHead
                     class="kw-wrap kw-casehead"
+                    data-slate={data.code}
                     crumbs={[{ label: 'Work', href: '/systems/' }, { label: copy.title }]}
                     eyebrow={copy.eyebrow}
                     title={copy.title}
@@ -130,7 +136,14 @@ const [firstDemo, ...otherDemos] = data.demoIds;
                 </PageHead>
             </div>
 
-            <div class="kw-sheet">
+            <CaseCut
+                code={data.code}
+                first={{ label: 'Built', text: built }}
+                second={{ label: 'Held', text: held }}
+                screen={copy.indexScreen}
+            />
+
+            <div class="cs-reel">
                 <div class="kw-wrap kw-with-aside kw-case">
                     <SectionRail class="kw-aside kw-noprint" />
                     <article id="case-body" class="kw-stack" style="--space: var(--kw-s8)">
@@ -171,6 +184,20 @@ const [firstDemo, ...otherDemos] = data.demoIds;
                             order={data.order}
                             demoIds={data.demoIds}
                         />
+                        <section
+                            id="toughest"
+                            class="cs-tough kw-band kw-band--panel"
+                            aria-labelledby="toughest-heading"
+                        >
+                            <h2 id="toughest-heading">Toughest problem</h2>
+                            <p class="cs-tough__line">{data.toughestProblemSummary}</p>
+                            <a class="kw-runlink" href="#modeling">
+                                Read the data modeling{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    ↓
+                                </span>
+                            </a>
+                        </section>
                         <div class="kw-case__reference">
                             <Content />
                         </div>
@@ -180,12 +207,55 @@ const [firstDemo, ...otherDemos] = data.demoIds;
         </div>
     )}
 
-    <section class="kw-section" aria-labelledby="next-h">
+    <section class="kw-band cs-end" aria-labelledby="next-h">
         <div class="kw-wrap">
+            <div class="cs-credits" data-scrub="view" data-no-reveal>
+                <p class="kw-eyebrow">Credits</p>
+                <dl class="cs-credits__roll">
+                    <div>
+                        <dt>System</dt>
+                        <dd>
+                            {data.code} · {copy.title}
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>{copy.facts[0][0]}</dt>
+                        <dd>{copy.facts[0][2]}</dd>
+                    </div>
+                    <div>
+                        <dt>Team</dt>
+                        <dd>{data.teamSize}</dd>
+                    </div>
+                    <div>
+                        <dt>Built with</dt>
+                        <dd>
+                            <ul role="list">
+                                {data.stack.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt>Runnable demos</dt>
+                        <dd>
+                            <ul role="list">
+                                {data.demoIds.map((id) => (
+                                    <li>
+                                        <a href={'#' + id}>{sandboxTitles[id]}</a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
             <div class="kw-sechead">
                 <div>
                     <p class="kw-eyebrow">More case studies</p>
-                    <h2 id="next-h">Keep reading</h2>
+                    <h2 id="next-h" data-rise>
+                        Keep reading
+                    </h2>
                 </div>
             </div>
             <div class="kw-cards" style="--min: 20rem">

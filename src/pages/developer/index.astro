@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import { developerPath, developerTools } from '../../data/developer-tools';
+import '../../styles/kw/pages/workspace.css';
 
 type ToolId = (typeof developerTools)[number]['id'];
 
@@ -20,7 +21,7 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
     description="Trace a Laravel request, test workflow changes, generate CSV fixtures, compare SQL results and install reusable code."
 >
     <div class="kw-wrap">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -35,14 +36,19 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                 project.
             </p>
         </header>
+    </div>
 
-        <section class="kw-split" style="--cols: 7fr 5fr" aria-labelledby="dev-feature-title">
-            <div class="kw-stack">
+    <!-- The race: both reviewers leave together; the scroll decides who commits. -->
+    <section class="dv-race kw-band" aria-labelledby="dev-feature-title" data-scrub="view">
+        <div class="kw-wrap dv-race__grid">
+            <div class="kw-stack dv-race__copy">
                 <div class="kw-cluster">
                     <span class="kw-eyebrow">{feature.title}</span>
                     <span class="kw-evidence kw-evidence--recorded">Recorded test run</span>
                 </div>
-                <h2 id="dev-feature-title">Two reviewers. One approval.</h2>
+                <h2 id="dev-feature-title">
+                    Two reviewers. <span>One approval.</span>
+                </h2>
                 <p class="kw-lead">
                     Follow both reviewers’ requests through Laravel. See which one committed, what
                     the other received, and how many audit entries survived.
@@ -66,35 +72,39 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                     </a>
                 </div>
             </div>
-            <div class="kw-approval">
+            <div class="kw-approval dv-track">
                 <div class="kw-approval__head">
                     <strong>Expected result of the race</strong>
                     <span class="kw-small kw-mono">REQ-1042</span>
                 </div>
                 <div class="kw-approval__body">
                     <dl>
-                        <div class="kw-approval__row">
+                        <div class="kw-approval__row dv-lane" data-lane="a">
                             <dt>Reviewer A</dt>
                             <dd>
+                                <i class="dv-lane__run" aria-hidden="true" />
                                 <span class="kw-pill kw-pill--pass">200 OK</span>
                             </dd>
                         </div>
-                        <div class="kw-approval__row">
+                        <div class="kw-approval__row dv-lane" data-lane="b">
                             <dt>Reviewer B</dt>
                             <dd>
+                                <i class="dv-lane__run" aria-hidden="true" />
                                 <span class="kw-pill kw-pill--wait">409 Conflict</span>
                             </dd>
                         </div>
-                        <div class="kw-approval__row">
+                        <div class="kw-approval__row dv-audit">
                             <dt>Audit trail</dt>
                             <dd>1 approval event</dd>
                         </div>
                     </dl>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <nav class="kw-section" aria-label="Open a developer tool">
+    <div class="kw-wrap">
+        <nav class="kw-section dv-more" aria-label="Open a developer tool">
             <div class="kw-sechead">
                 <div>
                     <p class="kw-door__count">{tools.length} more tools</p>
@@ -105,9 +115,9 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
                     </p>
                 </div>
             </div>
-            <ul class="kw-cards" role="list" style="--min: 16rem">
-                {tools.map((tool) => (
-                    <li class="kw-card">
+            <ul class="kw-cards dv-rack" role="list" style="--min: 16rem" data-scrub="view">
+                {tools.map((tool, index) => (
+                    <li class="kw-card" style={`--i: ${index}`}>
                         <div class="kw-card__meta">
                             <span class="kw-eyebrow">{tool.id}</span>
                             <span class={`kw-evidence kw-evidence--${evidence[tool.id].kind}`}>

@@ -1,5 +1,5 @@
 ---
-version: 3.1
+version: 3.2
 name: "Kharbout Works — Blueprint"
 description: "Design system for Youssef Kharbout's portfolio and toolbox. Every page, component and agent edit follows this file."
 supersedes: "Marked Up yellow palette (v2, retired 2026-12-02)"
@@ -225,14 +225,14 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | --- | --- | --- |
 | `paper` | Page background | The only page background. |
 | `surface` | Cards, panels, inputs, menus | Sits on `paper`. |
-| `sunken` | Code blocks, previews, wells, table headers | Never for whole sections. |
+| `sunken` | Code blocks, previews, wells, table headers, and the floor of a quiet band (`.kw-section--band`) | Body text on it stays `ink` or `ink-2`. |
 | `ink` | Headlines and body text | Body text is always `ink`. |
 | `ink-2` | Secondary text: leads, meta and descriptions | Minimum contrast 7:1 on `paper`. |
 | `ink-3` | Tertiary: captions, timestamps, placeholders | Minimum 4.5:1 on `surface`. Never for paragraphs. |
 | `line` | Dividers, card borders | 1px only. |
 | `line-strong` | Hovered card borders, table and track rails | Decorative only, never the sole boundary of a control. |
 | `control` | Borders of inputs, chips, secondary buttons and search | 3:1 against `paper` and `surface` (WCAG 1.4.11). |
-| `signal` | State lines and dots | Lines and dots only. (The logo cursor uses the fixed `--kw-logo-cursor`, not `signal`.) Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
+| `signal` | State lines and dots, and the fill of the closing card (`.kw-next`) and the home film's last scene | Lines and dots only, apart from those two fills. (The logo cursor uses the fixed `--kw-logo-cursor`, not `signal`.) Never body text, button fills or backgrounds. On light `sunken` use `signal-strong`. About 3% of any view: more than three signal elements on a screen is wrong. Light `#E8590C`, dark `#FF7A2E`. |
 | `signal-strong` | Signal on `sunken`, and rare signal-coloured text | Light `#B5440A`, dark `#FF9457`. Never text on light `sunken` (4.4:1). |
 | `signal-on-action` | Signal line or edge drawn on an action-filled selected item | Selected chips, pressed toggles and the current picker item whose fill is `action`. Light `#E8590C` (3.8:1 on `action`), dark `#B5440A` (4.9:1 on `action`). Plain `signal` reaches only 2.3:1 on the dark `action` fill. |
 | `steel` | Logo fold and quiet secondary graphics | Light `#5F7C9C`, dark `#8FA6BF`. Not for text. |
@@ -265,7 +265,7 @@ Self-host with Fontsource in production (`@fontsource-variable/bricolage-grotesq
 | Token | Size | Line height | Tracking | Used for |
 | --- | --- | --- | --- | --- |
 | `4xl` | 44–92px fluid | 0.96 | −0.035em | Home hero headline only |
-| `3xl` | 40–68px fluid | 1.0 | −0.03em | Page `h1` |
+| `3xl` | 40–68px fluid | 1.0 | −0.03em | Page `h1` on compact and document pages. A title card (section 6) sets its own larger size. |
 | `2xl` | 32–44px fluid | 1.08 | −0.02em | Section `h2` |
 | `xl` | 24–30px fluid | 1.2 | −0.01em | Card titles, `h3` in long documents |
 | `lg` | 20px | 1.45 | 0 | Lead paragraphs, max 60ch |
@@ -341,7 +341,69 @@ The home page is the one page that does not use the `kw-` component set for its 
 - **Files:** `src/styles/kw/film.css` (classes prefixed `cine-`), `src/lib/kw/film.ts` and `film-scenes.ts` (GSAP ScrollTrigger and SplitText, Lenis), `resources/views/livewire/home.blade.php` and `src/pages/index.astro`. Copy lives in `src/data/home.json` under `film`.
 - **Still binding on the film:** colours come only from `--kw-*` tokens, so both themes work and the bands invert; the three site fonts; the CSS is the resting state, so the page reads in full with scripts off and with reduced motion; one `h1`; no sideways page scroll from 320px.
 - **Livewire:** only the race rig is live. Every scene the script pins, splits or wraps sits in a `wire:ignore` block, and the layers the script creates (cursor, scene counter) go on `<body>`.
-- Other pages keep T2 to T6 and the motion catalogue in section 8. Do not reuse `cine-` classes outside the home page.
+- Other pages keep T2 to T6 and the motion catalogue in section 8. Do not reuse `cine-` classes outside the home page; the reel (below) carries the film's language to them.
+
+### The reel: the film's language on every other page
+
+On 9 December 2026 Youssef asked for the home film's spirit on every page, with the earlier limits set aside where they held it back. The reel is that layer. It lives in `src/styles/kw/reel.css`, loads on both stacks, and restyles the shared `kw-` markup, so a page gains it without new markup. `reel.css` is the canonical source for these parts; `kw.css` does not repeat them.
+
+| Part | Class or hook | Rules |
+| --- | --- | --- |
+| **Title card** | `.kw-pagehead[data-reel]` (+ `data-reel-no`) | Opens every T2, T3 and T4 page. The `h1` is set in the display face at up to 116px, `wdth` 80, with the destination's name (`data-reel`: Work, Proof, Approach, Toolbox) drawn in outline behind it and its place in the run of five (`data-reel-no`, "02 / 05") at the foot. `PageHead.astro` sets both from the path through `src/lib/kw/reel.ts`; a hand-written header sets them itself. A header with a breadcrumb is one size down, a catalogue's has no minimum height, and an open Vault kit collapses it. The CV masthead and compact (T5) heads do not take `data-reel`. The eyebrow of a title card and of a section head is `signal-strong` with a 2rem rule before it. |
+| **Band** | `.kw-band` | One full-width scene per page in the opposite theme: `ink` as the floor and `paper` as the text. It swaps the `--kw-*` tokens inside itself, so cards, buttons, links and status colours need no band rules. Use it for the page's summing-up (the three checks on Proof, the gains on Approach, the reach figures on Work). At most one per page. It exists on screen only: a printed page keeps the light palette. |
+| **Band panel** | `.kw-band.kw-band--panel` | A band set inside a column, with a 20px radius, where a full-width scene will not fit: the CV's contact block and the tool switcher. It counts as the page's one band. |
+| **Quiet band** | `.kw-section--band` | Now a change of floor to `sunken` with no borders, so `surface` cards lift off it. This replaces the earlier "never for whole sections" rule for `sunken`. |
+| **Numbered values** | `.kw-values--no` | Values with a mono `01`, `02`, `03` above each, as on the home thesis. Allowed for a short set of parallel statements even when they are not steps. |
+| **Reach** | `ul.kw-reach` | A few real figures at up to 136px with one sentence and one link each. Only figures the CV or the case-study source can back. `[data-count]` counts them up (M10). |
+| **Scene numeral** | `.kw-bignum` | A large outlined numeral that marks a section in a run (the six Toolbox groups). It fills with `signal` while its section is pointed at or focused. Always `aria-hidden`. |
+| **Run link** | `a.kw-runlink` | A bold underlined link whose arrow pulls away on hover. Use it where a button would be too heavy: inside a band, under a figure. |
+| **Closing card** | `a.kw-next` (`__kicker`, `__title`, `__arrow`, `__line`) | The last thing in `main` on every page but the home page: the next of the five destinations (Work → Proof → Approach → Toolbox → CV → Work), on `signal`, with its name at up to 208px. `NextReel.astro` and `<x-kw.next>` render the same markup from `navigation.json`, where each destination carries its `line`. It is the one place `signal` is a fill outside the home film, and the one more link the reader always has at the end of a page. |
+
+### Set pieces: one scroll-driven idea per destination
+
+Each of the five destinations has one set piece of its own, drawn from what the page is about. They live in `src/styles/kw/scenes.css` and share one small script, `src/lib/kw/scrub.ts`.
+
+| Page | Set piece | Class | What scrolling does |
+| --- | --- | --- | --- |
+| Proof | **The test run** | `.pf-run` (`__pin`, `__claims`, `.pf-claim`, `.pf-term`, `__bar`, `__count`) | From 1024px the stage stays on screen while the four claims run in order: each claim takes the stage and the lines of its run are written one by one, with a counter and a progress rule. At rest it is four cards, each with its run. The deck follows as "Now run them yourself". |
+| Work | **The triptych** | `.wk-trip` (`__shot`, `__no`, `__line`) | The three product screens stand as three columns that travel at different speeds and directions while their images pull back. Each links to its case file. Each case file's screen also pulls back as the file crosses the screen. |
+| Approach | **The film strip** | `.ap-strip` > `article.ap-frame` (`__no`, `__title`, `__body`, `__sum`, `__points`) | Six frames between two rows of sprocket holes. Each title stands faint and fills with ink, left to right, as the frame is read; the detail rises after it. This replaces the playbook accordion on this page. |
+| Toolbox | **The index wall** | `.tb-wall` > `nav.tb-rail[data-spy]` + `.tb-groups` | From 1024px the six group names stand as a sticky index in the display face; the group being read is lit and steps forward. Rendered by both `workbench.astro` and `workbench.blade.php`. |
+| CV | **The drawn line** | `.cv-sheet[data-scrub]` | From 1024px a `signal` rule draws down the left edge of the document as it is read. Screen only. |
+
+**How a set piece is built.** Mark the element `data-scrub="view"` (progress from entering the screen to leaving it) or `data-scrub="pin"` (progress across a tall section with a sticky stage). `scrub.ts` writes the progress to the custom property `--p` (0 to 1); with `data-steps="4"` it also sets `data-step`. A `nav[data-spy]` has the link to the section in view marked `aria-current="true"`. The stylesheet turns `--p` into the picture, and only under `html.kw-scrub`, which the script adds when it runs and motion is allowed. Everything outside `.kw-scrub` is the resting layout, so with scripts off or reduced motion the same content reads top to bottom. A pinned stage may be used here (the earlier "no pinning" rule is set aside for set pieces), but scroll speed and direction are never changed, and a claim reached with the keyboard takes the stage from the one the scroll has reached. One set piece per page; a new page gets a new idea, never a copy of one in the table.
+
+### Set pieces on the pages below the destinations
+
+Each page family below the five destinations has its own idea too. These live in the family's stylesheet, use the same `scrub.ts` helper (or a CSS scroll timeline), and follow the same rule: everything outside `.kw-scrub` is the resting layout.
+
+| Page | Set piece | Classes | Stylesheet |
+| --- | --- | --- | --- |
+| Case studies | **The cut**: a pinned inverted scene where "Before" (the problem sentence) gives way to "After" (the outcome sentence) while the product screen opens from a slit to the full frame. Then a numbered chapter list, a hollow "Designed" sheet joined to a solid "Built" panel, decisions as three takes, the toughest problem as one statement, and credits above "Keep reading". The earlier sheet-over-pin (M5) is no longer used on these pages. | `CaseCut.astro`, `cs-` | `pages/case-study.css` |
+| Vault | **The exploded drawing**: the four tiers as four trays of parts beside the title that lift apart as the page starts to scroll; each tray filters the catalogue. Below, a floor per tier with a large outlined T4 to T1 and each kit as a numbered part. An open kit has previous and next links. The recipe ends with its three kits sliding together. | `vx-` (`vx-stack`, `vx-floor`, `vx-no`, `vx-pager`, `vx-join`) | `pages/vault.css` |
+| Claude Code skills | **The stacks**: all controls in a dark desk that stays beside the guides from 1024px; each category is a numbered chapter with a large title and an outlined count. | in `pages/catalogue.css` | `pages/catalogue.css` |
+| Skill guide | **The cue sheet**: the guide's parts as numbered cues, and the example prompt on a dark stage where it prints top to bottom as it scrolls in. | `.kw-skill__stage` | `pages/catalogue.css` |
+| Templates | **The drafting table**: the five templates as ruled sheets that start as one pile and are dealt across the table on scroll; picking one opens it in the reader. A swipeable row below 1024px. | `.tp-deck` | `pages/catalogue.css` |
+| AI kit | **The compile**: the first blueprint's opening line with each `{{VARIABLE}}` slot filling with its default value in order on scroll. | `.ak-compile` | `pages/catalogue.css` |
+| Prompt Evidence | **The scoreboard**: each recorded run as two bars (plain and structured, as a share of checks met) that run to their mark, with the signed difference set large. The figures come from the same data as the table, which stays as the accessible record. | `.ev-board` | `pages/catalogue.css` |
+| Lab | **The switchboard**: the four prototype choices as large outlined lines; the chosen one is inked. | `#lab-switchboard` | `pages/catalogue.css` |
+| Developer tools index | **The race and the rack**: the approval race as an inverted band with two lanes that scroll runs to "200 OK" and "409 Conflict"; the other five tools as tall numbered slots. | `dv-` | `pages/workspace.css` |
+| Developer tool pages | **The bench**: a slate head with the tool's outlined number, the tool in a sunken tray with a labelled bezel, and the status bar as a dark readout. Nothing inside a tool moves, hides or animates. `WorkspaceHead.astro` takes `slate`, `slateNote` and a `strip` slot. | `ws-` | `pages/workspace.css` |
+| Scenarios | **The storyboard**: the question as a title card, a sticky list of the scenario's steps that lights the one reached, and the two rates as large numerals. | `sc-` | `operations-scenarios.css` |
+| KPI Report Check, Workflow tester | **The ledger** and **the rail**: a ruled strip of three numbered columns, and four connected nodes whose line draws on load. | `ws-strip` | `pages/workspace.css` |
+| Prompt Builder | **The composing desk** (frame only): slate head, the section links as a numbered dark rail, and the Prompt panel's head in the opposite theme. | in `prompt-builder.css` | `prompt-builder.css` |
+
+A page may carry more than one inverted moment where its set piece needs it (a case study has the cut, the toughest-problem panel and the closing band); the "one band" guide is for ordinary index pages.
+
+Outlined display type (the destination name behind a title card, `.kw-bignum`) is painted stroke-first under a fill in the floor's colour (`paint-order: stroke fill`), because the variable display face has overlapping contours that a plain outline would show.
+
+Three page families have scenes of their own, all in `reel.css`:
+
+- **Case studies (`.kw-case`).** Each section `h2` is a scene: a mono number above it (`01`, `02`, counted in CSS), a hairline over it and a larger, tighter display size. The outcome line (`.kw-outcome`) is set as a statement in the display face. "Keep reading" is the page's band, so a case study ends band → closing card.
+- **The CV (`.cv-masthead`, `.cv-sheet`).** On screen the name is set as the home page sets it: two condensed capital lines at up to 120px. Each section `h2` takes the same scene number and hairline, and Contact is a band panel. All of it sits inside `@media screen`; print rules stay in `print-cv.css` and the printed page is unchanged.
+- **Tool pages (T5).** The compact `h1` is larger, and the tool switcher (`nav.kw-door--grid` in `DeveloperPage.astro`) is a band panel that lists every tool with its number in the display face; the current tool is `signal-strong`.
+
+Cards take a 20px radius and lift 4px with a soft shadow when their title link is pointed at. Still binding on the reel: colours only from `--kw-*` tokens, the three site fonts, one `h1`, no sideways scroll from 320px, and every rule is the resting state (the only motion is M23 and the hover states, all off with reduced motion).
 
 Every page header (`.kw-pagehead`) has: an optional mono eyebrow giving the **section name** (for example, `Toolbox · Developer tools`), the `h1`, one lead sentence that says what the reader can do here, and an optional action cluster.
 
@@ -476,13 +538,15 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M19 | **Heading rise on reading** | A heading marked `[data-rise]` is split into words that rise through a mask, 55ms apart, when the heading is reached. The heading keeps its text as `aria-label`. | Section `h2`s on Home |
 | M20 | **Travelling indicator and the run** | In a deck, one `signal` line (`.kw-tabs__ink`) slides and stretches from the old tab to the new one over `--kw-slow`, the copy arrives line by line, the console slides in and its lines are written out one after another. | Proof deck |
 | M21 | **Opening row** | A playbook row opens by growing its grid track from `0fr` to `1fr` over 560ms while its content fades in, and the `signal` line is drawn across its top. | Playbook |
+| M23 | **Title drift** | The outlined destination name behind a title card drifts down and sideways as the first screen scrolls away, through a scroll-driven animation (`animation-timeline: scroll(root)`). Where that is unsupported, or with reduced motion, it stays still. | Title cards |
+| M24 | **Set pieces** | The five scroll-driven set pieces in section 6 (the test run, the triptych, the film strip, the index wall, the drawn line), driven by `--p` from `scrub.ts`. Transform, opacity and background position only. Off with reduced motion. | One per destination page |
 | M22 | **Doors** | The door that is pointed at or focused grows (`flex-grow`) over 700ms while the others narrow, and its content fades up once it is wide. | Toolbox doors on Home |
 
 ### Rules
 
 - **Animate only `transform`, `opacity`, `clip-path` and `filter`.** Never animate layout properties, with two named exceptions that each move one property on one component: M21 (`grid-template-rows` on a playbook row) and M22 (`flex-grow` on a door). Scroll handlers are passive and batched with `requestAnimationFrame`.
 - **Reading always wins.** No animation may delay a link, hide content that's already in view, or move text while it's being read. Content is visible without JavaScript.
-- **No scroll hijacking.** Scroll speed and direction are never changed. Pinned sections use `position: sticky` only. Links to a place on the same page scroll smoothly (`scroll-behavior: smooth`) unless motion is reduced.
+- **No scroll hijacking.** Scroll speed and direction are never changed. Pinned sections use `position: sticky` only (the Proof test run is a sticky stage inside a tall section). Links to a place on the same page scroll smoothly (`scroll-behavior: smooth`) unless motion is reduced.
 - **One set piece per screen.** M5–M8 never share a viewport.
 - **Reduced motion:** with `prefers-reduced-motion: reduce`, M1 becomes a 150ms cross-fade, M3–M5 and M10 are off (content shows in its final state), M6 shows a plain list, M7 never plays by itself, M17 is instant, M18 to M22 are off (content shows in its final state), and M8 keeps its line highlighting but jumps instead of animating.
 - **Budget:** at most 1 set piece and 12 revealed elements per viewport. No library over 15kB for motion. Everything here is native CSS plus `kw.js`.
@@ -525,7 +589,7 @@ These were researched and rejected for this site (see [INSPIRATION.md](docs/desi
 ## 11. Checklist before you finish any UI change
 
 1. Only `--kw-*` tokens are used. No raw hex, px font sizes or ad-hoc shadows.
-2. The page uses one of the six templates and has one `h1`, at most one primary button per section and at most one highlighter mark.
+2. The page uses one of the six templates and has one `h1`, at most one primary button per section, at most one highlighter mark and at most one `.kw-band`. Every page but the home page ends with the closing card.
 3. It works at 320, 640, 1024 and 1440px wide, in light and dark themes, and in RTL where Arabic appears.
 4. Keyboard only: every control is reachable with a visible focus ring.
 5. The copy follows section 9, and evidence tags are truthful.

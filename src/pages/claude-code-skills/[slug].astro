@@ -50,7 +50,7 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
 
 <BaseLayout title={guide.name + ' · Claude Code skills'} description={guide.description}>
     <div class="kw-wrap kw-catalogue-page kw-skill">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -103,6 +103,10 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                     Install it in your project
                 </a>
             </div>
+            <p class="kw-skill__call">
+                <span>Once installed, call it with</span>
+                <code>{'/' + folder}</code>
+            </p>
         </header>
 
         <div class="kw-with-aside kw-with-aside--end kw-skill__layout">
@@ -126,7 +130,11 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                         ))}
                     </ol>
                 </section>
-                <section class="kw-stack" style="--space: var(--kw-s4)">
+                <section
+                    class="kw-stack kw-skill__stage kw-band kw-band--panel"
+                    data-scrub="view"
+                    style="--space: var(--kw-s4)"
+                >
                     <h2 id="example-prompt" tabindex="-1">
                         Example prompt
                     </h2>
@@ -149,9 +157,11 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                                 </button>
                             </span>
                         </div>
-                        <blockquote id="prompt" class="kw-skill__prompt" tabindex="-1">
-                            {guide.example}
-                        </blockquote>
+                        <div class="kw-skill__print">
+                            <blockquote id="prompt" class="kw-skill__prompt" tabindex="-1">
+                                {guide.example}
+                            </blockquote>
+                        </div>
                     </div>
                 </section>
                 <section class="kw-callout kw-skill__check">

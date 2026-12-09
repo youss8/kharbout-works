@@ -163,6 +163,568 @@
     inline-size: 74%;
 }
 
+/* ---------- 1a. The film: a case study cut like a short documentary ---------- */
+/*
+ * Title card, the cut, the scenes, the credits. Everything outside `.kw-scrub` is the resting
+ * layout, so the study reads top to bottom with scripts off or motion reduced.
+ *
+ *   .cs-cut      the cut: two takes and the product screen opening between them (data-scrub="pin")
+ *   .cs-made     contribution: the plan set hollow on a dashed sheet, the build set solid
+ *   .decision    decisions as numbered takes, one row each
+ *   .cs-tough    the toughest problem, as the one statement panel inside the read
+ *   .cs-credits  the closing credits: role, team, stack and demos
+ */
+
+/* The system's code stands behind the title, where other pages carry their destination's name. */
+.kw-casehead.kw-pagehead[data-slate]:not(.kw-pagehead--compact)::before {
+    content: attr(data-slate);
+}
+.cs-title {
+    position: relative;
+    z-index: 1;
+}
+
+/* The cut */
+.cs-cut.kw-band {
+    padding-block: clamp(4rem, 10vh, 7rem);
+}
+.cs-cut__frame {
+    display: grid;
+    gap: var(--kw-s6);
+    inline-size: min(100%, 92rem);
+    margin-inline: auto;
+    padding-inline: var(--kw-reel-pad);
+}
+.cs-cut__frame > * {
+    min-inline-size: 0;
+}
+.cs-cut__slate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s2) var(--kw-s5);
+    padding-block-end: var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
+}
+.cs-cut__slate h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    margin: 0;
+    color: var(--kw-signal-strong);
+    letter-spacing: 0.08em;
+}
+.cs-cut__slate h2::before {
+    content: '';
+    flex: none;
+    inline-size: 2rem;
+    block-size: 1px;
+    background: currentColor;
+}
+.cs-cut__take {
+    display: flex;
+    gap: var(--kw-s3);
+    margin: 0;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cs-cut__no::after {
+    content: '/ Two takes';
+}
+.cs-cut__lines {
+    display: grid;
+    gap: var(--kw-s7) var(--kw-s6);
+}
+.cs-cut__line {
+    display: grid;
+    gap: var(--kw-s4);
+    align-content: start;
+    margin: 0;
+}
+.cs-cut__line b {
+    display: block;
+    font: 800 clamp(3.75rem, 1rem + 10vw, 9.5rem) / 0.82 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+/* The first take is hollow: what there was. The second is solid: what the system did. */
+.cs-cut__line--first b {
+    color: var(--kw-paper);
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 60%, var(--kw-paper));
+    paint-order: stroke fill;
+}
+.cs-cut__line--second b {
+    color: var(--kw-signal);
+}
+.cs-cut__line span {
+    max-inline-size: 24ch;
+    font: 700 clamp(1.3rem, 1rem + 1.3vw, 2rem) / 1.16 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.cs-cut__line--first span {
+    color: var(--kw-ink-2);
+}
+.cs-cut__screen {
+    inline-size: min(100%, 68rem);
+    margin-inline: auto;
+}
+.cs-cut__bar {
+    display: none;
+    block-size: 2px;
+    background: var(--kw-line);
+}
+.cs-cut__bar i {
+    display: block;
+    block-size: 100%;
+    background: var(--kw-signal);
+    transform: scaleX(var(--p, 0));
+    transform-origin: 0 50%;
+}
+@media (min-width: 900px) {
+    .cs-cut__lines {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+/* Scrubbed: the stage holds for three screens while the takes change and the gate opens. */
+@media (min-width: 900px) and (min-height: 620px), (max-width: 899px) and (min-height: 700px) {
+    .kw-scrub .cs-cut.kw-band {
+        block-size: 300vh;
+        block-size: 300svh;
+        padding-block: 0;
+    }
+    .kw-scrub .cs-cut__stage {
+        position: sticky;
+        inset-block-start: 0;
+        block-size: 100vh;
+        block-size: 100svh;
+        overflow: clip;
+    }
+    .kw-scrub .cs-cut__frame {
+        block-size: 100%;
+        padding-block: 6.25rem var(--kw-s5);
+        align-content: center;
+    }
+    .kw-scrub .cs-cut__lines {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .kw-scrub .cs-cut__line {
+        grid-area: 1 / 1;
+        align-self: center;
+        transition:
+            opacity 450ms var(--kw-ease),
+            transform 700ms var(--kw-reel-ease);
+    }
+    .kw-scrub .cs-cut__line--second,
+    .kw-scrub .cs-cut[data-step='2'] .cs-cut__line--first {
+        opacity: 0;
+    }
+    .kw-scrub .cs-cut__line--second {
+        transform: translateY(2.5rem);
+    }
+    .kw-scrub .cs-cut[data-step='2'] .cs-cut__line--first {
+        transform: translateY(-2.5rem);
+    }
+    .kw-scrub .cs-cut[data-step='2'] .cs-cut__line--second {
+        opacity: 1;
+        transform: none;
+    }
+    /* The gate: a slit of the product that opens to the whole frame. */
+    .kw-scrub .cs-cut__screen {
+        --open: clamp(0, calc((var(--p, 1) - 0.06) / 0.5), 1);
+        clip-path: inset(calc((1 - var(--open)) * 46%) 0 round var(--kw-r-lg));
+        transform: scale(calc(1.1 - var(--open) * 0.1));
+        will-change: clip-path, transform;
+    }
+    .kw-scrub .cs-cut__bar {
+        display: block;
+    }
+    .kw-scrub .cs-cut[data-step='0'] .cs-cut__no::after {
+        content: '/ Take 1 of 2';
+    }
+    .kw-scrub .cs-cut[data-step='1'] .cs-cut__no::after {
+        content: '/ Cut to the product';
+    }
+    .kw-scrub .cs-cut[data-step='2'] .cs-cut__no::after {
+        content: '/ Take 2 of 2';
+    }
+}
+@media (min-width: 900px) and (min-height: 620px) {
+    .kw-scrub .cs-cut__frame {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        column-gap: var(--kw-s7);
+    }
+    .kw-scrub .cs-cut__screen img {
+        aspect-ratio: 4 / 3;
+        max-block-size: calc(100svh - 21rem);
+    }
+    .kw-scrub .cs-cut__line span {
+        font-size: clamp(1.5rem, 0.9rem + 1.7vw, 2.4rem);
+    }
+    .kw-scrub .cs-cut__slate,
+    .kw-scrub .cs-cut__bar {
+        grid-column: 1 / -1;
+    }
+    .kw-scrub .cs-cut__lines,
+    .kw-scrub .cs-cut__screen {
+        align-self: center;
+    }
+    .kw-scrub .cs-cut__screen {
+        inline-size: 100%;
+    }
+}
+@media (max-width: 899px) and (min-height: 700px) {
+    .kw-scrub .cs-cut.kw-band {
+        block-size: 240vh;
+        block-size: 240svh;
+    }
+    .kw-scrub .cs-cut__frame {
+        gap: var(--kw-s4);
+        padding-block-start: 5.5rem;
+    }
+    .kw-scrub .cs-cut__line {
+        align-self: start;
+        gap: var(--kw-s3);
+    }
+    .kw-scrub .cs-cut__screen figcaption {
+        font-size: var(--kw-text-xs);
+    }
+}
+
+/* Contribution: drawn first, then built. */
+.cs-made {
+    display: grid;
+    gap: var(--kw-s5);
+}
+.cs-made .cs-made__col {
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s4);
+    min-inline-size: 0;
+    padding: var(--kw-s6) var(--kw-s5);
+    border-radius: 20px;
+}
+.cs-made .cs-made__col:first-child {
+    border: 1px dashed var(--kw-line-strong);
+}
+.cs-made__step {
+    margin: 0;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cs-made h3 {
+    font: 800 clamp(3rem, 1.6rem + 5.4vw, 6rem) / 0.84 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+@media screen {
+    .cs-made__col:first-child h3 {
+        color: var(--kw-paper);
+        -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 70%, var(--kw-paper));
+        paint-order: stroke fill;
+    }
+}
+.cs-made .kw-case__list {
+    counter-reset: cs-item;
+    gap: 0;
+    margin-block-start: var(--kw-s3);
+    padding: 0;
+    list-style: none;
+    font-size: var(--kw-text-base, 1rem);
+    line-height: 1.5;
+}
+.cs-made .kw-case__list li {
+    counter-increment: cs-item;
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    padding-block: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line);
+}
+.cs-made .kw-case__list li::before {
+    content: counter(cs-item, decimal-leading-zero);
+    padding-block-start: 0.3em;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+@media (min-width: 800px) {
+    .cs-made {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0;
+    }
+    .cs-made .cs-made__col {
+        padding: var(--kw-s7) var(--kw-s6);
+    }
+    .cs-made .cs-made__col:first-child {
+        border-inline-end: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+    }
+    .cs-made .cs-made__col--built {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+    }
+}
+
+/* Decisions: three numbered takes, one row each. */
+.kw-case #decisions > .kw-cards {
+    counter-reset: cs-take;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-block-end: 1px solid var(--kw-line-strong);
+}
+.kw-case .kw-card.decision {
+    counter-increment: cs-take;
+    display: grid;
+    gap: var(--kw-s3) var(--kw-s6);
+    padding: var(--kw-s6) 0;
+    border: 0;
+    border-block-start: 1px solid var(--kw-line-strong);
+    border-radius: 0;
+    background: none;
+}
+.kw-case .decision::before {
+    content: counter(cs-take, decimal-leading-zero);
+    color: var(--kw-paper);
+    font: 800 clamp(3.5rem, 2.4rem + 4vw, 6rem) / 0.82 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 45%, var(--kw-paper));
+    paint-order: stroke fill;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+.kw-case .decision:is(:hover, :focus-within)::before {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+.kw-case .decision h3 {
+    font: 700 clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem) / 1.04 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.kw-case .decision > p {
+    max-inline-size: 60ch;
+    font-size: var(--kw-text-base, 1rem);
+    line-height: 1.6;
+}
+@media (min-width: 900px) {
+    .kw-case .kw-card.decision {
+        grid-template-columns: 6.5rem minmax(0, 5fr) minmax(0, 7fr);
+        align-items: start;
+    }
+    .kw-case .decision::before,
+    .kw-case .decision h3 {
+        grid-row: 1 / span 2;
+    }
+    .kw-case .decision > p,
+    .kw-case .decision .kw-card__foot {
+        grid-column: 3;
+    }
+}
+
+/*
+ * Scene numbers match the chapter list: reel.css counts only an h2 that is a direct child of its
+ * section, so the two scenes whose heading sits in a wrapper are counted here.
+ */
+@media screen {
+    .kw-case :is(.featured-sandboxes, #maintenance) {
+        counter-increment: kw-scene;
+    }
+    .kw-case :is(.featured-sandboxes, #maintenance) > div > h2 {
+        font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+        font-variation-settings: 'wdth' 84;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+    .kw-case :is(.featured-sandboxes, #maintenance) > div:first-child {
+        padding-block-start: var(--kw-s5);
+        border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    }
+    .kw-case :is(.featured-sandboxes, #maintenance) > div:first-child::before {
+        content: counter(kw-scene, decimal-leading-zero);
+        display: block;
+        margin-block-end: var(--kw-s3);
+        color: var(--kw-signal-strong);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+    /* SYS-01 lists the reference's own sections as chapters, so they are numbered too. */
+    .kw-case article > .kw-case__reference > h2[id] {
+        counter-increment: kw-scene;
+    }
+    .kw-case article > .kw-case__reference > h2[id]::before {
+        content: counter(kw-scene, decimal-leading-zero);
+        display: block;
+        margin-block-end: var(--kw-s2);
+        color: var(--kw-signal-strong);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+}
+
+/* The toughest problem: the one statement panel inside the read. */
+.kw-case .cs-tough {
+    display: grid;
+    gap: var(--kw-s5);
+    justify-items: start;
+}
+.kw-case .cs-tough > h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    counter-increment: none;
+    padding: 0;
+    border: 0;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    font-variation-settings: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+/* It sits between two chapters of the contents list, so it takes a rule instead of a scene number. */
+.kw-case .cs-tough > h2::before {
+    content: '';
+    flex: none;
+    inline-size: 2rem;
+    block-size: 1px;
+    margin: 0;
+    background: currentColor;
+}
+.cs-tough__line {
+    max-inline-size: 22ch;
+    margin: 0;
+    font: 800 clamp(1.8rem, 1.1rem + 3vw, 3.75rem) / 1 var(--kw-font-display);
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+
+/* Outcomes: the adoption sentence is the statement of the scene. */
+@media screen {
+    .kw-case #outcomes .kw-outcome {
+        max-inline-size: 24ch;
+        font-size: clamp(1.6rem, 1rem + 2.6vw, 3.25rem);
+        line-height: 1.04;
+    }
+}
+/* Credits: who did what, with what, set as a film's closing roll. */
+.cs-credits {
+    display: grid;
+    gap: var(--kw-s7);
+    margin-block-end: clamp(4rem, 10vh, 7rem);
+    padding-block-end: clamp(4rem, 10vh, 7rem);
+    border-block-end: 1px solid var(--kw-line);
+}
+.cs-credits > .kw-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    margin: 0;
+    color: var(--kw-signal-strong);
+    letter-spacing: 0.08em;
+}
+.cs-credits > .kw-eyebrow::before {
+    content: '';
+    flex: none;
+    inline-size: 2rem;
+    block-size: 1px;
+    background: currentColor;
+}
+.cs-credits__roll {
+    display: grid;
+    gap: var(--kw-s6);
+    margin: 0;
+}
+.cs-credits__roll > div {
+    display: grid;
+    gap: var(--kw-s2) var(--kw-s6);
+    min-inline-size: 0;
+}
+.cs-credits__roll dt {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cs-credits__roll dd {
+    margin: 0;
+    font: 700 clamp(1.5rem, 1.1rem + 1.9vw, 2.6rem) / 1.06 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
+}
+.cs-credits__roll ul {
+    display: grid;
+    gap: 0.12em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.cs-credits__roll a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: color var(--kw-base) var(--kw-ease);
+}
+.cs-credits__roll a:hover {
+    color: var(--kw-signal-strong);
+}
+@media (min-width: 720px) {
+    .cs-credits__roll > div {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        align-items: baseline;
+    }
+    .cs-credits__roll dt {
+        text-align: end;
+    }
+}
+/* The roll rises into place, row after row, as the credits come on screen. */
+.kw-scrub .cs-credits__roll > div {
+    --in: clamp(0, calc((var(--p, 1) - 0.03) / 0.3), 1);
+    transform: translateY(calc((1 - var(--in)) * var(--row, 1) * 1.75rem));
+    opacity: calc(0.2 + var(--in) * 0.8);
+}
+.kw-scrub .cs-credits__roll > div:nth-child(2) {
+    --row: 2;
+}
+.kw-scrub .cs-credits__roll > div:nth-child(3) {
+    --row: 3;
+}
+.kw-scrub .cs-credits__roll > div:nth-child(4) {
+    --row: 4;
+}
+.kw-scrub .cs-credits__roll > div:nth-child(5) {
+    --row: 5;
+}
+@media print {
+    .cs-cut__take,
+    .cs-cut__bar,
+    .cs-made__step {
+        display: none;
+    }
+}
+
 /* ---------- 2. Demo controls inside a .sandbox ---------- */
 .sandbox
     :is(button, select, input:not([type='checkbox'], [type='radio'], [type='range']), textarea) {
