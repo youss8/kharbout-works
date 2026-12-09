@@ -7,8 +7,8 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 class ShowcaseController
 {
     private const ROOTS = [
-        '_astro', 'ai-kit', 'claude-code-skills', 'cv', 'developer', 'lab',
-        'raw', 'scenarios', 'search-index.json', 'systems', 'templates', 'vault',
+        '_astro', 'ai-kit', 'approach', 'claude-code-skills', 'cv', 'developer', 'lab',
+        'proof', 'raw', 'scenarios', 'search-index.json', 'systems', 'templates', 'vault',
     ];
 
     private const TYPES = [

@@ -17,6 +17,8 @@ class ShowcaseTest extends TestCase
         $dist = $this->fixture.'/dist';
         $files = [
             'developer/sql/index.html' => '<h1>SQL worksheet</h1>',
+            'proof/index.html' => '<h1>Proof</h1>',
+            'approach/index.html' => '<h1>Approach</h1>',
             'developer/approval-api.zip' => 'archive fixture',
             '_astro/demo.js' => 'export {}',
             'vault/preview/sample/index.html' => '<h1>Vault preview</h1>',
@@ -52,6 +54,16 @@ class ShowcaseTest extends TestCase
             ->assertOk()
             ->assertHeader('Content-Type', 'application/zip')
             ->assertDownload('approval-api.zip');
+    }
+
+    public function test_showcase_serves_every_destination_in_the_header(): void
+    {
+        // Work and CV are served from their folders above; Proof and Approach are single pages.
+        foreach (['/proof/' => 'Proof', '/approach/' => 'Approach'] as $url => $heading) {
+            $page = $this->get($url);
+            $page->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8');
+            $this->assertSame('<h1>'.$heading.'</h1>', $page->baseResponse->getFile()->getContent());
+        }
     }
 
     public function test_showcase_preserves_sandbox_and_browser_module_headers(): void
