@@ -326,12 +326,22 @@ Every page uses exactly one of these six templates. Before building a page, look
 
 | Template | Used by | Skeleton |
 | --- | --- | --- |
-| **T1 Story** | Home | Intro (the role and the TALL stack without versions on one line, the name as a fitted `h1`, then the claim with the one highlighter mark, a lead and two actions beside the compare panel) → selected work as a sheet that rides over the pinned intro (M5) and holds the work stage (M7) → the thesis band with the values → the proof deck with its console → the playbook → the three Toolbox doors → contact band. Every section fits about one screen and ends in a link to its own page. The home page never names an employer and never leads with a project. |
+| **T1 Story** | Home | The home page is a film in eight scenes; see “The home film” below. |
 | **T2 Index** | Work, Proof, Approach, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
 | **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
 | **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
 | **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. Full width up to 1440px. |
 | **T6 Document** | CV, setup guides, reports in `docs/` | Narrow 68ch column, contents aside, print stylesheet |
+
+### The home film (`.cine`)
+
+The home page is the one page that does not use the `kw-` component set for its body. It was rebuilt in December 2026 as a scroll-directed film, at Youssef’s request, with the rules above set aside for that page only. The header, footer, command palette and theme switch are still the shared `kw-` shell.
+
+- **Scenes, in order:** Intro (portrait inside the TALL letters, the name as the `h1`) → Thesis (band) → The cutover (the legacy sheet wipes into the application as the reader scrolls) → Selected work (a reel of six cards) → Proof (the live approval race) → Reach (four numbers, band) → Approach (six stacked habits) → Contact.
+- **Files:** `src/styles/kw/film.css` (classes prefixed `cine-`), `src/lib/kw/film.ts` and `film-scenes.ts` (GSAP ScrollTrigger and SplitText, Lenis), `resources/views/livewire/home.blade.php` and `src/pages/index.astro`. Copy lives in `src/data/home.json` under `film`.
+- **Still binding on the film:** colours come only from `--kw-*` tokens, so both themes work and the bands invert; the three site fonts; the CSS is the resting state, so the page reads in full with scripts off and with reduced motion; one `h1`; no sideways page scroll from 320px.
+- **Livewire:** only the race rig is live. Every scene the script pins, splits or wraps sits in a `wire:ignore` block, and the layers the script creates (grain, cursor, scene counter) go on `<body>`.
+- Other pages keep T2 to T6 and the motion catalogue in section 8. Do not reuse `cine-` classes outside the home page.
 
 Every page header (`.kw-pagehead`) has: an optional mono eyebrow giving the **section name** (for example, `Toolbox · Developer tools`), the `h1`, one lead sentence that says what the reader can do here, and an optional action cluster.
 

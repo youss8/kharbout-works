@@ -12,10 +12,11 @@ const collectErrors = (page) => {
     return errors;
 };
 
-test('the homepage runs the approval race through Livewire and keeps what the scripts built', async ({
+test('the homepage runs the approval race through Livewire and keeps what the film built', async ({
     page,
 }) => {
     const errors = collectErrors(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
     await expect(page.locator('body')).not.toHaveAttribute('data-i18n');
@@ -23,84 +24,42 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveAccessibleName('Youssef Kharbout');
     await expect(title).toHaveCount(1);
-    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
-    // src/lib/kw/home.ts fits the name and measures the cursor's sweep, inside a wire:ignore subtree.
-    const nameWidth = () => title.evaluate((el) => el.style.getPropertyValue('--name-w'));
-    await expect.poll(nameWidth).toMatch(/^\d+(\.\d+)?px$/);
-    // The [data-rise] headings are split into words and keep their accessible name.
-    const risen = page.locator('main h2[data-rise]');
-    await expect(risen).toHaveCount(4);
-    const proofHeading = page.getByRole('heading', { name: 'Run the code before you read the CV' });
-    await expect(proofHeading.locator('.kw-w')).toHaveCount(8);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    // src/lib/kw/home.ts owns these: the divider position, the selected tabs and the hidden panels.
-    const compare = page.locator('[data-compare]');
-    const range = page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' });
-    // A key press also ends the arrival sweep, so the divider stays where the reader put it.
-    await range.focus();
-    await page.keyboard.press('End');
-    const pos = () => compare.evaluate((box) => box.style.getPropertyValue('--pos'));
-    expect(await pos()).toBe('96%');
-
-    const deck = page.locator('#proof .kw-deck');
-    const proofTabs = deck.getByRole('tab');
-    const proofPanels = deck.locator('.kw-deck__panel');
-    await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
-    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
-    // The work stage plays by itself until the reader chooses a piece; choosing one ends that.
-    const stage = page.locator('#work .kw-stage');
-    const stageTabs = stage.getByRole('tab');
-    await expect(stage).toHaveAttribute('data-playing', '');
-    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
-    await stageTabs.nth(2).click();
-    await expect(stage).not.toHaveAttribute('data-playing');
-    await expect(stage.getByRole('button', { name: 'Pause' })).toBeHidden();
-    await expect(stage.locator('#craft-snapshot')).toBeVisible();
-    // The playbook is an accordion: opening the fourth row closes the first.
-    const playbook = page.locator('#approach .kw-playbook');
-    const heads = playbook.locator('.kw-play__head');
-    const expanded = () =>
-        heads.evaluateAll((all) => all.map((head) => head.getAttribute('aria-expanded')));
-    await heads.nth(3).click();
-    const rows = ['false', 'false', 'false', 'true', 'false', 'false'];
-    expect(await expanded()).toEqual(rows);
-    // The console lines are numbered by the script, in a subtree Livewire leaves alone.
-    const lineOrder = () =>
-        page
-            .locator('#proof-race .kw-console__lines > li')
-            .evaluateAll((lines) => lines.map((line) => line.style.getPropertyValue('--l')));
-    expect(await lineOrder()).toEqual(['0', '1', '2', '3', '4', '5', '6']);
+    // src/lib/kw/film-scenes.ts lifts the cover, then pins two scenes, splits the headings into
+    // lines and the name into letters, and adds its layers to <body>. All of that changes the DOM
+    // inside or around a Livewire component, so it is measured before and after each round trip.
+    await expect(page.locator('.cine-pre')).toHaveCount(0);
+    const built = () =>
+        page.evaluate(() => ({
+            pinned: [...document.querySelectorAll('.pin-spacer > section')].map((scene) => scene.id),
+            driven: document.querySelector('.cine-work').classList.contains('is-driven'),
+            letters: document.querySelectorAll('.cine-hero__name [data-cine-chars] > *').length,
+            headings: [...document.querySelectorAll('main h2[data-cine-rise]')].map(
+                (heading) => heading.childElementCount > 0,
+            ),
+            thesisWords: document.querySelector('[data-cine-fill]').childElementCount > 2,
+            layers: document.querySelectorAll('body > .cine-scene, body > .cine-grain').length,
+            reels: document.querySelectorAll('.cine > .cine__reel').length,
+        }));
+    await expect.poll(async () => (await built()).pinned).toEqual(['cutover', 'work']);
+    const before = await built();
+    expect(before).toEqual({
+        pinned: ['cutover', 'work'],
+        driven: true,
+        letters: 30,
+        headings: [true, true, true, true, true],
+        thesisWords: true,
+        layers: 2,
+        reels: 2,
+    });
 
     const race = page.locator('[data-race]');
     const approve = (reviewer) =>
-        race
-            .locator('.kw-race__lane')
-            .filter({ hasText: reviewer })
-            .getByRole('button', { name: 'Approve v1' });
-    // The tab state of every tab set on the page, to compare before and after a round trip.
-    const tabState = () =>
-        page.evaluate(() => ({
-            tabs: [...document.querySelectorAll('main [role="tab"]')].map((tab) => [
-                tab.id,
-                tab.getAttribute('aria-selected'),
-                tab.getAttribute('tabindex'),
-            ]),
-            panels: [...document.querySelectorAll('main [role="tabpanel"]')].map((panel) => [
-                panel.id,
-                panel.hidden,
-            ]),
-        }));
-
-    // Away to another proof and back, so the scripts have rewritten every tab and panel at least once.
-    await proofTabs.nth(2).click();
-    await expect(proofPanels.nth(2)).toBeVisible();
-    await expect(race).toBeHidden();
-    await proofTabs.nth(0).click();
-    await expect(race).toBeVisible();
-    const before = await tabState();
-    expect(before.panels.filter(([, hidden]) => !hidden)).toHaveLength(2);
+        race.locator('.cine-lane').filter({ hasText: reviewer }).getByRole('button', { name: 'Approve' });
+    const log = race.locator('.cine-term li:visible');
+    await expect(log).toHaveCount(1);
 
     const first = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer A').click();
@@ -109,16 +68,11 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
         '200 OK · approved, version 2 · 1 audit event',
     );
     await expect(approve('Reviewer A')).toBeDisabled();
-    // Livewire morphed the deck; the selected tabs and the hidden panels are exactly as they were.
-    expect(await tabState()).toEqual(before);
-
-    // A reader can look at another proof between the two approvals; the race keeps its answer.
-    await proofTabs.nth(1).click();
-    await expect(race).toBeHidden();
-    await proofTabs.nth(0).click();
-    await expect(race.locator('[data-out="a"]')).toHaveText(
-        '200 OK · approved, version 2 · 1 audit event',
-    );
+    await expect(race.locator('.cine-pill')).toHaveText('Approved');
+    await expect(race.locator('[data-version]')).toHaveText('2');
+    await expect(log).toHaveCount(3);
+    // Livewire morphed the rig; everything the film built is exactly as it was.
+    expect(await built()).toEqual(before);
 
     const second = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer B').click();
@@ -127,83 +81,34 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
         '409 Conflict · stale_version · state approved',
     );
     await expect(approve('Reviewer B')).toBeDisabled();
-    expect(await tabState()).toEqual(before);
-
-    // Livewire morphed the race twice; everything the kw scripts built outside it must survive.
-    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
-    await expect.poll(nameWidth).toMatch(/^\d+(\.\d+)?px$/);
-    expect(await pos()).toBe('96%');
-    for (const heading of await risen.all()) {
-        await expect(heading).toHaveAttribute('aria-label', /\S/);
-        await expect(heading.locator('.kw-w')).not.toHaveCount(0);
-    }
-    await expect(proofHeading.locator('.kw-w')).toHaveCount(8);
-    expect(await expanded()).toEqual(rows);
-    expect(await lineOrder()).toEqual(['0', '1', '2', '3', '4', '5', '6']);
-    await expect(stageTabs.nth(2)).toHaveAttribute('aria-selected', 'true');
-    await expect(stage.locator('#craft-snapshot')).toBeVisible();
-    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
-    await expect(stage).not.toHaveAttribute('data-playing');
+    await expect(log).toHaveCount(4);
+    expect(await built()).toEqual(before);
     await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
         'aria-label',
         'Have a system that needs a future?',
     );
-    // The tab ink the script appended to the tablist is still there, once.
-    await expect(deck.locator('.kw-tabs > .kw-tabs__ink')).toHaveCount(1);
-    await expect(page.locator('.kw-thesis--band .kw-values > li')).toHaveCount(3);
-    await expect(deck).toContainClass('is-in');
-    await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
-    await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
 
     // Reset is another round trip.
     const reset = page.waitForResponse(isLivewireUpdate);
-    await race.getByRole('button', { name: 'Reset' }).click();
+    await race.getByRole('button', { name: 'Reset the race' }).click();
     expect((await reset).ok()).toBe(true);
     await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
     await expect(race.locator('[data-out="b"]')).toHaveText('Waiting');
     await expect(approve('Reviewer A')).toBeEnabled();
-    expect(await tabState()).toEqual(before);
-    expect(errors).toEqual([]);
-});
+    await expect(log).toHaveCount(1);
+    await expect(race.getByRole('button', { name: 'Reset the race' })).toBeHidden();
+    expect(await built()).toEqual(before);
 
-test('a Livewire round trip leaves another selected proof on show', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.goto('/');
-    const deck = page.locator('#proof .kw-deck');
-    const tabs = deck.getByRole('tab');
-    const panels = deck.locator('.kw-deck__panel');
-    const race = page.locator('[data-race]');
-
-    // Nobody has touched the work stage, so it is still playing, and a round trip leaves it playing.
-    const stage = page.locator('#work .kw-stage');
-    await expect(stage).toHaveAttribute('data-playing', '');
-    const update = page.waitForResponse(isLivewireUpdate);
-    await race.getByRole('button', { name: 'Approve v1' }).first().click();
-    expect((await update).ok()).toBe(true);
-    await expect(race.locator('[data-out="a"]')).toHaveText(/^200 OK/);
-    await expect(stage).toHaveAttribute('data-playing', '');
-    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
-    await expect(stage.getByRole('tab', { selected: true })).toHaveCount(1);
-
-    // The reader moves to the SQL proof, then the race is reset while its panel is hidden:
-    // the round trip must leave that panel hidden and the SQL proof on show.
-    await tabs.nth(2).click();
-    await expect(panels.nth(2)).toBeVisible();
-    const reset = page.waitForResponse(isLivewireUpdate);
-    await page.evaluate(() => {
-        const root = document.querySelector('[wire\\:id]');
-        window.Livewire.find(root.getAttribute('wire:id')).call('resetRace');
+    // The pinned scenes still play after three round trips: the cutover finishes its migration.
+    await page.locator('.cine-cut').evaluate((scene) => {
+        const spacer = scene.closest('.pin-spacer');
+        scrollTo({
+            top: spacer.getBoundingClientRect().top + scrollY + spacer.offsetHeight - innerHeight - 2,
+            behavior: 'instant',
+        });
     });
-    expect((await reset).ok()).toBe(true);
-    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
-    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'false');
-    await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1');
-    await expect(panels.nth(0)).toBeHidden();
-    await expect(panels.nth(2)).toBeVisible();
-    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
-
-    await tabs.nth(0).click();
-    await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
+    await expect(page.locator('[data-cine-pct]')).toHaveText('100');
+    await expect(page.locator('[data-cine-left]')).toHaveText('0');
     expect(errors).toEqual([]);
 });
 

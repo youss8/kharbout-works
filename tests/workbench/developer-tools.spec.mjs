@@ -15,15 +15,14 @@ test('the homepage links directly to the Laravel replay and runnable sample, and
         /\/kit\/modules\/approval-api$/,
     );
     await page.goto('/');
-    const sample = page.getByRole('tabpanel', { name: 'Race-safe approval' });
-    await expect(sample.getByRole('heading', { level: 3 })).toHaveText(
-        'Two reviewers press Approve at the same second',
-    );
+    // The home page runs one proof live, in its own scene, with the log of what the server did.
+    const sample = page.locator('#proof');
+    await expect(sample.getByRole('heading', { level: 2 })).toHaveText('Run the code before you read the CV');
     await expect(sample).toContainText('one approval is saved and the other reviewer is told the truth');
-    const run = sample.locator('.kw-console__lines > li');
-    await expect(run).toHaveCount(7);
-    await expect(run.first()).toHaveText('composer test');
-    await expect(run.filter({ hasText: '409 stale_version' })).toHaveAttribute('data-k', 'warn');
+    const run = sample.locator('.cine-term > li');
+    await expect(run).toHaveCount(4);
+    await expect(run.first()).toHaveText('two reviewers loaded request #41 at version 1');
+    await expect(run.filter({ hasText: 'stale_version' })).toHaveAttribute('data-k', 'warn');
     const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
     await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
     await expect(runnable).toHaveAttribute('download', '');

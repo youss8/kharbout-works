@@ -1,4 +1,5 @@
 import { initBrief } from './brief';
+import { initFilm } from './film';
 import { initFooterCurtain, initFooterName } from './fit';
 import { initHome } from './home';
 import { initMotion } from './motion';
@@ -25,6 +26,7 @@ export function initKw(opts?: { email: string }): void {
             ['thesis', () => initThesis(document)],
             ['brief', () => initBrief(document)],
             ['home', () => initHome(document)],
+            ['film', () => initFilm(document)],
             ['footer name', () => initFooterName(document)],
             ['footer curtain', () => initFooterCurtain(document)],
         ],

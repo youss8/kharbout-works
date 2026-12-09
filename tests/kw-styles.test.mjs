@@ -7,6 +7,7 @@ const files = [
     'src/styles/kw/motion.css',
     'src/styles/kw/shell.css',
     'src/styles/kw/home.css',
+    'src/styles/kw/film.css',
     'src/styles/ask-palette.css',
     // Page-family stylesheets (vault, catalogue, workspace, case study) follow the same rules.
     ...readdirSync(new URL('../src/styles/kw/pages/', import.meta.url))

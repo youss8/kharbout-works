@@ -1,0 +1,1275 @@
+/*
+ * The home page as a film in eight scenes (.cine). resources/views/livewire/home.blade.php and
+ * src/pages/index.astro render the markup; src/lib/kw/film.ts directs the motion.
+ *
+ * Every rule here is the resting state: with scripts off, or with reduced motion, each scene reads
+ * top to bottom as written. Colours come from the --kw-* tokens, so the header's theme switch
+ * restyles the whole film. The "band" scenes (thesis, reach, the last habit) wear the opposite theme.
+ */
+.cine {
+    --c-bg: var(--kw-paper);
+    --c-bg2: var(--kw-sunken);
+    --c-surface: var(--kw-surface);
+    --c-fg: var(--kw-ink);
+    --c-soft: var(--kw-ink-2);
+    --c-muted: var(--kw-ink-3);
+    --c-line: color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    --c-accent: var(--kw-signal-strong);
+    --c-outline: color-mix(in srgb, var(--kw-ink) 34%, transparent);
+    --c-shadow: color-mix(in srgb, black 26%, transparent);
+    --c-deep: color-mix(in srgb, black 80%, var(--kw-signal));
+    --c-pad: clamp(1.25rem, 4vw, 4.5rem);
+    --c-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    color: var(--c-fg);
+    overflow-x: clip;
+}
+.cine-band,
+.cine-habit:last-of-type {
+    --c-fg: var(--kw-paper);
+    --c-soft: color-mix(in srgb, var(--kw-paper) 82%, var(--kw-ink));
+    --c-muted: color-mix(in srgb, var(--kw-paper) 74%, var(--kw-ink));
+    --c-line: color-mix(in srgb, var(--kw-paper) 18%, transparent);
+    --c-accent: color-mix(in srgb, var(--kw-signal) 72%, var(--kw-paper));
+    background: var(--kw-ink);
+    color: var(--c-fg);
+}
+/* The film runs to the foot of main: its orange last scene meets the footer curtain directly. */
+.kw-curtain main:has(.cine) {
+    padding-block-end: 0;
+}
+
+/* :where() keeps this reset at one class of weight, so every rule below can set its own spacing. */
+.cine :where(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+    margin: 0;
+    padding: 0;
+}
+.cine :where(ul, ol) {
+    list-style: none;
+}
+.cine-mono,
+.cine-eyebrow {
+    font-family: var(--kw-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cine-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--c-accent);
+}
+.cine-eyebrow::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.cine h2 {
+    font: 700 clamp(2.25rem, 5.4vw, 5.25rem) / 0.98 var(--kw-font-display);
+    font-stretch: 88%;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    color: inherit;
+}
+.cine h3 {
+    font: 700 clamp(1.3rem, 2vw, 1.85rem) / 1.12 var(--kw-font-display);
+    letter-spacing: -0.02em;
+    color: inherit;
+}
+.cine-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding-bottom: 0.15rem;
+    border-bottom: 1px solid currentColor;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        color 0.25s,
+        gap 0.35s var(--c-ease);
+}
+.cine-link:hover {
+    gap: 0.9rem;
+    color: var(--c-accent);
+}
+.cine-pill {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    border-radius: 99px;
+    font: 700 0.72rem / 1 var(--kw-font-body);
+    font-style: normal;
+    white-space: nowrap;
+}
+.cine-pill[data-tone='pass'] {
+    background: var(--kw-pass-bg);
+    color: var(--kw-pass);
+}
+.cine-pill[data-tone='wait'] {
+    background: var(--kw-wait-bg);
+    color: var(--kw-wait);
+}
+.cine-pill[data-tone='info'] {
+    background: var(--kw-info-bg);
+    color: var(--kw-info);
+}
+
+/* ---- Layers the script adds to the body: grain, the cursor, the scene counter ---- */
+.cine-grain {
+    position: fixed;
+    inset: -50%;
+    z-index: 60;
+    opacity: 0.06;
+    pointer-events: none;
+    /* film-scenes.ts draws the noise once on a canvas and sets it as this layer's background. */
+    background-size: 160px 160px;
+    animation: cine-grain 0.9s steps(6) infinite;
+}
+@keyframes cine-grain {
+    20% {
+        transform: translate(-3%, 2%);
+    }
+    40% {
+        transform: translate(2%, -4%);
+    }
+    60% {
+        transform: translate(-2%, 3%);
+    }
+    80% {
+        transform: translate(4%, 1%);
+    }
+}
+.cine-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+}
+.cine-cursor span {
+    display: grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: var(--kw-signal);
+    color: white;
+    font: 700 0.7rem / 1 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition:
+        width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        margin 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cine-cursor.is-label span {
+    width: 84px;
+    height: 84px;
+    margin: -42px 0 0 -42px;
+}
+.cine-cursor.is-link span {
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--kw-signal);
+}
+.cine-scene {
+    position: fixed;
+    bottom: 1.5rem;
+    left: clamp(1.25rem, 4vw, 4.5rem);
+    z-index: 40;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    color: white;
+    font-family: var(--kw-font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    mix-blend-mode: difference;
+    pointer-events: none;
+}
+.cine-scene b {
+    font: 700 1.5rem / 1 var(--kw-font-display);
+    letter-spacing: -0.02em;
+}
+.cine-scene em {
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid currentColor;
+    font-style: normal;
+}
+.cine-scene.is-plain {
+    color: black;
+    mix-blend-mode: normal;
+}
+
+/* ---- The opening test run. It clears itself after 4s if the script never arrives. ---- */
+.cine-pre {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding: var(--c-pad);
+    background: var(--c-bg);
+    animation: cine-pre-out 0.01s 4s forwards;
+}
+@keyframes cine-pre-out {
+    to {
+        visibility: hidden;
+    }
+}
+.cine-pre__log {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--c-muted);
+}
+.cine-pre__log li::before {
+    content: '✓ ';
+}
+.cine-pre__count {
+    font: 700 clamp(5rem, 20vw, 17rem) / 0.8 var(--kw-font-display);
+    font-stretch: 80%;
+    letter-spacing: -0.05em;
+    text-align: right;
+}
+.cine-pre__count small {
+    display: block;
+    margin-top: 1rem;
+    color: var(--c-accent);
+}
+.cine-pre__bar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* ---- 01 Intro ---- */
+.cine-hero {
+    --name-b: clamp(2.75rem, 7svh, 5rem);
+    position: relative;
+    height: calc(100svh - var(--cine-head, 4.75rem));
+    min-height: 600px;
+    overflow: hidden;
+    background: var(--c-bg);
+    isolation: isolate;
+}
+.cine-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+        60% 55% at 50% 62%,
+        color-mix(in srgb, var(--kw-surface) 90%, transparent),
+        transparent 70%
+    );
+}
+.cine-hero__side {
+    position: absolute;
+    top: clamp(1.5rem, 8svh, 5rem);
+    z-index: 4;
+    width: min(22rem, 26vw);
+}
+.cine-hero__side--l {
+    left: var(--c-pad);
+}
+.cine-hero__side--r {
+    right: var(--c-pad);
+    display: grid;
+    gap: 0.6rem;
+    justify-items: end;
+    width: auto;
+    color: var(--c-muted);
+}
+.cine-hero__role {
+    margin-bottom: 1rem;
+    color: var(--c-accent);
+}
+.cine-hero__claim {
+    font: 400 clamp(1.15rem, 1.6vw, 1.55rem) / 1.3 var(--kw-font-display);
+    letter-spacing: -0.01em;
+}
+.cine-hero__claim mark {
+    background: none;
+    box-shadow: inset 0 -0.55em 0 color-mix(in srgb, var(--kw-signal) 80%, transparent);
+    color: inherit;
+}
+.cine-hero__avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--c-fg);
+    white-space: nowrap;
+}
+.cine-hero__avail i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--kw-pass);
+    animation: cine-ping 2s infinite;
+}
+@keyframes cine-ping {
+    from {
+        box-shadow: 0 0 0 0 color-mix(in srgb, var(--kw-pass) 60%, transparent);
+    }
+    to {
+        box-shadow: 0 0 0 12px transparent;
+    }
+}
+/* The stack, with the developer standing in the middle of it. */
+.cine-hero__tall {
+    --w: calc(min(78svh, 54vw) * 0.8);
+    position: absolute;
+    inset: 50% var(--c-pad) auto;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr var(--w) 1fr 1fr;
+    justify-items: center;
+    transform: translateY(-46%);
+}
+.cine-hero__tall span {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+}
+.cine-hero__tall b {
+    font: 800 clamp(5rem, 17vw, 42svh) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--c-outline);
+    transition:
+        color 0.4s,
+        -webkit-text-stroke-color 0.4s;
+}
+.cine-hero__tall span:hover b {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+.cine-hero__tall small {
+    color: var(--c-muted);
+}
+/*
+ * The name is set twice: once in the page colour behind the portrait, once in white clipped to the
+ * portrait. Every letter keeps contrast whether it sits on the page or on the black sweater.
+ */
+.cine .cine-hero__name {
+    position: absolute;
+    inset: auto 0 var(--name-b) 0;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0.22em;
+    margin: 0;
+    color: var(--c-fg);
+    font: 800 clamp(3rem, 10.9vw, 15rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.cine .cine-hero__name--in {
+    inset: auto auto var(--name-b) 50%;
+    width: 100vw;
+    margin-left: -50vw;
+    color: white;
+}
+.cine-hero__line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.04em;
+}
+.cine-hero__line > span {
+    display: inline-block;
+}
+.cine-hero__portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    z-index: 2;
+    height: min(78svh, 54vw);
+    aspect-ratio: 4 / 5;
+    transform: translateX(-50%);
+    clip-path: inset(0 round 50vw 50vw 0 0);
+}
+.cine-hero__arch {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50vw 50vw 0 0;
+    background: var(--kw-signal);
+    transform-origin: 50% 100%;
+}
+.cine-hero__arch img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: 108%;
+    object-fit: cover;
+    object-position: 50% 0;
+    filter: grayscale(1) contrast(1.12) brightness(1.04);
+    mix-blend-mode: multiply;
+}
+.cine-hero__cue {
+    position: absolute;
+    right: var(--c-pad);
+    bottom: 1.5rem;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--c-muted);
+    text-decoration: none;
+}
+.cine-hero__cue i {
+    width: 1px;
+    height: 3rem;
+    background: currentColor;
+    transform-origin: top;
+    animation: cine-cue 1.8s var(--c-ease) infinite;
+}
+@keyframes cine-cue {
+    0% {
+        transform: scaleY(0);
+    }
+    60% {
+        transform: scaleY(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleY(1);
+    }
+}
+
+/* ---- 02 Thesis ---- */
+.cine-thesis {
+    padding: clamp(6rem, 16vh, 12rem) var(--c-pad);
+}
+.cine-thesis__text {
+    max-width: 20ch;
+    font: 700 clamp(2rem, 5.6vw, 5.75rem) / 1.02 var(--kw-font-display);
+    font-stretch: 86%;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.cine-key {
+    color: var(--c-accent);
+}
+.cine-values {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+    margin-top: clamp(4rem, 10vh, 8rem);
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--c-line);
+}
+.cine-values span {
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--c-accent);
+}
+.cine-values h3 {
+    margin-bottom: 0.75rem;
+}
+.cine-values p {
+    color: var(--c-muted);
+}
+
+/* ---- 03 The cutover ---- */
+.cine-cut {
+    display: grid;
+    align-items: center;
+    min-height: 100svh;
+    padding: 6.5rem var(--c-pad) 4rem;
+    background: var(--c-bg);
+}
+.cine-cut__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+}
+.cine-cut h2 {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+}
+.cine-cut__lead {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    color: var(--c-muted);
+}
+.cine-cut__meter {
+    display: flex;
+    gap: 3rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--c-line);
+}
+.cine-cut__meter dt {
+    margin-bottom: 0.4rem;
+    color: var(--c-muted);
+}
+.cine-cut__meter dd {
+    color: var(--c-accent);
+    font: 700 clamp(2.5rem, 4vw, 3.75rem) / 1 var(--kw-font-display);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    text-transform: none;
+}
+.cine-cut__stage {
+    --p: 0.5;
+    position: relative;
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow:
+        0 50px 120px -30px var(--c-shadow),
+        0 0 0 1px var(--c-line);
+}
+.cine-pane {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+}
+.cine-pane__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1.1rem;
+}
+.cine-pane__note {
+    margin-top: auto;
+    padding: 0.85rem 1.1rem;
+}
+.cine-sheet {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr 0.8fr;
+    font-size: clamp(0.62rem, 0.95vw, 0.82rem);
+}
+.cine-sheet > * {
+    min-width: 0;
+    overflow: hidden;
+    padding: 0.7rem 0.8rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cine-pane--legacy {
+    background: var(--kw-sunken);
+    color: var(--kw-ink-2);
+    font-family: var(--kw-font-mono);
+}
+.cine-pane--legacy .cine-pane__bar {
+    background: var(--kw-pass);
+    color: var(--kw-surface);
+}
+.cine-pane--legacy .cine-sheet > * {
+    margin: -1px 0 0 -1px;
+    border: 1px solid var(--kw-line-strong);
+    background: var(--kw-surface);
+}
+.cine-pane--legacy .cine-sheet b {
+    background: var(--kw-sunken);
+    font-weight: 600;
+}
+.cine-pane--legacy .cine-sheet [data-cell='warn'] {
+    background: var(--kw-wait-bg);
+}
+.cine-pane--legacy .cine-sheet [data-cell='error'] {
+    background: var(--kw-fail-bg);
+    color: var(--kw-fail);
+}
+.cine-pane--legacy .cine-pane__note {
+    color: var(--kw-fail);
+    transform: rotate(-1.2deg);
+}
+.cine-pane--modern {
+    background: var(--kw-surface);
+    color: var(--kw-ink);
+    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
+}
+.cine-pane--modern .cine-pane__bar {
+    border-bottom: 1px solid var(--kw-line);
+    font: 700 1.05rem var(--kw-font-display);
+}
+.cine-pane__new {
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+    font: 700 0.72rem var(--kw-font-body);
+}
+.cine-sheet--modern > * {
+    display: flex;
+    align-items: center;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--kw-line);
+}
+.cine-sheet--modern b {
+    background: var(--kw-paper);
+    color: var(--kw-ink-3);
+    font: 0.68rem var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.cine-pane--modern .cine-pane__note {
+    color: var(--kw-ink-3);
+    font-size: 0.8rem;
+}
+.cine-cut__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--p) * 100%);
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--kw-signal);
+    box-shadow: 0 0 30px 4px color-mix(in srgb, var(--kw-signal) 60%, transparent);
+}
+.cine-cut__handle span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    padding: 0.4rem 0.7rem;
+    border-radius: 99px;
+    background: var(--kw-signal);
+    color: white;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+}
+
+/* ---- 04 Selected work ---- */
+.cine-work {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 6rem 0 2.5rem;
+    overflow: hidden;
+    background: var(--c-bg2);
+}
+.cine-work__head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    margin-bottom: clamp(1.25rem, 3vh, 2.5rem);
+    padding: 0 var(--c-pad);
+}
+.cine-work__head h2 {
+    font-size: clamp(2rem, 4.4vw, 4.25rem);
+}
+.cine-work__head .cine-eyebrow {
+    margin-bottom: 1rem;
+}
+.cine-work__count {
+    white-space: nowrap;
+}
+.cine-work__count b {
+    color: var(--c-accent);
+    font: 700 2.25rem / 1 var(--kw-font-display);
+    letter-spacing: -0.02em;
+}
+/* Resting state: a reel the reader swipes. On wide screens the script pins the scene and drives it. */
+.cine-work__viewport {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    min-height: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.cine-work.is-driven .cine-work__viewport {
+    overflow: visible;
+    scroll-snap-type: none;
+}
+.cine-work__track {
+    display: flex;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding: 0 var(--c-pad);
+    will-change: transform;
+}
+.cine-card {
+    position: relative;
+    display: grid;
+    flex: none;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    width: min(74vw, 1080px);
+    min-height: min(56svh, 540px);
+    padding: clamp(1.5rem, 2.6vw, 2.75rem);
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--c-surface);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+    scroll-snap-align: center;
+}
+.cine-card__no {
+    position: absolute;
+    top: -0.12em;
+    right: 1.25rem;
+    color: transparent;
+    font: 800 clamp(7rem, 15vw, 14rem) / 1 var(--kw-font-display);
+    font-stretch: 78%;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 1px color-mix(in srgb, var(--c-muted) 32%, transparent);
+    pointer-events: none;
+}
+.cine-card__body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+.cine-card__kind {
+    margin-bottom: 1rem;
+    color: var(--c-accent);
+}
+.cine .cine-card h3 {
+    max-width: 16ch;
+    font-size: clamp(1.5rem, 2.7vw, 2.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+.cine-card dl {
+    display: grid;
+    gap: 1.1rem;
+    margin-top: 1.5rem;
+}
+.cine-card dt {
+    margin-bottom: 0.3rem;
+    color: var(--c-muted);
+}
+.cine-card dd {
+    color: var(--c-soft);
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+.cine-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+.cine-tags li {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--c-line);
+    border-radius: 99px;
+    color: var(--c-muted);
+}
+.cine-card__fig {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    align-self: end;
+    justify-items: start;
+}
+.cine-card__fig .kw-fig {
+    width: 100%;
+    margin: 0;
+}
+.cine .cine-card--end {
+    grid-template-columns: 1fr;
+    align-content: end;
+    width: min(46vw, 560px);
+    background: var(--kw-signal);
+    box-shadow: none;
+    color: var(--c-deep);
+    text-decoration: none;
+}
+.cine .cine-card--end h3 {
+    max-width: 10ch;
+    margin-top: 0.75rem;
+    font-size: clamp(2rem, 3.6vw, 3.5rem);
+}
+.cine-work__bar {
+    height: 2px;
+    margin: clamp(1rem, 3vh, 2rem) var(--c-pad) 0;
+    background: var(--c-line);
+}
+.cine-work__bar i {
+    display: block;
+    height: 100%;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+/* ---- 05 Proof ---- */
+.cine-proof {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: clamp(6rem, 14vh, 10rem) var(--c-pad);
+    background: var(--c-bg);
+}
+.cine-proof__lead {
+    max-width: 34rem;
+    margin-top: 1.5rem;
+    color: var(--c-muted);
+}
+.cine-checks {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+}
+.cine-checks li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+}
+.cine-checks li::before {
+    content: '✓';
+    color: var(--kw-pass);
+    font-weight: 700;
+}
+.cine-proof__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.75rem;
+    margin-top: 2rem;
+}
+.cine-proof__more {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--c-line);
+}
+.cine-proof__more > p {
+    margin-bottom: 0.9rem;
+    color: var(--c-muted);
+}
+.cine-proof__more ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.75rem;
+}
+.cine-rig {
+    display: grid;
+    gap: 1.25rem;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: 20px;
+    background: var(--c-surface);
+    box-shadow:
+        inset 0 0 0 1px var(--c-line),
+        0 40px 100px -40px var(--c-shadow);
+}
+.cine-rig__record {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--c-line);
+}
+.cine-rig__record .cine-pill {
+    margin-left: auto;
+}
+.cine-rig__record b {
+    display: inline-block;
+    font-size: 1rem;
+}
+.cine-rig__record b[data-version='2'] {
+    color: var(--kw-pass);
+    animation: cine-pop 0.5s var(--c-ease);
+}
+@keyframes cine-pop {
+    from {
+        transform: scale(2.4);
+    }
+}
+.cine-rig__lanes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+.cine-lane {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.1rem;
+    border-radius: 14px;
+    background: var(--c-bg);
+    box-shadow: inset 0 0 0 1px var(--c-line);
+}
+.cine-lane > p:first-child {
+    color: var(--c-muted);
+}
+.cine-lane:has([data-status='200']) {
+    box-shadow: inset 0 0 0 2px var(--kw-pass);
+}
+.cine-lane:has([data-status='409']) {
+    box-shadow: inset 0 0 0 2px var(--kw-fail);
+    animation: cine-shake 0.4s;
+}
+@keyframes cine-shake {
+    25% {
+        transform: translateX(-6px);
+    }
+    50% {
+        transform: translateX(5px);
+    }
+    75% {
+        transform: translateX(-3px);
+    }
+}
+.cine-lane__out {
+    min-height: 2.6em;
+    color: var(--c-muted);
+    font-family: var(--kw-font-mono);
+    font-size: 0.75rem;
+}
+.cine-lane__out[data-status='200'] {
+    color: var(--kw-pass);
+}
+.cine-lane__out[data-status='409'] {
+    color: var(--kw-fail);
+}
+.cine-btn {
+    padding: 0.9rem 1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+    font: 700 1rem var(--kw-font-body);
+    cursor: pointer;
+    transition:
+        transform 0.15s,
+        opacity 0.2s;
+}
+.cine-btn:active {
+    transform: scale(0.96);
+}
+.cine-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+/* The terminal stays a dark screen in both themes. */
+.cine-term {
+    --t-fg: var(--kw-paper);
+    --t-ok: color-mix(in srgb, var(--kw-pass) 50%, white);
+    --t-bad: color-mix(in srgb, var(--kw-fail) 45%, white);
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    min-height: 8.5rem;
+    padding: 1rem 1.1rem;
+    border-radius: 12px;
+    background: var(--kw-ink);
+    color: color-mix(in srgb, var(--t-fg) 70%, transparent);
+    font-family: var(--kw-font-mono);
+    font-size: 0.78rem;
+}
+[data-theme='dark'] .cine-term {
+    --t-fg: var(--kw-ink);
+    --t-ok: var(--kw-pass);
+    --t-bad: var(--kw-fail);
+    background: var(--kw-sunken);
+}
+.cine-term li:not([hidden]) {
+    animation: cine-line 0.35s var(--c-ease) both;
+}
+@keyframes cine-line {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+}
+.cine-term li[data-k='cmd'] {
+    color: var(--t-fg);
+}
+.cine-term li[data-k='cmd']::before {
+    content: '$ ';
+    color: var(--kw-signal);
+}
+.cine-term li[data-k='ok'] {
+    color: var(--t-ok);
+}
+.cine-term li[data-k='ok']::before {
+    content: '✓ ';
+}
+.cine-term li[data-k='warn'] {
+    color: var(--t-bad);
+}
+.cine-term li[data-k='warn']::before {
+    content: '✕ ';
+}
+.cine-rig__reset {
+    justify-self: start;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--c-line);
+    border-radius: 99px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+.cine-rig__reset:hover {
+    border-color: currentColor;
+}
+
+/* ---- 06 Reach ---- */
+.cine-reach {
+    padding: clamp(5rem, 13vh, 9rem) var(--c-pad);
+}
+.cine-reach__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--c-line);
+}
+.cine-reach__grid li {
+    display: grid;
+    gap: 1.25rem;
+    align-content: start;
+    justify-items: start;
+    padding: 2rem 1.5rem 0 0;
+}
+.cine-reach__grid li + li {
+    padding-left: 1.5rem;
+    border-left: 1px solid var(--c-line);
+}
+.cine-reach__grid b {
+    display: block;
+    font: 800 clamp(4rem, 10vw, 10rem) / 0.85 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+}
+.cine-reach__grid p {
+    max-width: 24ch;
+    color: var(--c-muted);
+}
+
+/* ---- 07 Approach ---- */
+.cine-approach {
+    padding: clamp(6rem, 14vh, 10rem) var(--c-pad) 12vh;
+    background: var(--c-bg);
+}
+.cine-approach__head {
+    max-width: 56rem;
+    margin-bottom: clamp(3rem, 8vh, 5rem);
+}
+.cine-approach__head > p:not(.cine-eyebrow) {
+    max-width: 36rem;
+    margin-block: 1.5rem;
+    color: var(--c-muted);
+}
+.cine-approach__stack {
+    display: grid;
+    gap: 1.5rem;
+}
+.cine-habit {
+    position: sticky;
+    top: calc(6rem + var(--i) * 0.9rem);
+    display: grid;
+    grid-template-columns: 7rem 1fr 1.1fr;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    min-height: 19rem;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: 20px;
+    background: var(--c-surface);
+    box-shadow:
+        inset 0 0 0 1px var(--c-line),
+        0 -20px 50px -20px var(--c-shadow);
+    transform-origin: 50% 0;
+}
+.cine-habit:nth-child(even) {
+    background: var(--c-bg2);
+}
+.cine-habit__no {
+    color: var(--c-accent);
+}
+.cine .cine-habit h3 {
+    font-size: clamp(1.6rem, 3vw, 2.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+.cine-habit__sum {
+    max-width: 26rem;
+    margin-top: 1rem;
+    color: var(--c-soft);
+}
+.cine-habit ul {
+    display: grid;
+    gap: 0.7rem;
+    margin-bottom: 1.5rem;
+}
+.cine-habit li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.98rem;
+}
+.cine-habit li::before {
+    content: '';
+    position: absolute;
+    top: 0.6em;
+    left: 0;
+    width: 0.6rem;
+    height: 2px;
+    background: var(--kw-signal);
+}
+
+/* ---- 08 Contact ---- */
+.cine-contact {
+    position: relative;
+    padding: clamp(7rem, 16vh, 11rem) var(--c-pad) clamp(4rem, 10vh, 7rem);
+    overflow: hidden;
+    border-radius: 0 0 28px 28px;
+    background: var(--kw-signal);
+    color: var(--c-deep);
+}
+.cine-contact .cine-eyebrow,
+.cine-contact .cine-link:hover {
+    color: inherit;
+}
+.cine .cine-contact__title {
+    max-width: 12ch;
+    font-size: clamp(3rem, 9.5vw, 11rem);
+    font-weight: 800;
+    font-stretch: 78%;
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+}
+.cine-contact__lead {
+    max-width: 38rem;
+    margin-top: 2rem;
+    font-size: 1.15rem;
+}
+.cine-contact__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.25rem;
+    align-items: center;
+    margin-top: 2.5rem;
+}
+.cine-bigbtn {
+    display: inline-grid;
+    place-items: center;
+    width: clamp(9rem, 13vw, 12rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--c-deep);
+    color: white;
+    font: 700 1.1rem var(--kw-font-display);
+    text-align: center;
+    text-decoration: none;
+}
+.cine-marquee {
+    position: absolute;
+    inset: 1.75rem 0 auto 0;
+    overflow: hidden;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+.cine-marquee div {
+    display: inline-flex;
+    animation: cine-marquee 28s linear infinite;
+}
+.cine-marquee span {
+    padding-inline: 1.5rem;
+}
+.cine-marquee span::after {
+    content: '✦';
+    margin-left: 3rem;
+}
+@keyframes cine-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---- Small screens: the same film, cut for portrait ---- */
+@media (max-width: 900px) {
+    .cine-scene em {
+        display: none;
+    }
+    .cine-hero__side {
+        top: 1rem;
+        width: auto;
+    }
+    .cine-hero__side--l {
+        right: var(--c-pad);
+    }
+    .cine-hero__side--r,
+    .cine-hero__tall,
+    .cine-hero__cue span {
+        display: none;
+    }
+    .cine-hero__claim {
+        max-width: 20rem;
+        font-size: 1.1rem;
+    }
+    .cine-hero__portrait {
+        height: min(64svh, 118vw);
+    }
+    .cine .cine-hero__name {
+        bottom: 3.75rem;
+        display: block;
+        font-size: 16.5vw;
+        text-align: center;
+    }
+    .cine-values,
+    .cine-cut__inner,
+    .cine-proof {
+        grid-template-columns: 1fr;
+    }
+    .cine-cut__lead {
+        display: none;
+    }
+    .cine-cut__meter {
+        margin-top: 1.25rem;
+        padding-top: 1rem;
+    }
+    .cine-card {
+        grid-template-columns: 1fr;
+        width: 86vw;
+        min-height: 0;
+    }
+    .cine .cine-card--end {
+        width: 70vw;
+    }
+    .cine-work__bar {
+        display: none;
+    }
+    .cine-reach__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .cine-reach__grid li,
+    .cine-reach__grid li + li {
+        padding: 1.5rem 1rem 1.5rem 0;
+        border-bottom: 1px solid var(--c-line);
+        border-left: 0;
+    }
+    .cine-habit {
+        top: calc(5rem + var(--i) * 0.6rem);
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+    .cine-rig__lanes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cine-pre {
+        display: none;
+    }
+    .cine-marquee div,
+    .cine-hero__cue i,
+    .cine-hero__avail i,
+    .cine-term li,
+    .cine-lane,
+    .cine-rig__record b {
+        animation: none !important;
+    }
+    .cine-habit {
+        position: static;
+    }
+}

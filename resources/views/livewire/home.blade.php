@@ -1,19 +1,17 @@
 {{--
-    The home page (T1 Story): the pinned name-first intro (M5), selected work as a stage that
-    plays through six pieces, the thesis band with its values (M14), a deck of runnable proof,
-    the playbook accordion, three Toolbox picks and the contact band.
-    src/pages/index.astro is the static twin and renders the same markup
+    The home page: a film in eight scenes (.cine). Intro, thesis, the cutover, selected work, proof,
+    reach, approach and contact. src/pages/index.astro is the static twin and renders the same markup
     (tests/Tall/home-parity.spec.mjs compares them). The copy lives in src/data/home.json.
 
-    This whole view is the Livewire component, and only the approval race in the proof deck is live.
-    src/lib/kw fits the name, splits the [data-rise] headings, moves the compare slider, plays
-    the work stage, fills the thesis, reveals sections and runs the tab sets and the accordion by
-    rewriting the DOM, so every static section carries wire:ignore and keeps that work through a
-    round trip. Elements whose own attributes the scripts set while their children
-    stay live carry wire:ignore.self (the proof section's deck and panels).
-    Links use plain href (no wire:navigate) because initKw runs once per full page load.
+    Everything is rendered here on the server, so the page reads top to bottom with scripts off.
+    src/lib/kw/film-scenes.ts then adds the motion: it pins scenes, splits headings and wraps
+    elements, which changes the DOM. This whole view is one Livewire component and only the approval
+    race in scene 05 is live, so the scenes around it sit in two wire:ignore reels and keep that
+    work through a round trip. Links use plain href (no wire:navigate) because initKw runs once per
+    full page load.
 --}}
 @php
+    $film = $content['film'];
     $hero = $content['hero'];
     $compare = $content['compare'];
     $legacyHead = ['Request', 'Owner', 'Status', 'Due'];
@@ -22,187 +20,262 @@
         preg_match('/\?|ask|email/', $value) === 1 => 'warn',
         default => null,
     };
+    // The cells of the legacy sheet nobody can trust. The cutover counts them down to zero.
+    $unknowns = collect($compare['legacyRows'])->flatten()->filter(static fn (string $cell): bool => $cellKind($cell) !== null)->count();
+    $race = $content['proofs'][0];
+    $won = $raceVersion === 2;
+    $lost = in_array(409, array_column($raceResults, 'status'), true);
+    $pad = static fn (int $number): string => str_pad((string) $number, 2, '0', STR_PAD_LEFT);
 @endphp
-<div>
-    {{-- M5 · The intro is pinned, and the work sheet slides over it. --}}
-    <div class="kw-pinwrap" wire:ignore>
-        <div class="kw-pin">
-            <section class="kw-wrap kw-intro" aria-labelledby="hero-h">
-                <div class="kw-intro__top" data-enter style="--d: 0">
-                    <p class="kw-eyebrow kw-intro__role">{{ $hero['role'] }}</p>
-                    <ul class="kw-intro__stack" aria-label="The TALL stack">
-                        @foreach ($hero['stack'] as $name)
-                            <li><b aria-hidden="true">{{ mb_substr($name, 0, 1) }}</b>{{ $name }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-                {{-- The cursor types the name in: src/lib/kw/home.ts fits it to the column and measures the sweep. --}}
-                <h1 class="kw-intro__name" id="hero-h" aria-label="{{ $profile['fullName'] }}" data-fit>
-                    <span class="kw-intro__letters" aria-hidden="true"><span>Youssef</span> <span>Kharbout</span></span>
-                    <i class="kw-intro__caret" aria-hidden="true"></i>
-                </h1>
-                <div class="kw-intro__body">
-                    <div class="kw-intro__copy">
-                        <p class="kw-intro__claim" data-enter style="--d: 700">{{ $hero['claimBefore'] }} <span class="kw-mark" data-draw>{{ $hero['claimMark'] }}</span> {{ $hero['claimAfter'] }}</p>
-                        <p class="kw-lead" data-enter style="--d: 820">{{ $hero['lead'] }}</p>
-                        <div class="kw-cluster" data-enter style="--d: 940">
-                            <a class="kw-btn kw-btn--primary" href="#work">See selected work <span class="kw-arrow" aria-hidden="true">↓</span></a>
-                            <a class="kw-btn kw-btn--secondary" href="/cv/">Read my CV</a>
-                        </div>
-                    </div>
-
-                    {{-- The cursor from the logo divides a legacy sheet from its modern replacement. Decorative panes; the range input is the control. --}}
-                    <figure class="kw-comparewrap" data-enter style="--d: 900">
-                        <div class="kw-compare" data-compare>
-                        <div class="kw-compare__pane kw-compare__pane--legacy" aria-hidden="true">
-                            <div class="kw-compare__bar">
-                                <span class="kw-compare__file">{{ $compare['legacyFile'] }}</span>
-                            </div>
-                            <div class="kw-compare__grid">
-                                @foreach ($legacyHead as $cell)<span data-cell="head">{{ $cell }}</span>@endforeach
-                                @foreach ($compare['legacyRows'] as $row)@foreach ($row as $cell)<span @if ($kind = $cellKind($cell)) data-cell="{{ $kind }}"@endif>{{ $cell }}</span>@endforeach @endforeach
-                            </div>
-                            <p class="kw-compare__note">{{ $compare['legacyNote'] }}</p>
-                        </div>
-                        <div class="kw-compare__pane kw-compare__pane--modern" aria-hidden="true">
-                            <div class="kw-compare__bar">
-                                <span class="kw-compare__title">{{ $compare['modernTitle'] }}</span>
-                                <span class="kw-compare__new">New request</span>
-                            </div>
-                            <div class="kw-compare__grid">
-                                @foreach ($legacyHead as $cell)<span data-cell="head">{{ $cell }}</span>@endforeach
-                                @foreach ($compare['modernRows'] as $row)
-                                    <strong>{{ $row['name'] }}</strong><span>{{ $row['owner'] }}</span><span><span class="kw-pill kw-pill--{{ $row['tone'] }}">{{ $row['status'] }}</span></span><span>{{ $row['due'] }}</span>
-                                @endforeach
-                            </div>
-                            <p class="kw-compare__note">{{ $compare['modernNote'] }}</p>
-                        </div>
-                        <div class="kw-compare__handle" aria-hidden="true">
-                            <span class="kw-compare__grip">
-                                <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg>
-                            </span>
-                        </div>
-                            <input class="kw-compare__range" type="range" min="4" max="96" value="50" step="any" aria-label="{{ $compare['label'] }}">
-                        </div>
-                        <figcaption>
-                            <span>{{ $compare['before'] }}</span>
-                            <span>{{ $compare['after'] }}</span>
-                        </figcaption>
-                    </figure>
-                </div>
-            </section>
+<div class="cine" data-film>
+    <div class="cine__reel" wire:ignore>
+        {{-- The opening cover: a test run. The script lifts it; the inline script skips it on a return visit. --}}
+        <div class="cine-pre" aria-hidden="true">
+            <ul class="cine-pre__log cine-mono">
+                @foreach ($film['checks'] as $check)
+                    <li>{{ $check }}</li>
+                @endforeach
+            </ul>
+            <p class="cine-pre__count"><span data-cine-pre>100</span><small class="cine-mono">{{ $film['checksLabel'] }}</small></p>
+            <i class="cine-pre__bar"></i>
         </div>
+        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); } catch {}</script>
+        <noscript><style>.cine-pre { display: none; }</style></noscript>
 
-        {{-- The work stage: one piece at a time, playing through on its own until the reader takes over --}}
-        <section class="kw-sheet" id="work" aria-labelledby="work-h">
-            <div class="kw-wrap kw-section">
-                <div class="kw-sechead">
-                    <div>
-                        <p class="kw-eyebrow">Selected work · how I solved it</p>
-                        <h2 id="work-h" data-rise>Six problems worth solving properly</h2>
-                        <p>Design and backend decisions from production TALL stack work. Each one names the problem, shows the move that fixed it and links to something you can run.</p>
-                    </div>
-                    <a class="kw-btn kw-btn--ghost" href="/systems/">Read the case studies <span class="kw-arrow" aria-hidden="true">→</span></a>
+        {{-- 01 · Intro: the developer stands in the middle of the TALL stack --}}
+        <section class="cine-hero" data-scene="{{ $film['scenes'][0] }}" aria-labelledby="hero-h">
+            <div class="cine-hero__side cine-hero__side--l">
+                <p class="cine-mono cine-hero__role">{{ $hero['role'] }}</p>
+                <p class="cine-hero__claim">{{ $hero['claimBefore'] }} <mark>{{ $hero['claimMark'] }}</mark> {{ $hero['claimAfter'] }}</p>
+            </div>
+            <div class="cine-hero__side cine-hero__side--r">
+                <p class="cine-mono cine-hero__avail"><i></i>{{ $profile['remote'] }}</p>
+                <p class="cine-mono cine-hero__where">{{ $film['where'] }}</p>
+            </div>
+            <div class="cine-hero__tall" aria-hidden="true">
+                @foreach ($hero['stack'] as $name)
+                    @if ($loop->index === 2)<i></i>@endif
+                    <span><b>{{ mb_substr($name, 0, 1) }}</b><small class="cine-mono">{{ $name }}</small></span>
+                @endforeach
+            </div>
+            {{-- kw-split-ready keeps src/lib/kw/motion.ts from splitting the name: the film animates its letters. --}}
+            <h1 class="cine-hero__name kw-split-ready" id="hero-h" aria-label="{{ $profile['fullName'] }}">
+                <span class="cine-hero__line cine-hero__line--a" aria-hidden="true"><span data-cine-chars>Youssef</span></span>
+                <span class="cine-hero__line cine-hero__line--b" aria-hidden="true"><span data-cine-chars>Kharbout</span></span>
+            </h1>
+            <figure class="cine-hero__portrait">
+                <div class="cine-hero__arch"><img src="/portrait.webp" alt="{{ $profile['fullName'] }}, smiling, in a black sweater and round glasses" width="1024" height="920" fetchpriority="high"></div>
+                {{-- The same name again in white, clipped to the portrait (see film.css). --}}
+                <div class="cine-hero__name cine-hero__name--in" aria-hidden="true">
+                    <span class="cine-hero__line cine-hero__line--a"><span data-cine-chars>Youssef</span></span>
+                    <span class="cine-hero__line cine-hero__line--b"><span data-cine-chars>Kharbout</span></span>
                 </div>
-                <div class="kw-stage" data-tabs data-autoplay="7000">
-                    <div class="kw-stage__list" role="tablist" aria-label="Selected work" aria-orientation="vertical">
-                        @foreach ($content['craft'] as $item)
-                            <button class="kw-stage__tab" type="button" role="tab" id="craft-tab-{{ $item['id'] }}" aria-controls="craft-{{ $item['id'] }}" aria-selected="{{ $loop->first ? 'true' : 'false' }}"><span class="kw-stage__short">{{ $item['short'] }}</span><span class="kw-stage__title">{{ $item['title'] }}</span></button>
-                        @endforeach
+            </figure>
+            <a class="cine-hero__cue cine-mono" href="#thesis" aria-label="{{ $film['cue'] }}"><span>{{ $film['cue'] }}</span><i></i></a>
+        </section>
+
+        {{-- 02 · Thesis --}}
+        <section class="cine-thesis cine-band" id="thesis" data-scene="{{ $film['scenes'][1] }}" aria-label="{{ $film['thesisEyebrow'] }}">
+            <p class="cine-eyebrow">{{ $film['thesisEyebrow'] }}</p>
+            <p class="cine-thesis__text" data-cine-fill>I turn the systems a team has outgrown into <span class="cine-key">software it can grow on</span>, so the next change is <span class="cine-key">easy instead of frightening</span>.</p>
+            <ul class="cine-values" role="list">
+                @foreach ($content['values'] as $value)
+                    <li><span class="cine-mono">{{ $pad($loop->iteration) }}</span><h3>{{ $value['title'] }}</h3><p>{{ $value['text'] }}</p></li>
+                @endforeach
+            </ul>
+        </section>
+
+        {{-- 03 · The cutover: scrolling performs the migration. At rest the two panes sit half and half. --}}
+        <section class="cine-cut" id="cutover" data-scene="{{ $film['scenes'][2] }}" aria-labelledby="cut-h">
+            <div class="cine-cut__inner">
+                <div class="cine-cut__copy">
+                    <p class="cine-eyebrow">{{ $film['cutover']['eyebrow'] }}</p>
+                    <h2 id="cut-h" data-cine-rise>{{ $film['cutover']['title'] }}</h2>
+                    <p class="cine-cut__lead">{{ $film['cutover']['lead'] }}</p>
+                    <dl class="cine-cut__meter cine-mono">
+                        <div><dt>{{ $film['cutover']['migrated'] }}</dt><dd><span data-cine-pct>50</span>%</dd></div>
+                        <div><dt>{{ $film['cutover']['left'] }}</dt><dd data-cine-left>{{ intdiv($unknowns, 2) }}</dd></div>
+                    </dl>
+                </div>
+                <div class="cine-cut__stage" data-cine-stage data-unknowns="{{ $unknowns }}">
+                    <div class="cine-pane cine-pane--legacy" aria-hidden="true">
+                        <div class="cine-pane__bar"><span>{{ $compare['legacyFile'] }}</span><span>{{ $film['cutover']['legacyMeta'] }}</span></div>
+                        <div class="cine-sheet">
+                            @foreach ($legacyHead as $cell)<b>{{ $cell }}</b>@endforeach
+                            @foreach ($compare['legacyRows'] as $row)@foreach ($row as $cell)<span @if ($kind = $cellKind($cell)) data-cell="{{ $kind }}"@endif>{{ $cell }}</span>@endforeach @endforeach
+                        </div>
+                        <p class="cine-pane__note">{{ $compare['legacyNote'] }}</p>
                     </div>
-                    <div class="kw-stage__screen">
-                        @foreach ($content['craft'] as $item)
-                            <x-kw.craft-card :item="$item" />
-                        @endforeach
-                        <button class="kw-stage__pause kw-btn kw-btn--ghost kw-btn--sm" type="button" data-autoplay-toggle aria-pressed="false" hidden>Pause</button>
+                    <div class="cine-pane cine-pane--modern">
+                        <div class="cine-pane__bar"><strong>{{ $compare['modernTitle'] }}</strong><span class="cine-pane__new">{{ $film['cutover']['newRequest'] }}</span></div>
+                        <div class="cine-sheet cine-sheet--modern">
+                            @foreach ($legacyHead as $cell)<b>{{ $cell }}</b>@endforeach
+                            @foreach ($compare['modernRows'] as $row)
+                                <strong>{{ $row['name'] }}</strong><span>{{ $row['owner'] }}</span><span><i class="cine-pill" data-tone="{{ $row['tone'] }}">{{ $row['status'] }}</i></span><span>{{ $row['due'] }}</span>
+                            @endforeach
+                        </div>
+                        <p class="cine-pane__note">{{ $compare['modernNote'] }}</p>
                     </div>
+                    <div class="cine-cut__handle" aria-hidden="true"><span class="cine-mono">{{ $film['cutover']['handle'] }}</span></div>
                 </div>
             </div>
         </section>
+
+        {{-- 04 · Selected work: a reel of six. Swiped at rest; pinned and driven by scroll on wide screens. --}}
+        <section class="cine-work" id="work" data-scene="{{ $film['scenes'][3] }}" aria-labelledby="work-h">
+            <div class="cine-work__head">
+                <div>
+                    <p class="cine-eyebrow">{{ $film['work']['eyebrow'] }}</p>
+                    <h2 id="work-h" data-cine-rise>{{ $film['work']['title'] }}</h2>
+                </div>
+                <p class="cine-work__count cine-mono" aria-hidden="true"><b data-cine-work-no>01</b> / {{ $pad(count($content['craft'])) }}</p>
+            </div>
+            <div class="cine-work__viewport">
+                <div class="cine-work__track">
+                    @foreach ($content['craft'] as $item)
+                        <article class="cine-card" id="craft-{{ $item['id'] }}">
+                            <span class="cine-card__no" aria-hidden="true">{{ $pad($loop->iteration) }}</span>
+                            <div class="cine-card__body">
+                                <p class="cine-mono cine-card__kind">{{ $item['kind'] }}</p>
+                                <h3>{{ $item['title'] }}</h3>
+                                <dl>
+                                    <div><dt class="cine-mono">{{ $film['work']['problem'] }}</dt><dd>{{ $item['problem'] }}</dd></div>
+                                    <div><dt class="cine-mono">{{ $film['work']['move'] }}</dt><dd>{{ $item['move'] }}</dd></div>
+                                </dl>
+                                <ul class="cine-tags cine-mono" role="list">
+                                    @foreach ($item['tags'] as $tag)
+                                        <li>{{ $tag }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                            <div class="cine-card__fig">
+                                <x-kw.fig :caption="$item['fig']['caption']" :rows="$item['fig']['rows']" />
+                                <a class="cine-link" href="{{ $item['href'] }}" data-cine-cursor="Open">{{ $item['cta'] }} <span aria-hidden="true">→</span></a>
+                            </div>
+                        </article>
+                    @endforeach
+                    <a class="cine-card cine-card--end" href="{{ $film['work']['endHref'] }}" data-cine-cursor="Read">
+                        {{-- One line: the static build puts no space between these two, and the parity test compares link text. --}}
+                        <p class="cine-mono">{{ $film['work']['endKicker'] }}</p><h3>{{ $film['work']['endTitle'] }} <span aria-hidden="true">→</span></h3>
+                    </a>
+                </div>
+            </div>
+            <div class="cine-work__bar" aria-hidden="true"><i></i></div>
+        </section>
     </div>
 
-    {{-- M14 · The thesis fills in as you read it, on the one dark band of the page --}}
-    <x-kw.thesis wire:ignore class="kw-thesis--band" eyebrow="What I add to a team">
-        I turn the systems a team has outgrown into <span class="kw-thesis__key">software it can grow on</span>, so the next change is <span class="kw-thesis__key">easy instead of frightening</span>.
-        <x-slot:after>
-            <ul class="kw-values" role="list">
-                @foreach ($content['values'] as $value)
-                    <li><h3>{{ $value['title'] }}</h3><p>{{ $value['text'] }}</p></li>
+    {{-- 05 · Proof: the reader runs the race. The rig is the one live part of the page. --}}
+    <section class="cine-proof" id="proof" data-scene="{{ $film['scenes'][4] }}" aria-labelledby="proof-h">
+        <div class="cine-proof__copy" wire:ignore>
+            <p class="cine-eyebrow">{{ $film['proof']['eyebrow'] }}</p>
+            <h2 id="proof-h" data-cine-rise>{{ $film['proof']['title'] }}</h2>
+            <p class="cine-proof__lead">{{ $race['text'] }}</p>
+            <ul class="cine-checks" role="list">
+                @foreach ($race['checks'] as $check)
+                    <li>{{ $check }}</li>
                 @endforeach
             </ul>
-        </x-slot:after>
-    </x-kw.thesis>
-
-    {{-- Proof: four runnable checks in one fixed stage. The race in the first panel is live. --}}
-    <section class="kw-section" id="proof" aria-labelledby="proof-h">
-        <div class="kw-wrap">
-            <div class="kw-sechead" wire:ignore>
-                <div>
-                    <p class="kw-eyebrow">Proof you can run</p>
-                    <h2 id="proof-h" data-rise>Run the code before you read the CV</h2>
-                    <p>Four things I claim, each with code that runs in your browser. Pick one and try to break it.</p>
-                </div>
-                <a class="kw-btn kw-btn--ghost" href="/proof/">All the proof <span class="kw-arrow" aria-hidden="true">→</span></a>
+            <p class="cine-proof__links">
+                @foreach ($race['links'] as $link)
+                    <a class="cine-link" href="{{ $link['href'] }}"@if ($link['kind'] === 'download') download @endif>{{ $link['label'] }} <span aria-hidden="true">{{ $link['kind'] === 'download' ? '↓' : '→' }}</span></a>
+                @endforeach
+            </p>
+            <div class="cine-proof__more">
+                <p class="cine-mono">{{ $film['proof']['more'] }}</p>
+                <ul role="list">
+                    @foreach (array_slice($content['proofs'], 1) as $proof)
+                        <li><a class="cine-link" href="{{ $proof['links'][0]['href'] }}">{{ $proof['tab'] }} <span aria-hidden="true">→</span></a></li>
+                    @endforeach
+                    <li><a class="cine-link" href="{{ $film['proof']['allHref'] }}">{{ $film['proof']['all'] }} <span aria-hidden="true">→</span></a></li>
+                </ul>
             </div>
-            <x-kw.proof-deck :proofs="$content['proofs']" :race-results="$raceResults" />
+        </div>
+        {{-- Live: Home::approve() answers each lane. The static page answers with src/lib/home-race.ts. --}}
+        <div class="cine-rig" data-race>
+            <div class="cine-rig__record cine-mono">
+                <span>{{ $film['proof']['record'] }}</span>
+                <span>{{ $film['proof']['version'] }} <b data-version="{{ $raceVersion }}">{{ $raceVersion }}</b></span>
+                <span class="cine-pill" data-tone="{{ $won ? 'pass' : 'wait' }}">{{ $won ? $film['proof']['done'] : $film['proof']['open'] }}</span>
+            </div>
+            <div class="cine-rig__lanes">
+                @foreach (['a', 'b'] as $lane)
+                    <div class="cine-lane">
+                        <p class="cine-mono">{{ $film['proof']['reviewer'] }} {{ strtoupper($lane) }} · {{ $film['proof']['loaded'] }}</p>
+                        <button class="cine-btn" type="button" data-lane="{{ $lane }}" data-cine-cursor="Fire" wire:click="approve('{{ $lane }}')" @disabled(isset($raceResults[$lane]))>{{ $film['proof']['approve'] }}</button>
+                        @isset($raceResults[$lane])
+                            <p class="cine-lane__out" data-out="{{ $lane }}" data-status="{{ $raceResults[$lane]['status'] }}" aria-live="polite">{{ $raceResults[$lane]['text'] }}</p>
+                        @else
+                            <p class="cine-lane__out" data-out="{{ $lane }}" aria-live="polite">{{ $film['proof']['waiting'] }}</p>
+                        @endisset
+                    </div>
+                @endforeach
+            </div>
+            <ol class="cine-term" role="list" aria-label="What the server did">
+                <li data-k="cmd">{{ $film['proof']['log'][0] }}</li>
+                <li data-k="ok" @if (! $won) hidden @endif>{{ $film['proof']['log'][1] }}</li>
+                <li data-k="ok" @if (! $won) hidden @endif>{{ $film['proof']['log'][2] }}</li>
+                <li data-k="warn" @if (! $lost) hidden @endif>{{ $film['proof']['log'][3] }}</li>
+            </ol>
+            <button class="cine-rig__reset cine-mono" type="button" data-race-reset wire:click="resetRace" @if (! $raceResults) hidden @endif>{{ $film['proof']['reset'] }}</button>
         </div>
     </section>
 
-    {{-- How I work: the playbook --}}
-    <section class="kw-section kw-section--band" id="approach" aria-labelledby="how-h" wire:ignore>
-        <div class="kw-wrap">
-            <div class="kw-sechead">
-                <div>
-                    <p class="kw-eyebrow">How I work</p>
-                    <h2 id="how-h" data-rise>What changes on a team when I join it</h2>
-                    <p>Good code is the minimum. These are the habits I bring with it, each one backed by something on this site.</p>
-                </div>
-                <a class="kw-btn kw-btn--ghost" href="/approach/">The full approach <span class="kw-arrow" aria-hidden="true">→</span></a>
-            </div>
-            <x-kw.playbook :items="$content['playbook']" />
-        </div>
-    </section>
+    <div class="cine__reel" wire:ignore>
+        {{-- 06 · Reach: only numbers the CV can back --}}
+        <section class="cine-reach cine-band" data-scene="{{ $film['scenes'][5] }}" aria-label="{{ $film['reach']['eyebrow'] }}">
+            <p class="cine-eyebrow">{{ $film['reach']['eyebrow'] }}</p>
+            <ul class="cine-reach__grid" role="list">
+                @foreach ($film['reach']['items'] as $item)
+                    <li><b data-cine-count>{{ $item['n'] }}</b><p>{{ $item['text'] }}</p><a class="cine-link" href="{{ $item['href'] }}">{{ $item['cta'] }} <span aria-hidden="true">→</span></a></li>
+                @endforeach
+            </ul>
+        </section>
 
-    {{-- Toolbox: three picks, each saying what it shows --}}
-    <section class="kw-section" aria-labelledby="tools-h" wire:ignore>
-        <div class="kw-wrap">
-            <div class="kw-sechead">
-                <div>
-                    <p class="kw-eyebrow">Toolbox</p>
-                    <h2 id="tools-h" data-rise>Three places to look first</h2>
-                    <p>The Toolbox holds everything reusable on this site. If you have five minutes, these three say the most about how I work.</p>
-                </div>
-                <a class="kw-btn kw-btn--ghost" href="/workbench/">Open the whole Toolbox <span class="kw-arrow" aria-hidden="true">→</span></a>
+        {{-- 07 · Approach: six habits that stack like a review queue --}}
+        <section class="cine-approach" id="approach" data-scene="{{ $film['scenes'][6] }}" aria-labelledby="how-h">
+            <div class="cine-approach__head">
+                <p class="cine-eyebrow">{{ $film['approach']['eyebrow'] }}</p>
+                <h2 id="how-h" data-cine-rise>{{ $film['approach']['title'] }}</h2>
+                <p>{{ $film['approach']['text'] }}</p>
+                <a class="cine-link" href="{{ $film['approach']['allHref'] }}">{{ $film['approach']['all'] }} <span aria-hidden="true">→</span></a>
             </div>
-            <div class="kw-picks">
-                @foreach ($content['picks'] as $pick)
-                    <article @class(['kw-pick', 'kw-pick--lead' => $loop->first])>
-                        @isset($pick['chips'])
-                            <ul class="kw-pick__chips" role="list" aria-label="Some of the kits">
-                                @foreach ($pick['chips'] as $chip)
-                                    <li class="kw-tag">{{ $chip }}</li>
+            <div class="cine-approach__stack">
+                @foreach ($content['playbook'] as $item)
+                    <article class="cine-habit" style="--i: {{ $loop->index }}">
+                        <span class="cine-habit__no cine-mono">{{ $pad($loop->iteration) }} / {{ $pad($loop->count) }}</span>
+                        <div>
+                            <h3>{{ $item['title'] }}</h3>
+                            <p class="cine-habit__sum">{{ $item['summary'] }}</p>
+                        </div>
+                        <div>
+                            <ul role="list">
+                                @foreach ($item['points'] as $point)
+                                    <li>{{ $point }}</li>
                                 @endforeach
                             </ul>
-                        @endisset
-                        <p class="kw-pick__meta">{{ $pick['meta'] }}</p>
-                        <h3>{{ $pick['title'] }}</h3>
-                        <p>{{ $pick['text'] }}</p>
-                        <p class="kw-pick__shows">{{ $pick['shows'] }}</p>
-                        <a class="kw-pick__link" href="{{ $pick['href'] }}">{{ $pick['cta'] }} <span class="kw-arrow" aria-hidden="true">→</span></a>
+                            <a class="cine-link" href="{{ $item['evidence']['href'] }}" data-cine-cursor="Open">{{ $item['evidence']['label'] }} <span aria-hidden="true">{{ ($item['evidence']['external'] ?? false) ? '↗' : '→' }}</span></a>
+                        </div>
                     </article>
                 @endforeach
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="kw-wrap" aria-labelledby="contact-h" wire:ignore>
-        <div class="kw-contact">
-            <h2 id="contact-h">Hiring a TALL stack developer for 2027?</h2>
-            <p>The CV has my full work history, education and languages, in English and German. Or write to me directly and tell me what you are building.</p>
-            <div class="kw-cluster">
-                <a class="kw-btn kw-btn--primary" href="mailto:{{ $profile['email'] }}">Email Youssef</a>
-                <a class="kw-btn kw-btn--secondary" href="/cv/">Read my CV</a>
+        {{-- 08 · Contact: the last frame before the footer --}}
+        <section class="cine-contact" id="contact" data-scene="{{ $film['scenes'][7] }}" aria-labelledby="contact-h">
+            <div class="cine-marquee cine-mono" aria-hidden="true">
+                <div>
+                    @foreach ([1, 2, 3, 4] as $pass)@foreach ($hero['stack'] as $name)<span>{{ $name }}</span>@endforeach @endforeach
+                </div>
             </div>
-        </div>
-    </section>
+            <p class="cine-eyebrow">{{ $film['contact']['eyebrow'] }}</p>
+            <h2 class="cine-contact__title" id="contact-h" data-cine-rise>{{ $film['contact']['title'] }}</h2>
+            <p class="cine-contact__lead">{{ $film['contact']['text'] }}</p>
+            <div class="cine-contact__cta">
+                <a class="cine-bigbtn" href="mailto:{{ $profile['email'] }}" data-cine-magnetic data-cine-cursor="Write">{{ $film['contact']['email'] }}</a>
+                <a class="cine-link" href="/cv/">{{ $film['contact']['cv'] }} <span aria-hidden="true">→</span></a>
+                <a class="cine-link" href="{{ $profile['github'] }}">GitHub <span aria-hidden="true">↗</span></a>
+                <a class="cine-link" href="{{ $profile['linkedin'] }}">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </div>
 </div>

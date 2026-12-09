@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // Astro builds a static home (dist/index.html, from src/pages/index.astro) for static hosts; Laravel
 // renders resources/views/livewire/home.blade.php on Vercel. Both read src/data/home.json and must
 // tell the same story, so this compares what a reader gets from each with scripts off: the same
-// headings, work stage, proofs with their console lines, practices, links and shell.
+// eight scenes, headings, work, diagrams, race, practices, links and shell.
 const summarise = () => {
     const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
     const all = (root, selector) => [...root.querySelectorAll(selector)];
@@ -41,26 +41,21 @@ const summarise = () => {
     return {
         h1: all(main, 'h1').map((el) => el.getAttribute('aria-label') ?? text(el)),
         headings: all(main, 'h2, h3').map(text),
-        craft: all(main, '.kw-craft').map((el) => el.id),
+        scenes: all(main, '[data-scene]').map((el) => [el.getAttribute('data-scene'), el.id]),
+        craft: all(main, '.cine-card:not(.cine-card--end)').map((el) => el.id),
         figures: all(main, '.kw-fig').map(pieces),
-        tabs: all(main, '[role="tab"]').map((el) => [el.id, el.getAttribute('aria-selected'), text(el)]),
-        panels: all(main, '[role="tabpanel"]').map((el) => [el.id, el.hasAttribute('hidden')]),
         links: all(main, 'a[href]').map((a) => [a.getAttribute('href'), text(a), a.hasAttribute('download')]),
         retired: document.querySelectorAll('[data-de], [data-de-label], [data-i18n], .kw-lang, .kw-search').length,
-        console: all(main, '.kw-console').map((el) =>
-            all(el, '.kw-console__lines > li').map((line) => [line.getAttribute('data-k'), text(line)]),
-        ),
-        accordion: all(main, '[data-accordion] .kw-play__head').map((head) => [
-            head.id,
-            head.getAttribute('aria-expanded'),
-            head.getAttribute('aria-controls'),
-            text(head),
-        ]),
-        autoplay: all(main, '[data-autoplay]').map((el) => el.getAttribute('data-autoplay')),
-        range: all(main, 'input[type="range"]').map((el) => el.getAttribute('value')),
-        thesis: text(main.querySelector('.kw-thesis__text')),
-        claim: text(main.querySelector('.kw-intro__claim')),
+        habits: all(main, '.cine-habit').map(pieces),
+        reach: all(main, '.cine-reach__grid > li').map(pieces),
+        unknowns: all(main, '[data-cine-stage]').map((el) => el.getAttribute('data-unknowns')),
+        legacyCells: all(main, '.cine-pane--legacy [data-cell]').map((el) => [el.getAttribute('data-cell'), text(el)]),
+        thesis: text(main.querySelector('.cine-thesis__text')),
+        claim: text(main.querySelector('.cine-hero__claim')),
         raceOutputs: all(main, '[data-out]').map(text),
+        raceLog: all(main, '.cine-term > li').map((line) => [line.getAttribute('data-k'), line.hasAttribute('hidden'), text(line)]),
+        raceButtons: all(main, '[data-race] button').map((button) => [text(button), button.hasAttribute('hidden'), button.disabled]),
+        portrait: all(main, 'img').map((img) => [img.getAttribute('src'), img.getAttribute('alt')]),
         outline: all(main, 'section').flatMap(outline),
         header: outline(document.querySelector('.kw-header')),
         footer: outline(document.querySelector('.kw-footer')),
@@ -85,16 +80,22 @@ test('the Laravel and static home pages render the same story', async ({ browser
         const astro = await page.evaluate(summarise);
 
         expect(tall.h1).toEqual(['Youssef Kharbout']);
-        expect(tall.craft).toHaveLength(6);
-        expect(tall.tabs).toHaveLength(10);
-        expect(tall.panels.every(([, hidden]) => !hidden)).toBe(true);
-        expect(tall.console.map((lines) => lines.length)).toEqual([7, 6, 6, 5]);
-        expect(tall.accordion).toHaveLength(6);
-        expect(tall.accordion.map(([, expanded]) => expanded)).toEqual([
-            'true', 'false', 'false', 'false', 'false', 'false',
+        expect(tall.scenes.map(([name]) => name)).toEqual([
+            'Intro', 'Thesis', 'The cutover', 'Selected work', 'Proof', 'Reach', 'Approach', 'Contact',
         ]);
-        expect(tall.autoplay).toEqual(['7000']);
-        expect(tall.range).toEqual(['50']);
+        expect(tall.craft).toHaveLength(6);
+        expect(tall.figures).toHaveLength(6);
+        expect(tall.habits).toHaveLength(6);
+        expect(tall.reach).toHaveLength(4);
+        expect(tall.unknowns).toEqual(['6']);
+        expect(tall.legacyCells).toHaveLength(6);
+        expect(tall.raceOutputs).toEqual(['Waiting', 'Waiting']);
+        expect(tall.raceLog.map(([, hidden]) => hidden)).toEqual([false, true, true, true]);
+        expect(tall.raceButtons).toEqual([
+            ['Approve', false, false],
+            ['Approve', false, false],
+            ['Reset the race', true, false],
+        ]);
         expect(tall.retired).toBe(0);
         expect(astro).toEqual(tall);
     } finally {

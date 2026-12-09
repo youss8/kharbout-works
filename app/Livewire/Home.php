@@ -11,9 +11,9 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * The home page. Everything is server-rendered once from src/data/home.json; only the approval
- * race in the proof deck talks to Livewire. The view marks every other section wire:ignore so the
- * scripts that run the tabs, fill the thesis and reveal sections keep their DOM after each round trip.
+ * The home page, a film in eight scenes. Everything is server-rendered once from src/data/home.json;
+ * only the approval race in the proof scene talks to Livewire. The view keeps every other scene in a
+ * wire:ignore block so the script that pins, splits and animates them keeps its DOM after each round trip.
  */
 #[Layout('layouts.workbench')]
 final class Home extends Component

@@ -244,9 +244,10 @@ test.describe('static guides', () => {
     test.use({ javaScriptEnabled: false });
     test('the Workbench and guide category links work without JavaScript', async ({ page }) => {
         await page.goto('/');
+        // The home page reaches the Toolbox through the header; its own Toolbox section is gone.
         await page
-            .getByRole('region', { name: 'Three places to look first' })
-            .getByRole('link', { name: 'Open the whole Toolbox' })
+            .getByRole('navigation', { name: 'Primary navigation' })
+            .getByRole('link', { name: 'Toolbox' })
             .click();
         await expect(page).toHaveURL(/\/workbench\/$/);
         await page.locator('#directory-claude-code-skills').click();

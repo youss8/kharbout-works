@@ -740,5 +740,111 @@
     "footer": {
         "eyebrow": "Start a conversation",
         "line": "Have a system that needs a future?"
+    },
+    "film": {
+        "checks": [
+            "data model",
+            "policies and roles",
+            "race conditions",
+            "interface states"
+        ],
+        "checksLabel": "checks passed",
+        "where": "Aleppo, Syria → Germany, 2027/28",
+        "cue": "Scroll to roll the film",
+        "thesisEyebrow": "What I add to a team",
+        "cutover": {
+            "eyebrow": "The cutover",
+            "title": "Keep scrolling. You are migrating a spreadsheet.",
+            "lead": "This is the job in one move: the shared sheet a business has outgrown becomes a Livewire application with owners, states and an audit trail.",
+            "migrated": "Migrated",
+            "left": "Unknowns left",
+            "handle": "cutover",
+            "legacyMeta": "last saved by ??",
+            "newRequest": "New request"
+        },
+        "work": {
+            "eyebrow": "Selected work · how I solved it",
+            "title": "Six problems worth solving properly",
+            "problem": "Problem",
+            "move": "My move",
+            "endKicker": "Next reel",
+            "endTitle": "Read the full case studies",
+            "endHref": "/systems/"
+        },
+        "proof": {
+            "eyebrow": "Proof you can run",
+            "title": "Run the code before you read the CV",
+            "record": "request #41",
+            "version": "version",
+            "open": "In review",
+            "done": "Approved",
+            "approve": "Approve",
+            "waiting": "Waiting",
+            "reset": "Reset the race",
+            "log": [
+                "two reviewers loaded request #41 at version 1",
+                "UPDATE … WHERE version = 1 matched 1 row, version is now 2",
+                "1 audit event written",
+                "UPDATE … WHERE version = 1 matched 0 rows, stale_version returned"
+            ],
+            "more": "Three more you can run",
+            "all": "All the proof",
+            "allHref": "/proof/",
+            "loaded": "loaded version 1",
+            "reviewer": "Reviewer"
+        },
+        "reach": {
+            "eyebrow": "Where the work landed",
+            "items": [
+                {
+                    "n": 20,
+                    "text": "people across five teams on Hope Center’s first shared system for projects, donors and funding",
+                    "cta": "Read the case study",
+                    "href": "/systems/03-portfolio-kpi-engine/"
+                },
+                {
+                    "n": 50,
+                    "text": "staff, with five HR colleagues, on the first digital contracts, records and leave workflows",
+                    "cta": "Read the case study",
+                    "href": "/systems/02-hr-lifecycle-crm/"
+                },
+                {
+                    "n": 20,
+                    "text": "reusable interface kits in the Vault, each with source, tests and install steps",
+                    "cta": "Browse the Vault",
+                    "href": "/vault/"
+                },
+                {
+                    "n": 123,
+                    "text": "Claude Code skill guides and prompt blueprints that put AI inside a real engineering process",
+                    "cta": "See the skills",
+                    "href": "/claude-code-skills/"
+                }
+            ]
+        },
+        "approach": {
+            "eyebrow": "How I work",
+            "title": "What changes on a team when I join it",
+            "text": "Good code is the minimum. These are the habits I bring with it, each one backed by something on this site.",
+            "all": "The full approach",
+            "allHref": "/approach/"
+        },
+        "contact": {
+            "eyebrow": "Hiring for 2027",
+            "title": "Hiring a TALL stack developer for 2027?",
+            "text": "The CV has my full work history, education and languages, in English and German. Or write to me directly and tell me what you are building.",
+            "email": "Email Youssef",
+            "cv": "Read my CV"
+        },
+        "scenes": [
+            "Intro",
+            "Thesis",
+            "The cutover",
+            "Selected work",
+            "Proof",
+            "Reach",
+            "Approach",
+            "Contact"
+        ]
     }
 }
