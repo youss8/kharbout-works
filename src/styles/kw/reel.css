@@ -56,21 +56,24 @@
     font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.45rem);
     line-height: 1.4;
 }
-.kw-pagehead > .kw-eyebrow,
-.kw-sechead .kw-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--kw-s3);
-    color: var(--kw-signal-strong);
-    letter-spacing: 0.08em;
-}
-.kw-pagehead > .kw-eyebrow::before,
-.kw-sechead .kw-eyebrow::before {
-    content: '';
-    flex: none;
-    width: 2rem;
-    height: 1px;
-    background: currentColor;
+/* Screen only: in print the flex row and wider tracking split the label into fragments in the PDF text. */
+@media screen {
+    .kw-pagehead > .kw-eyebrow,
+    .kw-sechead .kw-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: var(--kw-s3);
+        color: var(--kw-signal-strong);
+        letter-spacing: 0.08em;
+    }
+    .kw-pagehead > .kw-eyebrow::before,
+    .kw-sechead .kw-eyebrow::before {
+        content: '';
+        flex: none;
+        width: 2rem;
+        height: 1px;
+        background: currentColor;
+    }
 }
 /* The destination's name, outlined behind the title, as the stack letters stand behind the home name. */
 .kw-pagehead[data-reel]:not(.kw-pagehead--compact)::before {
