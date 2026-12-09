@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 // Astro builds a static home (dist/index.html, from src/pages/index.astro) for static hosts; Laravel
 // renders resources/views/livewire/home.blade.php on Vercel. Both read src/data/home.json and must
 // tell the same story, so this compares what a reader gets from each with scripts off: the same
-// headings, craft cards, proofs, practices, links, code and shell.
+// headings, work stage, proofs with their console lines, practices, links and shell.
 const summarise = () => {
     const text = (el) => el.textContent.replace(/\s+/g, ' ').trim();
     const all = (root, selector) => [...root.querySelectorAll(selector)];
@@ -47,7 +47,17 @@ const summarise = () => {
         panels: all(main, '[role="tabpanel"]').map((el) => [el.id, el.hasAttribute('hidden')]),
         links: all(main, 'a[href]').map((a) => [a.getAttribute('href'), text(a), a.hasAttribute('download')]),
         retired: document.querySelectorAll('[data-de], [data-de-label], [data-i18n], .kw-lang, .kw-search').length,
-        code: all(main, '.kw-code__line').map((line) => line.innerHTML),
+        console: all(main, '.kw-console').map((el) =>
+            all(el, '.kw-console__lines > li').map((line) => [line.getAttribute('data-k'), text(line)]),
+        ),
+        accordion: all(main, '[data-accordion] .kw-play__head').map((head) => [
+            head.id,
+            head.getAttribute('aria-expanded'),
+            head.getAttribute('aria-controls'),
+            text(head),
+        ]),
+        autoplay: all(main, '[data-autoplay]').map((el) => el.getAttribute('data-autoplay')),
+        range: all(main, 'input[type="range"]').map((el) => el.getAttribute('value')),
         thesis: text(main.querySelector('.kw-thesis__text')),
         claim: text(main.querySelector('.kw-intro__claim')),
         raceOutputs: all(main, '[data-out]').map(text),
@@ -78,7 +88,13 @@ test('the Laravel and static home pages render the same story', async ({ browser
         expect(tall.craft).toHaveLength(6);
         expect(tall.tabs).toHaveLength(10);
         expect(tall.panels.every(([, hidden]) => !hidden)).toBe(true);
-        expect(tall.code).toHaveLength(5);
+        expect(tall.console.map((lines) => lines.length)).toEqual([7, 6, 6, 5]);
+        expect(tall.accordion).toHaveLength(6);
+        expect(tall.accordion.map(([, expanded]) => expanded)).toEqual([
+            'true', 'false', 'false', 'false', 'false', 'false',
+        ]);
+        expect(tall.autoplay).toEqual(['7000']);
+        expect(tall.range).toEqual(['50']);
         expect(tall.retired).toBe(0);
         expect(astro).toEqual(tall);
     } finally {

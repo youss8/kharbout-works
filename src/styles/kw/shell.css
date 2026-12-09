@@ -337,25 +337,16 @@ html[data-theme='dark'] .kw-themeswitch__sun {
 }
 .kw-footer__lead {
     display: grid;
-    gap: var(--kw-s7);
-    align-items: end;
-}
-.kw-footer__about {
-    display: grid;
-    gap: var(--kw-s4);
-    align-content: start;
+    gap: var(--kw-s5);
     justify-items: start;
 }
+/* The footer opens with one question, set as large as a page title. */
 .kw-footer__line {
-    max-inline-size: 22ch;
-    font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display);
+    max-inline-size: 14ch;
+    font: 700 var(--kw-text-4xl)/0.96 var(--kw-font-display);
     font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
-}
-.kw-footer__reach {
-    display: grid;
-    gap: var(--kw-s2);
 }
 .kw-footer__mail {
     display: flex;
@@ -363,20 +354,39 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     align-items: center;
     gap: var(--kw-s3) var(--kw-s5);
 }
+/* The address is the answer: a signal line is drawn under it when the footer is reached. */
 .kw-footer__email {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--kw-s3);
+    padding-block-end: var(--kw-s2);
     font: 700 min(var(--kw-text-2xl), 5.6vw) / 1.15 var(--kw-font-display);
     font-variation-settings: 'wdth' 88;
     letter-spacing: -0.02em;
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: var(--kw-signal);
-    text-underline-offset: 0.18em;
+    text-decoration: none;
     overflow-wrap: anywhere;
 }
-.kw-footer__email:hover {
-    text-decoration-thickness: 4px;
+.kw-footer__email::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    block-size: 3px;
+    background: var(--kw-signal);
+    transform-origin: 0 50%;
+    transition: transform 900ms var(--kw-ease-out) 500ms;
 }
-.kw-footer h2 {
+.kw-js .kw-footer__lead:not(:has(.is-in)) .kw-footer__email::after {
+    transform: scaleX(0);
+}
+.kw-footer__email .kw-arrow {
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-footer__email:hover .kw-arrow {
+    transform: translate(4px, -4px);
+}
+.kw-footer h3 {
     color: var(--kw-ink-3);
     font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
     font-variation-settings: normal;
@@ -404,6 +414,7 @@ html[data-theme='dark'] .kw-themeswitch__sun {
 }
 .kw-footer li a,
 .kw-footer__top {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: var(--kw-s1);
@@ -411,10 +422,25 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     font-weight: 600;
     text-decoration: none;
 }
-.kw-footer li a:hover,
-.kw-footer__top:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
+/* A line grows under a footer link from its leading edge. */
+.kw-footer li a::after,
+.kw-footer__top::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 10px;
+    block-size: 2px;
+    background: var(--kw-ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-footer li a:hover::after,
+.kw-footer__top:hover::after {
+    transform: scaleX(1);
+}
+.kw-footer__base .kw-brand {
+    margin-inline-end: auto;
 }
 .kw-footer__base {
     display: flex;
@@ -440,15 +466,8 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     }
 }
 @media (min-width: 1024px) {
-    .kw-footer__lead {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    }
-    .kw-footer__reach {
-        justify-items: end;
-        text-align: end;
-    }
-    .kw-footer__mail {
-        justify-content: flex-end;
+    .kw-footer__row li a {
+        font-size: var(--kw-text-lg);
     }
 }
 

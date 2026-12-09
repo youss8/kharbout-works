@@ -41,12 +41,6 @@
                 "sara",
                 "waiting 2nd sig.",
                 "#VALUE!"
-            ],
-            [
-                "Supplier renewal",
-                "sara",
-                "pending",
-                "12/3"
             ]
         ],
         "modernTitle": "Requests",
@@ -55,27 +49,33 @@
                 "name": "Supplier renewal",
                 "owner": "Sara H.",
                 "status": "In review",
-                "tone": "wait"
+                "tone": "wait",
+                "due": "12 Mar"
             },
             {
                 "name": "Vendor onboarding",
                 "owner": "Omar T.",
                 "status": "Approved",
-                "tone": "pass"
+                "tone": "pass",
+                "due": "14 Mar"
             },
             {
                 "name": "Budget transfer",
                 "owner": "Maya K.",
                 "status": "Approved",
-                "tone": "pass"
+                "tone": "pass",
+                "due": "3 Dec"
             },
             {
                 "name": "Travel booking",
                 "owner": "Sara H.",
-                "status": "Needs second approver",
-                "tone": "info"
+                "status": "Needs approver",
+                "tone": "info",
+                "due": "18 Mar"
             }
-        ]
+        ],
+        "legacyNote": "who changed row 4?? do not sort!!",
+        "modernNote": "Every change is recorded with who made it and when"
     },
     "craft": [
         {
@@ -450,6 +450,36 @@
                     "href": "/developer/kharbout-approval-api.zip",
                     "kind": "download"
                 }
+            ],
+            "run": [
+                {
+                    "k": "cmd",
+                    "t": "composer test"
+                },
+                {
+                    "k": "step",
+                    "t": "Reviewer A sends Approve for version 1"
+                },
+                {
+                    "k": "step",
+                    "t": "Reviewer B sends Approve for version 1"
+                },
+                {
+                    "k": "ok",
+                    "t": "One update matches, and the version moves from 1 to 2"
+                },
+                {
+                    "k": "ok",
+                    "t": "One audit event is written"
+                },
+                {
+                    "k": "warn",
+                    "t": "The second request finds no row: 409 stale_version"
+                },
+                {
+                    "k": "done",
+                    "t": "Now press both buttons yourself"
+                }
             ]
         },
         {
@@ -462,56 +492,37 @@
                 "Differences listed, not guessed",
                 "Runs in the browser"
             ],
-            "fig": {
-                "caption": "One suite, two policies",
-                "rows": [
-                    [
-                        {
-                            "t": "Policy v1",
-                            "k": "node"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "acceptance tests",
-                            "k": "hit"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "baseline",
-                            "k": "pass"
-                        }
-                    ],
-                    [
-                        {
-                            "t": "Policy v2",
-                            "k": "node"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "acceptance tests",
-                            "k": "hit"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "what changed",
-                            "k": "wait"
-                        }
-                    ]
-                ]
-            },
             "links": [
                 {
                     "label": "Open the regression lab",
                     "href": "/developer/workflow-regression/",
                     "kind": "primary"
+                }
+            ],
+            "run": [
+                {
+                    "k": "cmd",
+                    "t": "open /developer/workflow-regression/"
+                },
+                {
+                    "k": "step",
+                    "t": "Load approval policy v1 and policy v2"
+                },
+                {
+                    "k": "step",
+                    "t": "Run the same acceptance cases against both"
+                },
+                {
+                    "k": "ok",
+                    "t": "Cases that agree are marked unchanged"
+                },
+                {
+                    "k": "warn",
+                    "t": "Cases that differ are listed with both outcomes"
+                },
+                {
+                    "k": "done",
+                    "t": "You decide whether each change was intended"
                 }
             ]
         },
@@ -525,42 +536,37 @@
                 "Duplicated rows shown",
                 "Nothing leaves your browser"
             ],
-            "fig": {
-                "caption": "Trace the number to its rows",
-                "rows": [
-                    [
-                        {
-                            "t": "orders ⟕ payments",
-                            "k": "node"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "total too high",
-                            "k": "fail"
-                        }
-                    ],
-                    [
-                        {
-                            "t": "aggregate first, then join",
-                            "k": "hit"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "total correct",
-                            "k": "pass"
-                        }
-                    ]
-                ]
-            },
             "links": [
                 {
                     "label": "Open the SQL lab",
                     "href": "/developer/sql/",
                     "kind": "primary"
+                }
+            ],
+            "run": [
+                {
+                    "k": "cmd",
+                    "t": "open /developer/sql/"
+                },
+                {
+                    "k": "step",
+                    "t": "Load a SQLite database in the browser"
+                },
+                {
+                    "k": "step",
+                    "t": "Run the query that joins before it sums"
+                },
+                {
+                    "k": "warn",
+                    "t": "The total is inflated by duplicated rows"
+                },
+                {
+                    "k": "step",
+                    "t": "Run the query that sums before it joins"
+                },
+                {
+                    "k": "ok",
+                    "t": "The total is correct, and the extra rows are shown"
                 }
             ]
         },
@@ -574,48 +580,33 @@
                 "Server actions verified, not mocked",
                 "Source included"
             ],
-            "fig": {
-                "caption": "Two stacks, one contract",
-                "rows": [
-                    [
-                        {
-                            "t": "Livewire",
-                            "k": "node"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "workflow test",
-                            "k": "hit"
-                        }
-                    ],
-                    [
-                        {
-                            "t": "React",
-                            "k": "node"
-                        },
-                        {
-                            "k": "arrow"
-                        },
-                        {
-                            "t": "workflow test",
-                            "k": "hit"
-                        }
-                    ],
-                    [
-                        {
-                            "t": "Same results",
-                            "k": "pass"
-                        }
-                    ]
-                ]
-            },
             "links": [
                 {
                     "label": "Open the parity lab",
                     "href": "/developer/stack-parity/",
                     "kind": "primary"
+                }
+            ],
+            "run": [
+                {
+                    "k": "cmd",
+                    "t": "open /developer/stack-parity/"
+                },
+                {
+                    "k": "step",
+                    "t": "Take one workflow and one set of expectations"
+                },
+                {
+                    "k": "step",
+                    "t": "Run it through the Livewire component"
+                },
+                {
+                    "k": "step",
+                    "t": "Run it through the React component"
+                },
+                {
+                    "k": "ok",
+                    "t": "Compare what each returned, case by case"
                 }
             ]
         }
@@ -745,5 +736,9 @@
             "href": "/claude-code-skills/",
             "cta": "See the skills"
         }
-    ]
+    ],
+    "footer": {
+        "eyebrow": "Start a conversation",
+        "line": "Have a system that needs a future?"
+    }
 }

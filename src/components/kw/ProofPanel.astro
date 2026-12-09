@@ -1,12 +1,10 @@
 ---
 /*
- * One proof (.kw-deck__panel): the claim and what to check on one side, and a stage on the other
- * holding either a figure or, through the default slot, something live. The home deck shows the
+ * One proof (.kw-deck__panel): the claim and what to check on one side, and a console on the other
+ * that plays the steps of the run line by line, followed by anything live in the default slot. The home deck shows the
  * panels as tabs; the Proof page lists them. `heading` sets the level of the title.
  * resources/views/components/kw/proof-panel.blade.php renders the same markup for Laravel.
  */
-import Fig from './Fig.astro';
-
 interface Props {
     proof: {
         id: string;
@@ -15,7 +13,7 @@ interface Props {
         text: string;
         checks: string[];
         links: { label: string; href: string; kind: string }[];
-        fig?: { caption: string; rows: { k: string; t?: string }[][] };
+        run: { k: string; t: string }[];
     };
     tabbed?: boolean;
 }
@@ -54,7 +52,16 @@ const { proof, tabbed = false } = Astro.props;
             ))}
         </div>
     </div>
-    <div class="kw-deck__stage">
-        {proof.fig ? <Fig caption={proof.fig.caption} rows={proof.fig.rows} /> : <slot />}
+    <div class="kw-deck__stage kw-console">
+        <p class="kw-console__bar">
+            <span>What the run does</span>
+            <span>{proof.tab}</span>
+        </p>
+        <ol class="kw-console__lines" role="list">
+            {proof.run.map((line) => (
+                <li data-k={line.k}>{line.t}</li>
+            ))}
+        </ol>
+        <slot />
     </div>
 </div>

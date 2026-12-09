@@ -24,11 +24,17 @@ final class HomeTest extends TestCase
             ->assertSee('<h1 class="kw-intro__name" id="hero-h" aria-label="Youssef Kharbout" data-fit>', false)
             ->assertSee('<span class="kw-intro__letters" aria-hidden="true"><span>Youssef</span> <span>Kharbout</span></span>', false)
             ->assertSee('<div class="kw-pinwrap" wire:ignore>', false)
-            ->assertSee('<section class="kw-sheet kw-reel" id="work" aria-labelledby="work-h">', false)
-            ->assertSee('<a href="#craft-race" data-chapter="race">', false)
+            ->assertSee('<section class="kw-sheet" id="work" aria-labelledby="work-h">', false)
+            ->assertSee('<div class="kw-stage" data-tabs data-autoplay="7000">', false)
+            ->assertSee('id="craft-tab-race" aria-controls="craft-race" aria-selected="true"', false)
+            ->assertSee('<article class="kw-craft kw-stage__panel" id="craft-race" role="tabpanel" aria-labelledby="craft-tab-race">', false)
+            ->assertSee('data-autoplay-toggle aria-pressed="false" hidden>Pause</button>', false)
             ->assertSee('<h2 id="work-h" data-rise>Six problems worth solving properly</h2>', false)
+            ->assertSee('value="50" step="any"', false)
             ->assertSee('class="kw-thesis kw-thesis--band"', false)
-            ->assertDontSee('kw-reel__rail', false)
+            ->assertDontSee('kw-reel', false)
+            ->assertDontSee('data-chapter', false)
+            ->assertDontSee('kw-code__line', false)
             ->assertDontSee('kw-split-ready', false)
             ->assertSee('modernizing legacy systems')
             ->assertSee('Six problems worth solving properly')
@@ -38,7 +44,9 @@ final class HomeTest extends TestCase
             ->assertSee('Three places to look first')
             ->assertSee('class="kw-compare" data-compare', false)
             ->assertSee('id="proof-tab-race"', false)
-            ->assertSee('id="play-tab-resources"', false)
+            ->assertSee('<div class="kw-playbook" data-accordion>', false)
+            ->assertSee('id="play-head-resources" aria-expanded="true" aria-controls="play-resources"', false)
+            ->assertSee('id="play-head-data" aria-expanded="false" aria-controls="play-data"', false)
             ->assertSee('Youssef Kharbout is a TALL stack developer who modernizes legacy systems into scalable web solutions with Tailwind CSS, Alpine.js, Laravel and Livewire.')
             ->assertDontSee('kw-brief', false)
             ->assertDontSee('kw-casefile', false);
@@ -59,17 +67,25 @@ final class HomeTest extends TestCase
         $this->assertLessThan(strpos($thesis, 'kw-values'), strpos($thesis, 'kw-thesis__text'));
     }
 
-    public function test_the_race_panel_prints_the_five_deciding_lines_without_indentation(): void
+    public function test_each_proof_lists_what_its_run_does(): void
     {
         $this->withoutVite();
 
-        $response = $this->get('/')->assertOk();
+        $proofs = \Illuminate\Support\Facades\File::json(base_path('src/data/home.json'))['proofs'];
+        $html = (string) $this->get('/')->assertOk()->getContent();
 
-        $response
-            ->assertSee('<span class="kw-code__line" data-line="49"><span class="kw-code__gutter">49</span>  $updated = ', false)
-            ->assertSee('data-line="53"', false)
-            ->assertDontSee('data-line="48"', false)
-            ->assertDontSee('data-line="54"', false);
+        $this->assertSame(count($proofs), substr_count($html, 'class="kw-deck__stage kw-console"'));
+        $this->assertSame(
+            array_sum(array_map(static fn (array $proof): int => count($proof['run']), $proofs)),
+            substr_count($html, '<li data-k="'),
+        );
+        foreach ($proofs as $proof) {
+            foreach ($proof['run'] as $line) {
+                $this->assertStringContainsString('<li data-k="'.$line['k'].'">'.e($line['t']).'</li>', $html);
+            }
+        }
+        // The console comes before the live race inside the first stage.
+        $this->assertLessThan(strpos($html, 'data-race'), strpos($html, 'kw-console__lines'));
     }
 
     public function test_no_page_carries_the_retired_german_switch(): void
@@ -97,6 +113,8 @@ final class HomeTest extends TestCase
             ->assertSee('<button class="kw-themeswitch" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>', false)
             ->assertDontSee('kw-search', false)
             ->assertSee('class="kw-footer__email" href="mailto:youssefkharbout3@gmail.com"', false)
+            ->assertSee('<h2 class="kw-footer__line" data-rise>Have a system that needs a future?</h2>', false)
+            ->assertSee('<h3 id="footer-explore">Explore</h3>', false)
             ->assertSee('data-copy-text="youssefkharbout3@gmail.com"', false)
             ->assertDontSee('All demo data is synthetic.')
             ->assertSee('TALL stack developer who modernizes legacy systems.');

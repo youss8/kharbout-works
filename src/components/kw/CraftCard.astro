@@ -1,7 +1,7 @@
 ---
 /*
- * One piece of selected work (.kw-craft): the problem, the move that solved it, a figure and a
- * link to something runnable. Used in the home reel (M7).
+ * One piece of selected work, as a panel of the work stage (.kw-stage): the kind, a large figure,
+ * the problem, the move that solved it and a link to something runnable.
  * resources/views/components/kw/craft-card.blade.php renders the same markup for Laravel.
  */
 import Fig from './Fig.astro';
@@ -22,10 +22,14 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<li class="kw-craft" id={`craft-${item.id}`}>
+<article
+    class="kw-craft kw-stage__panel"
+    id={`craft-${item.id}`}
+    role="tabpanel"
+    aria-labelledby={`craft-tab-${item.id}`}
+>
     <p class="kw-craft__kind">{item.kind}</p>
     <Fig caption={item.fig.caption} rows={item.fig.rows} />
-    <h3>{item.title}</h3>
     <div class="kw-craft__body">
         <p>{item.problem}</p>
         <p>{item.move}</p>
@@ -36,11 +40,11 @@ const { item } = Astro.props;
                 <span class="kw-tag">{tag}</span>
             ))}
         </span>
-        <a class="kw-craft__link" href={item.href}>
+        <a class="kw-btn kw-btn--secondary" href={item.href}>
             {item.cta}{' '}
             <span class="kw-arrow" aria-hidden="true">
                 →
             </span>
         </a>
     </div>
-</li>
+</article>

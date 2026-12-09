@@ -22,7 +22,8 @@ test('directory cards and shared search index include every catalogue record', a
     expect(indexed.map(entry => entry.href).sort()).toEqual(guides.map(guide => pathFor(guide.slug)).sort());
 
     await page.goto(directory);
-    await expect(page.getByRole('heading', { level: 3 })).toHaveCount(guides.length);
+    // Counted inside main: the footer's three row labels are level 3 headings too.
+    await expect(page.getByRole('main').getByRole('heading', { level: 3 })).toHaveCount(guides.length);
     await expect(page.locator('[data-group] li').filter({ has: page.locator('.agent-tag', { hasText: /^Codex · / }) })).toHaveCount(guides.length);
     // Evidence tags are honest: only a recorded example run earns Tested.
     await expect(page.locator('[data-group] li .kw-evidence', { hasText: /^Tested$/ })).toHaveCount(guides.filter(guide => guide.exampleRun).length);

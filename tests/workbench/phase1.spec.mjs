@@ -63,23 +63,28 @@ test('theme is established in the head and the user choice survives reload', asy
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the craft cards name each problem and link to the matching demo', async ({ page }) => {
+test('the work stage names each problem and links to the matching demo', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const cards = page.locator('#work .kw-craft');
+    const stage = page.locator('#work .kw-stage');
     const cases = [
-        { id: 'craft-race', demo: '/developer/request-trace/', move: /idempotency key is reserved inside the transaction/i },
-        { id: 'craft-kpi', demo: /^\/systems\/03-portfolio-kpi-engine\//, move: /pooled ratio once/i },
-        { id: 'craft-history', demo: /^\/systems\/02-hr-lifecycle-crm\//, move: /asSigned\(\) rebuilds the original terms/i },
+        { id: 'race', demo: '/developer/request-trace/', move: /idempotency key is reserved inside the transaction/i },
+        { id: 'ratio', demo: /^\/systems\/03-portfolio-kpi-engine\//, move: /pooled ratio once/i },
+        { id: 'snapshot', demo: /^\/systems\/02-hr-lifecycle-crm\//, move: /asSigned\(\) rebuilds the original terms/i },
     ];
-    await expect(cards).toHaveCount(6);
-    for (const [index, { demo, move }] of cases.entries()) {
-        const card = cards.nth(index);
+    await expect(stage.locator('.kw-craft')).toHaveCount(6);
+    for (const { id, demo, move } of cases) {
+        await stage.locator(`#craft-tab-${id}`).click();
+        const card = stage.locator(`#craft-${id}`);
+        await expect(card).toBeVisible();
         await expect(card.locator('.kw-craft__kind')).not.toBeEmpty();
-        await expect(card.locator('.kw-craft__link')).toHaveAttribute('href', demo);
+        await expect(card.getByRole('link')).toHaveAttribute('href', demo);
         await expect(card.locator('.kw-craft__body')).toContainText(move);
     }
-    // The reel brings a card reached with the keyboard to the front, and Enter follows its link.
-    await cards.nth(2).locator('.kw-craft__link').focus();
+    // From the selected tab, Tab reaches the piece's link and Enter follows it.
+    await stage.locator('#craft-tab-snapshot').focus();
+    await page.keyboard.press('Tab');
+    await expect(stage.locator('#craft-snapshot').getByRole('link')).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page).toHaveURL(/\/systems\/02-hr-lifecycle-crm\//);
 });

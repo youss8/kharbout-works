@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Livewire;
 
-use App\Support\SourceExcerpt;
 use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
 use Livewire\Attributes\Layout;
@@ -20,8 +19,6 @@ use Livewire\Component;
 final class Home extends Component
 {
     private const LANES = ['a', 'b'];
-
-    private const SOURCE = 'kit/modules/approval-api/app/ApproveRequest.php';
 
     /** The request version both reviewers loaded. The first approval moves it to 2. */
     #[Locked]
@@ -65,12 +62,6 @@ final class Home extends Component
             'profile' => $profile,
             // The copy of every section, shared with src/pages/index.astro.
             'content' => File::json(base_path('src/data/home.json')),
-            'source' => self::SOURCE,
-            // The five lines that decide the race, without their indentation (as ProofDeck.astro prints them).
-            'raceLines' => array_map(
-                static fn (string $line): string => (string) preg_replace('/^ {12}/', '', $line),
-                SourceExcerpt::lines(base_path(self::SOURCE), 49, 53),
-            ),
         ])
             ->title($profile['fullName'].', TALL stack developer — Kharbout Works')
             ->layoutData([

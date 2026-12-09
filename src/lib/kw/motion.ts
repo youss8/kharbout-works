@@ -202,8 +202,6 @@ function initScroll(doc: Document, reduce: boolean): void {
     doc.body.prepend(bar);
 
     const head = doc.querySelector<HTMLElement>('[data-kw-head]');
-    head?.addEventListener('focusin', () => head.removeAttribute('data-hidden'));
-    let lastY = scrollY;
 
     const wide = matchMedia('(min-width: 1024px) and (min-height: 640px)');
     const pins = [...doc.querySelectorAll<HTMLElement>('.kw-pin')];
@@ -233,16 +231,9 @@ function initScroll(doc: Document, reduce: boolean): void {
         });
     };
 
+    // The header stays on screen at all times; it only gains its stronger border once the page moves.
     const quietHeader = (y: number) => {
-        if (!head) return;
-        const menuOpen = head.querySelector('[aria-expanded="true"]') !== null;
-        const focusInside = head.matches(':focus-within');
-        if (y > lastY + 6 && y > 240 && !menuOpen && !focusInside && !reduce) {
-            head.setAttribute('data-hidden', '');
-        } else if (y < lastY - 6 || y < 120) {
-            head.removeAttribute('data-hidden');
-        }
-        head.toggleAttribute('data-scrolled', y > 8);
+        head?.toggleAttribute('data-scrolled', y > 8);
     };
 
     let ticking = false;
@@ -252,7 +243,6 @@ function initScroll(doc: Document, reduce: boolean): void {
         const max = doc.documentElement.scrollHeight - innerHeight;
         bar.style.setProperty('--progress', max > 0 ? (y / max).toFixed(4) : '0');
         quietHeader(y);
-        lastY = y;
         if (reduce) return;
         const isWide = wide.matches;
         for (const pin of pins) {

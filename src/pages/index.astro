@@ -1,6 +1,6 @@
 ---
 /*
- * The home page (T1 Story): the name-first intro, selected work as a sideways reel (M7), the
+ * The home page (T1 Story): the name-first intro, selected work as a stage that plays through, the
  * thesis (M14), a deck of runnable proof, the playbook, three Toolbox picks and the contact band.
  * Each section is one screen and ends in a link to its own short page.
  *
@@ -82,8 +82,10 @@ const cellKind = (value: string) =>
                                 class="kw-compare__pane kw-compare__pane--legacy"
                                 aria-hidden="true"
                             >
-                                <span class="kw-compare__file">{compare.legacyFile}</span>
-                                <div class="kw-compare__sheet">
+                                <div class="kw-compare__bar">
+                                    <span class="kw-compare__file">{compare.legacyFile}</span>
+                                </div>
+                                <div class="kw-compare__grid">
                                     {legacyHead.map((cell) => (
                                         <span data-cell="head">{cell}</span>
                                     ))}
@@ -93,29 +95,34 @@ const cellKind = (value: string) =>
                                         )),
                                     )}
                                 </div>
-                                <span class="kw-compare__note">
-                                    who changed row 4?? do not sort!!
-                                </span>
+                                <p class="kw-compare__note">{compare.legacyNote}</p>
                             </div>
                             <div
                                 class="kw-compare__pane kw-compare__pane--modern"
                                 aria-hidden="true"
                             >
-                                <div class="kw-compare__top">
+                                <div class="kw-compare__bar">
                                     <span class="kw-compare__title">{compare.modernTitle}</span>
                                     <span class="kw-compare__new">New request</span>
                                 </div>
-                                <ul class="kw-compare__rows">
-                                    {compare.modernRows.map((row) => (
-                                        <li>
-                                            <strong>{row.name}</strong>
-                                            <small>{row.owner}</small>
-                                            <span class={`kw-pill kw-pill--${row.tone}`}>
-                                                {row.status}
-                                            </span>
-                                        </li>
+                                <div class="kw-compare__grid">
+                                    {legacyHead.map((cell) => (
+                                        <span data-cell="head">{cell}</span>
                                     ))}
-                                </ul>
+                                    {compare.modernRows.map((row) => (
+                                        <Fragment>
+                                            <strong>{row.name}</strong>
+                                            <span>{row.owner}</span>
+                                            <span>
+                                                <span class={`kw-pill kw-pill--${row.tone}`}>
+                                                    {row.status}
+                                                </span>
+                                            </span>
+                                            <span>{row.due}</span>
+                                        </Fragment>
+                                    ))}
+                                </div>
+                                <p class="kw-compare__note">{compare.modernNote}</p>
                             </div>
                             <div class="kw-compare__handle" aria-hidden="true">
                                 <span class="kw-compare__grip">
@@ -137,7 +144,7 @@ const cellKind = (value: string) =>
                                 type="range"
                                 min="4"
                                 max="96"
-                                value="72"
+                                value="50"
                                 step="any"
                                 aria-label={compare.label}
                             />
@@ -151,45 +158,63 @@ const cellKind = (value: string) =>
             </section>
         </div>
 
-        {/* M7 · Selected work: engineering decisions, not job titles */}
-        <section class="kw-sheet kw-reel" id="work" aria-labelledby="work-h">
-            <div class="kw-reel__view">
-                <div class="kw-wrap">
-                    <div class="kw-sechead">
-                        <div>
-                            <p class="kw-eyebrow">Selected work · how I solved it</p>
-                            <h2 id="work-h" data-rise>
-                                Six problems worth solving properly
-                            </h2>
-                            <p>
-                                Design and backend decisions from production TALL stack work. Each
-                                one names the problem, shows the move that fixed it and links to
-                                something you can run.
-                            </p>
-                        </div>
-                        <a class="kw-btn kw-btn--ghost" href="/systems/">
-                            Read the case studies{' '}
-                            <span class="kw-arrow" aria-hidden="true">
-                                →
-                            </span>
-                        </a>
+        {/* The work stage: one piece at a time, playing through on its own until the reader takes over */}
+        <section class="kw-sheet" id="work" aria-labelledby="work-h">
+            <div class="kw-wrap kw-section">
+                <div class="kw-sechead">
+                    <div>
+                        <p class="kw-eyebrow">Selected work · how I solved it</p>
+                        <h2 id="work-h" data-rise>
+                            Six problems worth solving properly
+                        </h2>
+                        <p>
+                            Design and backend decisions from production TALL stack work. Each one
+                            names the problem, shows the move that fixed it and links to something
+                            you can run.
+                        </p>
                     </div>
+                    <a class="kw-btn kw-btn--ghost" href="/systems/">
+                        Read the case studies{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            →
+                        </span>
+                    </a>
                 </div>
-                <ol class="kw-reel__track" role="list">
-                    {craft.map((item) => (
-                        <CraftCard item={item} />
-                    ))}
-                </ol>
-                <div class="kw-wrap">
-                    <ol class="kw-reel__chapters" role="list" aria-label="Jump to a piece of work">
-                        {craft.map((item) => (
-                            <li>
-                                <a href={`#craft-${item.id}`} data-chapter={item.id}>
-                                    {item.short}
-                                </a>
-                            </li>
+                <div class="kw-stage" data-tabs data-autoplay="7000">
+                    <div
+                        class="kw-stage__list"
+                        role="tablist"
+                        aria-label="Selected work"
+                        aria-orientation="vertical"
+                    >
+                        {craft.map((item, i) => (
+                            <button
+                                class="kw-stage__tab"
+                                type="button"
+                                role="tab"
+                                id={`craft-tab-${item.id}`}
+                                aria-controls={`craft-${item.id}`}
+                                aria-selected={i === 0 ? 'true' : 'false'}
+                            >
+                                <span class="kw-stage__short">{item.short}</span>
+                                <span class="kw-stage__title">{item.title}</span>
+                            </button>
                         ))}
-                    </ol>
+                    </div>
+                    <div class="kw-stage__screen">
+                        {craft.map((item) => (
+                            <CraftCard item={item} />
+                        ))}
+                        <button
+                            class="kw-stage__pause kw-btn kw-btn--ghost kw-btn--sm"
+                            type="button"
+                            data-autoplay-toggle
+                            aria-pressed="false"
+                            hidden
+                        >
+                            Pause
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>

@@ -990,16 +990,18 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     }
 }
 
-/* ---------- Compare: drag the cursor to modernize a legacy sheet ---------- */
+/* ---------- Compare: one table, before and after, divided by the cursor ----------
+   Both panes share one grid (a bar, a head row and four rows in four columns), so the table reads
+   as a single table at any position of the divider: raw on one side, restored on the other. */
 .kw-comparewrap {
     display: grid;
     gap: var(--kw-s3);
     margin: 0;
 }
 .kw-compare {
-    --pos: 72%;
+    --pos: 50%;
     position: relative;
-    block-size: clamp(19rem, 40vh, 25rem);
+    block-size: clamp(19rem, 40vh, 24rem);
     overflow: hidden;
     border: 1px solid var(--kw-line-strong);
     border-radius: var(--kw-r-lg);
@@ -1014,9 +1016,7 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     position: absolute;
     inset: 0;
     display: grid;
-    align-content: start;
-    gap: var(--kw-s3);
-    padding: var(--kw-s4);
+    grid-template-rows: 56px minmax(0, 1fr) 44px;
 }
 .kw-compare__pane--legacy {
     background: var(--kw-sunken);
@@ -1025,60 +1025,27 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
 }
 .kw-compare__pane--modern {
     background: var(--kw-surface);
+    font-size: var(--kw-text-sm);
     clip-path: inset(0 0 0 var(--pos));
 }
+.kw-compare__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s3);
+    padding-inline: var(--kw-s4);
+}
+.kw-compare__pane--legacy .kw-compare__bar {
+    align-items: end;
+}
 .kw-compare__file {
-    justify-self: start;
-    padding: var(--kw-s1) var(--kw-s3);
+    padding: var(--kw-s2) var(--kw-s3);
     border: 1px solid var(--kw-line-strong);
     border-block-end: 0;
     border-radius: var(--kw-r-sm) var(--kw-r-sm) 0 0;
     background: var(--kw-surface);
     color: var(--kw-ink);
     white-space: nowrap;
-}
-.kw-compare__sheet {
-    display: grid;
-    grid-template-columns: 1.5fr 0.8fr 1.6fr 0.7fr;
-    margin-block-start: calc(var(--kw-s3) * -1);
-    border-block-start: 1px solid var(--kw-line-strong);
-    border-inline-start: 1px solid var(--kw-line-strong);
-    background: var(--kw-surface);
-}
-.kw-compare__sheet span {
-    min-block-size: 2.4em;
-    padding: var(--kw-s1) var(--kw-s2);
-    overflow: hidden;
-    border-block-end: 1px solid var(--kw-line-strong);
-    border-inline-end: 1px solid var(--kw-line-strong);
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-.kw-compare__sheet [data-cell='head'] {
-    background: var(--kw-sunken);
-    color: var(--kw-ink);
-    font-weight: 500;
-}
-.kw-compare__sheet [data-cell='error'] {
-    background: var(--kw-fail-bg);
-    color: var(--kw-fail);
-}
-.kw-compare__sheet [data-cell='warn'] {
-    background: var(--kw-wait-bg);
-    color: var(--kw-wait);
-}
-.kw-compare__note {
-    justify-self: start;
-    padding: var(--kw-s1) var(--kw-s2);
-    border: 1px dashed var(--kw-control);
-    border-radius: var(--kw-r-sm);
-    color: var(--kw-ink);
-}
-.kw-compare__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--kw-s3);
 }
 .kw-compare__title {
     font: 700 var(--kw-text-xl)/1 var(--kw-font-display);
@@ -1091,38 +1058,72 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     background: var(--kw-action);
     color: var(--kw-on-action);
     font-weight: 700;
-    font-size: var(--kw-text-sm);
     white-space: nowrap;
 }
-.kw-compare__rows {
+.kw-compare__grid {
     display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: 1.5fr 1fr 1.7fr 0.8fr;
+    grid-template-rows: 36px;
+    grid-auto-rows: minmax(0, 1fr);
+    margin-inline: var(--kw-s4);
 }
-.kw-compare__rows li {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+.kw-compare__grid > * {
+    display: flex;
     align-items: center;
-    gap: var(--kw-s1) var(--kw-s3);
-    padding-block: var(--kw-s3);
-    border-block-start: 1px solid var(--kw-line);
-    font-size: var(--kw-text-sm);
-}
-.kw-compare__rows strong {
+    min-inline-size: 0;
+    padding-inline: var(--kw-s3);
     overflow: hidden;
     white-space: nowrap;
-    text-overflow: ellipsis;
 }
-.kw-compare__rows small {
-    grid-column: 1;
+.kw-compare__pane--legacy .kw-compare__grid {
+    border-block-start: 1px solid var(--kw-line-strong);
+    border-inline-start: 1px solid var(--kw-line-strong);
+    background: var(--kw-surface);
+}
+.kw-compare__pane--legacy .kw-compare__grid > * {
+    border-block-end: 1px solid var(--kw-line-strong);
+    border-inline-end: 1px solid var(--kw-line-strong);
+}
+.kw-compare__pane--legacy [data-cell='head'] {
+    background: var(--kw-sunken);
+    color: var(--kw-ink);
+    font-weight: 500;
+}
+.kw-compare__pane--legacy [data-cell='error'] {
+    background: var(--kw-fail-bg);
+    color: var(--kw-fail);
+}
+.kw-compare__pane--legacy [data-cell='warn'] {
+    background: var(--kw-wait-bg);
+    color: var(--kw-wait);
+}
+.kw-compare__pane--modern .kw-compare__grid > * {
+    border-block-start: 1px solid var(--kw-line);
+    color: var(--kw-ink-2);
+}
+.kw-compare__pane--modern .kw-compare__grid > strong {
+    color: var(--kw-ink);
+}
+.kw-compare__pane--modern [data-cell='head'] {
+    border-block-start: 0;
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.kw-compare__note {
+    display: flex;
+    align-items: center;
+    padding-inline: var(--kw-s4);
+    overflow: hidden;
+    white-space: nowrap;
+}
+.kw-compare__pane--legacy .kw-compare__note {
+    color: var(--kw-fail);
+}
+.kw-compare__pane--modern .kw-compare__note {
+    justify-content: flex-end;
     color: var(--kw-ink-2);
     font-size: var(--kw-text-xs);
-}
-.kw-compare__rows .kw-pill {
-    grid-row: 1 / span 2;
-    grid-column: 2;
-    white-space: nowrap;
 }
 .kw-compare__handle {
     position: absolute;
@@ -1165,6 +1166,14 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
+}
+@media (max-width: 639px) {
+    .kw-compare__grid {
+        grid-template-columns: 1.5fr 1fr 1.5fr;
+    }
+    .kw-compare__grid > :nth-child(4n) {
+        display: none;
+    }
 }
 
 /* ---------- Figure: a small diagram built from labelled nodes ---------- */
@@ -1236,95 +1245,65 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     font: 500 var(--kw-text-sm)/1 var(--kw-font-mono);
 }
 
-/* ---------- Reel (M7): selected work, sideways ---------- */
-.kw-reel__view {
+/* ---------- Work stage: one piece of work at a time, on a screen that plays through ---------- */
+.kw-stage {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
     gap: var(--kw-s5);
 }
-.kw-reel__view > .kw-wrap {
-    inline-size: 100%;
-}
-.kw-reel .kw-sechead {
-    margin-block-end: 0;
-}
-.kw-reel__track {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(84vw, 30rem);
-    gap: var(--kw-s5);
-    margin: 0;
-    padding: var(--kw-s1) var(--kw-gutter) var(--kw-s3);
+.kw-stage__list {
+    display: flex;
+    gap: var(--kw-s2);
     overflow-x: auto;
-    overscroll-behavior-x: contain;
-    list-style: none;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--kw-gutter);
     scrollbar-width: none;
 }
-.kw-reel__track::-webkit-scrollbar {
-    display: none;
-}
-/* Chapters: one short name per card. The current one carries the signal line. */
-.kw-reel__chapters {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: var(--kw-s2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.kw-reel__chapters a {
+.kw-stage__tab {
+    appearance: none;
     position: relative;
-    display: block;
+    display: grid;
+    flex: none;
+    gap: 2px;
     min-block-size: 44px;
-    padding-block-start: var(--kw-s3);
-    overflow: hidden;
-    border-block-start: 3px solid var(--kw-line);
+    padding: var(--kw-s2) var(--kw-s4);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-pill);
+    background: none;
     color: var(--kw-ink-2);
-    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
-    letter-spacing: 0.06em;
-    text-decoration: none;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
-    transition: color var(--kw-base) var(--kw-ease);
+    text-align: start;
+    cursor: pointer;
+    transition:
+        color var(--kw-base) var(--kw-ease),
+        border-color var(--kw-base) var(--kw-ease);
 }
-.kw-reel__chapters a::before {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    top: -3px;
-    block-size: 3px;
-    background: var(--kw-signal);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform var(--kw-slow) var(--kw-ease-out);
-}
-.kw-reel__chapters a:hover,
-.kw-reel__chapters a[aria-current='true'] {
+.kw-stage__tab:hover {
     color: var(--kw-ink);
 }
-.kw-reel__chapters a[aria-current='true']::before {
-    transform: scaleX(1);
+.kw-stage__tab[aria-selected='true'] {
+    border-color: var(--kw-ink);
+    color: var(--kw-ink);
 }
-.kw-craft {
+.kw-stage__short {
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.kw-stage__title {
+    display: none;
+}
+.kw-stage__screen {
     position: relative;
     display: grid;
-    grid-template-rows: auto auto auto 1fr auto;
-    gap: var(--kw-s4);
+    align-content: start;
+    gap: var(--kw-s3);
+}
+.kw-stage__panel {
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s5);
     padding: var(--kw-s5);
     border: 1px solid var(--kw-line);
     border-radius: var(--kw-r-lg);
-    background: var(--kw-surface);
-    scroll-snap-align: start;
-    transition:
-        opacity var(--kw-slow) var(--kw-ease-out),
-        transform var(--kw-slow) var(--kw-ease-out),
-        border-color var(--kw-base) var(--kw-ease);
-}
-.kw-craft:hover {
-    border-color: var(--kw-line-strong);
+    background: var(--kw-paper);
 }
 .kw-craft__kind {
     color: var(--kw-ink-2);
@@ -1332,18 +1311,19 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
-.kw-craft h3 {
-    font: 700 var(--kw-text-xl)/1.12 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
+.kw-stage__panel .kw-fig {
+    gap: var(--kw-s3);
+    min-block-size: 11rem;
+    padding: var(--kw-s5);
+}
+.kw-stage__panel .kw-fig__n {
+    min-block-size: 40px;
+    padding-inline: var(--kw-s3);
+    font-size: var(--kw-text-sm);
 }
 .kw-craft__body {
     display: grid;
-    align-content: start;
-    gap: var(--kw-s3);
-    font-size: var(--kw-text-sm);
-    line-height: 1.5;
+    gap: var(--kw-s4);
 }
 .kw-craft__body p:first-child {
     color: var(--kw-ink-2);
@@ -1362,483 +1342,119 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     flex-wrap: wrap;
     gap: var(--kw-s2);
 }
-.kw-craft__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--kw-s2);
-    min-block-size: 44px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
+.kw-stage__pause {
+    justify-self: end;
 }
-.kw-craft__link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
+/* The piece on screen arrives in order: label, figure node by node, then the words. */
+.kw-js .kw-stage__panel > * {
+    animation: kw-deck-in 560ms var(--kw-ease-out) both;
 }
-.kw-craft__link .kw-arrow {
-    transition: transform var(--kw-base) var(--kw-ease-out);
+.kw-js .kw-stage__panel > .kw-fig {
+    animation-name: kw-screen-in;
+    animation-duration: 700ms;
 }
-.kw-craft:hover .kw-craft__link .kw-arrow {
-    transform: translateX(4px);
+.kw-js .kw-stage__panel > .kw-craft__body {
+    animation-delay: 380ms;
 }
-.kw-craft:has(.kw-craft__link:focus-visible) {
-    outline: 3px solid var(--kw-ink);
-    outline-offset: 2px;
+.kw-js .kw-stage__panel > .kw-craft__foot {
+    animation-delay: 480ms;
 }
-.kw-craft__link:focus-visible {
-    outline: none;
+.kw-js .kw-stage__panel .kw-fig__row > * {
+    animation: kw-node-in 460ms var(--kw-ease-out) both;
+    animation-delay: calc(var(--n, 0) * 90ms + 260ms);
 }
-
-/* From 1024px the section pins and vertical scroll moves the cards sideways. */
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-    .kw-js .kw-reel {
-        block-size: calc(100vh + var(--dist, 0px));
-    }
-    .kw-js .kw-reel__view {
-        position: sticky;
-        top: 0;
-        align-content: center;
-        gap: var(--kw-s6);
-        block-size: 100vh;
-        overflow: clip;
-    }
-    .kw-js .kw-reel__track {
-        grid-auto-columns: 33rem;
-        padding-inline: max(var(--kw-gutter), calc(50vw - 16.5rem));
-        overflow: visible;
-        transform: translateX(calc(var(--p, 0) * var(--dist, 0px) * -1));
-        will-change: transform;
-    }
-    .kw-js .kw-craft:not([data-active]) {
-        opacity: 0.55;
-        transform: scale(0.94);
-    }
-    /* The figure of the card being read assembles node by node. */
-    .kw-js .kw-craft .kw-fig__row > * {
-        transition:
-            opacity 420ms var(--kw-ease-out),
-            transform 420ms var(--kw-ease-out);
-        transition-delay: calc(var(--n, 0) * 75ms + 160ms);
-    }
-    .kw-js .kw-craft:not([data-active]) .kw-fig__row > * {
+@keyframes kw-screen-in {
+    from {
         opacity: 0;
-        transform: translateY(8px) scale(0.94);
-        transition-delay: 0ms;
+        clip-path: inset(0 100% 0 0 round var(--kw-r-md));
+    }
+    to {
+        clip-path: inset(0 0 0 0 round var(--kw-r-md));
     }
 }
-
-/* ---------- Values: what a team gains ---------- */
-.kw-values {
-    display: grid;
-    gap: var(--kw-s6);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.kw-values li {
-    display: grid;
-    align-content: start;
-    gap: var(--kw-s3);
-    padding-block-start: var(--kw-s4);
-    border-block-start: 1px solid var(--kw-ink);
-}
-.kw-values h3 {
-    font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-.kw-values p {
-    color: var(--kw-ink-2);
-}
-
-/* ---------- Deck: several proofs in one fixed stage ---------- */
-.kw-deck {
-    overflow: hidden;
-    border: 1px solid var(--kw-line);
-    border-radius: var(--kw-r-lg);
-    background: var(--kw-surface);
-}
-.kw-deck .kw-tabs {
-    padding-inline: var(--kw-s3);
-}
-.kw-deck__panel {
-    display: grid;
-    gap: var(--kw-s5);
-    padding: var(--kw-s5);
-}
-.kw-deck__panel + .kw-deck__panel {
-    border-block-start: 1px solid var(--kw-line);
-}
-.kw-js .kw-deck__panel {
-    border-block-start: 0;
+@keyframes kw-node-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+    }
 }
 @keyframes kw-deck-in {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(12px);
     }
-}
-.kw-deck__copy {
-    display: grid;
-    align-content: center;
-    gap: var(--kw-s4);
-}
-.kw-deck__copy h3 {
-    font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-.kw-deck__copy > p {
-    color: var(--kw-ink-2);
-}
-.kw-checks {
-    display: grid;
-    gap: var(--kw-s2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-weight: 600;
-    font-size: var(--kw-text-sm);
-}
-.kw-checks li {
-    display: flex;
-    align-items: baseline;
-    gap: var(--kw-s2);
-}
-.kw-checks li::before {
-    content: '✓';
-    color: var(--kw-pass);
-    font-weight: 700;
-}
-.kw-deck__stage {
-    display: grid;
-    align-content: center;
-    gap: var(--kw-s4);
-    min-inline-size: 0;
-    padding: var(--kw-s5);
-    border-radius: var(--kw-r-md);
-    background: var(--kw-sunken);
-}
-.kw-deck__stage .kw-fig {
-    padding: 0;
-}
-.kw-deck__stage .kw-fig__n {
-    min-block-size: 36px;
-    padding-inline: var(--kw-s3);
-    font-size: var(--kw-text-sm);
-}
-.kw-deck__stage .kw-code {
-    border: 1px solid var(--kw-line);
-    background: var(--kw-surface);
 }
 @media (min-width: 1024px) {
-    .kw-deck__panel {
+    .kw-stage {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         gap: var(--kw-s7);
-        padding: var(--kw-s6);
+        align-items: start;
     }
-    .kw-js .kw-deck__panel {
-        min-block-size: 27rem;
-    }
-}
-
-/* ---------- Playbook: how I work, one practice at a time ---------- */
-.kw-playbook {
-    display: grid;
-    gap: var(--kw-s5);
-    align-items: start;
-}
-.kw-playbook__list {
-    display: flex;
-    gap: var(--kw-s2);
-    overflow-x: auto;
-    scrollbar-width: none;
-}
-.kw-playbook__tab {
-    appearance: none;
-    display: inline-flex;
-    flex: none;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--kw-s4);
-    min-block-size: 44px;
-    padding: var(--kw-s2) var(--kw-s4);
-    border: 1px solid var(--kw-control);
-    border-radius: var(--kw-r-pill);
-    background: none;
-    color: var(--kw-ink-2);
-    font-weight: 700;
-    text-align: start;
-    white-space: nowrap;
-    cursor: pointer;
-    transition:
-        color var(--kw-fast) var(--kw-ease),
-        border-color var(--kw-fast) var(--kw-ease);
-}
-.kw-playbook__tab:hover {
-    color: var(--kw-ink);
-}
-.kw-playbook__tab[aria-selected='true'] {
-    border-color: var(--kw-ink);
-    color: var(--kw-ink);
-}
-.kw-playbook__tab .kw-arrow {
-    display: none;
-}
-.kw-playbook__panel {
-    display: grid;
-    gap: var(--kw-s5);
-    padding: var(--kw-s5);
-    border: 1px solid var(--kw-line);
-    border-radius: var(--kw-r-lg);
-    background: var(--kw-paper);
-}
-.kw-playbook__panel h3 {
-    color: var(--kw-ink-2);
-    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-.kw-playbook__summary {
-    max-inline-size: 26ch;
-    font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-}
-.kw-playbook__points {
-    display: grid;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-.kw-playbook__points li {
-    padding-block: var(--kw-s3);
-    border-block-start: 1px solid var(--kw-line);
-}
-.kw-playbook__panel .kw-btn {
-    justify-self: start;
-}
-@media (min-width: 1024px) {
-    .kw-playbook {
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        gap: var(--kw-s7);
-    }
-    .kw-playbook__list {
+    .kw-stage__list {
         display: grid;
         gap: 0;
         overflow: visible;
         border-block-start: 1px solid var(--kw-line);
     }
-    .kw-playbook__tab {
-        position: relative;
+    .kw-stage__tab {
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        align-items: baseline;
+        gap: var(--kw-s4);
         min-block-size: 68px;
-        padding: var(--kw-s3) var(--kw-s2) var(--kw-s3) var(--kw-s4);
+        padding: var(--kw-s4) var(--kw-s2) var(--kw-s4) var(--kw-s4);
+        overflow: hidden;
         border: 0;
         border-block-end: 1px solid var(--kw-line);
         border-radius: 0;
         color: var(--kw-ink-3);
-        font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display);
-        font-variation-settings: 'wdth' 88;
-        letter-spacing: -0.01em;
-        white-space: normal;
     }
-    .kw-playbook__tab::before {
+    .kw-stage__title {
+        display: block;
+        font: 700 var(--kw-text-xl)/1.12 var(--kw-font-display);
+        font-variation-settings: 'wdth' 88;
+        letter-spacing: -0.015em;
+        transition: transform var(--kw-slow) var(--kw-ease-out);
+    }
+    .kw-stage__tab:hover .kw-stage__title,
+    .kw-stage__tab[aria-selected='true'] .kw-stage__title {
+        transform: translateX(6px);
+    }
+    /* The cursor marks the piece on screen. */
+    .kw-stage__tab::before {
         content: '';
         position: absolute;
-        inset-block: var(--kw-s3);
+        inset-block: var(--kw-s4);
         inset-inline-start: 0;
-        inline-size: 3px;
-        border-radius: var(--kw-r-pill);
-        background: var(--kw-signal);
+        inline-size: 4px;
+        background: var(--kw-logo-cursor);
         transform: scaleY(0);
-        transition: transform var(--kw-base) var(--kw-ease-out);
+        transition: transform var(--kw-slow) var(--kw-ease-out);
     }
-    .kw-playbook__tab[aria-selected='true']::before {
+    .kw-stage__tab[aria-selected='true']::before {
         transform: scaleY(1);
     }
-    .kw-playbook__tab .kw-arrow {
-        display: inline;
-        opacity: 0;
-        transform: translateX(-6px);
-        transition:
-            opacity var(--kw-base) var(--kw-ease),
-            transform var(--kw-base) var(--kw-ease-out);
+    /* While the stage plays by itself, a line under the current title shows the time left. */
+    .kw-stage[data-playing] .kw-stage__tab[aria-selected='true']::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        bottom: 0;
+        block-size: 2px;
+        background: var(--kw-ink);
+        transform-origin: 0 50%;
+        animation: kw-countdown var(--autoplay, 7000ms) linear both;
     }
-    .kw-playbook__tab:hover .kw-arrow,
-    .kw-playbook__tab[aria-selected='true'] .kw-arrow {
-        opacity: 1;
-        transform: none;
+    .kw-stage[data-paused] .kw-stage__tab[aria-selected='true']::after {
+        animation-play-state: paused;
     }
-    .kw-playbook__panel {
-        padding: var(--kw-s7);
-    }
-    .kw-js .kw-playbook__panel {
-        min-block-size: 27rem;
-        align-content: start;
+    .kw-js .kw-stage__panel {
+        min-block-size: 31rem;
+        padding: var(--kw-s6);
     }
 }
-
-/* ---------- Picks: the three Toolbox entries worth a reviewer's time ---------- */
-.kw-picks {
-    display: grid;
-    gap: var(--kw-s5);
-}
-.kw-pick {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: var(--kw-s3);
-    padding: var(--kw-s5);
-    border: 1px solid var(--kw-line);
-    border-radius: var(--kw-r-lg);
-    background: var(--kw-surface);
-    transition: border-color var(--kw-base) var(--kw-ease);
-}
-.kw-pick:hover {
-    border-color: var(--kw-ink);
-}
-.kw-pick__meta {
-    color: var(--kw-ink-2);
-    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-.kw-pick h3 {
-    font: 700 var(--kw-text-xl)/1.1 var(--kw-font-display);
-    font-variation-settings: 'wdth' 88;
-    letter-spacing: -0.015em;
-}
-.kw-pick > p {
-    color: var(--kw-ink-2);
-}
-.kw-pick__shows {
-    padding-block-start: var(--kw-s3);
-    border-block-start: 1px solid var(--kw-line);
-    color: var(--kw-ink);
-    font-weight: 600;
-    font-size: var(--kw-text-sm);
-}
-.kw-pick__link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--kw-s2);
-    min-block-size: 44px;
-    margin-block-start: auto;
-    font-weight: 700;
-    text-decoration: none;
-}
-.kw-pick__link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-}
-.kw-pick__link .kw-arrow {
-    transition: transform var(--kw-base) var(--kw-ease-out);
-}
-.kw-pick:hover .kw-pick__link .kw-arrow {
-    transform: translateX(4px);
-}
-.kw-pick:has(.kw-pick__link:focus-visible) {
-    outline: 3px solid var(--kw-ink);
-    outline-offset: 2px;
-}
-.kw-pick__link:focus-visible {
-    outline: none;
-}
-@media (min-width: 1024px) {
-    .kw-picks {
-        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-        grid-template-rows: 1fr 1fr;
-    }
-    .kw-pick--lead {
-        grid-row: 1 / span 2;
-        align-content: end;
-        padding: var(--kw-s7);
-    }
-    .kw-pick--lead h3 {
-        font-size: var(--kw-text-3xl);
-        line-height: 1;
-        letter-spacing: -0.03em;
-    }
-    .kw-pick--lead > p {
-        max-inline-size: 38ch;
-        font-size: var(--kw-text-lg);
-        line-height: 1.45;
-    }
-}
-
-/* ---------- M17 · Theme sweep: the new theme opens as a circle from the switch ---------- */
-html.kw-theming [data-kw-head] {
-    view-transition-name: none;
-}
-html.kw-theming::view-transition {
-    background: none;
-}
-html.kw-theming::view-transition-old(root) {
-    animation: none;
-}
-html.kw-theming::view-transition-new(root) {
-    animation: kw-theme-sweep 620ms var(--kw-ease-out) both;
-}
-@keyframes kw-theme-sweep {
+@keyframes kw-countdown {
     from {
-        clip-path: circle(0 at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
-    }
-    to {
-        clip-path: circle(150vmax at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .kw-js .kw-deck__panel {
-        animation: none;
-    }
-}
-
-.kw-deck__stage .kw-code pre {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-.kw-pick__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--kw-s2);
-    margin: 0 0 var(--kw-s4);
-    padding: 0;
-    list-style: none;
-}
-@media (min-width: 1024px) {
-    .kw-pick--lead {
-        grid-template-rows: 1fr;
-    }
-    .kw-pick--lead .kw-pick__chips {
-        align-self: start;
-        max-inline-size: 30rem;
-    }
-}
-
-/* ---------- The work sheet: the reel rides up over the pinned intro (M5) ---------- */
-.kw-sheet.kw-reel {
-    padding-block: var(--kw-section);
-}
-.kw-sheet .kw-craft {
-    background: var(--kw-paper);
-}
-@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
-    .kw-js .kw-sheet.kw-reel {
-        padding-block: 0;
-    }
-}
-@media (max-width: 639px) {
-    .kw-reel__chapters {
-        display: none;
+        transform: scaleX(0);
     }
 }
 
@@ -1872,6 +1488,33 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
     background-size: 100% 74%;
     color: var(--kw-marker-ink);
 }
+.kw-thesis--band :focus-visible {
+    outline-color: var(--kw-on-action);
+}
+.kw-values {
+    display: grid;
+    gap: var(--kw-s6);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kw-values li {
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s3);
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid var(--kw-ink);
+}
+.kw-values h3 {
+    font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.kw-values p {
+    color: var(--kw-ink-2);
+}
 .kw-thesis--band .kw-values {
     margin-block-start: var(--kw-s7);
 }
@@ -1880,9 +1523,6 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
 }
 .kw-thesis--band .kw-values p {
     color: color-mix(in srgb, var(--kw-on-action) 78%, var(--kw-action));
-}
-.kw-thesis--band :focus-visible {
-    outline-color: var(--kw-on-action);
 }
 
 /* ---------- Headings that rise word by word as they are reached ---------- */
@@ -1895,7 +1535,16 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
     transform: none;
 }
 
-/* ---------- Deck and playbook: the indicator travels, the content follows ---------- */
+/* ---------- Proof deck: the claim beside a console that plays the run ---------- */
+.kw-deck {
+    overflow: hidden;
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+}
+.kw-deck .kw-tabs {
+    padding-inline: var(--kw-s3);
+}
 .kw-js .kw-deck .kw-tabs {
     position: relative;
 }
@@ -1914,24 +1563,172 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
     transition: transform var(--kw-slow) var(--kw-ease-out);
     pointer-events: none;
 }
-.kw-js .kw-deck__copy > *,
-.kw-js .kw-playbook__panel > * {
+.kw-deck__panel {
+    display: grid;
+    gap: var(--kw-s5);
+    padding: var(--kw-s5);
+}
+.kw-deck__panel + .kw-deck__panel {
+    border-block-start: 1px solid var(--kw-line);
+}
+.kw-js .kw-deck__panel {
+    border-block-start: 0;
+}
+.kw-deck__copy {
+    display: grid;
+    align-content: center;
+    gap: var(--kw-s4);
+}
+.kw-deck__copy h3 {
+    font: 700 var(--kw-text-2xl)/1.08 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.kw-deck__copy > p {
+    color: var(--kw-ink-2);
+}
+.kw-checks {
+    display: grid;
+    gap: var(--kw-s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-weight: 600;
+    font-size: var(--kw-text-sm);
+}
+.kw-checks li {
+    display: flex;
+    align-items: baseline;
+    gap: var(--kw-s2);
+}
+.kw-checks li::before {
+    content: '✓';
+    color: var(--kw-pass);
+    font-weight: 700;
+}
+/* The console sits on action, so its colours are mixed from action and on-action in both themes. */
+.kw-console {
+    --dim: color-mix(in srgb, var(--kw-on-action) 66%, var(--kw-action));
+    --rule: color-mix(in srgb, var(--kw-on-action) 22%, var(--kw-action));
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s4);
+    min-inline-size: 0;
+    padding: var(--kw-s5);
+    border-radius: var(--kw-r-md);
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+}
+.kw-console__bar {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--kw-s4);
+    padding-block-end: var(--kw-s3);
+    border-block-end: 1px solid var(--rule);
+    color: var(--dim);
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.kw-console__lines {
+    display: grid;
+    gap: var(--kw-s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font: 500 var(--kw-text-sm)/1.45 var(--kw-font-mono);
+}
+.kw-console__lines li {
+    display: grid;
+    grid-template-columns: 1.5em minmax(0, 1fr);
+    align-items: baseline;
+}
+.kw-console__lines li::before {
+    content: '·';
+    color: var(--dim);
+}
+.kw-console__lines [data-k='cmd'] {
+    color: var(--dim);
+}
+.kw-console__lines [data-k='cmd']::before {
+    content: '$';
+}
+.kw-console__lines [data-k='ok']::before {
+    content: '✓';
+    color: var(--kw-on-action);
+}
+.kw-console__lines [data-k='warn']::before {
+    content: '!';
+    color: var(--kw-on-action);
+}
+.kw-console__lines [data-k='ok'],
+.kw-console__lines [data-k='warn'],
+.kw-console__lines [data-k='done'] {
+    font-weight: 700;
+}
+.kw-console__lines [data-k='done']::before {
+    content: '→';
+}
+.kw-console .kw-race {
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid var(--rule);
+}
+.kw-console .kw-race__lane {
+    border-color: var(--rule);
+    background: transparent;
+}
+.kw-console .kw-race__out,
+.kw-console .kw-race__out[data-status] {
+    color: var(--kw-on-action);
+}
+.kw-console .kw-race__out[data-status] {
+    font-weight: 700;
+}
+.kw-console .kw-btn--secondary {
+    border-color: var(--dim);
+    background: transparent;
+    color: var(--kw-on-action);
+}
+.kw-console .kw-btn--secondary:hover {
+    border-color: var(--kw-on-action);
+}
+.kw-console .kw-btn--ghost {
+    color: var(--kw-on-action);
+}
+.kw-console .kw-btn--ghost:hover {
+    background: var(--rule);
+}
+.kw-console .kw-evidence {
+    border-color: var(--rule);
+    background: transparent;
+    color: var(--kw-on-action);
+}
+.kw-console :focus-visible {
+    outline-color: var(--kw-on-action);
+}
+/* The run plays line by line each time its proof is opened. */
+.kw-js .kw-deck__copy > * {
     animation: kw-deck-in 520ms var(--kw-ease-out) both;
 }
-.kw-js .kw-deck__copy > :nth-child(2),
-.kw-js .kw-playbook__panel > :nth-child(2) {
+.kw-js .kw-deck__copy > :nth-child(2) {
     animation-delay: 60ms;
 }
-.kw-js .kw-deck__copy > :nth-child(3),
-.kw-js .kw-playbook__panel > :nth-child(3) {
+.kw-js .kw-deck__copy > :nth-child(3) {
     animation-delay: 120ms;
 }
-.kw-js .kw-deck__copy > :nth-child(4),
-.kw-js .kw-playbook__panel > :nth-child(4) {
+.kw-js .kw-deck__copy > :nth-child(4) {
     animation-delay: 180ms;
 }
-.kw-js .kw-deck__stage {
+.kw-js .kw-console {
     animation: kw-stage-in 620ms var(--kw-ease-out) both;
+}
+.kw-js .kw-console__lines li {
+    animation: kw-line-in 420ms var(--kw-ease-out) both;
+    animation-delay: calc(var(--l, 0) * 380ms + 400ms);
+}
+.kw-js .kw-console .kw-race {
+    animation: kw-deck-in 520ms var(--kw-ease-out) 3200ms both;
 }
 @keyframes kw-stage-in {
     from {
@@ -1939,51 +1736,382 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
         transform: translateX(24px);
     }
 }
-.kw-js .kw-playbook__points li {
-    animation: kw-deck-in 520ms var(--kw-ease-out) both;
-    animation-delay: calc(160ms + var(--k, 0) * 70ms);
+@keyframes kw-line-in {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 -2% 0 0);
+    }
 }
-.kw-playbook__points li:nth-child(2) {
-    --k: 1;
-}
-.kw-playbook__points li:nth-child(3) {
-    --k: 2;
+@media (min-width: 1024px) {
+    .kw-deck__panel {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--kw-s7);
+        padding: var(--kw-s6);
+    }
+    .kw-js .kw-deck__panel {
+        min-block-size: 31rem;
+    }
+    .kw-console {
+        padding: var(--kw-s6);
+    }
 }
 
-/* ---------- Small motions: arrows lean, picks lift ---------- */
+/* ---------- Playbook: six practices as rows that open one at a time ---------- */
+.kw-playbook {
+    border-block-start: 1px solid var(--kw-line-strong);
+}
+.kw-play {
+    position: relative;
+    border-block-end: 1px solid var(--kw-line-strong);
+}
+/* A signal line is drawn across the top of the open row. */
+.kw-play::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: -1px;
+    block-size: 2px;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 700ms var(--kw-ease-out);
+}
+.kw-play:has(.kw-play__head[aria-expanded='true'])::before {
+    transform: scaleX(1);
+}
+.kw-play__head {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s5);
+    inline-size: 100%;
+    min-block-size: 72px;
+    padding: var(--kw-s4) 0;
+    border: 0;
+    background: none;
+    color: var(--kw-ink-3);
+    text-align: start;
+    cursor: pointer;
+    transition: color var(--kw-base) var(--kw-ease);
+}
+.kw-play__head:hover,
+.kw-play__head[aria-expanded='true'] {
+    color: var(--kw-ink);
+}
+.kw-play__title {
+    font: 700 var(--kw-text-2xl)/1.05 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-play__head:hover .kw-play__title {
+    transform: translateX(8px);
+}
+/* A plus that turns into a minus when the row is open. */
+.kw-play__sign {
+    position: relative;
+    flex: none;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-pill);
+    transition:
+        border-color var(--kw-base) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-play__sign::before,
+.kw-play__sign::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    inline-size: 16px;
+    block-size: 2px;
+    margin: -1px 0 0 -8px;
+    background: currentColor;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-play__sign::after {
+    transform: rotate(90deg);
+}
+.kw-play__head[aria-expanded='true'] .kw-play__sign {
+    border-color: var(--kw-ink);
+    transform: rotate(180deg);
+}
+.kw-play__head[aria-expanded='true'] .kw-play__sign::after {
+    transform: rotate(0deg);
+}
+.kw-play__body {
+    display: grid;
+    grid-template-rows: 1fr;
+}
+/* The one place a layout property moves: a row opens by growing its grid track (DESIGN.md section 8). */
+.kw-js .kw-play__body {
+    transition: grid-template-rows 560ms var(--kw-ease-out);
+}
+.kw-js .kw-play:has(.kw-play__head[aria-expanded='false']) .kw-play__body {
+    grid-template-rows: 0fr;
+}
+.kw-play__inner {
+    display: grid;
+    gap: var(--kw-s5);
+    min-block-size: 0;
+    overflow: hidden;
+}
+.kw-js .kw-play__inner {
+    transition:
+        opacity 420ms var(--kw-ease-out),
+        visibility 0s linear 0s;
+}
+.kw-js .kw-play:has(.kw-play__head[aria-expanded='false']) .kw-play__inner {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+        opacity 240ms var(--kw-ease),
+        visibility 0s linear 560ms;
+}
+.kw-play__summary {
+    max-inline-size: 24ch;
+    font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.kw-play__detail {
+    display: grid;
+    gap: var(--kw-s5);
+    justify-items: start;
+    padding-block-end: var(--kw-s6);
+}
+.kw-play__points {
+    display: grid;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kw-play__points li {
+    padding-block: var(--kw-s3);
+    border-block-end: 1px solid var(--kw-line);
+}
+@media (min-width: 1024px) {
+    .kw-play__inner {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--kw-s7);
+    }
+    .kw-play__points li:first-child {
+        padding-block-start: 0;
+    }
+}
+
+/* ---------- Doors: three Toolbox picks, and the one you point at opens ---------- */
+.kw-picks {
+    display: grid;
+    gap: var(--kw-s4);
+}
+.kw-pick {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--kw-s3);
+    padding: var(--kw-s5);
+    overflow: hidden;
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+    transition: border-color var(--kw-base) var(--kw-ease);
+}
+.kw-pick:hover,
+.kw-pick:focus-within {
+    border-color: var(--kw-ink);
+}
+.kw-pick__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kw-pick__meta {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.kw-pick h3 {
+    font: 700 var(--kw-text-2xl)/1.02 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
+}
+.kw-pick > p {
+    color: var(--kw-ink-2);
+}
+.kw-pick .kw-pick__shows {
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line);
+    color: var(--kw-ink);
+    font-weight: 600;
+    font-size: var(--kw-text-sm);
+}
+.kw-pick__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--kw-s2);
+    min-block-size: 44px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.kw-pick__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+.kw-pick__link .kw-arrow {
+    transition: transform var(--kw-base) var(--kw-ease-out);
+}
+.kw-pick:hover .kw-pick__link .kw-arrow {
+    transform: translateX(4px);
+}
+.kw-pick:has(.kw-pick__link:focus-visible) {
+    outline: 3px solid var(--kw-ink);
+    outline-offset: 2px;
+}
+.kw-pick__link:focus-visible {
+    outline: none;
+}
+/* From 1024px the three stand side by side as doors. The first is open until another is pointed
+   at or focused. A door's content keeps one width, so opening reveals it instead of reflowing it. */
+@media (min-width: 1024px) {
+    .kw-picks {
+        display: flex;
+        block-size: 30rem;
+    }
+    .kw-pick {
+        flex: 1 1 0;
+        align-content: end;
+        min-inline-size: 0;
+        padding: var(--kw-s6);
+        transition:
+            flex-grow 700ms var(--kw-ease-out),
+            border-color var(--kw-base) var(--kw-ease);
+    }
+    .kw-pick > * {
+        inline-size: 30rem;
+        max-inline-size: none;
+    }
+    /* A closed door shows its label and its name in full; an open one sets the name large. */
+    .kw-pick > .kw-pick__meta,
+    .kw-pick > h3 {
+        inline-size: auto;
+    }
+    .kw-pick > h3 {
+        max-inline-size: 9.5rem;
+        font-size: var(--kw-text-xl);
+        line-height: 1.1;
+    }
+    .kw-picks:not(:hover):not(:focus-within) .kw-pick--lead > h3,
+    .kw-pick:hover > h3,
+    .kw-pick:focus-within > h3 {
+        font-size: var(--kw-text-3xl);
+        line-height: 1;
+        max-inline-size: none;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+    }
+    .kw-pick > .kw-pick__chips {
+        margin-block-end: auto;
+        padding-block-end: var(--kw-s5);
+    }
+    .kw-pick > p:not(.kw-pick__meta),
+    .kw-pick > .kw-pick__link,
+    .kw-pick > .kw-pick__chips {
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+            opacity 300ms var(--kw-ease),
+            transform 300ms var(--kw-ease);
+    }
+    .kw-picks:not(:hover):not(:focus-within) .kw-pick--lead,
+    .kw-pick:hover,
+    .kw-pick:focus-within {
+        flex-grow: 3.2;
+    }
+    .kw-picks:not(:hover):not(:focus-within) .kw-pick--lead > *,
+    .kw-pick:hover > *,
+    .kw-pick:focus-within > * {
+        opacity: 1;
+        transform: none;
+        transition:
+            opacity 500ms var(--kw-ease-out) 220ms,
+            transform 500ms var(--kw-ease-out) 220ms;
+    }
+}
+
+/* ---------- Small motions ---------- */
 .kw-btn .kw-arrow {
     transition: transform var(--kw-base) var(--kw-ease-out);
 }
 .kw-btn:hover .kw-arrow {
     transform: translateX(3px);
 }
-.kw-pick {
-    transition:
-        border-color var(--kw-base) var(--kw-ease),
-        transform var(--kw-slow) var(--kw-ease-out);
-}
-.kw-pick:hover {
-    transform: translateY(-4px);
-}
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
     }
 }
+
+/* ---------- M17 · Theme sweep: the new theme opens as a circle from the switch ---------- */
+html.kw-theming [data-kw-head] {
+    view-transition-name: none;
+}
+html.kw-theming::view-transition {
+    background: none;
+}
+html.kw-theming::view-transition-old(root) {
+    animation: kw-theme-rest 1250ms linear both;
+}
+html.kw-theming::view-transition-new(root) {
+    animation: kw-theme-sweep 1250ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes kw-theme-rest {
+    to {
+        transform: scale(1);
+    }
+}
+@keyframes kw-theme-sweep {
+    from {
+        clip-path: circle(0 at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
+    }
+    to {
+        clip-path: circle(150vmax at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     .kw-js .kw-intro__letters,
     .kw-js .kw-intro__caret,
+    .kw-js .kw-stage__panel > *,
+    .kw-js .kw-stage__panel .kw-fig__row > *,
     .kw-js .kw-deck__copy > *,
-    .kw-js .kw-deck__stage,
-    .kw-js .kw-playbook__panel > *,
-    .kw-js .kw-playbook__points li {
+    .kw-js .kw-console,
+    .kw-js .kw-console__lines li,
+    .kw-js .kw-console .kw-race {
         animation: none;
     }
-    .kw-js [data-rise] .kw-w > span {
-        transform: none;
+    .kw-js [data-rise] .kw-w > span,
+    .kw-js .kw-play__body,
+    .kw-js .kw-play__inner,
+    .kw-pick,
+    .kw-pick > * {
         transition: none;
     }
-    .kw-pick:hover {
+    .kw-js [data-rise] .kw-w > span {
         transform: none;
     }
 }

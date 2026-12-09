@@ -3,11 +3,10 @@
     src/components/kw/ProofDeck.astro renders the same markup for the static pages, where the Alpine
     component homeRace answers the race. Here Livewire does: Home::approve() answers each lane.
 
-    `lines` are the source lines that decide the race, keyed by line number. `raceResults` is
-    Home::$raceResults. src/lib/kw/home.ts runs the tabs and src/lib/kw/motion.ts reveals the deck,
+    `raceResults` is Home::$raceResults. src/lib/kw/home.ts runs the tabs and src/lib/kw/motion.ts reveals the deck,
     so the deck keeps its own attributes (wire:ignore.self) and the tabs are left alone (wire:ignore).
 --}}
-@props(['proofs', 'source', 'lines', 'raceResults' => []])
+@props(['proofs', 'raceResults' => []])
 <div class="kw-deck" data-tabs wire:ignore.self>
     <div class="kw-tabs" role="tablist" aria-label="Proofs" wire:ignore>
         @foreach ($proofs as $proof)
@@ -17,10 +16,6 @@
     @foreach ($proofs as $proof)
         <x-kw.proof-panel :proof="$proof" tabbed>
             @if (($proof['live'] ?? null) === 'race')
-                <div class="kw-code" wire:ignore>
-                    <div class="kw-code__bar"><span>{{ $source }}</span></div>
-                    <pre><code>@foreach ($lines as $number => $line)<span class="kw-code__line" data-line="{{ $number }}"><span class="kw-code__gutter">{{ $number }}</span>  {{ \App\Support\SourceExcerpt::highlight($line) }}</span>@endforeach</code></pre>
-                </div>
                 {{-- Live: Home::approve() answers each lane. --}}
                 <div class="kw-race" data-race>
                     <div class="kw-race__lanes">

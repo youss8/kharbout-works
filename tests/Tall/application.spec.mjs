@@ -49,9 +49,29 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
     const proofPanels = deck.locator('.kw-deck__panel');
     await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
     await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
+    // The work stage plays by itself until the reader chooses a piece; choosing one ends that.
+    const stage = page.locator('#work .kw-stage');
+    const stageTabs = stage.getByRole('tab');
+    await expect(stage).toHaveAttribute('data-playing', '');
+    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
+    await stageTabs.nth(2).click();
+    await expect(stage).not.toHaveAttribute('data-playing');
+    await expect(stage.getByRole('button', { name: 'Pause' })).toBeHidden();
+    await expect(stage.locator('#craft-snapshot')).toBeVisible();
+    // The playbook is an accordion: opening the fourth row closes the first.
     const playbook = page.locator('#approach .kw-playbook');
-    await playbook.getByRole('tab').nth(3).click();
-    await expect(playbook.locator('.kw-playbook__panel').nth(3)).toBeVisible();
+    const heads = playbook.locator('.kw-play__head');
+    const expanded = () =>
+        heads.evaluateAll((all) => all.map((head) => head.getAttribute('aria-expanded')));
+    await heads.nth(3).click();
+    const rows = ['false', 'false', 'false', 'true', 'false', 'false'];
+    expect(await expanded()).toEqual(rows);
+    // The console lines are numbered by the script, in a subtree Livewire leaves alone.
+    const lineOrder = () =>
+        page
+            .locator('#proof-race .kw-console__lines > li')
+            .evaluateAll((lines) => lines.map((line) => line.style.getPropertyValue('--l')));
+    expect(await lineOrder()).toEqual(['0', '1', '2', '3', '4', '5', '6']);
 
     const race = page.locator('[data-race]');
     const approve = (reviewer) =>
@@ -118,12 +138,21 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
         await expect(heading.locator('.kw-w')).not.toHaveCount(0);
     }
     await expect(proofHeading.locator('.kw-w')).toHaveCount(8);
+    expect(await expanded()).toEqual(rows);
+    expect(await lineOrder()).toEqual(['0', '1', '2', '3', '4', '5', '6']);
+    await expect(stageTabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(stage.locator('#craft-snapshot')).toBeVisible();
+    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
+    await expect(stage).not.toHaveAttribute('data-playing');
+    await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
+        'aria-label',
+        'Have a system that needs a future?',
+    );
     // The tab ink the script appended to the tablist is still there, once.
     await expect(deck.locator('.kw-tabs > .kw-tabs__ink')).toHaveCount(1);
     await expect(page.locator('.kw-thesis--band .kw-values > li')).toHaveCount(3);
     await expect(deck).toContainClass('is-in');
     await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
-    await expect(playbook.locator('.kw-playbook__panel').nth(3)).toBeVisible();
     await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
 
     // Reset is another round trip.
@@ -145,9 +174,16 @@ test('a Livewire round trip leaves another selected proof on show', async ({ pag
     const panels = deck.locator('.kw-deck__panel');
     const race = page.locator('[data-race]');
 
+    // Nobody has touched the work stage, so it is still playing, and a round trip leaves it playing.
+    const stage = page.locator('#work .kw-stage');
+    await expect(stage).toHaveAttribute('data-playing', '');
     const update = page.waitForResponse(isLivewireUpdate);
     await race.getByRole('button', { name: 'Approve v1' }).first().click();
     expect((await update).ok()).toBe(true);
+    await expect(race.locator('[data-out="a"]')).toHaveText(/^200 OK/);
+    await expect(stage).toHaveAttribute('data-playing', '');
+    await expect(stage.locator('.kw-stage__panel:not([hidden])')).toHaveCount(1);
+    await expect(stage.getByRole('tab', { selected: true })).toHaveCount(1);
 
     // The reader moves to the SQL proof, then the race is reset while its panel is hidden:
     // the round trip must leave that panel hidden and the SQL proof on show.

@@ -7,20 +7,11 @@
  */
 import Evidence from './Evidence.astro';
 import ProofPanel from './ProofPanel.astro';
-import { highlightSourceLine, readSourceLines } from '../../lib/source-excerpt';
 
 interface Props {
     proofs: any[];
 }
 const { proofs } = Astro.props;
-const source = 'kit/modules/approval-api/app/ApproveRequest.php';
-// The five lines that decide the race: only one update can match the version the reviewer saw.
-const raceCode = readSourceLines(source, 49, 53)
-    .map(
-        ([number, line]) =>
-            `<span class="kw-code__line" data-line="${number}"><span class="kw-code__gutter">${number}</span>  ${highlightSourceLine(line.replace(/^ {12}/, ''))}</span>`,
-    )
-    .join('');
 const lanes = [
     ['a', 'Reviewer A'],
     ['b', 'Reviewer B'],
@@ -45,12 +36,6 @@ const lanes = [
         <ProofPanel proof={proof} tabbed>
             {proof.live === 'race' && (
                 <Fragment>
-                    <div class="kw-code">
-                        <div class="kw-code__bar">
-                            <span>{source}</span>
-                        </div>
-                        <pre><code set:html={raceCode} /></pre>
-                    </div>
                     {/* Live: src/lib/home-race.ts answers each lane with Home::approve()'s strings. */}
                     <div class="kw-race" data-race x-data="homeRace">
                         <div class="kw-race__lanes">

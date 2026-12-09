@@ -20,9 +20,10 @@ test('the homepage links directly to the Laravel replay and runnable sample, and
         'Two reviewers press Approve at the same second',
     );
     await expect(sample).toContainText('one approval is saved and the other reviewer is told the truth');
-    await expect(sample.locator('.kw-code__bar')).toHaveText(
-        'kit/modules/approval-api/app/ApproveRequest.php',
-    );
+    const run = sample.locator('.kw-console__lines > li');
+    await expect(run).toHaveCount(7);
+    await expect(run.first()).toHaveText('composer test');
+    await expect(run.filter({ hasText: '409 stale_version' })).toHaveAttribute('data-k', 'warn');
     const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
     await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
     await expect(runnable).toHaveAttribute('download', '');

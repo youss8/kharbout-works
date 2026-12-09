@@ -1,6 +1,6 @@
 /**
  * Behaviour for the home page and its companions (Proof, Approach): the fitted name, rising
- * headings, the compare slider, the sideways reel (M7) and the tab sets of the deck and playbook.
+ * headings, the compare slider, the tab sets of the work stage and the proof deck, and the playbook rows.
  * Each part does nothing on pages that do not carry its markup.
  */
 
@@ -116,115 +116,42 @@ function initCompare(doc: Document, reduce: boolean): void {
     });
 }
 
-/** M7 reel: while its section is pinned, vertical scroll moves the cards sideways. */
-function initReel(doc: Document): void {
-    const pinned = matchMedia(
-        '(min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)',
-    );
-    const reels = [...doc.querySelectorAll<HTMLElement>('.kw-reel')].flatMap((reel) => {
-        const view = reel.querySelector<HTMLElement>('.kw-reel__view');
-        const track = reel.querySelector<HTMLElement>('.kw-reel__track');
-        const chapters = [...reel.querySelectorAll<HTMLAnchorElement>('[data-chapter]')];
-        return view && track
-            ? [{ reel, view, track, chapters, cards: [...track.children] as HTMLElement[] }]
-            : [];
-    });
-    if (!reels.length) return;
-
-    const measure = () => {
-        for (const { reel, cards } of reels) {
-            if (!pinned.matches) {
-                reel.style.removeProperty('--dist');
-                continue;
-            }
-            // The first card starts centred, so the travel is the distance between the centres
-            // of the first and the last card.
-            const first = cards[0];
-            const last = cards[cards.length - 1];
-            const travel = first && last ? last.offsetLeft - first.offsetLeft : 0;
-            reel.style.setProperty('--dist', `${Math.max(0, travel)}px`);
-        }
-    };
-    let ticking = false;
-    const mark = (chapters: HTMLAnchorElement[], current: number) =>
-        chapters.forEach((link, i) =>
-            i === current
-                ? link.setAttribute('aria-current', 'true')
-                : link.removeAttribute('aria-current'),
-        );
-    const frame = () => {
-        ticking = false;
-        for (const { reel, track, cards, chapters } of reels) {
-            if (!pinned.matches) {
-                cards.forEach((card) => card.setAttribute('data-active', ''));
-                // In the swipe carousel the current card is the one nearest the leading edge.
-                const edge = track.getBoundingClientRect().left;
-                const near = cards.map((card) =>
-                    Math.abs(card.getBoundingClientRect().left - edge),
-                );
-                mark(chapters, near.indexOf(Math.min(...near)));
-                continue;
-            }
-            const rect = reel.getBoundingClientRect();
-            const p = clamp(-rect.top / Math.max(1, rect.height - innerHeight));
-            reel.style.setProperty('--p', p.toFixed(4));
-            const current = Math.round(p * (cards.length - 1));
-            cards.forEach((card, i) => card.toggleAttribute('data-active', i === current));
-            mark(chapters, current);
-        }
-    };
-    /** Bring card `index` to the reading position: scroll the page when pinned, the track otherwise. */
-    const show = (reel: HTMLElement, cards: HTMLElement[], index: number) => {
-        if (!pinned.matches) {
-            cards[index]?.scrollIntoView({ block: 'nearest', inline: 'start' });
-            return;
-        }
-        const span = reel.offsetHeight - innerHeight;
-        const top = reel.getBoundingClientRect().top + scrollY;
-        scrollTo({ top: top + (span * index) / Math.max(1, cards.length - 1) });
-    };
-    const onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(frame);
-    };
-    const refresh = () => {
-        measure();
-        frame();
-    };
-    for (const { reel, track, cards, chapters } of reels) {
-        // A card reached with the keyboard is brought to the reading position.
-        track.addEventListener('focusin', (event) => {
-            if (!pinned.matches || !(event.target instanceof Element)) return;
-            const index = cards.findIndex((card) => card.contains(event.target as Element));
-            if (index >= 0) show(reel, cards, index);
-        });
-        chapters.forEach((link, index) =>
-            link.addEventListener('click', (event) => {
-                event.preventDefault();
-                show(reel, cards, index);
+/**
+ * The playbook ([data-accordion]): rows whose heads carry aria-expanded. One row is open at a
+ * time. Without this script every row is open, because only scripted pages collapse them.
+ */
+function initAccordion(doc: Document): void {
+    doc.querySelectorAll<HTMLElement>('[data-accordion]').forEach((root) => {
+        const heads = [...root.querySelectorAll<HTMLButtonElement>('button[aria-controls]')];
+        heads.forEach((head) =>
+            head.addEventListener('click', () => {
+                const open = head.getAttribute('aria-expanded') === 'true';
+                heads.forEach((other) => other.setAttribute('aria-expanded', 'false'));
+                head.setAttribute('aria-expanded', String(!open));
             }),
         );
-        track.addEventListener('scroll', onScroll, { passive: true });
-        // Figure nodes are numbered in reading order, so the figure assembles node by node.
-        cards.forEach((card) =>
-            card
-                .querySelectorAll<HTMLElement>('.kw-fig__row > *')
-                .forEach((node, n) => node.style.setProperty('--n', String(n))),
-        );
-    }
-    addEventListener('scroll', onScroll, { passive: true });
-    addEventListener('resize', refresh, { passive: true });
-    pinned.addEventListener?.('change', refresh);
-    void doc.fonts?.ready.then(refresh);
-    refresh();
+    });
+}
+
+/** Number the parts that arrive in sequence: figure nodes (--n) and console lines (--l). */
+function initSequences(doc: Document): void {
+    doc.querySelectorAll<HTMLElement>('.kw-fig').forEach((fig) =>
+        fig
+            .querySelectorAll<HTMLElement>('.kw-fig__row > *')
+            .forEach((node, n) => node.style.setProperty('--n', String(n))),
+    );
+    doc.querySelectorAll<HTMLElement>('.kw-console__lines').forEach((list) =>
+        [...list.children].forEach((line, l) =>
+            (line as HTMLElement).style.setProperty('--l', String(l)),
+        ),
+    );
 }
 
 /**
  * Tab sets ([data-tabs]): a tablist whose tabs name their panels with aria-controls. Panels are
  * all visible in the markup, so the content reads without scripts; this hides the inactive ones.
  */
-function initTabs(doc: Document): void {
+function initTabs(doc: Document, reduce: boolean): void {
     doc.querySelectorAll<HTMLElement>('[data-tabs]').forEach((root) => {
         const tabs = [...root.querySelectorAll<HTMLElement>('[role="tab"]')];
         if (!tabs.length) return;
@@ -242,6 +169,34 @@ function initTabs(doc: Document): void {
             ink.style.setProperty('--ink-x', `${tab.offsetLeft + 12}px`);
             ink.style.setProperty('--ink-w', String(Math.max(0, tab.offsetWidth - 24)));
         };
+        // [data-autoplay="ms"]: the set moves to the next tab by itself while it is on screen. It
+        // waits while the reader points at it or focuses inside it, and ends for good once they
+        // choose a tab or press Pause. It never starts when motion is reduced.
+        const every = Number(root.dataset.autoplay ?? 0);
+        const toggle = root.querySelector<HTMLButtonElement>('[data-autoplay-toggle]');
+        let timer = 0;
+        let playing = false;
+        let onScreen = false;
+        const waiting = () => root.matches(':hover') || root.matches(':focus-within');
+        const arm = () => {
+            clearTimeout(timer);
+            if (!playing || !onScreen) return;
+            root.toggleAttribute('data-paused', waiting());
+            if (waiting()) return;
+            timer = window.setTimeout(() => {
+                const now = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+                select(tabs[(now + 1) % tabs.length]);
+                arm();
+            }, every);
+        };
+        const stopPlay = () => {
+            if (!playing) return;
+            playing = false;
+            clearTimeout(timer);
+            root.removeAttribute('data-playing');
+            root.removeAttribute('data-paused');
+            if (toggle) toggle.hidden = true;
+        };
         const select = (tab: HTMLElement, focus = false) => {
             moveInk(tab);
             for (const other of tabs) {
@@ -254,7 +209,10 @@ function initTabs(doc: Document): void {
             if (focus) tab.focus();
         };
         tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => select(tab));
+            tab.addEventListener('click', () => {
+                stopPlay();
+                select(tab);
+            });
             tab.addEventListener('keydown', (event) => {
                 const next = vertical ? 'ArrowDown' : 'ArrowRight';
                 const prev = vertical ? 'ArrowUp' : 'ArrowLeft';
@@ -269,6 +227,7 @@ function initTabs(doc: Document): void {
                               ? tabs[tabs.length - 1]
                               : null;
                 if (!to) return;
+                stopPlay();
                 event.preventDefault();
                 select(to, true);
             });
@@ -276,6 +235,24 @@ function initTabs(doc: Document): void {
         const current = () =>
             tabs.find((tab) => tab.getAttribute('aria-selected') === 'true') ?? tabs[0];
         select(current());
+        if (every > 0 && !reduce && 'IntersectionObserver' in window) {
+            playing = true;
+            root.setAttribute('data-playing', '');
+            root.style.setProperty('--autoplay', `${every}ms`);
+            if (toggle) {
+                toggle.hidden = false;
+                toggle.addEventListener('click', stopPlay);
+            }
+            for (const type of ['pointerenter', 'pointerleave', 'focusin', 'focusout'])
+                root.addEventListener(type, () => requestAnimationFrame(arm));
+            new IntersectionObserver(
+                ([entry]) => {
+                    onScreen = entry?.isIntersecting ?? false;
+                    arm();
+                },
+                { threshold: 0.4 },
+            ).observe(root);
+        }
         addEventListener('resize', () => moveInk(current()), { passive: true });
         void doc.fonts?.ready.then(() => moveInk(current()));
     });
@@ -286,6 +263,7 @@ export function initHome(doc: Document): void {
     initName(doc);
     initRise(doc, reduce);
     initCompare(doc, reduce);
-    initReel(doc);
-    initTabs(doc);
+    initSequences(doc);
+    initTabs(doc, reduce);
+    initAccordion(doc);
 }

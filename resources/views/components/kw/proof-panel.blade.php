@@ -1,11 +1,11 @@
 {{--
-    One proof (.kw-deck__panel): the claim and what to check on one side, and a stage on the other
-    holding either a figure or, through the slot, something live. The home deck shows the panels as
-    tabs. src/components/kw/ProofPanel.astro renders the same markup for the static pages.
+    One proof (.kw-deck__panel): the claim and what to check on one side, and on the other a
+    console (.kw-console) listing what the run does, followed through the slot by something live.
+    The home deck shows the panels as tabs. src/components/kw/ProofPanel.astro renders the same markup for the static pages.
 
     Inside a Livewire component the panel survives a round trip: src/lib/kw/home.ts owns its `hidden`
-    attribute (wire:ignore.self), the copy and a figure never change (wire:ignore), and only a
-    slotted stage is left for Livewire to update.
+    attribute (wire:ignore.self), the copy and the console lines never change and the script numbers
+    the lines (wire:ignore), and only the slot is left for Livewire to update.
 --}}
 @props(['proof', 'tabbed' => false])
 <div class="kw-deck__panel" id="proof-{{ $proof['id'] }}"@if ($tabbed) role="tabpanel" aria-labelledby="proof-tab-{{ $proof['id'] }}"@endif wire:ignore.self>
@@ -23,11 +23,13 @@
             @endforeach
         </div>
     </div>
-    @isset($proof['fig'])
-        <div class="kw-deck__stage" wire:ignore>
-            <x-kw.fig :caption="$proof['fig']['caption']" :rows="$proof['fig']['rows']" />
-        </div>
-    @else
-        <div class="kw-deck__stage">{{ $slot }}</div>
-    @endisset
+    <div class="kw-deck__stage kw-console">
+        <p class="kw-console__bar" wire:ignore><span>What the run does</span><span>{{ $proof['tab'] }}</span></p>
+        <ol class="kw-console__lines" role="list" wire:ignore>
+            @foreach ($proof['run'] as $line)
+                <li data-k="{{ $line['k'] }}">{{ $line['t'] }}</li>
+            @endforeach
+        </ol>
+        {{ $slot }}
+    </div>
 </div>
