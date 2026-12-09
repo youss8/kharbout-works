@@ -62,14 +62,17 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await expect(leave.locator('.hr-total')).toHaveText('Quoted hours · 8h');
 });
 
-const headline = 'TALL stack developer for operations teams';
+const fullName = 'Youssef Kharbout';
 const win = '200 OK · approved, version 2 · 1 audit event';
 const conflict = '409 Conflict · stale_version · state approved';
-const caseFiles = [
-    ['Project, donor and funding tracking', tracking],
-    ['HR lifecycle platform', hr],
-    ['IT operations and asset helpdesk', '/systems/01-it-ops-helpdesk/'],
+const navLinks = [
+    ['Work', '/systems/'],
+    ['Proof', '/proof/'],
+    ['Approach', '/approach/'],
+    ['Toolbox', '/workbench/'],
+    ['CV', '/cv/'],
 ];
+const proofTabs = ['Race-safe approval', 'Workflow regression', 'SQL you can trust', 'Stack parity'];
 
 const collectErrors = (page) => {
     const errors = [];
@@ -80,39 +83,84 @@ const collectErrors = (page) => {
     return errors;
 };
 
-test('the home page tells the Marked Up story in one pass', async ({ page }) => {
+test('the home page tells the engineering story in one pass', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
+    // The German switch is retired: no page carries its hooks any more.
     const body = page.locator('body');
-    await expect(body).toHaveAttribute('data-i18n', '');
-    await expect(body).toHaveAttribute(
-        'data-de-title',
-        'Youssef Kharbout, TALL-Stack-Entwickler · Kharbout Works',
-    );
+    await expect(body).not.toHaveAttribute('data-i18n');
+    await expect(body).not.toHaveAttribute('data-de-title');
+    await expect(page.locator('.kw-header [data-de], main [data-de], .kw-footer [data-de]')).toHaveCount(0);
 
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveCount(1);
-    await expect(title).toHaveText(headline);
-    await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
+    await expect(title).toHaveAccessibleName(fullName);
+    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    await expect(page.locator('.kw-intro__claim .kw-mark')).toHaveText('modernizing legacy systems');
 
-    await expect(page.locator('#work')).toBeAttached();
+    await expect(page.locator('#work .kw-craft')).toHaveCount(6);
     await expect(page.locator('.kw-thesis__key')).toHaveCount(2);
-    await expect(page.locator('.kw-journey .kw-journey__stop')).toHaveCount(5);
+    await expect(page.locator('.kw-values > li')).toHaveCount(3);
+    await expect(page.locator('#proof [role="tab"]')).toHaveText(proofTabs);
+    await expect(page.locator('#approach [role="tab"]')).toHaveCount(6);
+    await expect(page.locator('.kw-picks .kw-pick')).toHaveCount(3);
 
-    // The proof story prints lines 13 to 80 of the real ApproveRequest.php, read at build time.
-    const code = page.locator('.kw-story .kw-code__line');
-    await expect(code).toHaveCount(68);
-    await expect(code.first()).toHaveAttribute('data-line', '13');
-    await expect(page.locator('.kw-code__line[data-line="49"]')).toContainText(
-        "$updated = DB::table('approval_requests')",
-    );
-    await expect(page.locator('.kw-story__step')).toHaveCount(7);
+    // The race panel prints lines 49 to 53 of the real ApproveRequest.php, read at build time.
+    const code = page.locator('#proof-race .kw-code__line');
+    await expect(code).toHaveCount(5);
+    await expect(code.first()).toHaveAttribute('data-line', '49');
+    await expect(code.last()).toHaveAttribute('data-line', '53');
+    await expect(code.first()).toContainText("$updated = DB::table('approval_requests')");
 
     const footer = page.locator('.kw-footer__name');
     await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeVisible();
-    await expect(footer).toHaveText('Youssef Kharbout');
+    await expect(footer).toHaveText(fullName);
     expect(errors).toEqual([]);
+});
+
+test('the header carries five links, the theme switch and Contact, and nothing else', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await expect(nav.getByRole('link')).toHaveText(navLinks.map(([label]) => label));
+    for (const [label, href] of navLinks) {
+        await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
+    }
+    const header = page.locator('.kw-header');
+    await expect(header.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
+        'href',
+        '/cv/#contact',
+    );
+    // The header search button and the EN/DE switch are retired.
+    await expect(header.locator('.kw-search, [data-ask-open], .kw-lang, [data-lang]')).toHaveCount(0);
+    await expect(page.locator('.kw-dock, .kw-pen, .kw-notes')).toHaveCount(0);
+
+    const theme = header.getByRole('button', { name: 'Dark mode' });
+    await expect(theme).toHaveClass(/\bkw-themeswitch\b/);
+    await expect(theme).toHaveAttribute('aria-pressed', 'false');
+    await theme.click();
+    await expect(theme).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await theme.click();
+    await expect(theme).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+});
+
+test('the footer offers the email, three link rows and no synthetic-data notice', async ({
+    page,
+}) => {
+    await page.goto('/');
+    const footer = page.locator('.kw-footer');
+    await expect(footer.locator('.kw-footer__email')).toHaveAttribute('href', /^mailto:.+@.+/);
+    await expect(footer.locator('[data-copy-text]')).toHaveText('Copy email');
+    await expect(footer.locator('.kw-footer__rows .kw-footer__row')).toHaveCount(3);
+    await expect(footer.getByRole('navigation', { name: 'Explore' }).getByRole('link')).toHaveText(
+        navLinks.map(([label]) => label),
+    );
+    await expect(footer.locator('.kw-footer__top')).toHaveAttribute('href', '#page-top');
+    await expect(footer).not.toContainText('All demo data is synthetic');
 });
 
 test('every internal link on the home page resolves', async ({ page, request }) => {
@@ -125,6 +173,25 @@ test('every internal link on the home page resolves', async ({ page, request }) 
         expect((await request.get(href)).ok(), href).toBe(true);
     }
 });
+
+for (const [path, heading] of [
+    ['/proof/', 'Run the code before you read the CV'],
+    ['/approach/', null],
+]) {
+    test(`${path} loads with one headline and marks its header link`, async ({ page }) => {
+        const errors = collectErrors(page);
+        const response = await page.goto(path);
+        expect(response.ok()).toBe(true);
+        const title = page.getByRole('heading', { level: 1 });
+        await expect(title).toHaveCount(1);
+        await expect(title).not.toBeEmpty();
+        if (heading) await expect(title).toHaveText(heading);
+        await expect(
+            page.getByRole('navigation', { name: 'Primary navigation' }).locator('[aria-current="page"]'),
+        ).toHaveAttribute('href', path);
+        expect(errors).toEqual([]);
+    });
+}
 
 // At 420px the footer is taller than the viewport, so it must drop the sticky curtain.
 for (const height of [640, 420]) {
@@ -153,47 +220,99 @@ for (const height of [640, 420]) {
     });
 }
 
-test('each case file leads with its outcome and opens its case study', async ({ page }) => {
+test('each craft card names a problem and links to something runnable', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const files = page.locator('#work .kw-casefile');
-    await expect(files).toHaveCount(3);
-    for (const [index, [name, href]] of caseFiles.entries()) {
-        const file = files.nth(index);
-        await expect(file.locator('.kw-outcome')).toHaveCount(1);
-        await expect(file.locator('.kw-outcome')).not.toBeEmpty();
-        await expect(file.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
-        await expect(file.locator('.kw-screen img')).toHaveAttribute('src', /^\/screens\/.+\.jpg$/);
+    const cards = page.locator('#work .kw-craft');
+    await expect(cards).toHaveCount(6);
+    for (const card of await cards.all()) {
+        await expect(card.getByRole('heading', { level: 3 })).not.toBeEmpty();
+        await expect(card.locator('.kw-craft__body p')).toHaveCount(2);
+        await expect(card.locator('.kw-fig figcaption')).not.toBeEmpty();
+        await expect(card.locator('.kw-craft__link')).toHaveAttribute('href', /^\//);
     }
-    await files.nth(1).getByRole('link', { name: 'HR lifecycle platform' }).click();
-    await expect(page).toHaveURL(hr);
+    await expect(cards.first().locator('.kw-craft__link')).toHaveAttribute(
+        'href',
+        '/developer/request-trace/',
+    );
+    await page.getByRole('link', { name: 'Read the case studies' }).click();
+    await expect(page).toHaveURL('/systems/');
 });
 
-test('the 60-second brief opens and closes', async ({ page }) => {
+test('the compare range moves the divider between the legacy sheet and the application', async ({
+    page,
+}) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    const open = page.getByRole('button', { name: 'The 60-second version' });
-    const brief = page.getByRole('dialog', {
-        name: 'Youssef Kharbout, TALL stack developer',
-    });
-    await expect(brief).toBeHidden();
+    const compare = page.locator('[data-compare]');
+    const range = page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' });
+    const pos = () => compare.evaluate((box) => box.style.getPropertyValue('--pos'));
+    expect(await pos()).toBe('30%');
+    await range.fill('70');
+    expect(await pos()).toBe('70%');
+    await range.focus();
+    await page.keyboard.press('Home');
+    expect(await pos()).toBe('4%');
+    await page.keyboard.press('End');
+    expect(await pos()).toBe('96%');
+});
 
-    await open.click();
-    await expect(brief).toBeVisible();
-    await expect(brief.getByRole('link', { name: /Download CV \(PDF\)/ })).toHaveAttribute(
+test('the proof deck shows one panel at a time and follows the arrow keys', async ({ page }) => {
+    await page.goto('/');
+    const deck = page.locator('#proof .kw-deck');
+    const tabs = deck.getByRole('tab');
+    const panels = deck.locator('.kw-deck__panel');
+    await expect(tabs).toHaveText(proofTabs);
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(panels.nth(0)).toBeVisible();
+    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
+
+    await tabs.nth(2).click();
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'false');
+    await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1');
+    await expect(deck.getByRole('tabpanel', { name: 'SQL you can trust' })).toBeVisible();
+    await expect(panels.nth(0)).toBeHidden();
+    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
+
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowRight');
+    await expect(tabs.nth(0)).toBeFocused();
+    await expect(panels.nth(0)).toBeVisible();
+    await page.keyboard.press('End');
+    await expect(tabs.nth(3)).toHaveAttribute('aria-selected', 'true');
+    await expect(deck.getByRole('tabpanel', { name: 'Stack parity' }).getByRole('link')).toHaveAttribute(
         'href',
-        '/cv-international.pdf',
+        /^\//,
     );
-    await page.keyboard.press('Escape');
-    await expect(brief).toBeHidden();
-    await expect(open).toBeFocused();
+});
 
-    await open.click();
-    await brief.getByRole('button', { name: 'Close' }).click();
-    await expect(brief).toBeHidden();
+test('the playbook switches practices with a click and the vertical arrow keys', async ({ page }) => {
+    await page.goto('/');
+    const playbook = page.locator('#approach .kw-playbook');
+    const tabs = playbook.getByRole('tab');
+    const panels = playbook.locator('.kw-playbook__panel');
+    await expect(tabs).toHaveCount(6);
+    await expect(playbook.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+    await expect(playbook.locator('.kw-playbook__panel:not([hidden])')).toHaveCount(1);
+    await expect(panels.nth(0)).toBeVisible();
 
-    await open.click();
-    await brief.getByRole('link', { name: 'Read the full story' }).click();
-    await expect(brief).toBeHidden();
-    await expect(page.locator('#work')).toBeInViewport();
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(panels.nth(1)).toBeVisible();
+    await expect(panels.nth(1).getByRole('heading', { level: 3 })).toHaveText('Confidential data');
+    await expect(panels.nth(0)).toBeHidden();
+
+    await page.keyboard.press('ArrowDown');
+    await expect(tabs.nth(2)).toBeFocused();
+    await expect(panels.nth(2)).toBeVisible();
+    await page.keyboard.press('ArrowUp');
+    await expect(tabs.nth(1)).toBeFocused();
+    await expect(playbook.locator('.kw-playbook__panel:not([hidden])')).toHaveCount(1);
+    await expect(panels.nth(1).locator('.kw-playbook__points li')).toHaveCount(3);
+    await expect(panels.nth(1).getByRole('link')).toHaveAttribute('href', /.+/);
 });
 
 test('the approval race answers 200, then 409, and resets', async ({ page }) => {
@@ -232,97 +351,15 @@ test('the approval race answers 200, then 409, and resets', async ({ page }) => 
     await expect(out('b')).toHaveText(win);
     await approve('Reviewer A').click();
     await expect(out('a')).toHaveText(conflict);
+
+    // The race keeps its answers while the reader looks at another proof and comes back.
+    const tabs = page.locator('#proof').getByRole('tab');
+    await tabs.nth(1).click();
+    await expect(race).toBeHidden();
+    await tabs.nth(0).click();
+    await expect(out('b')).toHaveText(win);
     expect(errors).toEqual([]);
 });
-
-test('German readers get the race in German, including the waiting state', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
-    await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page).toHaveTitle('Youssef Kharbout, TALL-Stack-Entwickler · Kharbout Works');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
-
-    const lanes = page.locator('[data-race] .kw-race__lane');
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
-    await lanes.nth(0).getByRole('button', { name: 'v1 freigeben' }).click();
-    await expect(page.locator('[data-out="a"]')).toHaveText(win);
-    await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
-    await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
-
-    await page.locator('[data-race]').getByRole('button', { name: 'Zurücksetzen' }).click();
-    await expect(page.locator('[data-out="a"]')).toHaveText('Wartet');
-    expect(errors).toEqual([]);
-});
-
-test('the hero shows real screens of the three systems, tracking first', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto('/');
-    const showcase = page.locator('[data-showcase]');
-    const active = showcase.locator('[data-showcase-panel][data-active]');
-    await expect(active).toHaveCount(1);
-    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
-    await expect(active.locator('img')).toHaveAttribute('src', '/screens/funding-flow.jpg');
-    await expect(active.locator('img')).not.toHaveAttribute('loading', 'lazy');
-    await expect(active.getByRole('link')).toHaveAttribute('href', '/systems/03-portfolio-kpi-engine/');
-
-    const tabs = showcase.getByRole('group', { name: 'Choose a system' });
-    await expect(tabs.getByRole('button')).toHaveText(['Tracking', 'IT helpdesk', 'HR']);
-    await tabs.getByRole('button', { name: 'IT helpdesk' }).click();
-    await expect(active).toHaveAttribute('data-showcase-panel', 'it');
-    await expect(active).toBeVisible();
-    await expect(tabs.getByRole('button', { name: 'IT helpdesk' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(tabs.getByRole('button', { name: 'Tracking' })).toHaveAttribute('aria-pressed', 'false');
-    // Only the screen on show can be reached with the keyboard.
-    await expect(showcase.getByRole('link')).toHaveCount(1);
-    await expect(showcase.getByRole('link')).toHaveAttribute('href', '/systems/01-it-ops-helpdesk/');
-    // With reduced motion the screens never change on their own.
-    await page.waitForTimeout(5600);
-    await expect(active).toHaveAttribute('data-showcase-panel', 'it');
-});
-
-test('the hero screens change on their own until the reader chooses one', async ({ page }) => {
-    await page.goto('/');
-    const active = page.locator('[data-showcase-panel][data-active]');
-    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
-    await expect(active).toHaveAttribute('data-showcase-panel', 'it', { timeout: 9000 });
-    await page.locator('[data-showcase-show="tracking"]').click();
-    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
-    await page.waitForTimeout(5600);
-    await expect(active).toHaveAttribute('data-showcase-panel', 'tracking');
-});
-
-for (const width of [375, 1280]) {
-    test(`with reduced motion at ${width}px each case file link stays inside its own card`, async ({
-        page,
-    }) => {
-        await page.setViewportSize({ width, height: 740 });
-        await page.emulateMedia({ reducedMotion: 'reduce' });
-        await page.goto('/');
-        // What a pointer hits at the centre of an element, and the case file that hit belongs to.
-        const hit = (locator) =>
-            locator.evaluate((el) => {
-                el.scrollIntoView({ block: 'center' });
-                const box = el.getBoundingClientRect();
-                const top = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-                const files = [...document.querySelectorAll('.kw-casefile')];
-                return { inside: el.contains(top), file: files.indexOf(top?.closest('.kw-casefile')) };
-            });
-        // A card's stretched link must not spread over the section heading or the other cards.
-        expect((await hit(page.getByRole('link', { name: 'Compare all three' }))).inside).toBe(true);
-        const outcomes = page.locator('.kw-casefile .kw-outcome');
-        for (let file = 0; file < 3; file++) {
-            expect((await hit(outcomes.nth(file))).file).toBe(file);
-        }
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-        // The outcome sits under its card's stretched link, so a click on it opens that case study.
-        await outcomes.first().scrollIntoViewIfNeeded();
-        const box = await outcomes.first().boundingBox();
-        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-        await expect(page).toHaveURL(tracking);
-    });
-}
 
 for (const width of [320, 375]) {
     test(`the home page fits ${width}px without sideways scrolling`, async ({ page }) => {
@@ -330,9 +367,11 @@ for (const width of [320, 375]) {
         await page.goto('/');
         await page.evaluate(() => document.fonts.ready);
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-        await page.getByRole('button', { name: 'The 60-second version' }).click();
-        await expect(page.getByRole('dialog')).toBeVisible();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        // Every proof and practice still fits once it is the one on show.
+        for (const tab of await page.locator('main [role="tab"]').all()) {
+            await tab.click();
+            expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+        }
     });
 }
 
@@ -340,24 +379,27 @@ test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 740 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Dark mode' }).click();
+    // The header keeps the theme switch on a phone; the links move into the drawer.
+    await page.locator('.kw-header').getByRole('button', { name: 'Dark mode' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.locator('html').evaluate((html) => {
         html.dir = 'rtl';
     });
     await page.evaluate(() => document.fonts.ready);
 
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-    await expect(page.getByRole('button', { name: 'The 60-second version' })).toBeInViewport();
-    const availability = page.locator('dl.kw-facts[aria-label="Availability"]');
-    await expect(availability).toContainText('Open to remote work from February 2027');
-    await expect(availability).toContainText(
-        'Targeting Germany relocation in late 2027 or early 2028',
-    );
-    await page.getByRole('link', { name: 'Scroll to read the work' }).click();
+    await expect(page.getByRole('list', { name: 'The TALL stack' }).getByRole('listitem')).toHaveText([
+        /Tailwind CSS/,
+        /Alpine\.js/,
+        /Laravel/,
+        /Livewire/,
+    ]);
+    await page.getByRole('link', { name: 'See selected work' }).click();
     await expect(page).toHaveURL(/#work$/);
-    await expect(
-        page.locator('#work .kw-casefile').first().getByRole('link').first(),
-    ).toHaveAttribute('href', tracking);
+    await expect(page.locator('#work .kw-craft').first().getByRole('link')).toHaveAttribute(
+        'href',
+        '/developer/request-trace/',
+    );
 
     const contact = page.locator('.kw-contact');
     await expect(contact.getByRole('link', { name: 'Email Youssef' })).toHaveAttribute(
@@ -366,7 +408,7 @@ test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     );
     await expect(contact.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-    await page.getByRole('link', { name: 'All six groups' }).click();
+    await page.getByRole('link', { name: 'Open the whole Toolbox' }).click();
     await expect(page).toHaveURL('/workbench/');
 });
 
@@ -394,32 +436,39 @@ test('at 320px the Workbench preview remains usable in dark RTL', async ({ page 
 test.describe('home without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
 
-    test('the thesis, every outcome and the proof stay readable', async ({ page }) => {
+    test('the thesis, every craft card and every proof stay readable', async ({ page }) => {
         await page.goto('/');
         await expect(page.locator('html')).not.toHaveClass(/\bkw-js\b/);
-        await expect(page.getByRole('heading', { level: 1 })).toHaveText(headline);
+        const title = page.getByRole('heading', { level: 1 });
+        await expect(title).toHaveAccessibleName(fullName);
+        await expect(title).toBeVisible();
 
         const thesis = page.locator('.kw-thesis__text');
         await expect(thesis).toBeVisible();
         await expect(thesis).toHaveText(
-            'I turn spreadsheets, email and verbal handoffs into systems people trust, and I prove it with tests for the cases that usually break them.',
+            'I turn the systems a team has outgrown into software it can grow on, so the next change is easy instead of frightening.',
         );
         await expect(thesis.locator('.kw-thesis__key')).toHaveCount(2);
-
-        const outcomes = page.locator('.kw-casefile .kw-outcome');
-        await expect(outcomes).toHaveCount(3);
-        for (const outcome of await outcomes.all()) {
-            await outcome.scrollIntoViewIfNeeded();
-            await expect(outcome).toBeVisible();
-            await expect(outcome).toHaveCSS('opacity', '1');
-        }
         await expect(thesis).toHaveCSS('opacity', '1');
 
-        await expect(page.locator('[data-showcase-panel][data-active] img')).toBeVisible();
-        await expect(page.locator('[data-showcase-tabs]')).toBeHidden();
-        await expect(page.locator('.kw-code__line')).toHaveCount(68);
+        const cards = page.locator('#work .kw-craft');
+        await expect(cards).toHaveCount(6);
+        for (const card of await cards.all()) {
+            await card.scrollIntoViewIfNeeded();
+            await expect(card.getByRole('heading', { level: 3 })).toBeVisible();
+        }
+
+        // Without scripts no panel is hidden: all four proofs and all six practices can be read.
+        const proofs = page.locator('#proof .kw-deck__panel');
+        await expect(proofs).toHaveCount(4);
+        for (const panel of await proofs.all()) await expect(panel).toBeVisible();
+        const practices = page.locator('#approach .kw-playbook__panel');
+        await expect(practices).toHaveCount(6);
+        for (const panel of await practices.all()) await expect(panel).toBeVisible();
+
+        await expect(page.locator('.kw-code__line')).toHaveCount(5);
         await expect(page.locator('[data-out="a"]')).toHaveText('Waiting');
-        await expect(page.getByRole('dialog')).toBeHidden();
+        await expect(page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' })).toBeAttached();
     });
 });
 
@@ -462,7 +511,7 @@ test('the header shows the Interlock K in both directions', async ({ page }) => 
     const mark = page.locator('header .kw-brand__mark');
     await expect(mark).toBeVisible();
     expect(await mark.evaluate((node) => node.tagName.toLowerCase())).toBe('svg');
-    expect((await mark.boundingBox()).width).toBe(36);
+    expect((await mark.boundingBox()).width).toBe(42);
 
     await page.evaluate(() => {
         document.documentElement.dir = 'rtl';

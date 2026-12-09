@@ -1,0 +1,46 @@
+---
+/*
+ * One piece of selected work (.kw-craft): the problem, the move that solved it, a figure and a
+ * link to something runnable. Used in the home reel (M7).
+ * resources/views/components/kw/craft-card.blade.php renders the same markup for Laravel.
+ */
+import Fig from './Fig.astro';
+
+interface Props {
+    item: {
+        id: string;
+        kind: string;
+        title: string;
+        problem: string;
+        move: string;
+        tags: string[];
+        href: string;
+        cta: string;
+        fig: { caption: string; rows: { k: string; t?: string }[][] };
+    };
+}
+const { item } = Astro.props;
+---
+
+<li class="kw-craft" id={`craft-${item.id}`}>
+    <p class="kw-craft__kind">{item.kind}</p>
+    <Fig caption={item.fig.caption} rows={item.fig.rows} />
+    <h3>{item.title}</h3>
+    <div class="kw-craft__body">
+        <p>{item.problem}</p>
+        <p>{item.move}</p>
+    </div>
+    <div class="kw-craft__foot">
+        <span class="kw-craft__tags">
+            {item.tags.map((tag) => (
+                <span class="kw-tag">{tag}</span>
+            ))}
+        </span>
+        <a class="kw-craft__link" href={item.href}>
+            {item.cta}{' '}
+            <span class="kw-arrow" aria-hidden="true">
+                →
+            </span>
+        </a>
+    </div>
+</li>

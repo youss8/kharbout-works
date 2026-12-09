@@ -1,0 +1,35 @@
+---
+/*
+ * A small diagram built from labelled nodes (.kw-fig). `rows` is a list of rows; each cell has a
+ * kind `k` (node, hit, pass, fail, wait, muted, lock, arrow, arrow-down) and, except for arrows,
+ * a text `t`. resources/views/components/kw/fig.blade.php renders the same markup for Laravel.
+ */
+interface Cell {
+    k: string;
+    t?: string;
+}
+interface Props {
+    caption: string;
+    rows: Cell[][];
+}
+const { caption, rows } = Astro.props;
+---
+
+<figure class="kw-fig">
+    <figcaption>{caption}</figcaption>
+    {rows.map((row) => (
+        <div class="kw-fig__row">
+            {row.map((cell) =>
+                cell.k.startsWith('arrow') ? (
+                    <span class="kw-fig__arrow" aria-hidden="true">
+                        {cell.k === 'arrow-down' ? '↓' : '→'}
+                    </span>
+                ) : (
+                    <span class:list={['kw-fig__n', cell.k !== 'node' && `kw-fig__n--${cell.k}`]}>
+                        {cell.t}
+                    </span>
+                ),
+            )}
+        </div>
+    ))}
+</figure>

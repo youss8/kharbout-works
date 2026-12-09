@@ -6,6 +6,7 @@ const files = [
     'src/styles/kw/components.css',
     'src/styles/kw/motion.css',
     'src/styles/kw/shell.css',
+    'src/styles/kw/home.css',
     'src/styles/ask-palette.css',
     // Page-family stylesheets (vault, catalogue, workspace, case study) follow the same rules.
     ...readdirSync(new URL('../src/styles/kw/pages/', import.meta.url))
@@ -38,8 +39,9 @@ test('kw stylesheets define the shared component and motion selectors', () => {
     for (const selector of [
         '.kw-btn--primary', '.kw-card', '.kw-casefile', '.kw-screen', '.kw-brief', '.kw-thesis__w',
         '.kw-story__step', '.kw-journey__track', '.kw-dock', '.kw-notes', '.kw-progress',
-        '::view-transition-new(root)', '.kw-header__bar', '.kw-brand__mark', '.kw-nav', '.kw-search',
-        '.kw-menu-btn', '.kw-drawer', '.kw-mobile-nav', '.kw-footer__grid', '.kw-footer__base',
+        '::view-transition-new(root)', '.kw-header__bar', '.kw-brand__mark', '.kw-nav', '.kw-themeswitch',
+        '.kw-menu-btn', '.kw-drawer', '.kw-mobile-nav', '.kw-footer__rows', '.kw-footer__base',
+        '.kw-intro', '.kw-compare', '.kw-reel__track', '.kw-craft', '.kw-fig', '.kw-deck', '.kw-playbook', '.kw-pick',
     ]) {
         assert.ok(all.includes(selector), `missing ${selector}`);
     }
@@ -72,10 +74,10 @@ test('reduced motion also zeroes delays, and focus ring does not change shape', 
     assert.doesNotMatch(focus, /border-radius/);
 });
 
-test('the shell switches to its compact layout at 860px', () => {
+test('the shell switches to its compact layout below 1024px', () => {
     const shell = css['src/styles/kw/shell.css'];
-    assert.match(shell, /@media \(max-width: 860px\)/);
-    assert.match(shell, /@media \(min-width: 861px\)/);
+    assert.match(shell, /@media \(max-width: 1023px\)/);
+    assert.match(shell, /@media \(min-width: 1024px\)/);
 });
 
 test('the command palette uses kw tokens only', () => {

@@ -1,0 +1,60 @@
+---
+/*
+ * One proof (.kw-deck__panel): the claim and what to check on one side, and a stage on the other
+ * holding either a figure or, through the default slot, something live. The home deck shows the
+ * panels as tabs; the Proof page lists them. `heading` sets the level of the title.
+ * resources/views/components/kw/proof-panel.blade.php renders the same markup for Laravel.
+ */
+import Fig from './Fig.astro';
+
+interface Props {
+    proof: {
+        id: string;
+        tab: string;
+        title: string;
+        text: string;
+        checks: string[];
+        links: { label: string; href: string; kind: string }[];
+        fig?: { caption: string; rows: { k: string; t?: string }[][] };
+    };
+    tabbed?: boolean;
+}
+const { proof, tabbed = false } = Astro.props;
+---
+
+<div
+    class="kw-deck__panel"
+    id={`proof-${proof.id}`}
+    role={tabbed ? 'tabpanel' : undefined}
+    aria-labelledby={tabbed ? `proof-tab-${proof.id}` : undefined}
+>
+    <div class="kw-deck__copy">
+        <h3>{proof.title}</h3>
+        <p>{proof.text}</p>
+        <ul class="kw-checks">
+            {proof.checks.map((check) => (
+                <li>{check}</li>
+            ))}
+        </ul>
+        <div class="kw-cluster">
+            {proof.links.map((link) => (
+                <a
+                    class:list={[
+                        'kw-btn',
+                        link.kind === 'primary' ? 'kw-btn--secondary' : 'kw-btn--ghost',
+                    ]}
+                    href={link.href}
+                    download={link.kind === 'download' ? true : undefined}
+                >
+                    {link.label}{' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        {link.kind === 'download' ? '↓' : '→'}
+                    </span>
+                </a>
+            ))}
+        </div>
+    </div>
+    <div class="kw-deck__stage">
+        {proof.fig ? <Fig caption={proof.fig.caption} rows={proof.fig.rows} /> : <slot />}
+    </div>
+</div>

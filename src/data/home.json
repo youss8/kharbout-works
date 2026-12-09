@@ -1,0 +1,743 @@
+{
+    "hero": {
+        "role": "TALL Stack Developer",
+        "claimBefore": "TALL Stack Developer who specializes in",
+        "claimMark": "modernizing legacy systems",
+        "claimAfter": "into scalable web solutions",
+        "lead": "I take the spreadsheets, paper trails and ageing codebases a business has outgrown and rebuild them as fast, tested Laravel and Livewire applications. I own the work from data model to interface, document it so the next developer can move quickly, and bring the team along with clear plans, clean Git history and practical AI tooling.",
+        "stack": [
+            "Tailwind CSS",
+            "Alpine.js",
+            "Laravel",
+            "Livewire"
+        ]
+    },
+    "compare": {
+        "label": "Drag to modernize the legacy sheet",
+        "before": "Before · a shared spreadsheet",
+        "after": "After · a Livewire application",
+        "legacyFile": "requests_FINAL_v7 (2).xlsx",
+        "legacyRows": [
+            [
+                "Supplier renewal",
+                "sara??",
+                "pending (see email)",
+                "12/3"
+            ],
+            [
+                "Vendor onboarding",
+                "",
+                "DONE - ask Omar",
+                "#REF!"
+            ],
+            [
+                "Budget transfer",
+                "M.K.",
+                "approved?",
+                "3/12"
+            ],
+            [
+                "Travel booking",
+                "sara",
+                "waiting 2nd sig.",
+                "#VALUE!"
+            ],
+            [
+                "Supplier renewal",
+                "sara",
+                "pending",
+                "12/3"
+            ]
+        ],
+        "modernTitle": "Requests",
+        "modernRows": [
+            {
+                "name": "Supplier renewal",
+                "owner": "Sara H.",
+                "status": "In review",
+                "tone": "wait"
+            },
+            {
+                "name": "Vendor onboarding",
+                "owner": "Omar T.",
+                "status": "Approved",
+                "tone": "pass"
+            },
+            {
+                "name": "Budget transfer",
+                "owner": "Maya K.",
+                "status": "Approved",
+                "tone": "pass"
+            },
+            {
+                "name": "Travel booking",
+                "owner": "Sara H.",
+                "status": "Needs second approver",
+                "tone": "info"
+            }
+        ]
+    },
+    "craft": [
+        {
+            "id": "race",
+            "kind": "Backend · concurrency",
+            "title": "The double-click that can’t double-approve",
+            "problem": "Two reviewers press Approve in the same second, or one browser retries a lost response.",
+            "move": "An idempotency key is reserved inside the transaction, and the update only matches the version the reviewer saw. One approval is saved, one audit event is written, and the loser gets a clear 409.",
+            "tags": [
+                "Laravel",
+                "Transactions",
+                "Pest"
+            ],
+            "href": "/developer/request-trace/",
+            "cta": "Replay the race",
+            "fig": {
+                "caption": "Two writers, one winner",
+                "rows": [
+                    [
+                        {
+                            "t": "Reviewer A",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "version 1 → 2",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "200 OK",
+                            "k": "pass"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Reviewer B",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "version 1 is gone",
+                            "k": "muted"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "409 Conflict",
+                            "k": "fail"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "ratio",
+            "kind": "Backend · reporting",
+            "title": "One number, two engines",
+            "problem": "A dashboard in PHP and an export in SQL showed different percentages for the same sites, because one averaged averages.",
+            "move": "I defined the pooled ratio once, Σn ÷ Σd, and implemented it identically in PHP and in a MySQL derived table, with sites missing a denominator excluded and counted. The same tests run against both.",
+            "tags": [
+                "Laravel",
+                "MySQL",
+                "Query design"
+            ],
+            "href": "/systems/03-portfolio-kpi-engine/#kpi-cockpit",
+            "cta": "Open the KPI demo",
+            "fig": {
+                "caption": "Same formula, same answer",
+                "rows": [
+                    [
+                        {
+                            "t": "PHP service",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Σn ÷ Σd × 100",
+                            "k": "hit"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "MySQL query",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Σn ÷ Σd × 100",
+                            "k": "hit"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Results match",
+                            "k": "pass"
+                        },
+                        {
+                            "t": "avg of averages rejected",
+                            "k": "fail"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "snapshot",
+            "kind": "Data modelling · history",
+            "title": "Terms frozen at signature",
+            "problem": "A live record keeps changing, but the business must always be able to show exactly what was signed.",
+            "move": "Each amendment stores an allow-listed before and after snapshot. asSigned() rebuilds the original terms from the first one, applying refuses if the live row has drifted, and a weekly job checks the chain is unbroken.",
+            "tags": [
+                "Laravel",
+                "Eloquent",
+                "Encryption"
+            ],
+            "href": "/systems/02-hr-lifecycle-crm/#attendance-amend",
+            "cta": "Compare signed and current",
+            "fig": {
+                "caption": "History you can rebuild",
+                "rows": [
+                    [
+                        {
+                            "t": "Signed",
+                            "k": "lock"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Amendment 1",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Amendment 2",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Live",
+                            "k": "hit"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "asSigned()",
+                            "k": "muted"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "original terms, intact",
+                            "k": "pass"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "quote",
+            "kind": "Livewire · live feedback",
+            "title": "The answer before you submit",
+            "problem": "People filed requests without knowing what they would cost, then argued with the result.",
+            "move": "One stateless quote() service prices a request day by day and powers the live preview, validation, reservation and final deduction, so the screen and the server can never disagree. Excluded dates come back as chips the user can check.",
+            "tags": [
+                "Livewire",
+                "Alpine.js",
+                "Service design"
+            ],
+            "href": "/systems/02-hr-lifecycle-crm/#leave-engine",
+            "cta": "Try the live quote",
+            "fig": {
+                "caption": "One engine behind every step",
+                "rows": [
+                    [
+                        {
+                            "t": "Preview",
+                            "k": "node"
+                        },
+                        {
+                            "t": "Validate",
+                            "k": "node"
+                        },
+                        {
+                            "t": "Reserve",
+                            "k": "node"
+                        },
+                        {
+                            "t": "Deduct",
+                            "k": "node"
+                        }
+                    ],
+                    [
+                        {
+                            "k": "arrow-down"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "quote()",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "same result everywhere",
+                            "k": "pass"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "gate",
+            "kind": "Interface · workflow",
+            "title": "A workflow that refuses illegal moves",
+            "problem": "Status dropdowns let anyone jump a record to any state, and the audit trail paid for it.",
+            "move": "A lifecycle stepper shows only the transitions the current role may take, explains why the others are locked, and is enforced again on the server. It ships as a kit for Alpine, React and Livewire.",
+            "tags": [
+                "Livewire",
+                "Alpine.js",
+                "Tailwind CSS"
+            ],
+            "href": "/vault/#status-gate-lifecycle",
+            "cta": "Open the kit",
+            "fig": {
+                "caption": "Only the allowed next step",
+                "rows": [
+                    [
+                        {
+                            "t": "Draft",
+                            "k": "pass"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "In review",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "Approved",
+                            "k": "node"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Draft → Approved",
+                            "k": "fail"
+                        },
+                        {
+                            "t": "blocked, with the reason",
+                            "k": "muted"
+                        }
+                    ]
+                ]
+            }
+        },
+        {
+            "id": "views",
+            "kind": "Interface · data tables",
+            "title": "Filters that remember you",
+            "problem": "Every visit to a long table started with rebuilding the same five filters.",
+            "move": "Saved views keep filters, sort and columns per person, survive a reload and travel in the URL, so a link opens the exact table a colleague was looking at.",
+            "tags": [
+                "Alpine.js",
+                "Tailwind CSS",
+                "URL state"
+            ],
+            "href": "/vault/#saved-views-sticky-filters",
+            "cta": "Open the kit",
+            "fig": {
+                "caption": "State that travels with the link",
+                "rows": [
+                    [
+                        {
+                            "t": "Status: open",
+                            "k": "node"
+                        },
+                        {
+                            "t": "Owner: me",
+                            "k": "node"
+                        },
+                        {
+                            "t": "Sort: newest",
+                            "k": "node"
+                        }
+                    ],
+                    [
+                        {
+                            "k": "arrow-down"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Saved view",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "?view=my-open",
+                            "k": "pass"
+                        }
+                    ]
+                ]
+            }
+        }
+    ],
+    "values": [
+        {
+            "title": "I read the legacy system before I replace it",
+            "text": "Old sheets and old code hold years of business rules. I map what they really do, so the new system keeps the rules people rely on and drops only the pain."
+        },
+        {
+            "title": "I ship the change in small, safe steps",
+            "text": "Importers, parallel runs and tests for the risky cases mean a team moves off the old way without a frightening switch-over day."
+        },
+        {
+            "title": "I leave the codebase easier than I found it",
+            "text": "Reusable components, written decisions and a readable history, so the next feature is cheaper for whoever builds it."
+        }
+    ],
+    "proofs": [
+        {
+            "id": "race",
+            "tab": "Race-safe approval",
+            "title": "Two reviewers press Approve at the same second",
+            "text": "Real Laravel code, running here. Press both buttons in any order: one approval is saved and the other reviewer is told the truth.",
+            "checks": [
+                "One row updated, never two",
+                "Exactly one audit event",
+                "A retry replays the stored answer"
+            ],
+            "live": "race",
+            "links": [
+                {
+                    "label": "Replay the recorded run",
+                    "href": "/developer/request-trace/",
+                    "kind": "primary"
+                },
+                {
+                    "label": "Download the app and tests",
+                    "href": "/developer/kharbout-approval-api.zip",
+                    "kind": "download"
+                }
+            ]
+        },
+        {
+            "id": "regression",
+            "tab": "Workflow regression",
+            "title": "Change a policy without breaking the old promises",
+            "text": "The same acceptance tests run against two versions of an approval policy, side by side, so a rule change shows exactly which behaviours moved.",
+            "checks": [
+                "Roles and permissions compared per case",
+                "Differences listed, not guessed",
+                "Runs in the browser"
+            ],
+            "fig": {
+                "caption": "One suite, two policies",
+                "rows": [
+                    [
+                        {
+                            "t": "Policy v1",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "acceptance tests",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "baseline",
+                            "k": "pass"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Policy v2",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "acceptance tests",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "what changed",
+                            "k": "wait"
+                        }
+                    ]
+                ]
+            },
+            "links": [
+                {
+                    "label": "Open the regression lab",
+                    "href": "/developer/workflow-regression/",
+                    "kind": "primary"
+                }
+            ]
+        },
+        {
+            "id": "sql",
+            "tab": "SQL you can trust",
+            "title": "Find the join that inflated the total",
+            "text": "Two queries run side by side on a real SQLite database in your browser, and the lab traces an inflated total back to the joined rows that caused it.",
+            "checks": [
+                "Wrong and right query compared",
+                "Duplicated rows shown",
+                "Nothing leaves your browser"
+            ],
+            "fig": {
+                "caption": "Trace the number to its rows",
+                "rows": [
+                    [
+                        {
+                            "t": "orders ⟕ payments",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "total too high",
+                            "k": "fail"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "aggregate first, then join",
+                            "k": "hit"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "total correct",
+                            "k": "pass"
+                        }
+                    ]
+                ]
+            },
+            "links": [
+                {
+                    "label": "Open the SQL lab",
+                    "href": "/developer/sql/",
+                    "kind": "primary"
+                }
+            ]
+        },
+        {
+            "id": "parity",
+            "tab": "Stack parity",
+            "title": "The same workflow test in React and Livewire",
+            "text": "One workflow, two front-end stacks, one set of expectations. Follow the test through both and compare what each returns.",
+            "checks": [
+                "Identical expectations for both stacks",
+                "Server actions verified, not mocked",
+                "Source included"
+            ],
+            "fig": {
+                "caption": "Two stacks, one contract",
+                "rows": [
+                    [
+                        {
+                            "t": "Livewire",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "workflow test",
+                            "k": "hit"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "React",
+                            "k": "node"
+                        },
+                        {
+                            "k": "arrow"
+                        },
+                        {
+                            "t": "workflow test",
+                            "k": "hit"
+                        }
+                    ],
+                    [
+                        {
+                            "t": "Same results",
+                            "k": "pass"
+                        }
+                    ]
+                ]
+            },
+            "links": [
+                {
+                    "label": "Open the parity lab",
+                    "href": "/developer/stack-parity/",
+                    "kind": "primary"
+                }
+            ]
+        }
+    ],
+    "playbook": [
+        {
+            "id": "resources",
+            "title": "Resources and references",
+            "summary": "I answer a question once, then turn the answer into something the whole team can reuse.",
+            "points": [
+                "Reusable kits with source, tests and install steps instead of copy-paste snippets",
+                "Reference implementations for the hard cases: concurrency, imports, permissions",
+                "Options compared with their trade-offs, including the ones nobody asked for"
+            ],
+            "evidence": {
+                "label": "Browse the Vault",
+                "href": "/vault/"
+            }
+        },
+        {
+            "id": "data",
+            "title": "Confidential data",
+            "summary": "Production data stays in production. Everything I show or test with is built to be safe to share.",
+            "points": [
+                "Sensitive fields encrypted in dedicated columns and kept out of logs and JSON",
+                "Least-privilege roles enforced on the server, never only in the interface",
+                "Demos and fixtures generated, and the repository scanned for private names before release"
+            ],
+            "evidence": {
+                "label": "See the permission tests",
+                "href": "/developer/workflow-regression/"
+            }
+        },
+        {
+            "id": "git",
+            "title": "Git and repository discipline",
+            "summary": "History is documentation. A reviewer should understand a change from the branch name down.",
+            "points": [
+                "One issue per branch, named for the change a maintainer will look for",
+                "Small Conventional Commits in plain English, each one buildable",
+                "Pull requests that say what changed for the user and how it was verified"
+            ],
+            "evidence": {
+                "label": "Read the contributing guide",
+                "href": "https://github.com/youss8/kharbout-works/blob/main/CONTRIBUTING.md",
+                "external": true
+            }
+        },
+        {
+            "id": "team",
+            "title": "Plans for multi-developer teams",
+            "summary": "I break a project into streams that can move in parallel without colliding.",
+            "points": [
+                "Shared conventions and a written design system before the first feature",
+                "Work split by boundary, so two developers never edit the same files",
+                "Planning templates, review checklists and clean handoffs between people"
+            ],
+            "evidence": {
+                "label": "Open the planning templates",
+                "href": "/templates/"
+            }
+        },
+        {
+            "id": "ai",
+            "title": "AI in the workflow",
+            "summary": "I use AI where it removes repetition, with tests and a human on every merge.",
+            "points": [
+                "Claude Code skills that encode the team’s own standards and review rules",
+                "Prompt blueprints with recorded runs, so results can be checked and repeated",
+                "Automation for the boring parts: fixtures, checks, summaries and first drafts"
+            ],
+            "evidence": {
+                "label": "See the Claude Code skills",
+                "href": "/claude-code-skills/"
+            }
+        },
+        {
+            "id": "legacy",
+            "title": "Retiring the old way",
+            "summary": "Moving a team off spreadsheets and paper is a people project as much as a code one.",
+            "points": [
+                "Importers that accept the messy files a team really has, with honest error reports",
+                "Old and new run side by side until the numbers match",
+                "Screens shaped around the existing habit, so adoption needs no training day"
+            ],
+            "evidence": {
+                "label": "Build a CSV test pack",
+                "href": "/developer/csv-test-packs/"
+            }
+        }
+    ],
+    "picks": [
+        {
+            "id": "vault",
+            "meta": "Reusable code · 20 kits",
+            "title": "The Vault",
+            "text": "Interface patterns taken from real systems, each with source, tests and install steps for Alpine, React and Livewire.",
+            "shows": "Shows how I package code for other developers",
+            "href": "/vault/",
+            "cta": "Browse the Vault",
+            "chips": [
+                "Saved views",
+                "Status gate lifecycle",
+                "Needs-action inbox",
+                "Spreadsheet importer",
+                "SLA priority queue",
+                "Guarded modals",
+                "Office and PDF preview",
+                "Fail-closed role drawer"
+            ]
+        },
+        {
+            "id": "tools",
+            "meta": "Developer tools · 5 tools",
+            "title": "Request debugger",
+            "text": "Replay two reviewers racing to approve the same request and trace every database write.",
+            "shows": "Shows how I debug and test backend behaviour",
+            "href": "/developer/request-trace/",
+            "cta": "Replay an approval race"
+        },
+        {
+            "id": "ai",
+            "meta": "AI workflows · 123 guides",
+            "title": "Claude Code skills",
+            "text": "Skill guides and prompt blueprints that put AI to work inside a real engineering process.",
+            "shows": "Shows how I automate a team’s workflow",
+            "href": "/claude-code-skills/",
+            "cta": "See the skills"
+        }
+    ]
+}

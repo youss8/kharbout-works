@@ -12,9 +12,9 @@ use Livewire\Attributes\Locked;
 use Livewire\Component;
 
 /**
- * The home page. Everything is server-rendered once; only the approval race in the proof story
- * talks to Livewire. The view marks every other section wire:ignore so the scripts that split
- * the headline, fill the thesis and restore reader marks keep their DOM after each round trip.
+ * The home page. Everything is server-rendered once from src/data/home.json; only the approval
+ * race in the proof deck talks to Livewire. The view marks every other section wire:ignore so the
+ * scripts that run the tabs, fill the thesis and reveal sections keep their DOM after each round trip.
  */
 #[Layout('layouts.workbench')]
 final class Home extends Component
@@ -63,18 +63,18 @@ final class Home extends Component
 
         return view('livewire.home', [
             'profile' => $profile,
+            // The copy of every section, shared with src/pages/index.astro.
+            'content' => File::json(base_path('src/data/home.json')),
             'source' => self::SOURCE,
-            'sourceLines' => SourceExcerpt::lines(base_path(self::SOURCE), 13, 80),
-            // The prompt builder link, gated like src/pages/index.astro (src/lib/prompt-builder/release.ts).
-            'promptBuilder' => (bool) config('showcase.prompt_builder'),
-            // The repository at the deployed commit, matching src/pages/index.astro.
-            'approvalSource' => $profile['repoUrl'].'/blob/'.rawurlencode((string) config('workbench.source_ref')).'/kit/modules/approval-api',
+            // The five lines that decide the race, without their indentation (as ProofDeck.astro prints them).
+            'raceLines' => array_map(
+                static fn (string $line): string => (string) preg_replace('/^ {12}/', '', $line),
+                SourceExcerpt::lines(base_path(self::SOURCE), 49, 53),
+            ),
         ])
             ->title($profile['fullName'].', TALL stack developer — Kharbout Works')
             ->layoutData([
-                'description' => $profile['fullName'].' is a TALL stack developer: Tailwind CSS, Alpine.js, Laravel and Livewire systems for operations teams. Case studies, CV and runnable proof.',
-                'translated' => true,
-                'deTitle' => $profile['fullName'].', TALL-Stack-Entwickler — Kharbout Works',
+                'description' => $profile['fullName'].' is a TALL stack developer who modernizes legacy systems into scalable web solutions with Tailwind CSS, Alpine.js, Laravel and Livewire.',
             ]);
     }
 }

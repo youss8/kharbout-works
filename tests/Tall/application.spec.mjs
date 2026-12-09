@@ -12,44 +12,37 @@ const collectErrors = (page) => {
     return errors;
 };
 
-test('the homepage opens the brief and runs the approval race through Livewire', async ({
+test('the homepage runs the approval race through Livewire and keeps what the scripts built', async ({
     page,
-    request,
 }) => {
     const errors = collectErrors(page);
     await page.goto('/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
-    await expect(page.locator('body')).toHaveAttribute('data-i18n', '');
+    await expect(page.locator('body')).not.toHaveAttribute('data-i18n');
 
     const title = page.getByRole('heading', { level: 1 });
-    await expect(title).toHaveText('TALL stack developer for operations teams');
-    await expect(title.locator('.kw-w')).not.toHaveCount(0);
-    await expect(title.locator('.kw-mark')).toHaveAttribute('data-draw', 'on');
-    expect((await request.get('/screens/kpi-cockpit.jpg')).ok()).toBe(true);
+    await expect(title).toHaveAccessibleName('Youssef Kharbout');
+    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    const nav = page.getByRole('navigation', { name: 'Primary navigation' });
+    await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    const opener = page.getByRole('button', { name: 'The 60-second version' });
-    await opener.click();
-    const brief = page.getByRole('dialog', {
-        name: 'Youssef Kharbout, TALL stack developer',
-    });
-    await expect(brief).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(brief).toBeHidden();
-    await expect(opener).toBeFocused();
+    // src/lib/kw/home.ts owns these: the divider position, the selected tabs and the hidden panels.
+    const compare = page.locator('[data-compare]');
+    const range = page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' });
+    // A key press also ends the arrival sweep, so the divider stays where the reader put it.
+    await range.focus();
+    await page.keyboard.press('End');
+    const pos = () => compare.evaluate((box) => box.style.getPropertyValue('--pos'));
+    expect(await pos()).toBe('96%');
 
-    // The pinned hero is taller than this 720px viewport. Scrolled until its bottom meets the
-    // viewport's, its last row is on screen and the work sheet has not covered it yet.
-    await page.evaluate(() => {
-        const pin = document.querySelector('.kw-pin');
-        scrollTo(0, scrollY + pin.getBoundingClientRect().bottom - innerHeight);
-    });
-    const cue = page.getByRole('link', { name: 'Scroll to read the work' });
-    expect(
-        await cue.evaluate((el) => {
-            const box = el.getBoundingClientRect();
-            return el.contains(document.elementFromPoint(box.x + 8, box.y + box.height / 2));
-        }),
-    ).toBe(true);
+    const deck = page.locator('#proof .kw-deck');
+    const proofTabs = deck.getByRole('tab');
+    const proofPanels = deck.locator('.kw-deck__panel');
+    await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
+    const playbook = page.locator('#approach .kw-playbook');
+    await playbook.getByRole('tab').nth(3).click();
+    await expect(playbook.locator('.kw-playbook__panel').nth(3)).toBeVisible();
 
     const race = page.locator('[data-race]');
     const approve = (reviewer) =>
@@ -57,6 +50,28 @@ test('the homepage opens the brief and runs the approval race through Livewire',
             .locator('.kw-race__lane')
             .filter({ hasText: reviewer })
             .getByRole('button', { name: 'Approve v1' });
+    // The tab state of every tab set on the page, to compare before and after a round trip.
+    const tabState = () =>
+        page.evaluate(() => ({
+            tabs: [...document.querySelectorAll('main [role="tab"]')].map((tab) => [
+                tab.id,
+                tab.getAttribute('aria-selected'),
+                tab.getAttribute('tabindex'),
+            ]),
+            panels: [...document.querySelectorAll('main [role="tabpanel"]')].map((panel) => [
+                panel.id,
+                panel.hidden,
+            ]),
+        }));
+
+    // Away to another proof and back, so the scripts have rewritten every tab and panel at least once.
+    await proofTabs.nth(2).click();
+    await expect(proofPanels.nth(2)).toBeVisible();
+    await expect(race).toBeHidden();
+    await proofTabs.nth(0).click();
+    await expect(race).toBeVisible();
+    const before = await tabState();
+    expect(before.panels.filter(([, hidden]) => !hidden)).toHaveLength(2);
 
     const first = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer A').click();
@@ -65,6 +80,16 @@ test('the homepage opens the brief and runs the approval race through Livewire',
         '200 OK · approved, version 2 · 1 audit event',
     );
     await expect(approve('Reviewer A')).toBeDisabled();
+    // Livewire morphed the deck; the selected tabs and the hidden panels are exactly as they were.
+    expect(await tabState()).toEqual(before);
+
+    // A reader can look at another proof between the two approvals; the race keeps its answer.
+    await proofTabs.nth(1).click();
+    await expect(race).toBeHidden();
+    await proofTabs.nth(0).click();
+    await expect(race.locator('[data-out="a"]')).toHaveText(
+        '200 OK · approved, version 2 · 1 audit event',
+    );
 
     const second = page.waitForResponse(isLivewireUpdate);
     await approve('Reviewer B').click();
@@ -73,45 +98,58 @@ test('the homepage opens the brief and runs the approval race through Livewire',
         '409 Conflict · stale_version · state approved',
     );
     await expect(approve('Reviewer B')).toBeDisabled();
+    expect(await tabState()).toEqual(before);
 
-    // Livewire morphed the race twice; the split headline outside it must survive.
-    await expect(title.locator('.kw-w')).not.toHaveCount(0);
-    await expect(title).toHaveText('TALL stack developer for operations teams');
-    // So must the motion state that kw scripts put on Livewire-rendered markup.
-    await expect(race).toContainClass('is-in');
-    await expect(page.locator('.kw-story')).toHaveAttribute('data-active', /.+/);
+    // Livewire morphed the race twice; everything the kw scripts built outside it must survive.
+    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    expect(await pos()).toBe('96%');
+    await expect(deck).toContainClass('is-in');
     await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
+    await expect(playbook.locator('.kw-playbook__panel').nth(3)).toBeVisible();
+    await expect(proofTabs.nth(0)).toHaveAttribute('aria-selected', 'true');
+
+    // Reset is another round trip.
+    const reset = page.waitForResponse(isLivewireUpdate);
+    await race.getByRole('button', { name: 'Reset' }).click();
+    expect((await reset).ok()).toBe(true);
+    await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
+    await expect(race.locator('[data-out="b"]')).toHaveText('Waiting');
+    await expect(approve('Reviewer A')).toBeEnabled();
+    expect(await tabState()).toEqual(before);
     expect(errors).toEqual([]);
 });
 
-test('the race keeps the German copy through Livewire updates', async ({ page }) => {
+test('a Livewire round trip leaves another selected proof on show', async ({ page }) => {
     const errors = collectErrors(page);
-    await page.addInitScript(() => localStorage.setItem('yok-lang', 'de'));
     await page.goto('/');
-    await expect(page.locator('html')).toHaveAttribute('lang', 'de');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('operative Teams');
+    const deck = page.locator('#proof .kw-deck');
+    const tabs = deck.getByRole('tab');
+    const panels = deck.locator('.kw-deck__panel');
+    const race = page.locator('[data-race]');
 
-    const lanes = page.locator('[data-race] .kw-race__lane');
     const update = page.waitForResponse(isLivewireUpdate);
-    await lanes.nth(0).getByRole('button', { name: 'v1 freigeben' }).click();
+    await race.getByRole('button', { name: 'Approve v1' }).first().click();
     expect((await update).ok()).toBe(true);
-    await expect(page.locator('[data-out="a"]')).toHaveText(/^200 OK/);
-    await expect(lanes.nth(1).locator('strong')).toHaveText('Prüfer B');
-    await expect(lanes.nth(1).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
 
-    const conflict = page.waitForResponse(isLivewireUpdate);
-    await lanes.nth(1).getByRole('button', { name: 'v1 freigeben' }).click();
-    expect((await conflict).ok()).toBe(true);
-    await expect(page.locator('[data-out="b"]')).toHaveText(/^409 Conflict/);
-
-    // Reset is another round trip: both lanes return to the German waiting label.
+    // The reader moves to the SQL proof, then the race is reset while its panel is hidden:
+    // the round trip must leave that panel hidden and the SQL proof on show.
+    await tabs.nth(2).click();
+    await expect(panels.nth(2)).toBeVisible();
     const reset = page.waitForResponse(isLivewireUpdate);
-    await page.locator('[data-race]').getByRole('button', { name: 'Zurücksetzen' }).click();
+    await page.evaluate(() => {
+        const root = document.querySelector('[wire\\:id]');
+        window.Livewire.find(root.getAttribute('wire:id')).call('resetRace');
+    });
     expect((await reset).ok()).toBe(true);
-    await expect(page.locator('[data-out="a"]')).toHaveText('Wartet');
-    await expect(page.locator('[data-out="b"]')).toHaveText('Wartet');
-    await expect(lanes.nth(0).getByRole('button', { name: 'v1 freigeben' })).toBeEnabled();
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.nth(0)).toHaveAttribute('aria-selected', 'false');
+    await expect(tabs.nth(0)).toHaveAttribute('tabindex', '-1');
+    await expect(panels.nth(0)).toBeHidden();
+    await expect(panels.nth(2)).toBeVisible();
+    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
+
+    await tabs.nth(0).click();
+    await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
     expect(errors).toEqual([]);
 });
 
@@ -175,7 +213,10 @@ test('Laravel and static pages share one header and footer', async ({ page, requ
     await expect(theme).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     expect(await page.evaluate(() => localStorage.getItem('yok-theme'))).toBe('dark');
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await expect(theme).toHaveClass(/\bkw-themeswitch\b/);
+    // The header no longer carries a search button; the Toolbox opens the palette from its own.
+    await expect(page.locator('.kw-header [data-ask-open]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Search the Toolbox' }).click();
     await expect(
         page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }),
     ).toBeFocused();

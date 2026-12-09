@@ -1,33 +1,46 @@
 /* Marked Up shell: skip link, header, navigation drawer and footer (kw.css sections 6 and 17).
    Both stacks render the same markup: src/components/kw/Header.astro and Footer.astro, and
    resources/views/components/kw/header.blade.php and footer.blade.php.
-   The compact layout (no desktop links, an "Open navigation" button) applies up to 860px. */
+   The compact layout (no desktop links, an "Open navigation" button) applies below 1024px. */
 
 .kw-skip {
     font-weight: 700;
     text-decoration: none;
 }
 
-/* ---------- Header ---------- */
+/* ---------- Header: a floating bar ---------- */
 .kw-header {
     position: sticky;
     top: 0;
     z-index: 50;
+    padding-block: var(--kw-s3);
     color: var(--kw-ink);
-    background: color-mix(in srgb, var(--kw-paper) 86%, transparent);
-    -webkit-backdrop-filter: saturate(1.4) blur(12px);
-    backdrop-filter: saturate(1.4) blur(12px);
-    border-block-end: 1px solid transparent;
-    transition: border-color var(--kw-base) var(--kw-ease);
-}
-.kw-header[data-scrolled] {
-    border-block-end-color: var(--kw-line);
+    /* Only the bar takes clicks, so the page stays usable beside and under its rounded ends. */
+    pointer-events: none;
 }
 .kw-header__bar {
     display: flex;
     align-items: center;
-    gap: var(--kw-s5);
-    min-block-size: 72px;
+    gap: var(--kw-s4);
+    min-block-size: 64px;
+    padding-inline: var(--kw-s3);
+    border: 1px solid var(--kw-line);
+    border-radius: var(--kw-r-pill);
+    background: color-mix(in srgb, var(--kw-surface) 84%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    pointer-events: auto;
+    transition:
+        border-color var(--kw-base) var(--kw-ease),
+        background-color var(--kw-base) var(--kw-ease);
+}
+.kw-header[data-scrolled] .kw-header__bar {
+    border-color: var(--kw-line-strong);
+    background: color-mix(in srgb, var(--kw-surface) 94%, transparent);
+}
+.kw-header noscript,
+.kw-nojs-nav {
+    pointer-events: auto;
 }
 
 .kw-brand {
@@ -37,16 +50,21 @@
     gap: var(--kw-s3);
     min-block-size: 44px;
     color: inherit;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font: 700 var(--kw-text-lg)/1 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
     text-decoration: none;
     white-space: nowrap;
 }
 .kw-brand__mark {
     display: block;
     flex: none;
-    inline-size: 36px;
-    block-size: 36px;
+    inline-size: 42px;
+    block-size: 42px;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-brand:hover .kw-brand__mark {
+    transform: rotate(-6deg) scale(1.04);
 }
 .kw-brand__tile {
     fill: var(--kw-action);
@@ -67,6 +85,9 @@
     display: none;
 }
 
+.kw-nav {
+    margin-inline: auto;
+}
 .kw-nav ul {
     display: flex;
     gap: var(--kw-s1);
@@ -78,13 +99,17 @@
     position: relative;
     display: inline-flex;
     align-items: center;
+    gap: var(--kw-s2);
     min-block-size: 44px;
     padding-inline: var(--kw-s4);
-    border-radius: var(--kw-r-md);
+    border-radius: var(--kw-r-pill);
     color: var(--kw-ink-2);
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
+    transition:
+        background-color var(--kw-fast) var(--kw-ease),
+        color var(--kw-fast) var(--kw-ease);
 }
 .kw-nav a:hover {
     background: var(--kw-sunken);
@@ -92,58 +117,98 @@
 }
 .kw-nav a[aria-current='page'] {
     color: var(--kw-ink);
+    font-weight: 700;
 }
+/* The current page carries a short signal line under its label. */
 .kw-nav a[aria-current='page']::after {
     content: '';
     position: absolute;
-    inset-inline: var(--kw-s4);
-    bottom: 6px;
-    block-size: 4px;
-    border-radius: 2px;
+    inset-inline-start: 50%;
+    bottom: 5px;
+    inline-size: 20px;
+    block-size: 3px;
+    margin-inline-start: -10px;
+    border-radius: var(--kw-r-pill);
     background: var(--kw-signal);
 }
-/* Hovering the current item puts the underline on sunken, where plain signal is too faint. */
+/* Hovering the current item puts the line on sunken, where plain signal is too faint. */
 .kw-nav a[aria-current='page']:hover::after {
     background: var(--kw-signal-strong);
 }
 
 .kw-header__tools {
     display: flex;
+    flex: none;
     align-items: center;
     gap: var(--kw-s2);
-    margin-inline-start: auto;
-}
-.kw-search {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--kw-s2);
-    min-block-size: 44px;
-    padding-inline: var(--kw-s3);
-    border: 1px solid var(--kw-control);
-    border-radius: var(--kw-r-md);
-    background: var(--kw-surface);
-    color: var(--kw-ink-2);
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-}
-.kw-search:hover {
-    border-color: var(--kw-ink);
-    color: var(--kw-ink);
-}
-.kw-search kbd {
-    color: var(--kw-ink-2);
-    font-weight: 500;
 }
 .kw-header__tools > .kw-btn {
     flex: none;
 }
-.kw-theme__sun,
-html[data-theme='dark'] .kw-theme__moon {
-    display: none;
+.kw-header__contact {
+    min-block-size: 44px;
+    padding-inline: var(--kw-s5);
+    border-radius: var(--kw-r-pill);
+    font-size: var(--kw-text-md);
 }
-html[data-theme='dark'] .kw-theme__sun {
-    display: block;
+.kw-menu-btn {
+    border-radius: var(--kw-r-pill);
+}
+
+/* Theme switch: a track with the sun and the moon, and a thumb that rests under the active one. */
+.kw-themeswitch {
+    position: relative;
+    display: inline-grid;
+    flex: none;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    inline-size: 80px;
+    block-size: 44px;
+    padding: 0;
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-pill);
+    background: var(--kw-sunken);
+    color: var(--kw-ink-3);
+    cursor: pointer;
+    transition: border-color var(--kw-fast) var(--kw-ease);
+}
+.kw-themeswitch:hover {
+    border-color: var(--kw-ink);
+}
+.kw-themeswitch__thumb {
+    position: absolute;
+    inset-block: 3px;
+    inset-inline-start: 3px;
+    inline-size: calc(50% - 3px);
+    border: 1px solid var(--kw-line-strong);
+    border-radius: var(--kw-r-pill);
+    background: var(--kw-surface);
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+html[data-theme='dark'] .kw-themeswitch__thumb {
+    transform: translateX(100%);
+}
+html[data-theme='dark'] .kw-themeswitch__thumb:dir(rtl) {
+    transform: translateX(-100%);
+}
+.kw-themeswitch .kw-icon {
+    position: relative;
+    inline-size: 18px;
+    block-size: 18px;
+    transition:
+        color var(--kw-base) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-ease-out);
+}
+html:not([data-theme='dark']) .kw-themeswitch__sun,
+html[data-theme='dark'] .kw-themeswitch__moon {
+    color: var(--kw-ink);
+}
+html:not([data-theme='dark']) .kw-themeswitch__moon {
+    transform: rotate(-24deg) scale(0.9);
+}
+html[data-theme='dark'] .kw-themeswitch__sun {
+    transform: rotate(60deg) scale(0.9);
 }
 
 /* Scripts turned off: links stay reachable through a disclosure under the bar. */
@@ -179,6 +244,8 @@ html[data-theme='dark'] .kw-theme__sun {
 
 /* ---------- Navigation drawer (a modal <dialog>) ---------- */
 .kw-drawer {
+    /* The header ignores pointer events outside its bar; the drawer is a dialog inside it. */
+    pointer-events: auto;
     position: fixed;
     inset: 0 0 auto;
     inline-size: 100%;
@@ -221,9 +288,6 @@ html[data-theme='dark'] .kw-theme__sun {
     font: 700 var(--kw-text-lg)/1.2 var(--kw-font-display);
     font-variation-settings: 'wdth' 88;
     letter-spacing: -0.01em;
-}
-.kw-drawer .kw-lang {
-    margin: 0 var(--kw-gutter) var(--kw-s5);
 }
 .kw-mobile-nav {
     padding: var(--kw-s4) var(--kw-gutter) var(--kw-s5);
@@ -271,32 +335,75 @@ html[data-theme='dark'] .kw-theme__sun {
     background: var(--kw-paper);
     color: var(--kw-ink);
 }
-.kw-footer__grid {
+.kw-footer__lead {
     display: grid;
-    gap: var(--kw-s6);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--kw-s7);
+    align-items: end;
 }
 .kw-footer__about {
     display: grid;
-    gap: var(--kw-s3);
+    gap: var(--kw-s4);
     align-content: start;
     justify-items: start;
 }
+.kw-footer__line {
+    max-inline-size: 22ch;
+    font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.kw-footer__reach {
+    display: grid;
+    gap: var(--kw-s2);
+}
+.kw-footer__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kw-s3) var(--kw-s5);
+}
+.kw-footer__email {
+    font: 700 min(var(--kw-text-2xl), 5.6vw) / 1.15 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.02em;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--kw-signal);
+    text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+}
+.kw-footer__email:hover {
+    text-decoration-thickness: 4px;
+}
 .kw-footer h2 {
-    margin-block-end: var(--kw-s2);
     color: var(--kw-ink-3);
     font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
     font-variation-settings: normal;
     letter-spacing: 0.06em;
     text-transform: uppercase;
 }
-.kw-footer ul {
+.kw-footer__rows {
+    margin-block-start: var(--kw-s8);
+    border-block-start: 1px solid var(--kw-line);
+}
+.kw-footer__row {
     display: grid;
+    align-items: center;
+    gap: 0 var(--kw-s6);
+    padding-block: var(--kw-s3);
+    border-block-end: 1px solid var(--kw-line);
+}
+.kw-footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--kw-s6);
     margin: 0;
     padding: 0;
     list-style: none;
 }
-.kw-footer li a {
+.kw-footer li a,
+.kw-footer__top {
     display: inline-flex;
     align-items: center;
     gap: var(--kw-s1);
@@ -304,8 +411,10 @@ html[data-theme='dark'] .kw-theme__sun {
     font-weight: 600;
     text-decoration: none;
 }
-.kw-footer li a:hover {
+.kw-footer li a:hover,
+.kw-footer__top:hover {
     text-decoration: underline;
+    text-decoration-thickness: 2px;
 }
 .kw-footer__base {
     display: flex;
@@ -313,53 +422,67 @@ html[data-theme='dark'] .kw-theme__sun {
     align-items: center;
     justify-content: space-between;
     gap: var(--kw-s2) var(--kw-s4);
-    margin-block-start: var(--kw-s7);
-    padding-block-start: var(--kw-s5);
-    border-block-start: 1px solid var(--kw-line);
+    padding-block-start: var(--kw-s3);
     color: var(--kw-ink-2);
     font-size: var(--kw-text-sm);
 }
-.kw-footer__base ul {
-    display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--kw-s5);
+.kw-footer__top {
+    font-weight: 700;
+    color: var(--kw-ink);
 }
 /* The script fits the name to the column; this size keeps it inside narrow screens without scripts. */
 .kw-footer__name {
     font-size: min(6.25rem, 11vw);
 }
+@media (min-width: 640px) {
+    .kw-footer__row {
+        grid-template-columns: 10rem minmax(0, 1fr);
+    }
+}
+@media (min-width: 1024px) {
+    .kw-footer__lead {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .kw-footer__reach {
+        justify-items: end;
+        text-align: end;
+    }
+    .kw-footer__mail {
+        justify-content: flex-end;
+    }
+}
 
 /* ---------- Responsive ---------- */
+/* On a phone the bar takes the 72px the page layouts were measured against. */
 @media (max-width: 639px) {
-    .kw-header__contact,
-    .kw-header__tools > .kw-lang {
+    .kw-header {
+        padding-block: var(--kw-s2);
+    }
+    .kw-header__bar {
+        min-block-size: 56px;
+    }
+    .kw-header__contact {
         display: none;
     }
 }
-@media (min-width: 640px) and (max-width: 860px), (min-width: 1024px) {
+@media (min-width: 480px) {
     .kw-brand__name {
         display: inline;
     }
 }
-@media (max-width: 860px) {
-    .kw-nav,
-    .kw-search kbd {
+@media (max-width: 1023px) {
+    .kw-nav {
         display: none;
+    }
+    .kw-header__tools {
+        margin-inline-start: auto;
     }
     .kw-nojs-nav {
         display: block;
     }
 }
-@media (min-width: 861px) {
+@media (min-width: 1024px) {
     .kw-menu-btn {
         display: none;
-    }
-}
-@media (max-width: 380px) {
-    .kw-header__bar {
-        gap: var(--kw-s3);
-    }
-    .kw-header__tools {
-        gap: var(--kw-s1);
     }
 }

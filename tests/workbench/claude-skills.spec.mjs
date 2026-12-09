@@ -149,7 +149,7 @@ test('command search opens an aliased guide and clipboard denial selects its exa
         });
     });
     await page.goto('/');
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }).fill('docx');
     await page.getByRole('option').filter({ hasText: 'Word Document Creation' }).click();
     await expect(page).toHaveURL(pathFor('anthropic-docx'));
@@ -244,8 +244,8 @@ test.describe('static guides', () => {
     test('the Workbench and guide category links work without JavaScript', async ({ page }) => {
         await page.goto('/');
         await page
-            .getByRole('region', { name: 'Code and tools you can take with you' })
-            .getByRole('link', { name: 'All six groups' })
+            .getByRole('region', { name: 'Three places to look first' })
+            .getByRole('link', { name: 'Open the whole Toolbox' })
             .click();
         await expect(page).toHaveURL(/\/workbench\/$/);
         await page.locator('#directory-claude-code-skills').click();

@@ -15,9 +15,9 @@ export function isLivewireOwned(el: Element): boolean {
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
 const REVEAL =
-    '.kw-footer__name, .kw-screen, .kw-sechead, .kw-cards > *, .kw-door, .kw-facts > div, .kw-principles > li, .kw-callout, .kw-contact, .kw-split, .kw-race, .kw-table, .kw-reader, .kw-doc > section';
+    '.kw-footer__name, .kw-screen, .kw-sechead, .kw-cards > *, .kw-door, .kw-facts > div, .kw-principles > li, .kw-callout, .kw-contact, .kw-values > li, .kw-deck, .kw-playbook, .kw-pick, .kw-comparewrap, .kw-split, .kw-race, .kw-table, .kw-reader, .kw-doc > section';
 const REVEAL_EXCLUDE =
-    '.kw-stack-cards, .kw-pin, .kw-palette, .kw-notes, .kw-header, .kw-hero2, [data-no-reveal]';
+    '.kw-stack-cards, .kw-pin, .kw-palette, .kw-notes, .kw-header, .kw-hero2, .kw-intro, .kw-reel, [data-no-reveal]';
 
 function clearViewTransitionNames(doc: Document): void {
     doc.querySelectorAll<HTMLElement>('[style*="view-transition-name"]').forEach((el) => {
@@ -69,6 +69,8 @@ function splitHeadlines(doc: Document, title: HTMLElement | null, morphing: bool
     const candidates = new Set<HTMLElement>(doc.querySelectorAll<HTMLElement>('[data-split]'));
     if (title) candidates.add(title);
     for (const el of candidates) {
+        // A headline that arrives already split (the home name) keeps its own word spans.
+        if (el.classList.contains('kw-split-ready')) continue;
         if ((morphing && el === title) || isLivewireOwned(el)) continue;
         let i = 0;
         const walk = (node: Node) => {

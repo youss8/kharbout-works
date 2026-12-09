@@ -4,20 +4,24 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 
-test('the homepage links directly to the Laravel replay, source, tests and runnable sample', async ({
+test('the homepage links directly to the Laravel replay and runnable sample, and Proof to the source', async ({
     page,
     request,
 }) => {
-    await page.goto('/');
-    const sample = page.getByRole('region', { name: 'Two reviewers press Approve at the same second' });
-    await expect(sample).toContainText('One approval is saved, one audit event is written');
-    await expect(sample.getByRole('link', { name: 'Read the PHP source' })).toHaveAttribute(
+    // The source link moved from the home page to the Proof page with the redesign.
+    await page.goto('/proof/');
+    await expect(page.getByRole('link', { name: 'Open the source on GitHub' })).toHaveAttribute(
         'href',
-        /\/kit\/modules\/approval-api\/app\/ApproveRequest\.php$/,
+        /\/kit\/modules\/approval-api$/,
     );
-    await expect(sample.getByRole('link', { name: 'Read the acceptance tests' })).toHaveAttribute(
-        'href',
-        /\/kit\/modules\/approval-api\/tests\/ApprovalTest\.php$/,
+    await page.goto('/');
+    const sample = page.getByRole('tabpanel', { name: 'Race-safe approval' });
+    await expect(sample.getByRole('heading', { level: 3 })).toHaveText(
+        'Two reviewers press Approve at the same second',
+    );
+    await expect(sample).toContainText('one approval is saved and the other reviewer is told the truth');
+    await expect(sample.locator('.kw-code__bar')).toHaveText(
+        'kit/modules/approval-api/app/ApproveRequest.php',
     );
     const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
     await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
@@ -135,7 +139,7 @@ test('developer tools are discoverable from the directory and command search', a
     const tools = page.getByRole('navigation', { name: 'Open a developer tool' });
     await expect(tools.getByRole('link')).toHaveCount(5);
     await expect(tools.locator('.kw-card')).toHaveCount(5);
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await page.getByRole('combobox').fill('SQL Result Lab');
     await page.getByRole('option', { name: /SQL Result Lab/ }).click();
     await expect(page.getByRole('heading', { name: 'SQL Result Lab' })).toBeVisible();

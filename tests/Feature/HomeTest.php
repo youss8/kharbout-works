@@ -15,33 +15,68 @@ final class HomeTest extends TestCase
 
     private const CONFLICT = '409 Conflict · stale_version · state approved';
 
-    public function test_the_home_page_tells_the_marked_up_story(): void
+    public function test_the_home_page_tells_the_engineering_story(): void
     {
         $this->withoutVite();
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('developer for operations teams')
-            ->assertSee('The 60-second version')
-            ->assertSee('Replaced spreadsheets, email and verbal handoffs for nearly 20 people across five teams.')
-            ->assertSee('data-line="49"', false)
-            ->assertSee('/screens/kpi-cockpit.jpg', false)
-            ->assertSee('<dialog class="kw-brief" id="brief"', false);
+            ->assertSee('<h1 class="kw-intro__name kw-split-ready" id="hero-h" aria-label="Youssef Kharbout">', false)
+            ->assertSee('modernizing legacy systems')
+            ->assertSee('Six problems worth solving properly')
+            ->assertSee('The double-click that can’t double-approve')
+            ->assertSee('Run the code before you read the CV')
+            ->assertSee('What changes on a team when I join it')
+            ->assertSee('Three places to look first')
+            ->assertSee('class="kw-compare" data-compare', false)
+            ->assertSee('id="proof-tab-race"', false)
+            ->assertSee('id="play-tab-resources"', false)
+            ->assertSee('Youssef Kharbout is a TALL stack developer who modernizes legacy systems into scalable web solutions with Tailwind CSS, Alpine.js, Laravel and Livewire.')
+            ->assertDontSee('kw-brief', false)
+            ->assertDontSee('kw-casefile', false);
     }
 
-    public function test_only_the_home_page_offers_german(): void
+    public function test_the_race_panel_prints_the_five_deciding_lines_without_indentation(): void
+    {
+        $this->withoutVite();
+
+        $response = $this->get('/')->assertOk();
+
+        $response
+            ->assertSee('<span class="kw-code__line" data-line="49"><span class="kw-code__gutter">49</span>  $updated = ', false)
+            ->assertSee('data-line="53"', false)
+            ->assertDontSee('data-line="48"', false)
+            ->assertDontSee('data-line="54"', false);
+    }
+
+    public function test_no_page_carries_the_retired_german_switch(): void
+    {
+        $this->withoutVite();
+
+        foreach (['/', '/workbench'] as $path) {
+            $this->get($path)
+                ->assertOk()
+                ->assertDontSee('data-i18n', false)
+                ->assertDontSee('data-de-title', false)
+                ->assertDontSee('data-de=', false)
+                ->assertDontSee('data-de-label', false)
+                ->assertDontSee('kw-lang', false);
+        }
+    }
+
+    public function test_the_header_and_footer_follow_the_blueprint_shell(): void
     {
         $this->withoutVite();
 
         $this->get('/')
-            ->assertSee('data-i18n', false)
-            ->assertSee('data-de-title="Youssef Kharbout, TALL-Stack-Entwickler — Kharbout Works"', false)
-            ->assertSee('data-de="Die 60-Sekunden-Version"', false);
-
-        $this->get('/workbench')
             ->assertOk()
-            ->assertDontSee('data-i18n', false)
-            ->assertDontSee('data-de-title', false);
+            ->assertSeeInOrder(['>Work</a>', '>Proof</a>', '>Approach</a>', '>Toolbox</a>', '>CV</a>'], false)
+            ->assertSee('<button class="kw-themeswitch" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>', false)
+            ->assertDontSee('kw-search', false)
+            ->assertSee('class="kw-footer__email" href="mailto:youssefkharbout3@gmail.com"', false)
+            ->assertSee('data-copy-text="youssefkharbout3@gmail.com"', false)
+            ->assertDontSee('All demo data is synthetic.')
+            ->assertSee('TALL stack developer who modernizes legacy systems.');
     }
 
     public function test_the_race_saves_one_approval_and_rejects_the_second(): void
@@ -73,7 +108,7 @@ final class HomeTest extends TestCase
             ->assertStatus(422);
     }
 
-    public function test_the_proof_story_reads_the_real_approval_source(): void
+    public function test_the_proof_deck_reads_the_real_approval_source(): void
     {
         $lines = SourceExcerpt::lines(base_path('kit/modules/approval-api/app/ApproveRequest.php'), 13, 80);
 

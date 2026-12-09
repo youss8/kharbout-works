@@ -47,7 +47,7 @@ test('find a preset from search and preserve literal content in previews, edits,
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/ai-kit/');
     await expect(page.getByRole('link', { name: 'Build a prompt' })).toHaveAttribute('href', route);
-    await page.getByRole('button', { name: 'Open command search' }).click();
+    await page.keyboard.press('Control+k');
     await page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }).fill('تحويل بلاغ خلل');
     await page.getByRole('option', { name: /Turn a bug report into a spec/ }).click();
     await expect(page).toHaveURL(/prompt-builder\/\?workflow=bug-to-spec$/);

@@ -1,0 +1,66 @@
+---
+/*
+ * The playbook (.kw-playbook): six working practices as a vertical tab set, each with a summary,
+ * three specifics and one link to evidence. src/lib/kw/home.ts runs the tabs.
+ * resources/views/components/kw/playbook.blade.php renders the same markup for Laravel.
+ */
+interface Props {
+    items: {
+        id: string;
+        title: string;
+        summary: string;
+        points: string[];
+        evidence: { label: string; href: string; external?: boolean };
+    }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="kw-playbook" data-tabs>
+    <div
+        class="kw-playbook__list"
+        role="tablist"
+        aria-label="Working practices"
+        aria-orientation="vertical"
+    >
+        {items.map((item, i) => (
+            <button
+                class="kw-playbook__tab"
+                type="button"
+                role="tab"
+                id={`play-tab-${item.id}`}
+                aria-controls={`play-${item.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+            >
+                {item.title}
+                <span class="kw-arrow" aria-hidden="true">
+                    →
+                </span>
+            </button>
+        ))}
+    </div>
+    <div class="kw-stack" style="--space: var(--kw-s4)">
+        {items.map((item) => (
+            <div
+                class="kw-playbook__panel"
+                id={`play-${item.id}`}
+                role="tabpanel"
+                aria-labelledby={`play-tab-${item.id}`}
+            >
+                <h3>{item.title}</h3>
+                <p class="kw-playbook__summary">{item.summary}</p>
+                <ul class="kw-playbook__points">
+                    {item.points.map((point) => (
+                        <li>{point}</li>
+                    ))}
+                </ul>
+                <a class="kw-btn kw-btn--secondary" href={item.evidence.href}>
+                    {item.evidence.label}{' '}
+                    <span class="kw-arrow" aria-hidden="true">
+                        {item.evidence.external ? '↗' : '→'}
+                    </span>
+                </a>
+            </div>
+        ))}
+    </div>
+</div>
