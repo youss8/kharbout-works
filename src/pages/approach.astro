@@ -1,12 +1,14 @@
 ---
 /*
- * Approach (T2 Index): how Youssef works on a team, as the playbook, and what the team gains.
+ * Approach (T2 Index): how Youssef works on a team, as a film strip of six frames, and what the
+ * team gains. Each frame's title fills with ink as it is read (.ap-strip in scenes.css).
  * Copy comes from src/data/home.json.
  */
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import PageHead from '../components/kw/PageHead.astro';
-import Playbook from '../components/kw/Playbook.astro';
 import content from '../data/home.json';
+
+const pad = (number: number) => String(number).padStart(2, '0');
 ---
 
 <BaseLayout
@@ -19,23 +21,56 @@ import content from '../data/home.json';
             title="What changes on a team when I join it"
             lead="Good code is the minimum. These are the habits I bring with it, each one backed by something on this site you can open."
         />
-        <section class="kw-section" aria-label="Working practices">
-            <Playbook items={content.playbook} />
-        </section>
-        <section class="kw-section" aria-labelledby="gain-h">
+    </div>
+    <section class="ap-strip" aria-label="Working practices">
+        {content.playbook.map((item, index) => (
+            <article
+                class="ap-frame"
+                id={`habit-${item.id}`}
+                data-scrub="view"
+                aria-labelledby={`habit-${item.id}-h`}
+            >
+                <p class="ap-frame__no">{`${pad(index + 1)} / ${pad(content.playbook.length)}`}</p>
+                <h2 class="ap-frame__title" id={`habit-${item.id}-h`}>
+                    {item.title}
+                </h2>
+                <div class="ap-frame__body">
+                    <p class="ap-frame__sum">{item.summary}</p>
+                    <div class="ap-frame__more">
+                        <ul class="ap-frame__points" role="list">
+                            {item.points.map((point) => (
+                                <li>{point}</li>
+                            ))}
+                        </ul>
+                        <a class="kw-runlink" href={item.evidence.href}>
+                            {item.evidence.label}{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                {'external' in item.evidence && item.evidence.external ? '↗' : '→'}
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        ))}
+    </section>
+    {/* The band: what the six habits add up to for the team. */}
+    <section class="kw-band" aria-labelledby="gain-h">
+        <div class="kw-wrap">
             <div class="kw-sechead">
                 <div>
                     <p class="kw-eyebrow">The result</p>
-                    <h2 id="gain-h">What a team gains</h2>
+                    <h2 id="gain-h" data-rise>
+                        What a team gains
+                    </h2>
                 </div>
-                <a class="kw-btn kw-btn--ghost" href="/systems/">
+                <a class="kw-runlink" href="/systems/">
                     See it in the work{' '}
                     <span class="kw-arrow" aria-hidden="true">
                         →
                     </span>
                 </a>
             </div>
-            <ul class="kw-values" role="list">
+            <ul class="kw-values kw-values--no" role="list">
                 {content.values.map((value) => (
                     <li>
                         <h3>{value.title}</h3>
@@ -43,6 +78,6 @@ import content from '../data/home.json';
                     </li>
                 ))}
             </ul>
-        </section>
-    </div>
+        </div>
+    </section>
 </BaseLayout>

@@ -27,7 +27,7 @@ const choices = labProjects.map(({ id, title }) => ({ id, label: projectActions[
     description="Four personal, unshipped prototypes: a date planner, a habit tracker, a landing page study and a meal configurator, each with a working demo on sample data."
 >
     <div class="kw-wrap kw-catalogue-page kw-lab">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -42,15 +42,16 @@ const choices = labProjects.map(({ id, title }) => ({ id, label: projectActions[
                 shipped. Each one has a working demo with sample data.
             </p>
         </header>
-        <div class="kw-lab__picker">
+        <div class="kw-lab__picker" id="lab-switchboard" data-scrub="view">
             <WorkbenchPicker label="Choose a prototype" items={choices}>
                 <div class="kw-stack kw-lab__panels">
-                    {labProjects.map((project) => {
+                    {labProjects.map((project, index) => {
                         const Demo = demos[project.id as keyof typeof demos];
                         return (
                             <article
                                 id={project.id}
                                 class="kw-lab__entry"
+                                data-exp={String(index + 1).padStart(2, '0')}
                                 data-picker-panel
                                 tabindex="-1"
                                 aria-labelledby={project.id + '-title'}

@@ -21,6 +21,7 @@ import {
 } from '../../../lib/prompt-builder/model';
 import { modelProfiles } from '../../../lib/prompt-builder/profiles';
 import { presets, workflows } from '../../../lib/prompt-builder/workflows';
+import '../../../styles/kw/pages/workspace.css';
 import '../../../styles/prompt-builder.css';
 
 export function getStaticPaths() {
@@ -40,7 +41,7 @@ export function getStaticPaths() {
         x-on:hashchange.window="cloud.followLink()"
         x-on:beforeunload.window="guardNavigation($event)"
     >
-        <header class="kw-pagehead kw-pagehead--compact builder-intro">
+        <header class="kw-pagehead kw-pagehead--compact ws-head builder-intro">
             <nav
                 class="kw-crumbs"
                 aria-label="Breadcrumb"
@@ -57,6 +58,9 @@ export function getStaticPaths() {
                     </li>
                 </ol>
             </nav>
+            <p class="ws-head__slate" aria-hidden="true">
+                <b>{'{ }'}</b>
+            </p>
             <h1 x-text="t.title">Build a prompt</h1>
             <p class="kw-muted" x-text="t.intro">
                 Start with a task. Add what the assistant needs to know, then edit and export your

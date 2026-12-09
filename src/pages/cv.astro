@@ -194,6 +194,7 @@ const contactRows = [
 
         <article
             class="kw-doc cv-sheet"
+            data-scrub="view"
             lang="en"
             x-bind:lang="dach ? 'de' : 'en'"
             aria-labelledby="cv-name"
@@ -482,7 +483,7 @@ const contactRows = [
                 </p>
             </section>
 
-            <section id="contact" aria-labelledby="contact-h">
+            <section class="kw-band kw-band--panel" id="contact" aria-labelledby="contact-h">
                 <h2 id="contact-h" x-text={localized('Contact', 'Kontakt')}>
                     Contact
                 </h2>

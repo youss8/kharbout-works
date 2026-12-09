@@ -18,6 +18,8 @@ const templates = await Promise.all(
 const register = entries.map(({ data }) => ({ id: data.id, category: data.category }));
 const categories = [...new Set(register.map((row) => row.category))];
 const formatLabels: Record<string, string> = { md: 'Markdown', json: 'JSON Schema' };
+const sheetNo = (index: number) =>
+    String(index + 1).padStart(2, '0') + ' / ' + String(entries.length).padStart(2, '0');
 const browserState = `{
     items: ${JSON.stringify(register)}, category: '', chosen: ${JSON.stringify(register[0]?.id ?? '')},
     get matches() { return this.items.filter(item => !this.category || item.category === this.category); },
@@ -42,7 +44,7 @@ const browserState = `{
     description="Reusable architecture, operations, planning and technical handover blueprints with Markdown and schema downloads."
 >
     <div class="kw-wrap kw-catalogue-page">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -104,6 +106,38 @@ const browserState = `{
             x-on:hashchange.window="fromHash()"
             x-on:popstate.window="fromHash()"
         >
+            <nav class="tp-deck" aria-label="Template sheets" data-scrub="view">
+                <p class="tp-deck__cue">
+                    <span>The drafting table</span>
+                    <span>Pick up a sheet</span>
+                </p>
+                <ol role="list">
+                    {entries.map(({ data }, index) => (
+                        <li
+                            style={`--i: ${index}`}
+                            x-bind:data-off={`category && category !== ${JSON.stringify(data.category)} ? '' : null`}
+                        >
+                            <a
+                                href={'#' + data.id}
+                                x-bind:aria-current={`chosen === ${JSON.stringify(data.id)} ? 'true' : null`}
+                                x-on:click={`chosen = ${JSON.stringify(data.id)}; $nextTick(() => document.getElementById(chosen)?.scrollIntoView())`}
+                            >
+                                <span class="tp-deck__no">Sheet {sheetNo(index)}</span>
+                                <strong>{data.title}</strong>
+                                <span class="tp-deck__sum">{data.summary}</span>
+                                <span class="tp-deck__meta">
+                                    <span>{data.category}</span>
+                                    <span>
+                                        {data.formats
+                                            .map((format) => formatLabels[format] ?? format)
+                                            .join(' + ')}
+                                    </span>
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ol>
+            </nav>
             <section class="kw-filterbar" aria-label="Filter templates" x-cloak>
                 <div class="kw-filterbar__group" role="group" aria-labelledby="template-category">
                     <span id="template-category">Category</span>
@@ -154,7 +188,7 @@ const browserState = `{
                     </ResourceIndex>
                 </aside>
                 <div class="template-reader kw-register__main">
-                    {templates.map(({ entry, Content, schema, raw }) => {
+                    {templates.map(({ entry, Content, schema, raw }, index) => {
                         const { data } = entry;
                         const views = [
                             'Rendered preview',
@@ -166,6 +200,7 @@ const browserState = `{
                             <article
                                 id={data.id}
                                 class="kw-reader kw-register-entry"
+                                data-sheet={sheetNo(index)}
                                 tabindex="-1"
                                 aria-labelledby={data.id + '-title'}
                                 x-data={state}

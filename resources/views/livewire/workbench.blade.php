@@ -11,7 +11,7 @@
     {{-- src/lib/kw splits the headline and reveals these cards, so Livewire leaves them alone. --}}
     <div wire:ignore>
         <div class="kw-wrap pb-16">
-            <header class="kw-pagehead">
+            <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
                 <p class="kw-eyebrow">Toolbox</p>
                 <h1>Everything you can take and reuse</h1>
                 <p class="kw-lead">Kits, developer tools, templates, prompts and side projects in six groups. Copy anything here into your own project.</p>
@@ -41,10 +41,22 @@
             </section>
         </div>
 
+        {{-- The index wall: the six names stand beside the groups as a sticky index (.tb-wall in scenes.css). --}}
+        <div class="tb-wall">
+        <nav class="tb-rail" aria-label="Jump to a group" data-spy>
+            <p class="kw-eyebrow">Six groups</p>
+            <ol role="list">
+                @foreach ($toolbox['groups'] as $group)
+                    <li><a href="#{{ $group['id'] }}"><span aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>{{ $group['name'] }}</a></li>
+                @endforeach
+            </ol>
+        </nav>
+        <div class="tb-groups">
         @foreach ($toolbox['groups'] as $group)
             <section @class(['kw-section', 'kw-section--band' => $loop->odd]) id="{{ $group['id'] }}" aria-labelledby="{{ $group['id'] }}-h">
                 <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
                     <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+                        <span class="kw-bignum" aria-hidden="true">{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
                         <p class="kw-door__count">{{ $group['count'] }}</p>
                         <h2 id="{{ $group['id'] }}-h">{{ $group['name'] }}</h2>
                         <p class="kw-muted">{{ $group['summary'] }}</p>
@@ -67,6 +79,8 @@
                 </div>
             </section>
         @endforeach
+        </div>
+        </div>
     </div>
 
     {{-- data-no-reveal: the motion engine must not add reveal classes to markup Livewire morphs. --}}

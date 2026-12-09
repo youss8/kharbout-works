@@ -17,7 +17,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
     description="Browse skill guides by task, check what each one requires and try a worked example prompt."
 >
     <div class="kw-wrap kw-catalogue-page">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -49,7 +49,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
         </header>
 
         <div class="kw-skills" id="guides">
-            <section class="kw-filterbar" aria-label="Filter guides">
+            <section class="kw-filterbar kw-band kw-band--panel" aria-label="Filter guides">
                 <div class="kw-filterbar__row" id="search-tools" hidden>
                     <div class="kw-field kw-filterbar__grow">
                         <label for="guide-query">Search guides</label>
@@ -128,6 +128,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                         id={group.id}
                         class="kw-stack kw-skills__group"
                         data-group={group.id}
+                        data-scrub="view"
                         aria-labelledby={'title-' + group.id}
                     >
                         <div class="kw-skills__grouphead">
@@ -136,6 +137,9 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                             </h2>
                             <span class="kw-door__count" data-group-count>
                                 {group.guides.length} guides
+                            </span>
+                            <span class="kw-skills__tally" data-group-tally aria-hidden="true">
+                                {group.guides.length}
                             </span>
                         </div>
                         <ul class="kw-cards kw-skills__list" role="list">
@@ -288,6 +292,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
     const groups = [...directory.querySelectorAll<HTMLElement>('[data-group]')].map((section) => ({
         section,
         total: section.querySelector<HTMLElement>('[data-group-count]')!,
+        tally: section.querySelector<HTMLElement>('[data-group-tally]')!,
         rows: [...section.querySelectorAll('li')].map((row) => ({
             row,
             agents: JSON.parse(row.dataset.agents!) as string[],
@@ -306,7 +311,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
     function filter() {
         const terms = normalize(query.value).split(' ').filter(Boolean);
         let matches = 0;
-        for (const { section, total, rows } of groups) {
+        for (const { section, total, tally, rows } of groups) {
             const inTopic = !select.value || section.dataset.group === select.value;
             let visible = 0;
             for (const { row, text, agents } of rows) {
@@ -324,6 +329,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
             }
             section.hidden = visible === 0;
             total.textContent = plural(visible);
+            tally.textContent = String(visible);
             matches += visible;
         }
         for (const link of topics) {

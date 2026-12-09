@@ -66,7 +66,7 @@ kpi.method = 'naive';
         </style>
     </noscript>
     <div class="kw-wrap pb-16">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <p class="kw-eyebrow">Toolbox</p>
             <h1>Everything you can take and reuse</h1>
             <p class="kw-lead">
@@ -114,39 +114,61 @@ kpi.method = 'naive';
         </section>
     </div>
 
-    {groups.map((group, index) => (
-        <section
-            class:list={['kw-section', { 'kw-section--band': index % 2 === 0 }]}
-            id={group.id}
-            aria-labelledby={group.id + '-h'}
-        >
-            <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
-                <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
-                    <p class="kw-door__count">{group.count}</p>
-                    <h2 id={group.id + '-h'}>{group.name}</h2>
-                    <p class="kw-muted">{group.summary}</p>
-                </div>
-                <div class="kw-cards" style="--min: 16rem">
-                    {group.items.map((item) => (
-                        <article class="kw-card">
-                            <div class="kw-card__meta">
-                                <span class="kw-eyebrow">{item.eyebrow}</span>
-                                <span class={'kw-evidence kw-evidence--' + item.evidence}>
-                                    {evidence[item.evidence]}
-                                </span>
-                            </div>
-                            <h3 class="kw-card__title kw-card__title--sm">
-                                <a class="kw-card__link" id={item.id} href={item.href}>
-                                    {item.title}
-                                </a>
-                            </h3>
-                            <p class="kw-card__text">{item.text}</p>
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
-    ))}
+    {/* The index wall: on a wide screen the six names stand beside the groups as a sticky index,
+        and src/lib/kw/scrub.ts lights the one being read (.tb-wall in scenes.css). */}
+    <div class="tb-wall">
+        <nav class="tb-rail" aria-label="Jump to a group" data-spy>
+            <p class="kw-eyebrow">Six groups</p>
+            <ol role="list">
+                {groups.map(({ id, name }, index) => (
+                    <li>
+                        <a href={'#' + id}>
+                            <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                            {name}
+                        </a>
+                    </li>
+                ))}
+            </ol>
+        </nav>
+        <div class="tb-groups">
+            {groups.map((group, index) => (
+                <section
+                    class:list={['kw-section', { 'kw-section--band': index % 2 === 0 }]}
+                    id={group.id}
+                    aria-labelledby={group.id + '-h'}
+                >
+                    <div class="kw-wrap kw-split" style="--cols: 4fr 8fr">
+                        <div class="kw-stack kw-aside" style="--space: var(--kw-s3)">
+                            <span class="kw-bignum" aria-hidden="true">
+                                {String(index + 1).padStart(2, '0')}
+                            </span>
+                            <p class="kw-door__count">{group.count}</p>
+                            <h2 id={group.id + '-h'}>{group.name}</h2>
+                            <p class="kw-muted">{group.summary}</p>
+                        </div>
+                        <div class="kw-cards" style="--min: 16rem">
+                            {group.items.map((item) => (
+                                <article class="kw-card">
+                                    <div class="kw-card__meta">
+                                        <span class="kw-eyebrow">{item.eyebrow}</span>
+                                        <span class={'kw-evidence kw-evidence--' + item.evidence}>
+                                            {evidence[item.evidence]}
+                                        </span>
+                                    </div>
+                                    <h3 class="kw-card__title kw-card__title--sm">
+                                        <a class="kw-card__link" id={item.id} href={item.href}>
+                                            {item.title}
+                                        </a>
+                                    </h3>
+                                    <p class="kw-card__text">{item.text}</p>
+                                </article>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            ))}
+        </div>
+    </div>
 
     <section
         class="kw-section kw-section--band"

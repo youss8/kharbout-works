@@ -4,6 +4,8 @@
 @import '../../src/styles/kw/shell.css';
 @import '../../src/styles/kw/home.css';
 @import '../../src/styles/kw/film.css';
+@import '../../src/styles/kw/reel.css';
+@import '../../src/styles/kw/scenes.css';
 @import '../../src/styles/kw/motion.css';
 @import '../../src/styles/ask-palette.css';
 @import '../../src/content/vault/status-gate-lifecycle/style.css';

@@ -24,7 +24,7 @@ const sample = toCsv([
     title="KPI Report Check"
     description="Check your KPI data, compare pooled and equal-site rates, and download a record-by-record validation report. CSV processing stays in your browser."
 >
-    <div class="kw-wrap kw-wrap--wide">
+    <div class="kw-wrap kw-wrap--wide ws-page">
         <WorkspaceHead
             title="KPI Report Check"
             description="See which site returns contribute to your KPI before you publish the report."
@@ -32,14 +32,20 @@ const sample = toCsv([
                 { label: 'Toolbox', href: '/workbench/' },
                 { label: 'Operations templates', href: '/templates/' },
             ]}
+            slate="%"
         >
             <span class="kw-evidence kw-evidence--synthetic">Sample data</span>
             <span class="kw-small">Your CSV is processed in your browser.</span>
             <a class="kw-small" href="/systems/03-portfolio-kpi-engine/#kpi-cockpit">
                 See the retention sample in the KPI cockpit
             </a>
+            <ol slot="strip" class="ws-strip ws-strip--ledger" aria-label="What this check does">
+                <li>Check your KPI data</li>
+                <li>Compare pooled and equal-site rates</li>
+                <li>Download a record-by-record validation report</li>
+            </ol>
         </WorkspaceHead>
-        <div class="kw-workspace">
+        <div class="kw-workspace ws-sheet">
             <noscript>
                 <p class="kw-callout">
                     This checker needs JavaScript to read and validate your CSV.

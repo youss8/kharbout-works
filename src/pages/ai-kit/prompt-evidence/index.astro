@@ -52,7 +52,7 @@ const difference = (value: number) =>
     description="Inspect English and Arabic prompt comparisons across Codex, Qwen and Claude Code. Read both inputs, the scoring rubric and the recorded results."
 >
     <div class="kw-wrap kw-catalogue-page">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -78,7 +78,63 @@ const difference = (value: number) =>
             </div>
         </header>
 
-        <section class="kw-stack" aria-labelledby="results-heading" style="--space: var(--kw-s4)">
+        <div
+            class="ev-board kw-band kw-band--panel"
+            role="img"
+            aria-label="Chart of the recorded scores. The table that follows holds the same figures."
+            data-scrub="view"
+        >
+            <p class="ev-board__key" aria-hidden="true">
+                <span>The scoreboard</span>
+                <span>
+                    <i data-bar="plain" />
+                    Plain request
+                </span>
+                <span>
+                    <i data-bar="built" />
+                    Structured prompt
+                </span>
+            </p>
+            <ol class="ev-board__rows" role="list" aria-hidden="true">
+                {runs.map(({ assistant, language, scores }, index) => {
+                    const change = scores.builder - scores.plain;
+                    return (
+                        <li
+                            data-change={Math.sign(change)}
+                            style={`--i: ${index}; --plain: ${(scores.plain / scores.checks).toFixed(4)}; --built: ${(scores.builder / scores.checks).toFixed(4)}`}
+                        >
+                            <p class="ev-board__who">
+                                <b>{assistant}</b>
+                                <span>{language}</span>
+                            </p>
+                            <div class="ev-board__bars">
+                                <span class="ev-bar" data-bar="plain">
+                                    <i />
+                                    <b>
+                                        {scores.plain}/{scores.checks}
+                                    </b>
+                                </span>
+                                <span class="ev-bar" data-bar="built">
+                                    <i />
+                                    <b>
+                                        {scores.builder}/{scores.checks}
+                                    </b>
+                                </span>
+                            </div>
+                            <p class="ev-board__delta">
+                                {change === 0 ? '0' : (change > 0 ? '+' : '−') + Math.abs(change)}
+                            </p>
+                        </li>
+                    );
+                })}
+            </ol>
+        </div>
+
+        <section
+            class="kw-stack ev-record"
+            aria-labelledby="results-heading"
+            style="--space: var(--kw-s4)"
+        >
             <h2 id="results-heading">Recorded results</h2>
             <div class="kw-scroll" tabindex="0" role="region" aria-label="Benchmark scores">
                 <table class="kw-table">

@@ -541,3 +541,86 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+/* ---------- The frame: a composing desk ----------
+   The page opens on the workspace slate (ws-head), the section links become a numbered rail in
+   the opposite theme, and the prompt panel's head is set as the head of a proof. Only the frame
+   changes: every field, button and panel body below keeps its place and its styles. */
+.builder-stations.kw-toolbar {
+    gap: 0 var(--kw-s2);
+    padding: var(--kw-s2) var(--kw-s3);
+    border: 0;
+    border-radius: 16px;
+    background: var(--kw-ink);
+    counter-reset: builder-station;
+}
+
+.builder-stations a {
+    gap: var(--kw-s2);
+    align-items: baseline;
+    padding-block: var(--kw-s3);
+    border-radius: 10px;
+    color: var(--kw-paper);
+    counter-increment: builder-station;
+    font: 700 var(--kw-text-md) / 1.2 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.01em;
+    transition:
+        background-color var(--kw-fast) var(--kw-ease),
+        color var(--kw-fast) var(--kw-ease);
+}
+
+.builder-stations a::before {
+    content: counter(builder-station, decimal-leading-zero);
+    color: color-mix(in srgb, var(--kw-signal) 72%, var(--kw-paper));
+    font: 500 var(--kw-text-xs) / 1 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+
+.builder-stations a:hover {
+    background: color-mix(in srgb, var(--kw-paper) 14%, var(--kw-ink));
+}
+
+.builder-stations a:focus-visible {
+    outline-color: var(--kw-paper);
+}
+
+.builder-panel {
+    border-radius: 20px;
+}
+
+.builder-panel-head {
+    padding: var(--kw-s4) var(--kw-s5);
+}
+
+.builder-panel-head h2 {
+    gap: var(--kw-s3);
+    font: 700 clamp(1.3rem, 1.15rem + 0.7vw, 1.75rem) / 1.05 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+}
+
+.builder-panel-head h2 svg {
+    color: var(--kw-signal-strong);
+}
+
+/* The prompt is the product of the page, so its head is the dark one. */
+@media screen {
+    .builder-output .builder-panel-head {
+        --kw-paper: var(--kw0-ink);
+        --kw-ink: var(--kw0-paper);
+        --kw-surface: color-mix(in srgb, var(--kw0-ink) 90%, var(--kw0-paper));
+        --kw-sunken: color-mix(in srgb, var(--kw0-ink) 82%, black);
+        --kw-ink-2: color-mix(in srgb, var(--kw0-paper) 84%, var(--kw0-ink));
+        --kw-line: color-mix(in srgb, var(--kw0-paper) 18%, var(--kw0-ink));
+        --kw-line-strong: color-mix(in srgb, var(--kw0-paper) 36%, var(--kw0-ink));
+        --kw-control: color-mix(in srgb, var(--kw0-paper) 56%, var(--kw0-ink));
+        --kw-signal-strong: color-mix(in srgb, var(--kw0-signal) 72%, var(--kw0-paper));
+        border-block-end: 0;
+        background: var(--kw-paper);
+        color: var(--kw-ink);
+    }
+    .builder-output .builder-panel-head h2 {
+        color: var(--kw-ink);
+    }
+}

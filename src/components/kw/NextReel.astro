@@ -1,0 +1,24 @@
+---
+/*
+ * The closing card of every inner page: the next of the five destinations, set as large as the
+ * home page's last scene. BaseLayout places it at the foot of main, where it meets the footer
+ * curtain. The home film has its own last scene and does not use it.
+ * resources/views/components/kw/next.blade.php renders the same markup for the Laravel pages.
+ */
+import { reelOf } from '../../lib/kw/reel';
+
+const reel = reelOf(Astro.url.pathname);
+---
+
+{reel && (
+    <a class="kw-next no-print" href={reel.next.href} data-next-reel>
+        <span class="kw-next__kicker">{`Next · ${reel.next.no} / 05`}</span>
+        <span class="kw-next__title">
+            {reel.next.label}
+            <span class="kw-next__arrow" aria-hidden="true">
+                →
+            </span>
+        </span>
+        <span class="kw-next__line">{reel.next.line}</span>
+    </a>
+)}

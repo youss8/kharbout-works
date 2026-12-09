@@ -1,9 +1,10 @@
 ---
 /*
- * A flagship case study, following docs/design/redesign/case-study.html: the pinned page header
- * (M5) with the sheet sliding over it, a contents aside, then workflows, contribution, decisions,
- * the team maintenance example, outcomes and the technical reference. Every line comes from the
- * system's mdx entry; `copy` only adds the sentence-case title and the study's screen.
+ * A flagship case study, cut like a short documentary about one system: the title card, the cut
+ * (CaseCut: before, the product screen, after), then the scenes beside a chapter list: workflows,
+ * contribution (drawn, then built), decisions, the toughest problem, the team maintenance example,
+ * outcomes and the technical reference. [slug].astro closes it with the credits. Every line comes
+ * from the system's mdx entry; `copy` only adds the sentence-case title, the outcome and the screens.
  * Slots: `workflows` (SystemSandboxes) and the default slot (the mdx technical reference).
  * The layout classes live in src/styles/kw/pages/case-study.css.
  */
@@ -11,6 +12,7 @@ import type { CollectionEntry } from 'astro:content';
 import Evidence from '../kw/Evidence.astro';
 import PageHead from '../kw/PageHead.astro';
 import Screen from '../kw/Screen.astro';
+import CaseCut from './CaseCut.astro';
 import SectionRail from './SectionRail.astro';
 import type { CaseFileCopy } from '../../data/case-files';
 
@@ -46,10 +48,11 @@ const contribution: [string, string[]][] = [
 ];
 ---
 
-<div class="kw-pinwrap">
-    <div class="kw-pin">
+<div class="cs-film">
+    <div class="cs-title">
         <PageHead
             class="kw-wrap kw-casehead"
+            data-slate={data.code}
             crumbs={[{ label: 'Work', href: '/systems/' }, { label: copy.title }]}
             eyebrow={copy.eyebrow}
         >
@@ -102,7 +105,14 @@ const contribution: [string, string[]][] = [
         </PageHead>
     </div>
 
-    <div class="kw-sheet">
+    <CaseCut
+        code={data.code}
+        first={{ label: 'Before', text: opening.trim() || data.subtitle }}
+        second={{ label: 'After', text: copy.outcome }}
+        screen={copy.indexScreen}
+    />
+
+    <div class="cs-reel">
         <div class="kw-wrap kw-with-aside kw-case">
             <SectionRail class="kw-aside kw-noprint" links={chapters} />
             <article id="case-body" class="kw-stack" style="--space: var(--kw-s8)">
@@ -110,9 +120,17 @@ const contribution: [string, string[]][] = [
 
                 <section id="scope" class="kw-stack" aria-labelledby="contribution-heading">
                     <h2 id="contribution-heading">What I designed and built</h2>
-                    <div class="kw-cards" style="--min: 18rem">
-                        {contribution.map(([heading, items]) => (
-                            <section class="kw-card">
+                    <div class="cs-made">
+                        {contribution.map(([heading, items], index) => (
+                            <section
+                                class:list={[
+                                    'cs-made__col',
+                                    index === 1 && 'cs-made__col--built kw-band kw-band--panel',
+                                ]}
+                            >
+                                <p class="cs-made__step" aria-hidden="true">
+                                    {index === 0 ? 'The plan' : 'The build'}
+                                </p>
                                 <h3>{heading}</h3>
                                 <ul class="kw-case__list">
                                     {items.map((item) => (
@@ -147,6 +165,21 @@ const contribution: [string, string[]][] = [
                             </section>
                         ))}
                     </div>
+                </section>
+
+                <section
+                    id="toughest"
+                    class="cs-tough kw-band kw-band--panel"
+                    aria-labelledby="toughest-heading"
+                >
+                    <h2 id="toughest-heading">Toughest problem</h2>
+                    <p class="cs-tough__line">{data.toughestProblemSummary}</p>
+                    <a class="kw-runlink" href="#modeling">
+                        Read the data modeling{' '}
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↓
+                        </span>
+                    </a>
                 </section>
 
                 {maintenance && (

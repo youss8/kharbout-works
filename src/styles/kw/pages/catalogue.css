@@ -741,3 +741,1135 @@
 .kw-lab__callout {
     margin-block-start: var(--kw-s7);
 }
+
+/* ==========================================================================
+   Set pieces. One per page, each drawn from what the page holds. Rules outside
+   `.kw-scrub` are the resting layout; src/lib/kw/scrub.ts supplies --p.
+
+     Skills directory  .kw-skills     the stacks: a dark desk that stays in reach, chapters at size
+     Skill guide       .kw-skill      the cue sheet: numbered cues and a prompt that prints on a stage
+     Templates         .tp-deck       the drafting table: five sheets dealt from a pile
+     AI toolkit        .ak-compile    the compile: a template line whose slots fill with values
+     Prompt Evidence   .ev-board      the scoreboard: both scores drawn as bars that run to their mark
+     R&D lab           .kw-lab        the switchboard: four outlined lines, the chosen one inked
+   ========================================================================== */
+
+/* ---------- Skills directory: the stacks ----------
+   The chapter titles keep their own case: the directory spec reads them back as written. */
+.kw-skills > .kw-filterbar.kw-band {
+    padding: var(--kw-s5);
+    border: 0;
+    background: var(--kw-paper);
+    box-shadow: none;
+}
+.kw-skills .kw-results {
+    align-items: end;
+    padding-block: var(--kw-s5) var(--kw-s4);
+}
+.kw-skills__count {
+    font: 800 clamp(2rem, 1.2rem + 2.6vw, 3.5rem) / 0.9 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+}
+.kw-skills__groups {
+    counter-reset: sk-chapter;
+    --space: clamp(4rem, 10vh, 7rem);
+}
+.kw-skills__group {
+    counter-increment: sk-chapter;
+    --space: var(--kw-s6);
+}
+.kw-skills__grouphead {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: var(--kw-s3) var(--kw-s5);
+    padding-block: var(--kw-s5) var(--kw-s5);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.kw-skills__grouphead::before {
+    content: 'Chapter ' counter(sk-chapter, decimal-leading-zero);
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-skills__grouphead h2 {
+    grid-column: 1;
+    max-inline-size: 12ch;
+    font: 800 clamp(2.5rem, 1rem + 5.4vw, 6rem) / 0.88 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.kw-skills__grouphead .kw-door__count {
+    grid-column: 1;
+    color: var(--kw-ink-3);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-skills__tally {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: end;
+    color: var(--kw-paper);
+    font: 800 clamp(4.5rem, 2rem + 9vw, 10rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 38%, var(--kw-paper));
+    paint-order: stroke fill;
+    pointer-events: none;
+    user-select: none;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+.kw-skills__group:hover .kw-skills__tally,
+.kw-skills__group:focus-within .kw-skills__tally {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+.kw-skills[data-compact] .kw-skills__list {
+    border-radius: 20px;
+}
+@media (min-width: 1024px) {
+    /* The desk: every control in one dark column that stays on screen beside the chapters. */
+    .kw-skills {
+        display: grid;
+        grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+        column-gap: clamp(2rem, 4vw, 4.5rem);
+        align-items: start;
+    }
+    .kw-skills > * {
+        grid-column: 2;
+        min-inline-size: 0;
+    }
+    .kw-skills > .kw-filterbar.kw-band {
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        top: calc(72px + var(--kw-s5));
+        max-block-size: calc(100svh - 72px - 2 * var(--kw-s5));
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+    .kw-skills .kw-results {
+        padding-block-start: 0;
+    }
+    .kw-skills .kw-filterbar__row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .kw-skills .kw-filterbar__row > * {
+        flex: none;
+    }
+    .kw-skills__chips {
+        display: grid;
+        gap: 0;
+        border-block-start: 1px solid var(--kw-line-strong);
+    }
+    .kw-skills__chips .kw-chip {
+        justify-content: space-between;
+        min-height: 40px;
+        padding-inline: var(--kw-s2);
+        border: 0;
+        border-block-end: 1px solid var(--kw-line);
+        border-radius: 0;
+        background: none;
+        color: var(--kw-ink-2);
+        font-weight: 600;
+        transition:
+            color var(--kw-base) var(--kw-ease),
+            padding var(--kw-slow) var(--kw-reel-ease);
+    }
+    .kw-skills__chips .kw-chip:hover {
+        color: var(--kw-ink);
+        padding-inline-start: var(--kw-s3);
+    }
+    .kw-skills__chips .kw-chip[aria-current='true'] {
+        padding-inline-start: var(--kw-s4);
+        border-color: var(--kw-line);
+        background: none;
+        color: var(--kw-ink);
+        box-shadow: inset 4px 0 0 var(--kw-signal);
+    }
+    .kw-skills__chips .kw-chip[aria-current='true'] .kw-count {
+        color: var(--kw-signal-strong);
+        opacity: 1;
+    }
+}
+/* The chapter opens as it comes on screen: its rule is drawn, its count settles, its cards rise. */
+.kw-scrub .kw-skills__grouphead::after {
+    content: '';
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--kw-signal);
+    transform: scaleX(clamp(0, calc((var(--p, 0) - 0.04) * 3.2), 1));
+    transform-origin: 0 50%;
+}
+.kw-scrub .kw-skills__grouphead:dir(rtl)::after {
+    transform-origin: 100% 50%;
+}
+.kw-scrub .kw-skills__tally {
+    transform: translate3d(0, calc((0.4 - min(var(--p, 0.4), 0.4)) * 9rem), 0);
+}
+.kw-scrub .kw-skills:not([data-compact]) .kw-skills__list {
+    opacity: clamp(0.001, calc(var(--p, 1) * 12 - 0.4), 1);
+    transform: translate3d(0, calc((1 - clamp(0, calc(var(--p, 1) * 7), 1)) * 3.5rem), 0);
+}
+
+/* ---------- Skill guide: the cue sheet ---------- */
+.kw-skill__call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--kw-s2) var(--kw-s3);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-skill__call code {
+    color: var(--kw-ink);
+    font: 500 clamp(1.05rem, 0.9rem + 0.7vw, 1.5rem) / 1.2 var(--kw-font-mono);
+    letter-spacing: 0;
+    text-transform: none;
+    overflow-wrap: anywhere;
+}
+.kw-skill__call code::after {
+    content: '';
+    display: inline-block;
+    width: 0.55em;
+    height: 1em;
+    margin-inline-start: 0.2em;
+    vertical-align: text-bottom;
+    background: var(--kw-signal);
+}
+.kw-skill__main {
+    counter-reset: sk-cue;
+}
+.kw-skill__main > section {
+    counter-increment: sk-cue;
+    position: relative;
+}
+.kw-skill__main > section:not(.kw-skill__stage) {
+    padding-block-start: var(--kw-s6);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+/* Each part of the guide is a cue, numbered as large as the home page numbers its scenes. */
+.kw-skill__main > section::before {
+    content: counter(sk-cue, decimal-leading-zero);
+    display: block;
+    color: var(--kw-paper);
+    font: 800 clamp(3.25rem, 2rem + 4vw, 5.5rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 38%, var(--kw-paper));
+    paint-order: stroke fill;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+.kw-skill__main > section:hover::before,
+.kw-skill__main > section:focus-within::before {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+.kw-skill__main > section > h2,
+.kw-skill__check h2 {
+    font: 700 clamp(1.9rem, 1.2rem + 2.4vw, 3rem) / 1 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.kw-skill__main #inputs > .kw-prose {
+    max-inline-size: 38ch;
+    font: 700 clamp(1.2rem, 1rem + 0.8vw, 1.6rem) / 1.25 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.015em;
+    color: var(--kw-ink);
+}
+.kw-skill__steps {
+    counter-reset: sk-step;
+    display: grid;
+    padding: 0;
+    list-style: none;
+    max-inline-size: none;
+}
+.kw-skill__steps li {
+    counter-increment: sk-step;
+    position: relative;
+    padding-block: var(--kw-s4);
+    padding-inline-start: 3rem;
+    border-block-start: 1px solid var(--kw-line);
+    font-size: var(--kw-text-lg);
+    line-height: 1.45;
+}
+.kw-skill__steps li + li {
+    margin-block-start: 0;
+}
+.kw-skill__steps li::before {
+    content: counter(sk-step, decimal-leading-zero);
+    position: absolute;
+    inset-block-start: calc(var(--kw-s4) + 0.45em);
+    inset-inline-start: 0;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+/* The stage: the one thing to take away, set on the opposite theme. */
+.kw-skill__stage.kw-band {
+    padding: var(--kw-s6) var(--kw-s5);
+}
+.kw-skill__stage .kw-code {
+    border-color: var(--kw-line);
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--kw-paper) 90%, black);
+}
+.kw-skill__print {
+    position: relative;
+}
+.kw-skill__stage .kw-skill__prompt {
+    padding: var(--kw-s5);
+    font-size: clamp(0.95rem, 0.86rem + 0.5vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--kw-ink);
+}
+.kw-skill__status {
+    color: var(--kw-ink);
+}
+/* The check is the line to leave with, so it is set as a statement. */
+.kw-callout.kw-skill__check {
+    gap: var(--kw-s4);
+    padding: var(--kw-s6) 0 0;
+    border-inline-start: 0;
+    border-radius: 0;
+    background: none;
+}
+.kw-skill__check p {
+    max-inline-size: 30ch;
+    padding-inline-start: var(--kw-s5);
+    border-inline-start: 4px solid var(--kw-signal);
+    font: 700 clamp(1.3rem, 1rem + 1.3vw, 2rem) / 1.14 var(--kw-font-display);
+    font-variation-settings: 'wdth' 86;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.kw-skill__panel {
+    border-radius: 20px;
+}
+@media (min-width: 640px) {
+    .kw-skill__stage.kw-band {
+        padding: var(--kw-s7);
+    }
+}
+@media (min-width: 1024px) {
+    .kw-with-aside.kw-skill__layout {
+        gap: clamp(2rem, 5vw, 5rem);
+    }
+    /* The numeral stands in its own gutter, beside the cue it counts. */
+    .kw-skill__main > section:not(.kw-skill__stage) {
+        padding-inline-start: 7rem;
+    }
+    .kw-skill__main > section:not(.kw-skill__stage)::before {
+        position: absolute;
+        inset-block-start: var(--kw-s6);
+        inset-inline-start: 0;
+    }
+}
+/* The prompt prints, top to bottom, as the stage comes on screen. A focused stage is printed in full. */
+.kw-scrub .kw-skill__stage {
+    --w: clamp(0, calc((var(--p, 1) - 0.12) * 3.6), 1);
+}
+.kw-scrub .kw-skill__stage:not(:focus-within) .kw-skill__prompt {
+    clip-path: inset(0 0 calc((1 - var(--w)) * 100%) 0);
+}
+.kw-scrub .kw-skill__stage:not(:focus-within) .kw-skill__print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-block-start: 2px solid var(--kw-signal);
+    opacity: clamp(0, calc((1 - var(--w)) * 30), 1);
+    transform: translate3d(0, calc(var(--w) * 100%), 0);
+    pointer-events: none;
+}
+
+/* ---------- Register pages: the index stays beside a long reader ---------- */
+@media (min-width: 761px) {
+    .kw-register__index {
+        position: sticky;
+        top: calc(72px + var(--kw-s5));
+        max-block-size: calc(100svh - 72px - 2 * var(--kw-s5));
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+}
+.kw-index {
+    border-radius: 20px;
+}
+.kw-index__head,
+.kw-index__toggle {
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-index__list a {
+    transition:
+        background-color var(--kw-base) var(--kw-ease),
+        padding var(--kw-slow) var(--kw-reel-ease);
+}
+.kw-index__list a[aria-current='true'] {
+    padding-inline-start: var(--kw-s4);
+    border-inline-start-color: var(--kw-signal-strong);
+}
+.kw-catalogue-page .kw-filterbar,
+.kw-catalogue-page .kw-reader {
+    border-radius: 20px;
+}
+
+.kw-index__reach {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s2);
+    inline-size: 100%;
+    min-block-size: 44px;
+    margin-block-end: var(--kw-s2);
+    padding: var(--kw-s2) var(--kw-s3);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-md);
+    background: var(--kw-paper);
+    color: var(--kw-ink-2);
+    font: 400 var(--kw-text-sm) / 1.3 var(--kw-font-body);
+    text-align: start;
+    cursor: text;
+}
+.kw-index__reach:hover {
+    border-color: var(--kw-ink);
+    color: var(--kw-ink);
+}
+@media (max-width: 760px) {
+    .kw-index__reach {
+        display: none;
+    }
+}
+
+/* ---------- Templates: the drafting table ---------- */
+.tp-deck {
+    padding-block: var(--kw-s5) var(--kw-s7);
+}
+.tp-deck__cue {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--kw-s2) var(--kw-s5);
+    margin-block-end: var(--kw-s5);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.tp-deck__cue span:first-child {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+}
+.tp-deck__cue span:first-child::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+/* Narrow screens: the sheets lie in a row that is swiped, and the page itself never moves sideways. */
+.tp-deck ol {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(78vw, 16rem);
+    gap: var(--kw-s4);
+    margin: 0;
+    padding: var(--kw-s3) 2px var(--kw-s4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    list-style: none;
+}
+.tp-deck li {
+    display: grid;
+    min-inline-size: 0;
+    scroll-snap-align: start;
+}
+.tp-deck a {
+    --tp-rule: color-mix(in srgb, var(--kw-ink) 6%, transparent);
+    position: relative;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--kw-s3);
+    min-block-size: 19rem;
+    padding: var(--kw-s5) var(--kw-s4) var(--kw-s4);
+    border: 1px solid var(--kw-line-strong);
+    border-radius: 4px;
+    background:
+        linear-gradient(to right, var(--tp-rule) 1px, transparent 1px) 0 0 / 1.25rem 1.25rem,
+        linear-gradient(to bottom, var(--tp-rule) 1px, transparent 1px) 0 0 / 1.25rem 1.25rem,
+        var(--kw-surface);
+    box-shadow: 0 24px 50px -34px color-mix(in srgb, black 50%, transparent);
+    color: var(--kw-ink);
+    text-decoration: none;
+    transition:
+        transform var(--kw-slow) var(--kw-reel-ease),
+        box-shadow var(--kw-slow) var(--kw-reel-ease),
+        border-color var(--kw-base) var(--kw-ease);
+}
+.tp-deck a::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: -1px;
+    height: 5px;
+    border-radius: 4px 4px 0 0;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--kw-slow) var(--kw-reel-ease);
+}
+.tp-deck a:hover::before,
+.tp-deck a[aria-current='true']::before {
+    transform: scaleX(1);
+}
+.tp-deck a:hover,
+.tp-deck a[aria-current='true'] {
+    border-color: var(--kw-ink);
+    transform: translateY(-8px);
+    box-shadow: 0 36px 60px -34px color-mix(in srgb, black 60%, transparent);
+}
+.tp-deck__no {
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.tp-deck strong {
+    font: 800 clamp(1.5rem, 1.2rem + 0.9vw, 2.1rem) / 0.95 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+}
+.tp-deck__sum {
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+    line-height: 1.45;
+}
+.tp-deck__meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--kw-s1) var(--kw-s3);
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line-strong);
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.tp-deck li[data-off] a {
+    opacity: 0.38;
+}
+@media (min-width: 1024px) {
+    .tp-deck ol {
+        grid-auto-flow: row;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: clamp(0.75rem, 1.4vw, 1.5rem);
+        padding: var(--kw-s4) 0;
+        overflow: visible;
+    }
+    /* The five sheets start as one pile and are dealt across the table as it comes up the screen. */
+    .kw-scrub .tp-deck li {
+        --s: clamp(0, calc((var(--p, 1) - 0.14) * 3.1), 1);
+        transform: translate3d(
+                calc((2 - var(--i)) * (1 - var(--s)) * 98%),
+                calc((1 - var(--s)) * (var(--i) - 2) * (var(--i) - 2) * 0.6rem),
+                0
+            )
+            rotate(calc((var(--i) - 2) * (1 - var(--s)) * 4.5deg));
+        will-change: transform;
+    }
+}
+/* The reader is the sheet that was picked up: ruled paper with its number in the corner. */
+.template-reader .kw-reader {
+    --tp-rule: color-mix(in srgb, var(--kw-ink) 5%, transparent);
+    position: relative;
+    border-color: var(--kw-line-strong);
+    border-radius: 6px;
+    background:
+        linear-gradient(to right, var(--tp-rule) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+        linear-gradient(to bottom, var(--tp-rule) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
+        var(--kw-surface);
+    box-shadow: 0 40px 80px -50px color-mix(in srgb, black 45%, transparent);
+}
+.template-reader .kw-reader[data-sheet]::before {
+    content: 'Sheet ' attr(data-sheet);
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    padding-block-end: var(--kw-s4);
+    border-block-end: 2px solid var(--kw-ink);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.template-reader .kw-reader h2 {
+    max-inline-size: 16ch;
+    font: 800 clamp(2.1rem, 1.2rem + 3.4vw, 4.25rem) / 0.9 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.template-reader .kw-reader-prose :is(th, td),
+.template-reader .kw-exportbar {
+    background-color: var(--kw-surface);
+}
+
+/* ---------- AI toolkit: the compile ---------- */
+.ak-compile.kw-band {
+    display: grid;
+    gap: clamp(1.5rem, 4vh, 3rem);
+    margin-block-end: var(--kw-s7);
+    padding: var(--kw-s6) var(--kw-s5);
+    overflow: clip;
+}
+.ak-compile__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s3) var(--kw-s5);
+}
+.ak-compile__head h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ak-compile__head h2::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.ak-compile__state {
+    display: grid;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ak-compile__state span {
+    grid-area: 1 / 1;
+    justify-self: end;
+    padding: var(--kw-s1) var(--kw-s3);
+    border: 1px solid var(--kw-line-strong);
+    border-radius: var(--kw-r-pill);
+}
+.ak-compile__state span:first-child {
+    opacity: 0;
+}
+.ak-compile__state span:last-child {
+    border-color: var(--kw-signal);
+    color: var(--kw-ink);
+}
+.ak-compile__line {
+    max-inline-size: 41ch;
+    font: 700 clamp(1.35rem, 0.95rem + 1.85vw, 2.6rem) / 1.62 var(--kw-font-display);
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.03em;
+    overflow-wrap: break-word;
+}
+.ak-slot {
+    position: relative;
+}
+/* The variable's name rides above the words that fill it. */
+.ak-slot__key {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: 0;
+    color: var(--kw-ink-3);
+    margin-block-end: -0.12em;
+    font: 500 max(0.3em, 0.625rem) / 1 var(--kw-font-mono);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+}
+.ak-slot__val {
+    border-block-end: 2px solid var(--kw-signal);
+    color: var(--kw-signal-strong);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+.ak-compile__src {
+    max-inline-size: 60ch;
+    color: var(--kw-ink-3);
+    font-size: var(--kw-text-sm);
+}
+@media (min-width: 640px) {
+    .ak-compile.kw-band {
+        padding: var(--kw-s7);
+    }
+}
+@media (min-width: 1024px) {
+    .ak-compile.kw-band {
+        gap: var(--kw-s6);
+        padding: var(--kw-s7) clamp(2.5rem, 5vw, 4.5rem);
+    }
+}
+/* Each slot stands empty under its name and is filled, in order, as the panel climbs the screen. */
+.kw-scrub .ak-slot {
+    --on: clamp(0, calc((var(--p, 1) - 0.22 - var(--k) * 0.075) * 14), 1);
+}
+.kw-scrub .ak-slot__val > span {
+    opacity: max(0.001, var(--on));
+}
+.kw-scrub .ak-slot__key {
+    color: var(--kw-signal-strong);
+    transform: translate3d(0, calc((1 - var(--on)) * 2.2em), 0);
+}
+.kw-scrub .ak-compile {
+    --done: clamp(0, calc((var(--p, 1) - 0.22 - var(--slots) * 0.075) * 14), 1);
+}
+.kw-scrub .ak-compile__state span:first-child {
+    opacity: calc(1 - var(--done));
+}
+.kw-scrub .ak-compile__state span:last-child {
+    opacity: max(0.001, var(--done));
+}
+/* The compiled prompt is the output, so it is shown on a dark screen with the filled slots lit. */
+.kw-compiler__preview.kw-band {
+    padding-block: 0;
+    border: 0;
+    border-radius: 16px;
+    background: var(--kw-paper);
+}
+.kw-compiler__preview.kw-band .kw-code__bar {
+    padding: var(--kw-s3) var(--kw-s5);
+}
+.kw-compiler__preview.kw-band .kw-compiler__label {
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-compiler__preview.kw-band pre {
+    padding: var(--kw-s5);
+    color: var(--kw-ink-2);
+}
+.kw-compiler__preview.kw-band mark {
+    padding: 1px 3px;
+    background: color-mix(in srgb, var(--kw0-signal) 30%, transparent);
+    box-shadow: inset 0 -2px 0 var(--kw-signal);
+    color: var(--kw-ink);
+}
+.kw-compiler .kw-title-xl {
+    max-inline-size: 18ch;
+    font: 800 clamp(2rem, 1.2rem + 3vw, 3.75rem) / 0.92 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
+/* ---------- Prompt Evidence: the scoreboard ---------- */
+.ev-board.kw-band {
+    display: grid;
+    gap: var(--kw-s6);
+    margin-block-end: var(--kw-s8);
+    padding: var(--kw-s6) var(--kw-s5);
+    overflow: clip;
+}
+.ev-board__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--kw-s2) var(--kw-s5);
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ev-board__key span {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s2);
+}
+.ev-board__key span:first-child {
+    gap: var(--kw-s3);
+    margin-inline-end: auto;
+    color: var(--kw-signal-strong);
+}
+.ev-board__key span:first-child::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.ev-board__key i {
+    width: 1.5rem;
+    height: 0.5rem;
+    border-radius: 2px;
+}
+.ev-board [data-bar='plain'] {
+    --ev-fill: color-mix(in srgb, var(--kw-ink) 52%, var(--kw-paper));
+}
+.ev-board [data-bar='built'] {
+    --ev-fill: var(--kw-signal);
+}
+.ev-board__key i[data-bar] {
+    background: var(--ev-fill);
+}
+.ev-board__rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ev-board__rows li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--kw-s3) var(--kw-s5);
+    padding-block: var(--kw-s5);
+    border-block-start: 1px solid var(--kw-line);
+}
+.ev-board__who {
+    display: grid;
+    gap: var(--kw-s1);
+}
+.ev-board__who b {
+    font: 700 clamp(1.25rem, 1rem + 1vw, 1.75rem) / 1 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.02em;
+}
+.ev-board__who span {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ev-board__bars {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--kw-s2);
+}
+/* A bar is a track as long as the rubric; its fill runs to the share of checks that were met. */
+.ev-bar {
+    position: relative;
+    display: block;
+    height: 1.5rem;
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--kw-ink) 9%, transparent);
+}
+.ev-bar i {
+    position: absolute;
+    inset: 0;
+    border-radius: 3px;
+    background: var(--ev-fill);
+    transform: scaleX(var(--to));
+    transform-origin: 0 50%;
+}
+.ev-bar:dir(rtl) i {
+    transform-origin: 100% 50%;
+}
+.ev-bar[data-bar='plain'] {
+    --to: var(--plain);
+}
+.ev-bar[data-bar='built'] {
+    --to: var(--built);
+}
+.ev-bar b {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: var(--kw-s3);
+    display: flex;
+    align-items: center;
+    color: var(--kw-paper);
+    font: 700 var(--kw-text-xs) / 1 var(--kw-font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+}
+.ev-board__delta {
+    grid-row: 1;
+    grid-column: 2;
+    color: var(--kw-ink-3);
+    font: 800 clamp(3rem, 1.6rem + 6vw, 6.5rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+}
+.ev-board__rows li[data-change='1'] .ev-board__delta {
+    color: var(--kw-pass);
+}
+.ev-board__rows li[data-change='-1'] .ev-board__delta {
+    color: var(--kw-wait);
+}
+@media (min-width: 640px) {
+    .ev-board.kw-band {
+        padding: var(--kw-s7);
+    }
+}
+@media (min-width: 900px) {
+    .ev-board.kw-band {
+        padding: var(--kw-s7) clamp(2.5rem, 5vw, 4.5rem);
+    }
+    .ev-board__rows li {
+        grid-template-columns: minmax(11rem, 3fr) minmax(0, 8fr) clamp(7.5rem, 13vw, 11.5rem);
+        gap: var(--kw-s5) clamp(1.5rem, 3vw, 3rem);
+    }
+    .ev-board__bars {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .ev-board__delta {
+        grid-column: 3;
+        justify-self: end;
+    }
+    .ev-bar {
+        height: 1.75rem;
+    }
+}
+/* Both bars of a row start at nothing and run to their mark, one row after the other. */
+.kw-scrub .ev-board__rows li {
+    --g: clamp(0, calc((var(--p, 1) - 0.2 - var(--i) * 0.035) * 5), 1);
+}
+.kw-scrub .ev-bar i {
+    transform: scaleX(calc(var(--to) * var(--g)));
+}
+.kw-scrub .ev-bar[data-bar='built'] i {
+    transform: scaleX(calc(var(--to) * clamp(0, calc(var(--g) * 1.35 - 0.35), 1)));
+}
+.kw-scrub .ev-bar b {
+    opacity: clamp(0.001, calc(var(--g) * 8 - 0.6), 1);
+}
+.kw-scrub .ev-board__delta {
+    opacity: clamp(0.001, calc(var(--g) * 6 - 4.6), 1);
+    transform: translate3d(0, calc((1 - clamp(0, calc(var(--g) * 4 - 3), 1)) * 1.5rem), 0);
+}
+/* The record: the same figures as a table, then each run with its prompts. */
+.ev-record > h2,
+#examples-heading {
+    font: 700 clamp(2rem, 1.1rem + 3.6vw, 4.25rem) / 0.98 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.035em;
+}
+.kw-run {
+    border-radius: 20px;
+}
+.kw-run__head {
+    padding: var(--kw-s5);
+}
+.kw-run__head h3 {
+    font: 700 clamp(1.4rem, 1.1rem + 1.2vw, 2rem) / 1.05 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.025em;
+}
+.kw-run-example > summary .kw-run-change {
+    font-weight: 700;
+}
+
+/* ---------- R&D lab: the switchboard ---------- */
+.kw-lab .kw-lab__picker {
+    overflow-x: clip;
+}
+/* WorkbenchPicker is shared and its own styles are scoped, so its list is restyled from here, by
+   the board's id, into four lines at display size. */
+#lab-switchboard workbench-picker {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 6vh, 4rem);
+}
+#lab-switchboard .picker-list {
+    position: static;
+    counter-reset: lab-exp;
+    align-items: stretch;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 clamp(2rem, 4vw, 4.5rem);
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+#lab-switchboard .picker-list h2 {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    padding-block-end: var(--kw-s4);
+    color: var(--kw-signal-strong);
+    letter-spacing: 0.08em;
+}
+#lab-switchboard .picker-list h2::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+#lab-switchboard .picker-list a,
+#lab-switchboard .picker-list a:hover {
+    counter-increment: lab-exp;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    gap: var(--kw-s2) var(--kw-s4);
+    min-height: 0;
+    padding: var(--kw-s4) 0 var(--kw-s5);
+    border: 0;
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--kw-ink);
+}
+#lab-switchboard .picker-list a::before {
+    content: 'Exp ' counter(lab-exp, decimal-leading-zero);
+    grid-column: 1 / -1;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+/* A line stands in outline until its prototype is on the bench. */
+#lab-switchboard .picker-list a strong {
+    display: block;
+    color: var(--kw-paper);
+    font: 800 clamp(2.1rem, 1rem + 5.2vw, 4.5rem) / 0.9 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    -webkit-text-stroke: 2px color-mix(in srgb, var(--kw-ink) 46%, var(--kw-paper));
+    paint-order: stroke fill;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+#lab-switchboard .picker-list a svg {
+    width: clamp(1.5rem, 3vw, 2.5rem);
+    height: auto;
+    margin-block-end: 0.2rem;
+    color: var(--kw-ink-3);
+    transition:
+        transform 0.6s var(--kw-reel-ease),
+        color var(--kw-base) var(--kw-ease);
+}
+#lab-switchboard .picker-list a:hover strong {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+#lab-switchboard .picker-list a[aria-current] strong {
+    color: var(--kw-ink);
+    -webkit-text-stroke-color: var(--kw-ink);
+}
+#lab-switchboard .picker-list a[aria-current]::before {
+    color: var(--kw-signal-strong);
+}
+#lab-switchboard .picker-list a[aria-current] svg {
+    color: var(--kw-signal);
+    transform: rotate(90deg);
+}
+#lab-switchboard .picker-list a[aria-current]::after {
+    content: '';
+    position: absolute;
+    inset-block-end: -2px;
+    inset-inline: 0;
+    height: 3px;
+    background: var(--kw-signal);
+}
+/* The bench: what the prototype is on one side, the working demo on the other. */
+.kw-lab__entry {
+    position: relative;
+    border-radius: 20px;
+}
+.kw-lab__intro .kw-card__title {
+    max-inline-size: 14ch;
+    font: 800 clamp(2rem, 1.2rem + 3vw, 3.75rem) / 0.92 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.kw-lab__intro > .kw-muted {
+    max-inline-size: 36ch;
+    font-size: var(--kw-text-lg);
+    line-height: 1.4;
+}
+.kw-lab__entry::before {
+    content: attr(data-exp);
+    position: absolute;
+    inset-block-end: var(--kw-s5);
+    inset-inline-start: var(--kw-s6);
+    display: none;
+    color: var(--kw-surface);
+    font: 800 clamp(6rem, 3rem + 9vw, 11rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 22%, var(--kw-surface));
+    paint-order: stroke fill;
+    pointer-events: none;
+}
+@media (min-width: 900px) {
+    #lab-switchboard .picker-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    .kw-lab__entry {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    }
+    .kw-lab__entry::before {
+        display: block;
+    }
+    .kw-lab__entry[hidden] {
+        display: none;
+    }
+    .kw-lab__intro {
+        padding-block-end: clamp(8rem, 14vw, 12rem);
+    }
+    .kw-lab__demo {
+        align-content: start;
+        min-block-size: 26rem;
+        border-block-start: 0;
+        border-inline-start: 1px solid var(--kw-line);
+    }
+}
+/* As the board is scrolled past, the two columns of lines slide towards each other. */
+@media (min-width: 900px) {
+    .kw-scrub #lab-switchboard .picker-list a strong {
+        transform: translate3d(calc(max(0, var(--p, 0.3) - 0.3) * var(--lab-pull, 5vw)), 0, 0);
+    }
+    .kw-scrub #lab-switchboard .picker-list a:nth-of-type(even) strong {
+        --lab-pull: -5vw;
+    }
+}

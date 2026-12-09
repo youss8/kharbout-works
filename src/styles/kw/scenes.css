@@ -1,0 +1,565 @@
+/*
+ * One set piece for each destination, driven by scroll. src/lib/kw/scrub.ts gives each marked
+ * element its progress as --p (and its step as data-step); these rules turn that into the picture.
+ *
+ *   Proof     .pf-run    the test run: a pinned screen that runs the four claims in order
+ *   Work      .wk-trip   the triptych: three product screens that pass each other as columns
+ *   Approach  .ap-strip  the film strip: six frames whose titles fill with ink as they are read
+ *   Toolbox   .tb-wall   the index wall: the six groups as a standing index that lights the one in view
+ *   CV        .cv-sheet  the drawn line: a rule that draws down the document as it is read
+ *
+ * Every rule outside `.kw-scrub` is the resting layout. scrub.ts adds that class only when it runs
+ * and motion is allowed, so with scripts off or reduced motion each piece reads top to bottom.
+ */
+
+/* ================= Proof: the test run ================= */
+.pf-run.kw-band {
+    padding-block: clamp(4rem, 10vh, 7rem);
+}
+.pf-run__pin {
+    display: grid;
+    gap: var(--kw-s7);
+}
+.pf-run__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--kw-s5);
+}
+.pf-run__head .kw-sechead {
+    margin: 0;
+}
+.pf-run__count {
+    display: none;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+.pf-run__claims {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: var(--kw-s5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pf-claim {
+    position: relative;
+    display: grid;
+    gap: var(--kw-s5);
+    align-content: start;
+    padding: var(--kw-s6);
+    border-radius: 20px;
+    background: var(--kw-surface);
+}
+.pf-claim__copy {
+    display: grid;
+    gap: var(--kw-s4);
+    align-content: start;
+    justify-items: start;
+}
+.pf-claim__no {
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.pf-claim h3 {
+    font: 700 clamp(1.6rem, 1.1rem + 1.8vw, 2.5rem) / 1.02 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.pf-claim__copy > p {
+    max-width: 44ch;
+    color: var(--kw-ink-2);
+}
+.pf-term {
+    display: grid;
+    gap: var(--kw-s3);
+    align-content: start;
+    margin: 0;
+    padding: var(--kw-s5);
+    border-radius: 14px;
+    background: var(--kw-sunken);
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-sm) / 1.45 var(--kw-font-mono);
+    list-style: none;
+}
+.pf-term li {
+    display: grid;
+    grid-template-columns: 1.6em minmax(0, 1fr);
+    align-items: baseline;
+}
+.pf-term li::before {
+    content: '·';
+    color: var(--kw-ink-3);
+}
+.pf-term [data-k='cmd'] {
+    color: var(--kw-ink);
+}
+.pf-term [data-k='cmd']::before {
+    content: '$';
+    color: var(--kw-signal);
+}
+.pf-term [data-k='ok'] {
+    color: var(--kw-pass);
+}
+.pf-term [data-k='ok']::before {
+    content: '✓';
+    color: inherit;
+}
+.pf-term [data-k='warn'] {
+    color: var(--kw-wait);
+}
+.pf-term [data-k='warn']::before {
+    content: '!';
+    color: inherit;
+}
+.pf-term [data-k='done'] {
+    color: var(--kw-ink);
+    font-weight: 700;
+}
+.pf-term [data-k='done']::before {
+    content: '→';
+    color: var(--kw-signal);
+}
+.pf-run__bar {
+    display: none;
+    height: 2px;
+    background: var(--kw-line);
+}
+.pf-run__bar i {
+    display: block;
+    height: 100%;
+    background: var(--kw-signal);
+    transform: scaleX(var(--p, 0));
+    transform-origin: 0 50%;
+}
+
+@media (min-width: 1024px) and (min-height: 620px) {
+    /* The section is as tall as its steps; the stage stays on screen while they run. */
+    .kw-scrub .pf-run.kw-band {
+        height: calc(var(--steps) * 85vh + 100vh);
+        padding-block: 0;
+    }
+    .kw-scrub .pf-run__pin {
+        position: sticky;
+        top: 0;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        gap: var(--kw-s6);
+        height: 100svh;
+        padding-block: 7rem var(--kw-s6);
+    }
+    .kw-scrub .pf-run__count,
+    .kw-scrub .pf-run__bar {
+        display: block;
+    }
+    .kw-scrub .pf-run__count b {
+        color: var(--kw-signal-strong);
+        font: 700 2.25rem / 1 var(--kw-font-display);
+        letter-spacing: -0.02em;
+    }
+    .kw-scrub .pf-run__count b:not(:first-child) {
+        display: none;
+    }
+    .kw-scrub .pf-run__claims {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: center;
+    }
+    .kw-scrub .pf-claim {
+        grid-area: 1 / 1;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: center;
+        padding: 0;
+        background: none;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(2.5rem);
+        transition:
+            opacity 0.45s var(--kw-ease),
+            transform 0.7s var(--kw-reel-ease);
+    }
+    .kw-scrub .pf-claim h3 {
+        font-size: clamp(2.25rem, 1rem + 3.4vw, 4.5rem);
+        line-height: 0.96;
+    }
+    .kw-scrub .pf-term {
+        min-height: 19rem;
+        padding: var(--kw-s6);
+        box-shadow: 0 40px 100px -40px color-mix(in srgb, black 60%, transparent);
+    }
+    .kw-scrub .pf-run[data-step='0'] .pf-claim:nth-child(1),
+    .kw-scrub .pf-run[data-step='1'] .pf-claim:nth-child(2),
+    .kw-scrub .pf-run[data-step='2'] .pf-claim:nth-child(3),
+    .kw-scrub .pf-run[data-step='3'] .pf-claim:nth-child(4),
+    .kw-scrub .pf-run[data-step='4'] .pf-claim:nth-child(5),
+    .kw-scrub .pf-run[data-step='5'] .pf-claim:nth-child(6),
+    .kw-scrub .pf-claim:focus-within {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+    }
+    /* A claim reached with the keyboard takes the stage from the one the scroll has reached. */
+    .kw-scrub .pf-run__claims:focus-within .pf-claim:not(:focus-within) {
+        opacity: 0;
+        pointer-events: none;
+    }
+    /* Each line of the run is written when the scroll reaches it: step i, line j of n. */
+    .kw-scrub .pf-term li {
+        opacity: clamp(
+            0.001,
+            calc((var(--p) * var(--steps) - var(--i) - (var(--j) + 0.6) / (var(--n) + 2.5)) * 16),
+            1
+        );
+    }
+    .kw-scrub .pf-run[data-step='1'] .pf-run__count b:nth-child(2),
+    .kw-scrub .pf-run[data-step='2'] .pf-run__count b:nth-child(3),
+    .kw-scrub .pf-run[data-step='3'] .pf-run__count b:nth-child(4),
+    .kw-scrub .pf-run[data-step='4'] .pf-run__count b:nth-child(5),
+    .kw-scrub .pf-run[data-step='5'] .pf-run__count b:nth-child(6) {
+        display: inline;
+    }
+    .kw-scrub .pf-run:not([data-step='0']) .pf-run__count b:first-child {
+        display: none;
+    }
+}
+
+/* ================= Work: the triptych ================= */
+.wk-trip {
+    padding: clamp(2rem, 6vh, 4rem) var(--kw-reel-pad) clamp(3rem, 8vh, 6rem);
+    overflow: clip;
+}
+.wk-trip ul {
+    display: grid;
+    gap: var(--kw-s6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.wk-trip a {
+    display: grid;
+    gap: var(--kw-s3);
+    color: var(--kw-ink);
+    text-decoration: none;
+}
+.wk-trip__shot {
+    margin: 0 0 var(--kw-s3);
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--kw-sunken);
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--kw-ink) 14%, transparent),
+        0 40px 90px -40px color-mix(in srgb, black 45%, transparent);
+}
+.wk-trip__shot img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: 0 0;
+    transition: transform 0.9s var(--kw-reel-ease);
+}
+.wk-trip a:hover .wk-trip__shot img {
+    transform: scale(1.04);
+}
+.wk-trip__no {
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.wk-trip strong {
+    font: 700 clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem) / 1.02 var(--kw-font-display);
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.wk-trip__line {
+    max-width: 34ch;
+    color: var(--kw-ink-2);
+}
+@media (min-width: 768px) {
+    .wk-trip ul {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(1rem, 2.4vw, 2.5rem);
+        align-items: start;
+    }
+    .wk-trip__shot img {
+        aspect-ratio: 4 / 5;
+    }
+    /* The three columns travel at different speeds and in different directions, like passing frames. */
+    .kw-scrub .wk-trip {
+        padding-block: 14vh 18vh;
+    }
+    .kw-scrub .wk-trip li {
+        transform: translate3d(0, calc((var(--p, 0.5) - 0.5) * var(--travel)), 0);
+        will-change: transform;
+    }
+    .kw-scrub .wk-trip li:nth-child(1) {
+        --travel: -26vh;
+    }
+    .kw-scrub .wk-trip li:nth-child(2) {
+        --travel: 22vh;
+    }
+    .kw-scrub .wk-trip li:nth-child(3) {
+        --travel: -44vh;
+    }
+    .kw-scrub .wk-trip a:not(:hover) .wk-trip__shot img {
+        transform: scale(calc(1.22 - var(--p, 0.5) * 0.22));
+        transition: none;
+    }
+}
+/* Each case file's screen pulls back slowly while the file crosses the screen. */
+@media (min-width: 1024px) {
+    .kw-scrub .kw-casefile[data-scrub] .kw-screen img {
+        transform: scale(max(1, calc(1.2 - var(--p, 0.5) * 0.36)));
+        transform-origin: 50% 0;
+    }
+}
+
+/* ================= Approach: the film strip ================= */
+.ap-strip {
+    position: relative;
+    counter-reset: ap-frame;
+    padding-inline: var(--kw-reel-pad);
+}
+.ap-frame {
+    counter-increment: ap-frame;
+    display: grid;
+    gap: var(--kw-s6);
+    align-content: center;
+    padding-block: clamp(3.5rem, 10vh, 7rem);
+    border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.ap-frame__no {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.ap-frame__no::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.ap-frame__title {
+    max-width: 13ch;
+    font: 800 clamp(2.75rem, 1rem + 8vw, 8.5rem) / 0.88 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    text-wrap: balance;
+}
+.ap-frame__body {
+    display: grid;
+    gap: var(--kw-s5);
+}
+.ap-frame__sum {
+    max-width: 30ch;
+    font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.75rem) / 1.2 var(--kw-font-display);
+    font-variation-settings: 'wdth' 88;
+    letter-spacing: -0.015em;
+}
+.ap-frame__points {
+    display: grid;
+    gap: var(--kw-s3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ap-frame__points li {
+    position: relative;
+    max-width: 52ch;
+    padding-inline-start: 1.4rem;
+    color: var(--kw-ink-2);
+}
+.ap-frame__points li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.7em;
+    inset-inline-start: 0;
+    width: 0.65rem;
+    height: 2px;
+    background: var(--kw-signal);
+}
+@media (min-width: 1024px) {
+    .ap-strip {
+        padding-inline: calc(var(--kw-reel-pad) + 3.5rem);
+    }
+    /* The sprocket holes down both edges of the strip. */
+    .ap-strip::before,
+    .ap-strip::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        width: 0.9rem;
+        background: repeating-linear-gradient(
+            to bottom,
+            color-mix(in srgb, var(--kw-ink) 16%, transparent) 0 1.15rem,
+            transparent 1.15rem 2.5rem
+        );
+    }
+    .ap-strip::before {
+        inset-inline-start: var(--kw-reel-pad);
+    }
+    .ap-strip::after {
+        inset-inline-end: var(--kw-reel-pad);
+    }
+    .ap-frame {
+        min-height: 88svh;
+    }
+    .ap-frame__body {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+    }
+    .ap-frame__more {
+        display: grid;
+        gap: var(--kw-s5);
+        justify-items: start;
+    }
+}
+/* The title stands faint and fills with ink, left to right, as the frame is read. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .kw-scrub .ap-frame__title {
+        --fill: clamp(0%, calc((var(--p, 1) - 0.16) * 380%), 100%);
+        background: linear-gradient(
+            90deg,
+            var(--kw-ink) var(--fill),
+            color-mix(in srgb, var(--kw-ink) 14%, transparent) var(--fill)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .kw-scrub .ap-frame__body {
+        opacity: clamp(0.001, calc((var(--p, 1) - 0.26) * 9), 1);
+        transform: translate3d(
+            0,
+            calc((1 - clamp(0, calc((var(--p, 1) - 0.26) * 5), 1)) * 2.5rem),
+            0
+        );
+    }
+}
+
+/* ================= Toolbox: the index wall ================= */
+.tb-rail {
+    display: none;
+}
+@media (min-width: 1024px) {
+    .tb-wall {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+        gap: clamp(2rem, 5vw, 5rem);
+        align-items: start;
+        max-width: calc(1440px + 2 * var(--kw-reel-pad));
+        margin-inline: auto;
+        padding: var(--kw-s8) var(--kw-reel-pad) 0;
+    }
+    .tb-rail {
+        position: sticky;
+        top: 7.5rem;
+        display: block;
+    }
+    .tb-rail p {
+        margin-block-end: var(--kw-s5);
+    }
+    .tb-rail ol {
+        display: grid;
+        gap: var(--kw-s3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+    .tb-rail a {
+        display: grid;
+        grid-template-columns: 2.25rem minmax(0, 1fr);
+        align-items: baseline;
+        color: color-mix(in srgb, var(--kw-ink) 22%, transparent);
+        font: 800 clamp(1.75rem, 0.6rem + 2.6vw, 3.25rem) / 0.95 var(--kw-font-display);
+        font-stretch: 78%;
+        font-variation-settings: 'wdth' 78;
+        letter-spacing: -0.04em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition:
+            color var(--kw-slow) var(--kw-ease),
+            transform 0.6s var(--kw-reel-ease);
+    }
+    .tb-rail a span {
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+    .tb-rail a:hover,
+    .tb-rail a[aria-current] {
+        color: var(--kw-ink);
+    }
+    .tb-rail a[aria-current] {
+        transform: translateX(0.75rem);
+    }
+    .tb-rail a[aria-current] span {
+        color: var(--kw-signal-strong);
+    }
+    /* Inside the wall a group is a row on one floor: the rail carries the names at size. */
+    .tb-groups > .kw-section {
+        padding-block: var(--kw-s8);
+        border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+        --kw-bignum-floor: var(--kw-paper);
+        background: none;
+        scroll-margin-block-start: 6rem;
+    }
+    .tb-groups > .kw-section:first-child {
+        padding-block-start: 0;
+        border-block-start: 0;
+    }
+    .tb-groups .kw-wrap {
+        max-width: none;
+        padding-inline: 0;
+    }
+    .tb-groups .kw-aside {
+        position: static;
+    }
+    .tb-groups .kw-split {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--kw-s6);
+    }
+    .tb-groups .kw-bignum {
+        font-size: clamp(3.5rem, 1.5rem + 4vw, 6rem);
+    }
+}
+
+/* ================= CV: the drawn line ================= */
+@media screen and (min-width: 1024px) {
+    .kw-scrub .cv-sheet[data-scrub] {
+        position: relative;
+    }
+    .kw-scrub .cv-sheet[data-scrub]::before,
+    .kw-scrub .cv-sheet[data-scrub]::after {
+        content: '';
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: calc(-1 * var(--kw-s6));
+        width: 2px;
+        background: color-mix(in srgb, var(--kw-ink) 12%, transparent);
+    }
+    .kw-scrub .cv-sheet[data-scrub]::after {
+        background: var(--kw-signal);
+        transform: scaleY(var(--p, 0));
+        transform-origin: 50% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wk-trip__shot img {
+        transition: none;
+    }
+}

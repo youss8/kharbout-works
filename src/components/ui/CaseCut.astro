@@ -1,0 +1,68 @@
+---
+/*
+ * The cut: the opening scene of a case study, told as one edit between two takes. The first take
+ * (what there was) is set hollow, the second (what the system did) is set solid, and the real
+ * product screen opens between them like a projector gate. src/lib/kw/scrub.ts drives it through
+ * data-scrub="pin"; without scripts or with reduced motion it reads top to bottom: both takes,
+ * then the screen. Styles: src/styles/kw/pages/case-study.css (.cs-cut).
+ */
+import Screen from '../kw/Screen.astro';
+import type { CaseScreen } from '../../data/case-files';
+
+interface Take {
+    label: string;
+    text: string;
+}
+interface Props {
+    code: string;
+    first: Take;
+    second: Take;
+    screen: CaseScreen;
+}
+const { code, first, second, screen } = Astro.props;
+---
+
+<section
+    class="cs-cut kw-band"
+    data-scrub="pin"
+    data-steps="3"
+    data-no-reveal
+    aria-labelledby="cut-heading"
+>
+    <div class="cs-cut__stage">
+        <div class="cs-cut__frame">
+            <div class="cs-cut__slate">
+                <h2 id="cut-heading" class="kw-eyebrow">
+                    The story in one cut
+                </h2>
+                <p class="cs-cut__take" aria-hidden="true">
+                    <span>{code}</span>
+                    <span class="cs-cut__no"></span>
+                </p>
+            </div>
+            <div class="cs-cut__lines">
+                <p class="cs-cut__line cs-cut__line--first">
+                    <b>{first.label}</b>
+                    <span>{first.text}</span>
+                </p>
+                <p class="cs-cut__line cs-cut__line--second">
+                    <b>{second.label}</b>
+                    <span>{second.text}</span>
+                </p>
+            </div>
+            <Screen
+                class="cs-cut__screen"
+                src={screen.src}
+                alt={screen.alt}
+                url={screen.url}
+                focus={screen.focus}
+                ratio="16 / 10"
+            >
+                A screen from the runnable demo on this page, with synthetic data.
+            </Screen>
+            <div class="cs-cut__bar" aria-hidden="true">
+                <i></i>
+            </div>
+        </div>
+    </div>
+</section>

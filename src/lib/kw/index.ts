@@ -4,6 +4,7 @@ import { initFooterCurtain, initFooterName } from './fit';
 import { initHome } from './home';
 import { initMotion } from './motion';
 import { runSafely } from './pure';
+import { initScrub } from './scrub';
 import { initShell } from './shell';
 import { initThesis } from './thesis';
 
@@ -27,6 +28,7 @@ export function initKw(opts?: { email: string }): void {
             ['brief', () => initBrief(document)],
             ['home', () => initHome(document)],
             ['film', () => initFilm(document)],
+            ['scrub', () => initScrub(document)],
             ['footer name', () => initFooterName(document)],
             ['footer curtain', () => initFooterCurtain(document)],
         ],

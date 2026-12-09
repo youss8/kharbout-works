@@ -65,6 +65,7 @@ const {
         top: 6rem;
         display: grid;
         align-self: start;
+        counter-reset: chapter;
         border-inline-start: 1px solid var(--kw-line);
     }
     p {
@@ -78,6 +79,8 @@ const {
     a {
         display: flex;
         align-items: center;
+        gap: var(--kw-s3);
+        counter-increment: chapter;
         min-block-size: 44px;
         margin-inline-start: -1px;
         padding: var(--kw-s1) var(--kw-s3);
@@ -90,14 +93,25 @@ const {
             color var(--kw-fast) var(--kw-ease),
             border-color var(--kw-fast) var(--kw-ease);
     }
+    /* Each chapter carries its scene number, as the headings beside it do. */
+    a::before {
+        content: counter(chapter, decimal-leading-zero);
+        flex: none;
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
     a:hover {
         color: var(--kw-ink);
     }
     a[aria-current] {
         color: var(--kw-ink);
         font-weight: 700;
-        border-inline-start-color: var(--kw-ink);
+        border-inline-start-color: var(--kw-signal);
         background: var(--kw-marker-tint);
+    }
+    a[aria-current]::before {
+        color: var(--kw-signal-strong);
     }
     /* The case-study aside sits above the article below 1024px, as a grid of contents links. */
     @media (max-width: 1023px) {

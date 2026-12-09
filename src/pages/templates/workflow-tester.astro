@@ -14,7 +14,7 @@ const example = workflowExample(template?.body ?? '');
     title="Workflow & Permission Tester"
     description="Test roles, record scope and transition guards in the browser. Export the workflow contract, state diagram and acceptance cases."
 >
-    <div class="kw-wrap kw-wrap--wide">
+    <div class="kw-wrap kw-wrap--wide ws-page">
         <WorkspaceHead
             title="Workflow & Permission Tester"
             description="Try an action as a particular actor. See which rules allow it, where the record would go, and the audit event it would write."
@@ -24,13 +24,20 @@ const example = workflowExample(template?.body ?? '');
                 { label: 'State Machine & Permission Matrix', href: '/templates/#' + templateId },
             ]}
             current="Workflow tester"
+            slate="if"
         >
             <span class="kw-evidence kw-evidence--synthetic">Example workflow</span>
             <span class="kw-small">
                 Runs in your browser. Imports and exports stay on this device.
             </span>
+            <ol slot="strip" class="ws-strip ws-strip--rail" aria-label="What one test shows">
+                <li>An actor tries an action</li>
+                <li>The rules that allow it</li>
+                <li>Where the record would go</li>
+                <li>The audit event it would write</li>
+            </ol>
         </WorkspaceHead>
-        <div class="kw-workspace">
+        <div class="kw-workspace ws-gate">
             <noscript>
                 <p class="kw-callout">
                     Enable JavaScript to test actions and import or export a contract on this

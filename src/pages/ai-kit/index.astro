@@ -34,6 +34,24 @@ const index = items.map(({ data }) => ({
         .join(' ')
         .toLowerCase(),
 }));
+// The compile set piece: the first line of the first blueprint that carries variables, with its defaults.
+const slot = /(\{\{[A-Z][A-Z0-9_]*\}\})/;
+const specimen = items[0];
+const specimenValues = Object.fromEntries(
+    specimen.data.variables.map((variable) => [variable.key, variable.defaultValue]),
+);
+const specimenLine =
+    (specimen.body ?? '').split(/\r?\n\r?\n/).find((paragraph) => slot.test(paragraph)) ?? '';
+let slotCount = 0;
+const specimenParts = specimenLine
+    .split(slot)
+    .filter(Boolean)
+    .map((part) => {
+        const key = part.match(/^\{\{(.+)\}\}$/)?.[1];
+        return key && key in specimenValues
+            ? { key, value: specimenValues[key], order: slotCount++ }
+            : { text: part };
+    });
 ---
 
 <BaseLayout
@@ -41,7 +59,7 @@ const index = items.map(({ data }) => ({
     description="Compile and download reusable architecture, code review and operations prompts."
 >
     <div class="kw-wrap kw-catalogue-page">
-        <header class="kw-pagehead">
+        <header class="kw-pagehead" data-reel="Toolbox" data-reel-no="04">
             <nav class="kw-crumbs" aria-label="Breadcrumb">
                 <ol>
                     <li>
@@ -144,6 +162,49 @@ const index = items.map(({ data }) => ({
             x-on:hashchange.window="followHash()"
             x-on:popstate.window="followHash()"
         >
+            {slotCount > 0 && (
+                <section
+                    class="ak-compile kw-band kw-band--panel"
+                    data-scrub="view"
+                    aria-labelledby="ak-compile-h"
+                    style={`--slots: ${slotCount}`}
+                >
+                    <div class="ak-compile__head">
+                        <h2 id="ak-compile-h">From template to prompt</h2>
+                        <p class="ak-compile__state" aria-hidden="true">
+                            <span>Raw template</span>
+                            <span>Compiled prompt</span>
+                        </p>
+                    </div>
+                    <p class="ak-compile__line">
+                        {specimenParts.map((part) =>
+                            part.key ? (
+                                <span class="ak-slot" style={`--k: ${part.order}`}>
+                                    <span class="ak-slot__key" aria-hidden="true">
+                                        {'{{' + part.key + '}}'}
+                                    </span>
+                                    <span class="ak-slot__val">
+                                        <span>{part.value}</span>
+                                    </span>
+                                </span>
+                            ) : (
+                                part.text
+                            ),
+                        )}
+                    </p>
+                    <p class="ak-compile__src">
+                        The opening line of{' '}
+                        <a
+                            href={'#' + specimen.data.id}
+                            x-on:click.prevent={`choose('${specimen.data.id}'); $nextTick(() => document.getElementById('${specimen.data.id}')?.scrollIntoView())`}
+                        >
+                            {specimen.data.title}
+                        </a>
+                        , with its {slotCount} variables set to their starting values. Every
+                        blueprint below compiles the same way.
+                    </p>
+                </section>
+            )}
             <section class="kw-filterbar" aria-label="Filter prompts" x-cloak>
                 <div class="kw-field">
                     <label for="kit-query">Search toolkit</label>
@@ -213,6 +274,15 @@ const index = items.map(({ data }) => ({
                         count={items.length}
                         id="blueprint-directory"
                     >
+                        <button
+                            class="kw-index__reach"
+                            type="button"
+                            x-cloak
+                            x-on:click="$refs.query.focus()"
+                        >
+                            Search and filter
+                            <span aria-hidden="true">↑</span>
+                        </button>
                         <nav class="kw-index__list" aria-label="Toolkit entries">
                             {items.map(({ data }) => (
                                 <a

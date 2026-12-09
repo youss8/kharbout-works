@@ -2,7 +2,6 @@
 import BaseLayout from './BaseLayout.astro';
 import WorkspaceHead from './WorkspaceHead.astro';
 import { developerPath, developerTools } from '../../data/developer-tools';
-import '../../styles/kw/pages/workspace.css';
 
 type ToolId = (typeof developerTools)[number]['id'];
 
@@ -25,12 +24,16 @@ const crumbs = [
     ...(parent ? [parent] : []),
 ];
 const hasCluster = Boolean(evidence) || Astro.slots.has('actions');
+// The tool's place on the bench: "01" of "06". A page under a tool (parent) keeps the tool's number.
+const two = (n: number) => String(n).padStart(2, '0');
+const slate = two(developerTools.findIndex((item) => item.id === tool) + 1);
+const slateNote = `/ ${two(developerTools.length)}`;
 ---
 
 <BaseLayout title={title} description={description}>
-    <div class="kw-wrap kw-wrap--wide">
+    <div class="kw-wrap kw-wrap--wide ws-page">
         {hasCluster ? (
-            <WorkspaceHead {title} {description} {crumbs}>
+            <WorkspaceHead {title} {description} {crumbs} {slate} {slateNote}>
                 {evidence && (
                     <span class={`kw-evidence kw-evidence--${evidence.kind}`}>
                         {evidence.label}
@@ -39,9 +42,9 @@ const hasCluster = Boolean(evidence) || Astro.slots.has('actions');
                 <slot name="actions" />
             </WorkspaceHead>
         ) : (
-            <WorkspaceHead {title} {description} {crumbs} />
+            <WorkspaceHead {title} {description} {crumbs} {slate} {slateNote} />
         )}
-        <div class="kw-workspace">
+        <div class="kw-workspace ws-bench" data-bench={`developer/${tool}`}>
             <slot />
             {status.length > 0 && (
                 <p class="kw-statusbar">
@@ -51,7 +54,10 @@ const hasCluster = Boolean(evidence) || Astro.slots.has('actions');
                 </p>
             )}
         </div>
-        <nav class="kw-door kw-door--grid" aria-labelledby="developer-tools-title">
+        <nav
+            class="kw-door kw-door--grid kw-band kw-band--panel"
+            aria-labelledby="developer-tools-title"
+        >
             <div class="kw-door__head">
                 <h2 id="developer-tools-title" class="kw-title-xl">
                     Developer tools
