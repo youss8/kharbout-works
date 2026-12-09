@@ -346,7 +346,7 @@ test('with reduced motion nothing is pinned, split or covered, and the scene cou
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     await expect(page.locator('.pin-spacer')).toHaveCount(0);
     await expect(page.locator('.cine-work')).not.toHaveClass(/is-driven/);
-    await expect(page.locator('.cine-grain, .cine-cursor')).toHaveCount(0);
+    await expect(page.locator('.cine-cursor')).toHaveCount(0);
     expect(await page.locator('#work-h').evaluate((heading) => heading.childElementCount)).toBe(0);
     await expect(page.locator('[data-cine-pct]')).toHaveText('50');
     await expect(page.locator('.cine-reach__grid b')).toHaveText(['20', '50', '20', '123']);

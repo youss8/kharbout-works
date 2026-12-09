@@ -116,31 +116,7 @@
     color: var(--kw-info);
 }
 
-/* ---- Layers the script adds to the body: grain, the cursor, the scene counter ---- */
-.cine-grain {
-    position: fixed;
-    inset: -50%;
-    z-index: 60;
-    opacity: 0.06;
-    pointer-events: none;
-    /* film-scenes.ts draws the noise once on a canvas and sets it as this layer's background. */
-    background-size: 160px 160px;
-    animation: cine-grain 0.9s steps(6) infinite;
-}
-@keyframes cine-grain {
-    20% {
-        transform: translate(-3%, 2%);
-    }
-    40% {
-        transform: translate(2%, -4%);
-    }
-    60% {
-        transform: translate(-2%, 3%);
-    }
-    80% {
-        transform: translate(4%, 1%);
-    }
-}
+/* ---- Layers the script adds to the body: the cursor and the scene counter ---- */
 .cine-cursor {
     position: fixed;
     top: 0;
@@ -181,33 +157,33 @@
 }
 .cine-scene {
     position: fixed;
-    bottom: 1.5rem;
+    bottom: 1.25rem;
     left: clamp(1.25rem, 4vw, 4.5rem);
     z-index: 40;
     display: flex;
     align-items: baseline;
     gap: 0.5rem;
-    color: white;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--kw-line);
+    border-radius: 99px;
+    background: var(--kw-surface);
+    color: var(--kw-ink);
     font-family: var(--kw-font-mono);
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    mix-blend-mode: difference;
     pointer-events: none;
 }
 .cine-scene b {
-    font: 700 1.5rem / 1 var(--kw-font-display);
+    color: var(--kw-signal-strong);
+    font: 700 1.1rem / 1 var(--kw-font-display);
     letter-spacing: -0.02em;
 }
 .cine-scene em {
-    margin-left: 0.75rem;
+    margin-left: 0.35rem;
     padding-left: 0.75rem;
-    border-left: 1px solid currentColor;
+    border-left: 1px solid var(--kw-line-strong);
     font-style: normal;
-}
-.cine-scene.is-plain {
-    color: black;
-    mix-blend-mode: normal;
 }
 
 /* ---- The opening test run. It clears itself after 4s if the script never arrives. ---- */

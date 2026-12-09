@@ -40,7 +40,7 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
                 (heading) => heading.childElementCount > 0,
             ),
             thesisWords: document.querySelector('[data-cine-fill]').childElementCount > 2,
-            layers: document.querySelectorAll('body > .cine-scene, body > .cine-grain').length,
+            layers: document.querySelectorAll('body > .cine-scene').length,
             reels: document.querySelectorAll('.cine > .cine__reel').length,
         }));
     await expect.poll(async () => (await built()).pinned).toEqual(['cutover', 'work']);
@@ -51,7 +51,7 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
         letters: 30,
         headings: [true, true, true, true, true],
         thesisWords: true,
-        layers: 2,
+        layers: 1,
         reels: 2,
     });
 
