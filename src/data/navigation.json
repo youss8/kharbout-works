@@ -3,27 +3,32 @@
         {
             "key": "work",
             "label": "Work",
-            "href": "/systems/"
+            "href": "/systems/",
+            "line": "Three systems, what I owned in each, and demos you can run."
         },
         {
             "key": "proof",
             "label": "Proof",
-            "href": "/proof/"
+            "href": "/proof/",
+            "line": "Four claims about my work, each with code that runs in your browser."
         },
         {
             "key": "approach",
             "label": "Approach",
-            "href": "/approach/"
+            "href": "/approach/",
+            "line": "The habits I bring to a team, each backed by something you can open."
         },
         {
             "key": "toolbox",
             "label": "Toolbox",
-            "href": "/workbench/"
+            "href": "/workbench/",
+            "line": "Kits, developer tools, templates and prompts to take and reuse."
         },
         {
             "key": "cv",
             "label": "CV",
-            "href": "/cv/"
+            "href": "/cv/",
+            "line": "The whole work history on one page, with PDFs in English and German."
         }
     ],
     "contact": {

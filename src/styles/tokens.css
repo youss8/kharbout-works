@@ -5,6 +5,8 @@
 @import './kw/shell.css';
 @import './kw/home.css';
 @import './kw/film.css';
+@import './kw/reel.css';
+@import './kw/scenes.css';
 @import './kw/motion.css';
 @source "../";
 @source "../../.astro/vault-previews";

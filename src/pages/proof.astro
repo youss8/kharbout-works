@@ -9,6 +9,7 @@ import ProofDeck from '../components/kw/ProofDeck.astro';
 import content from '../data/home.json';
 import home from '../data/portfolio-home.json';
 
+const pad = (number: number) => String(number).padStart(2, '0');
 const approval = `${home.repoUrl}/tree/main/kit/modules/approval-api`;
 const checks = [
     {
@@ -46,27 +47,95 @@ const checks = [
             title="Run the code before you read the CV"
             lead="Four things I claim about my work, each with code that runs in your browser. Pick one and try to break it."
         />
-        <section class="kw-section" aria-label="Runnable proof">
+    </div>
+    {/* The test run: on a wide screen the stage stays put and scrolling runs the four claims in order
+        (src/lib/kw/scrub.ts, .pf-run in scenes.css). At rest it is four cards, each with its run. */}
+    <section
+        class="pf-run kw-band"
+        data-scrub="pin"
+        data-steps={content.proofs.length}
+        style={`--steps: ${content.proofs.length}`}
+        aria-labelledby="run-h"
+    >
+        <div class="kw-wrap pf-run__pin">
+            <div class="pf-run__head">
+                <div class="kw-sechead">
+                    <div>
+                        <p class="kw-eyebrow">The run</p>
+                        <h2 id="run-h">Four claims, run in order</h2>
+                    </div>
+                </div>
+                <p class="pf-run__count" aria-hidden="true">
+                    {content.proofs.map((_, index) => (
+                        <b>{pad(index + 1)}</b>
+                    ))}{' '}
+                    / {pad(content.proofs.length)}
+                </p>
+            </div>
+            <ol class="pf-run__claims" role="list">
+                {content.proofs.map((proof, index) => (
+                    <li class="pf-claim" style={`--i: ${index}`}>
+                        <div class="pf-claim__copy">
+                            <p class="pf-claim__no">{`${pad(index + 1)} · ${proof.tab}`}</p>
+                            <h3>{proof.title}</h3>
+                            <p>{proof.text}</p>
+                            <a class="kw-runlink" href={proof.links[0].href}>
+                                {proof.links[0].label}{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </a>
+                        </div>
+                        <ol
+                            class="pf-term"
+                            role="list"
+                            aria-label={`What the ${proof.tab.toLowerCase()} run does`}
+                            style={`--n: ${proof.run.length}`}
+                        >
+                            {proof.run.map((line, lineIndex) => (
+                                <li data-k={line.k} style={`--j: ${lineIndex}`}>
+                                    {line.t}
+                                </li>
+                            ))}
+                        </ol>
+                    </li>
+                ))}
+            </ol>
+            <div class="pf-run__bar" aria-hidden="true">
+                <i />
+            </div>
+        </div>
+    </section>
+    <div class="kw-wrap">
+        <section class="kw-section" aria-labelledby="deck-h">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow">Your turn</p>
+                    <h2 id="deck-h" data-rise>
+                        Now run them yourself
+                    </h2>
+                </div>
+            </div>
             <ProofDeck proofs={content.proofs} />
         </section>
-        <section class="kw-section" aria-labelledby="check-h">
+    </div>
+    {/* The band: the three checks a reviewer can make without taking my word for anything. */}
+    <section class="kw-band" aria-labelledby="check-h">
+        <div class="kw-wrap">
             <div class="kw-sechead">
                 <div>
                     <p class="kw-eyebrow">Check it yourself</p>
-                    <h2 id="check-h">Three ways to verify the work</h2>
+                    <h2 id="check-h" data-rise>
+                        Three ways to verify the work
+                    </h2>
                 </div>
             </div>
-            <ul class="kw-values" role="list">
+            <ul class="kw-values kw-values--no" role="list">
                 {checks.map((check) => (
                     <li>
                         <h3>{check.title}</h3>
                         <p>{check.text}</p>
-                        <a
-                            class="kw-btn kw-btn--secondary"
-                            style="justify-self: start"
-                            href={check.href}
-                            download={check.download}
-                        >
+                        <a class="kw-runlink" href={check.href} download={check.download}>
                             {check.label}{' '}
                             <span class="kw-arrow" aria-hidden="true">
                                 {check.arrow}
@@ -75,6 +144,6 @@ const checks = [
                     </li>
                 ))}
             </ul>
-        </section>
-    </div>
+        </div>
+    </section>
 </BaseLayout>

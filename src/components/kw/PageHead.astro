@@ -2,7 +2,8 @@
 /*
  * The page header of every inner page: optional breadcrumb and eyebrow, the page's only h1, the
  * lead, then the default slot for what follows (actions, facts, evidence). src/lib/kw/motion.ts
- * brings everything after the h1 in behind the headline.
+ * brings everything after the h1 in behind the headline. src/styles/kw/reel.css sets it as the page's
+ * title card: data-reel is the destination's name, drawn in outline behind the title.
  *
  * `title` and `lead` take plain text; pages that need markup in them (a .kw-mark, a link) fill the
  * `title` or `lead` slot instead. The *De props carry the German copy, as HTML, for pages with
@@ -11,6 +12,7 @@
  * There is no Blade twin yet; a Laravel page that needs one should render the same markup.
  */
 import type { HTMLAttributes } from 'astro/types';
+import { reelOf } from '../../lib/kw/reel';
 
 type Crumb = { label: string; href?: string; de?: string; current?: boolean };
 
@@ -39,9 +41,16 @@ const {
     ...attrs
 } = Astro.props;
 const hasLead = Astro.slots.has('lead') || Boolean(lead);
+// The title card names its destination behind the title and says where it sits in the run of five.
+const reel = reelOf(Astro.url.pathname);
 ---
 
-<header class:list={['kw-pagehead', compact && 'kw-pagehead--compact', className]} {...attrs}>
+<header
+    class:list={['kw-pagehead', compact && 'kw-pagehead--compact', className]}
+    data-reel={reel?.label}
+    data-reel-no={reel?.no}
+    {...attrs}
+>
     {crumbs.length > 0 && (
         <nav class="kw-crumbs" aria-label="Breadcrumb">
             <ol>

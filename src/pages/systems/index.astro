@@ -13,6 +13,7 @@ import Screen from '../../components/kw/Screen.astro';
 import WorkbenchPicker from '../../components/ui/WorkbenchPicker.astro';
 import { caseFiles } from '../../data/case-files';
 import { sandboxTitles } from '../../data/sandbox-directory';
+import home from '../../data/home.json';
 import { sponsorScenario, timesheetScenario } from '../../lib/operations-scenarios';
 
 const portfolioOrder: Record<string, number> = { 'SYS-03': 0, 'SYS-02': 1, 'SYS-01': 2 };
@@ -64,6 +65,8 @@ const choices = systems.map(({ id, data, copy }) => ({
     context: data.code,
 }));
 const arrow = '<span class="kw-arrow" aria-hidden="true">→</span>';
+// The band shows only the figures that belong to these systems: the people each one served.
+const reach = home.film.reach.items.filter((item) => item.href.startsWith('/systems/'));
 ---
 
 <BaseLayout
@@ -81,6 +84,64 @@ const arrow = '<span class="kw-arrow" aria-hidden="true">→</span>';
         lead="Read how each system was designed, who built what, and the hardest problem in it. Every case study links demos you can run with synthetic data."
         leadDe="Wie jedes System entworfen wurde, wer was gebaut hat und was das schwierigste Problem war. Jede Fallstudie verlinkt Demos mit synthetischen Daten."
     />
+
+    {/* The triptych: the three products as columns that pass each other while the page scrolls
+        (.wk-trip in scenes.css). Each one jumps to its case file below. */}
+    <section class="wk-trip" data-scrub="view" aria-label="The three systems at a glance">
+        <ul role="list">
+            {systems.map(({ data, copy }, index) => (
+                <li>
+                    <a href={'#' + data.code.toLowerCase().replace('-', '') + '-h'}>
+                        <figure class="wk-trip__shot">
+                            <picture>
+                                {copy.indexScreen.src.endsWith('.jpg') && (
+                                    <source
+                                        type="image/webp"
+                                        srcset={`${copy.indexScreen.src.slice(0, -4)}.webp`}
+                                    />
+                                )}
+                                <img
+                                    src={copy.indexScreen.src}
+                                    alt=""
+                                    loading={index === 0 ? undefined : 'lazy'}
+                                    decoding="async"
+                                />
+                            </picture>
+                        </figure>
+                        <span class="wk-trip__no">
+                            {`${String(index + 1).padStart(2, '0')} · ${copy.eyebrow}`}
+                        </span>
+                        <strong>{copy.title}</strong>
+                        <span class="wk-trip__line">{copy.outcome}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </section>
+
+    <section class="kw-band" aria-label={home.film.reach.eyebrow}>
+        <div class="kw-wrap">
+            <div class="kw-sechead">
+                <div>
+                    <p class="kw-eyebrow">{home.film.reach.eyebrow}</p>
+                </div>
+            </div>
+            <ul class="kw-reach" role="list">
+                {reach.map((item) => (
+                    <li>
+                        <b data-count={item.n}>{item.n}</b>
+                        <p>{item.text}</p>
+                        <a class="kw-runlink" href={item.href}>
+                            {item.cta}{' '}
+                            <span class="kw-arrow" aria-hidden="true">
+                                →
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
 
     {groups.map((group) => (
         <section
@@ -107,6 +168,7 @@ const arrow = '<span class="kw-arrow" aria-hidden="true">→</span>';
                             title={copy.title}
                             titleDe={copy.titleDe}
                             titleId={data.code.toLowerCase().replace('-', '') + '-h'}
+                            data-scrub="view"
                             href={href}
                             outcome={copy.outcome}
                             outcomeDe={copy.outcomeDe}

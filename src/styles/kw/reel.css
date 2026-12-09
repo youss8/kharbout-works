@@ -1,0 +1,588 @@
+/*
+ * The reel: the home film's language on every other page. A title card opens each page, sections
+ * are cut like scenes, one band per page wears the opposite theme, and a closing card hands the
+ * reader to the next destination. DESIGN.md section 6a lists the parts.
+ *
+ * Everything here restyles the shared kw- markup, so a page gains the look without new markup.
+ * Each rule is the resting state: the page reads the same with scripts off or motion reduced.
+ */
+
+/* The page theme's own values, kept under a second name so a band can swap them (see .kw-band). */
+:root,
+[data-theme] {
+    --kw0-paper: var(--kw-paper);
+    --kw0-ink: var(--kw-ink);
+    --kw0-signal: var(--kw-signal);
+    --kw0-pass: var(--kw-pass);
+    --kw0-wait: var(--kw-wait);
+    --kw0-fail: var(--kw-fail);
+    --kw-reel-pad: clamp(1.25rem, 4vw, 4.5rem);
+    --kw-reel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --kw-reel-deep: color-mix(in srgb, black 80%, var(--kw-signal));
+}
+
+/* ---------- 1. Title card ---------- */
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact) {
+    position: relative;
+    isolation: isolate;
+    align-content: end;
+    gap: var(--kw-s5);
+    min-height: min(68svh, 40rem);
+    padding-block: clamp(4.5rem, 13vh, 8.5rem) clamp(2.5rem, 6vh, 4rem);
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+}
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact) h1 {
+    max-width: 15ch;
+    font-size: clamp(2.75rem, 1rem + 7.4vw, 7.25rem);
+    font-variation-settings: 'wdth' 80;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+}
+/* A detail page has a breadcrumb and a longer, more specific title: one size down. */
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact):has(.kw-crumbs) {
+    min-height: 0;
+    padding-block-start: clamp(2.5rem, 7vh, 4.5rem);
+}
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact):has(.kw-crumbs) h1 {
+    max-width: 20ch;
+    font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+}
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact) > .kw-lead {
+    max-width: 46ch;
+    font-size: clamp(1.125rem, 0.95rem + 0.7vw, 1.45rem);
+    line-height: 1.4;
+}
+.kw-pagehead > .kw-eyebrow,
+.kw-sechead .kw-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    letter-spacing: 0.08em;
+}
+.kw-pagehead > .kw-eyebrow::before,
+.kw-sechead .kw-eyebrow::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+/* The destination's name, outlined behind the title, as the stack letters stand behind the home name. */
+.kw-pagehead[data-reel]:not(.kw-pagehead--compact)::before {
+    content: attr(data-reel);
+    position: absolute;
+    inset-block-start: clamp(0.5rem, 3vh, 2rem);
+    inset-inline-end: 0;
+    z-index: -1;
+    max-width: 100%;
+    overflow: hidden;
+    font: 800 clamp(6rem, 27vw, 24rem) / 0.8 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--kw-paper);
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 15%, var(--kw-paper));
+    paint-order: stroke fill;
+    pointer-events: none;
+    user-select: none;
+}
+/* Where the page sits in the run of five: "02 / 05". */
+.kw-pagehead[data-reel-no]:not(.kw-pagehead--compact)::after {
+    content: attr(data-reel-no) ' / 05';
+    position: absolute;
+    inset-block-end: clamp(2.5rem, 6vh, 4rem);
+    inset-inline-end: 0;
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .kw-pagehead[data-reel]:not(.kw-pagehead--compact)::before {
+            animation: kw-reel-drift linear both;
+            animation-timeline: scroll(root);
+            animation-range: 0 90vh;
+        }
+    }
+}
+@keyframes kw-reel-drift {
+    to {
+        transform: translate3d(-9%, 18%, 0);
+    }
+}
+
+/* A catalogue keeps its search within reach, and an open Vault kit takes the page over. */
+.kw-catalogue-page .kw-pagehead[data-reel]:not(.kw-pagehead--compact),
+component-vault .kw-pagehead[data-reel]:not(.kw-pagehead--compact) {
+    min-height: 0;
+}
+component-vault[data-view='kit'] .kw-pagehead[data-reel] {
+    padding-block: var(--kw-s5) var(--kw-s3);
+    border-block-end: 0;
+}
+component-vault[data-view='kit'] .kw-pagehead[data-reel] h1 {
+    max-width: none;
+    font-size: var(--kw-text-xl);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+}
+component-vault[data-view='kit'] .kw-pagehead[data-reel]::before,
+component-vault[data-view='kit'] .kw-pagehead[data-reel]::after {
+    display: none;
+}
+
+/* The compact head of a tool page keeps its size and takes the film's rule and tight display face. */
+.kw-pagehead--compact {
+    border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    padding-block-end: var(--kw-s5);
+}
+.kw-pagehead--compact h1 {
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.035em;
+    line-height: 1;
+}
+.kw-crumbs ol {
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.kw-crumbs a {
+    text-decoration: none;
+}
+.kw-crumbs a:hover {
+    color: var(--kw-ink);
+    text-decoration: underline;
+}
+.kw-crumbs li + li::before {
+    color: var(--kw-signal-strong);
+}
+
+/* ---------- 2. Scenes: section heads and bands ---------- */
+.kw-sechead {
+    margin-block-end: var(--kw-s7);
+}
+.kw-sechead > div {
+    gap: var(--kw-s4);
+}
+.kw-sechead h2 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 1.1rem + 3.6vw, 4.25rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+.kw-sechead > div > p:not(.kw-eyebrow) {
+    max-width: 54ch;
+    font-size: var(--kw-text-lg);
+    line-height: 1.45;
+}
+/* A quiet band is a change of floor, with no borders: cards on it lift off the page. */
+.kw-section--band {
+    border-block: 0;
+    background: var(--kw-sunken);
+}
+
+/*
+ * The band: one full-width scene in the opposite theme. Inside it every kw- token is swapped, so
+ * cards, buttons, links and text need no band-specific rules.
+ */
+@media screen {
+    .kw-band {
+        --kw-paper: var(--kw0-ink);
+        --kw-ink: var(--kw0-paper);
+        --kw-surface: color-mix(in srgb, var(--kw0-ink) 90%, var(--kw0-paper));
+        --kw-sunken: color-mix(in srgb, var(--kw0-ink) 82%, black);
+        --kw-ink-2: color-mix(in srgb, var(--kw0-paper) 84%, var(--kw0-ink));
+        --kw-ink-3: color-mix(in srgb, var(--kw0-paper) 72%, var(--kw0-ink));
+        --kw-line: color-mix(in srgb, var(--kw0-paper) 18%, var(--kw0-ink));
+        --kw-line-strong: color-mix(in srgb, var(--kw0-paper) 36%, var(--kw0-ink));
+        --kw-control: color-mix(in srgb, var(--kw0-paper) 56%, var(--kw0-ink));
+        --kw-action: var(--kw0-paper);
+        --kw-on-action: var(--kw0-ink);
+        --kw-signal-strong: color-mix(in srgb, var(--kw0-signal) 72%, var(--kw0-paper));
+        --kw-pass: color-mix(in srgb, var(--kw0-pass) 50%, var(--kw0-paper));
+        --kw-wait: color-mix(in srgb, var(--kw0-wait) 50%, var(--kw0-paper));
+        --kw-fail: color-mix(in srgb, var(--kw0-fail) 50%, var(--kw0-paper));
+        --kw-pass-bg: color-mix(in srgb, var(--kw0-pass) 22%, var(--kw0-ink));
+        --kw-wait-bg: color-mix(in srgb, var(--kw0-wait) 22%, var(--kw0-ink));
+        --kw-fail-bg: color-mix(in srgb, var(--kw0-fail) 22%, var(--kw0-ink));
+        --kw-info: var(--kw-ink-2);
+        --kw-info-bg: var(--kw-surface);
+        padding-block: clamp(5rem, 13vh, 9rem);
+        background: var(--kw-paper);
+        color: var(--kw-ink);
+    }
+    /* Buttons keep their own text colour: a primary button's fill is already swapped by the tokens. */
+    .kw-band :where(h1, h2, h3, h4, a:not(.kw-btn)) {
+        color: inherit;
+    }
+    .kw-band .kw-values li {
+        border-block-start-color: var(--kw-line-strong);
+    }
+    /* A band set inside a column instead of across the page: the CV's contact block, the tool switcher. */
+    .kw-band--panel {
+        padding: var(--kw-s6);
+        border: 0;
+        border-radius: 20px;
+    }
+    @media (min-width: 640px) {
+        .kw-band--panel {
+            padding: var(--kw-s7);
+        }
+    }
+}
+
+/* Values, numbered like the home thesis: three statements under one rule. */
+.kw-values--no {
+    counter-reset: kw-value;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+}
+.kw-values--no li {
+    counter-increment: kw-value;
+    gap: var(--kw-s4);
+    padding-block-start: var(--kw-s6);
+}
+.kw-values--no li::before {
+    content: counter(kw-value, decimal-leading-zero);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+}
+.kw-values--no h3 {
+    font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+    font-variation-settings: 'wdth' 84;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+}
+
+/* Reach: a few real figures set as large as the home page sets them. */
+.kw-reach {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-block-start: 1px solid var(--kw-line);
+}
+.kw-reach li {
+    display: grid;
+    gap: var(--kw-s4);
+    align-content: start;
+    justify-items: start;
+    padding: var(--kw-s6) var(--kw-s5) var(--kw-s5) 0;
+}
+.kw-reach b {
+    display: block;
+    font: 800 clamp(3.5rem, 1.5rem + 7vw, 8.5rem) / 0.85 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+}
+.kw-reach p {
+    max-width: 24ch;
+    color: var(--kw-ink-3);
+}
+@media (min-width: 1024px) {
+    .kw-reach li + li {
+        padding-inline-start: var(--kw-s5);
+        border-inline-start: 1px solid var(--kw-line);
+    }
+}
+
+/* A link that runs on: the arrow pulls away as it is pointed at. */
+.kw-runlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition:
+        color var(--kw-base) var(--kw-ease),
+        gap var(--kw-slow) var(--kw-reel-ease);
+}
+.kw-runlink:hover {
+    gap: 0.9rem;
+    color: var(--kw-signal-strong);
+}
+
+/* ---------- 3. Cards and doors pick up the film's weight ---------- */
+.kw-card {
+    border-radius: 20px;
+    transition:
+        transform var(--kw-slow) var(--kw-reel-ease),
+        border-color var(--kw-base) var(--kw-ease),
+        box-shadow var(--kw-slow) var(--kw-reel-ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .kw-card:has(> * .kw-card__link:hover, > .kw-card__link:hover):not(.kw-casefile) {
+        transform: translateY(-4px);
+        box-shadow: 0 28px 60px -34px color-mix(in srgb, black 38%, transparent);
+    }
+}
+.kw-card__link {
+    transition: color var(--kw-base) var(--kw-ease);
+}
+.kw-card:has(.kw-card__link:hover) .kw-card__link {
+    color: var(--kw-signal-strong);
+}
+
+.kw-section--band {
+    --kw-bignum-floor: var(--kw-sunken);
+}
+/* A numeral or count set as a scene number: outlined, very large, behind nothing. */
+.kw-bignum {
+    display: block;
+    color: var(--kw-bignum-floor, var(--kw-paper));
+    font: 800 clamp(4.5rem, 2rem + 9vw, 10rem) / 0.82 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.05em;
+    -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 38%, var(--kw-paper));
+    paint-order: stroke fill;
+    transition:
+        color var(--kw-slow) var(--kw-ease),
+        -webkit-text-stroke-color var(--kw-slow) var(--kw-ease);
+}
+section:hover > * > * > .kw-bignum,
+section:focus-within > * > * > .kw-bignum {
+    color: var(--kw-signal);
+    -webkit-text-stroke-color: var(--kw-signal);
+}
+
+/* ---------- 4. The closing card: the next destination ---------- */
+.kw-next {
+    position: relative;
+    display: block;
+    margin-block-start: var(--kw-section);
+    padding: clamp(4.5rem, 12vh, 8rem) var(--kw-reel-pad) clamp(3rem, 8vh, 5.5rem);
+    overflow: hidden;
+    border-radius: 0 0 28px 28px;
+    background: var(--kw-signal);
+    color: var(--kw-reel-deep);
+    text-decoration: none;
+}
+.kw-section--band + .kw-next,
+.kw-band + .kw-next {
+    margin-block-start: 0;
+}
+.kw-curtain main:has(> .kw-next) {
+    padding-block-end: 0;
+}
+.kw-next__kicker {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.kw-next__kicker::before {
+    content: '';
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.kw-next__title {
+    display: flex;
+    align-items: baseline;
+    gap: 0.18em;
+    margin-block-start: var(--kw-s5);
+    font: 800 clamp(3.5rem, 1rem + 13vw, 13rem) / 0.86 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+.kw-next__arrow {
+    display: inline-block;
+    font-size: 0.6em;
+    transition: transform 0.6s var(--kw-reel-ease);
+}
+.kw-next:hover .kw-next__arrow,
+.kw-next:focus-visible .kw-next__arrow {
+    transform: translateX(0.35em);
+}
+.kw-next__line {
+    display: block;
+    max-width: 38rem;
+    margin-block-start: var(--kw-s5);
+    font-size: var(--kw-text-lg);
+    line-height: 1.4;
+}
+.kw-next:focus-visible {
+    outline-color: var(--kw-reel-deep);
+    outline-offset: -8px;
+}
+
+/* ---------- 5. Scenes inside a long read: case studies ---------- */
+@media screen {
+    .kw-case {
+        counter-reset: kw-scene;
+    }
+    .kw-case section > h2 {
+        counter-increment: kw-scene;
+        padding-block-start: var(--kw-s5);
+        border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+        font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+        font-variation-settings: 'wdth' 84;
+        line-height: 1;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+    }
+    .kw-case section > h2::before {
+        content: counter(kw-scene, decimal-leading-zero);
+        display: block;
+        margin-block-end: var(--kw-s3);
+        color: var(--kw-signal-strong);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+    /* The outcome is the line a reviewer should leave with, so it is set as a statement. */
+    .kw-case .kw-outcome {
+        max-inline-size: 26ch;
+        padding-inline-start: var(--kw-s5);
+        font: 700 clamp(1.4rem, 1rem + 1.6vw, 2.25rem) / 1.12 var(--kw-font-display);
+        font-variation-settings: 'wdth' 86;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+}
+
+/* ---------- 6. The document: the CV on screen. Print rules stay in print-cv.css. ---------- */
+@media screen {
+    .cv-masthead {
+        gap: var(--kw-s5);
+        padding-block-end: var(--kw-s7);
+        border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    }
+    /* The name as the home page sets it: two condensed capital lines. */
+    .cv-masthead h1 {
+        max-width: 9ch;
+        font-size: clamp(3.25rem, 1rem + 9.5vw, 7.5rem);
+        font-weight: 800;
+        font-stretch: 78%;
+        font-variation-settings: 'wdth' 78;
+        line-height: 0.84;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+        overflow-wrap: normal;
+    }
+    .cv-masthead > .kw-lead {
+        font-size: clamp(1.125rem, 1rem + 0.5vw, 1.35rem);
+        line-height: 1.4;
+    }
+    .cv-sheet {
+        counter-reset: kw-scene;
+    }
+    .cv-sheet > section > h2:not(.kw-sr) {
+        counter-increment: kw-scene;
+        font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+        font-variation-settings: 'wdth' 84;
+        line-height: 1;
+        letter-spacing: -0.03em;
+    }
+    .cv-sheet > section > h2:not(.kw-sr)::before {
+        content: counter(kw-scene, decimal-leading-zero);
+        display: block;
+        margin-block-end: var(--kw-s3);
+        color: var(--kw-signal-strong);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+    .cv-sheet > section:not(.kw-band) > h2:not(.kw-sr) {
+        padding-block-start: var(--kw-s5);
+        border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    }
+    .cv-sheet > .kw-band--panel .kw-facts {
+        border-color: var(--kw-line);
+        background: none;
+    }
+}
+
+/* ---------- 7. The workspace: tool pages ---------- */
+.kw-pagehead--compact h1 {
+    font-size: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+}
+/* The tool switcher as the end credits of a tool: every tool, numbered, the current one lit. */
+@media screen {
+    .kw-door.kw-band--panel {
+        gap: var(--kw-s5);
+        background: var(--kw-paper);
+    }
+    .kw-door.kw-band--panel ul {
+        counter-reset: kw-tool;
+        gap: 0 var(--kw-s6);
+        padding-block-start: 0;
+        border-block-start: 1px solid var(--kw-line-strong);
+    }
+    .kw-door.kw-band--panel li {
+        counter-increment: kw-tool;
+        border-block-end: 1px solid var(--kw-line);
+    }
+    .kw-door.kw-band--panel li a {
+        align-items: baseline;
+        justify-content: flex-start;
+        min-height: 56px;
+        padding-block: var(--kw-s4);
+        font: 700 var(--kw-text-lg) / 1.15 var(--kw-font-display);
+        font-variation-settings: 'wdth' 86;
+        letter-spacing: -0.015em;
+        transition: color var(--kw-base) var(--kw-ease);
+    }
+    .kw-door.kw-band--panel li a::before {
+        content: counter(kw-tool, decimal-leading-zero);
+        flex: none;
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+    }
+    .kw-door.kw-band--panel li a .kw-arrow {
+        margin-inline-start: auto;
+        transition: transform var(--kw-slow) var(--kw-reel-ease);
+    }
+    .kw-door.kw-band--panel li a:hover {
+        color: var(--kw-signal-strong);
+        text-decoration: none;
+    }
+    .kw-door.kw-band--panel li a:hover .kw-arrow {
+        transform: translateX(0.35em);
+    }
+    .kw-door.kw-band--panel li a[aria-current='page'] {
+        color: var(--kw-signal-strong);
+        text-decoration: none;
+    }
+    .kw-door.kw-band--panel li a[aria-current='page']::before {
+        color: inherit;
+    }
+}
+
+@media (max-width: 639px) {
+    .kw-pagehead[data-reel]:not(.kw-pagehead--compact) {
+        min-height: 0;
+    }
+    .kw-pagehead[data-reel-no]:not(.kw-pagehead--compact)::after {
+        display: none;
+    }
+}
+@media print {
+    .kw-next,
+    .kw-pagehead::before,
+    .kw-pagehead::after,
+    .kw-pagehead > .kw-eyebrow::before {
+        display: none !important;
+    }
+}

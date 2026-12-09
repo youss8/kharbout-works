@@ -45,6 +45,7 @@
         <x-kw.header />
         <main id="main-content" tabindex="-1" class="min-w-0 flex-1">
             {{ $slot }}
+            <x-kw.next />
         </main>
         <x-kw.footer />
         @include('layouts.command-palette')

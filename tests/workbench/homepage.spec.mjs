@@ -252,17 +252,17 @@ test('the Proof page runs the same deck, consoles and race', async ({ page }) =>
     expect(errors).toEqual([]);
 });
 
-test('the Approach page lists the practices in the same accordion', async ({ page }) => {
+test('the Approach page lays the six practices out as a film strip', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/approach/');
-    const heads = page.locator('.kw-playbook[data-accordion] .kw-play__head');
-    await expect(heads).toHaveCount(6);
-    await expect(heads.nth(0)).toHaveAttribute('aria-expanded', 'true');
-    await heads.nth(5).click();
-    await expect(heads.nth(5)).toHaveAttribute('aria-expanded', 'true');
-    await expect(heads.nth(0)).toHaveAttribute('aria-expanded', 'false');
-    await expect(page.locator('.kw-play__head[aria-expanded="true"]')).toHaveCount(1);
-    await expect(page.locator('.kw-play__body').nth(5).locator('.kw-play__points li').first()).toBeVisible();
+    const frames = page.locator('.ap-strip .ap-frame');
+    await expect(frames).toHaveCount(6);
+    await expect(frames.locator('h2.ap-frame__title')).toHaveCount(6);
+    // Every frame carries its three specifics and one link to evidence, with or without the scroll script.
+    await expect(frames.nth(5).locator('.ap-frame__points li')).toHaveCount(3);
+    await frames.nth(5).scrollIntoViewIfNeeded();
+    await expect(frames.nth(5).getByRole('link')).toBeVisible();
+    await expect(page.locator('.kw-playbook')).toHaveCount(0);
     expect(errors).toEqual([]);
 });
 

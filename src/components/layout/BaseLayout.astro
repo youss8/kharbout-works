@@ -2,6 +2,7 @@
 import '../../styles/tokens.css';
 import Header from '../kw/Header.astro';
 import Footer from '../kw/Footer.astro';
+import NextReel from '../kw/NextReel.astro';
 import CommandAskBar from './CommandAskBar.astro';
 import { siteName } from '../../data/brand';
 import { profile } from '../../data/profile';
@@ -88,6 +89,7 @@ const socialImageAlt =
         <Header />
         <main id="main-content" tabindex="-1">
             <slot />
+            <NextReel />
         </main>
         <Footer />
         <CommandAskBar />
