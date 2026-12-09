@@ -21,7 +21,15 @@ final class HomeTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('<h1 class="kw-intro__name kw-split-ready" id="hero-h" aria-label="Youssef Kharbout">', false)
+            ->assertSee('<h1 class="kw-intro__name" id="hero-h" aria-label="Youssef Kharbout" data-fit>', false)
+            ->assertSee('<span class="kw-intro__letters" aria-hidden="true"><span>Youssef</span> <span>Kharbout</span></span>', false)
+            ->assertSee('<div class="kw-pinwrap" wire:ignore>', false)
+            ->assertSee('<section class="kw-sheet kw-reel" id="work" aria-labelledby="work-h">', false)
+            ->assertSee('<a href="#craft-race" data-chapter="race">', false)
+            ->assertSee('<h2 id="work-h" data-rise>Six problems worth solving properly</h2>', false)
+            ->assertSee('class="kw-thesis kw-thesis--band"', false)
+            ->assertDontSee('kw-reel__rail', false)
+            ->assertDontSee('kw-split-ready', false)
             ->assertSee('modernizing legacy systems')
             ->assertSee('Six problems worth solving properly')
             ->assertSee('The double-click that can’t double-approve')
@@ -34,6 +42,21 @@ final class HomeTest extends TestCase
             ->assertSee('Youssef Kharbout is a TALL stack developer who modernizes legacy systems into scalable web solutions with Tailwind CSS, Alpine.js, Laravel and Livewire.')
             ->assertDontSee('kw-brief', false)
             ->assertDontSee('kw-casefile', false);
+    }
+
+    public function test_the_values_sit_inside_the_thesis_band(): void
+    {
+        $this->withoutVite();
+
+        $html = (string) $this->get('/')->assertOk()->getContent();
+        $start = strpos($html, 'class="kw-thesis kw-thesis--band"');
+        $this->assertNotFalse($start);
+        $thesis = substr($html, $start, strpos($html, '</section>', $start) - $start);
+
+        $this->assertStringContainsString('<ul class="kw-values" role="list">', $thesis);
+        $this->assertSame(3, substr_count($thesis, '<h3>'));
+        $this->assertSame(1, substr_count($html, 'class="kw-values"'));
+        $this->assertLessThan(strpos($thesis, 'kw-values'), strpos($thesis, 'kw-thesis__text'));
     }
 
     public function test_the_race_panel_prints_the_five_deciding_lines_without_indentation(): void

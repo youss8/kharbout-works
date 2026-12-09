@@ -851,14 +851,16 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
 /* ---------- Intro: the name-first hero ---------- */
 .kw-intro {
     display: grid;
-    gap: var(--kw-s7);
-    align-items: center;
-    padding-block: var(--kw-s7) var(--kw-section);
-}
-.kw-intro__copy {
-    display: grid;
+    align-content: center;
     gap: var(--kw-s5);
-    justify-items: start;
+    padding-block: var(--kw-s5) var(--kw-s8);
+}
+.kw-intro__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kw-s3) var(--kw-s5);
 }
 .kw-intro__role {
     display: inline-flex;
@@ -872,28 +874,68 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     block-size: 1px;
     background: var(--kw-ink);
 }
+/* The name runs the full width of the column: src/lib/kw/home.ts fits it, and this size is the
+   fallback without scripts. On a phone it stands on two lines. */
 .kw-intro__name {
-    display: grid;
-    font-size: calc(var(--kw-text-4xl) * 1.32);
+    font-size: 23.5vw;
     font-variation-settings:
-        'wdth' 78,
+        'wdth' 75,
         'opsz' 96;
-    line-height: 0.86;
+    line-height: 0.8;
     letter-spacing: -0.045em;
+    white-space: nowrap;
+    user-select: none;
 }
-/* The logo's cursor, resting after the name. */
+.kw-intro__letters {
+    display: inline-block;
+    padding-block: 0.06em 0.1em;
+}
+.kw-intro__letters > span:first-child {
+    display: block;
+}
+/* The logo's cursor. It types the name in, then rests after it. */
 .kw-intro__caret {
     display: inline-block;
-    inline-size: 0.085em;
-    block-size: 0.74em;
-    margin-inline-start: 0.07em;
+    inline-size: 0.075em;
+    block-size: 0.72em;
+    margin-inline-start: 0.05em;
     background: var(--kw-logo-cursor);
-    animation: kw-caret 1.2s steps(1) infinite;
+}
+.kw-js .kw-intro__letters {
+    animation: kw-type 1150ms var(--kw-ease) 200ms both;
+}
+.kw-js .kw-intro__caret {
+    animation:
+        kw-type-caret 1150ms var(--kw-ease) 200ms both,
+        kw-caret 1.2s steps(1) 1500ms infinite;
+}
+@keyframes kw-type {
+    from {
+        clip-path: inset(-20% 100% -20% 0);
+    }
+    to {
+        clip-path: inset(-20% -5% -20% 0);
+    }
+}
+@keyframes kw-type-caret {
+    from {
+        transform: translateX(calc(var(--name-w, 0px) * -1));
+    }
 }
 @keyframes kw-caret {
     50% {
         opacity: 0;
     }
+}
+.kw-intro__body {
+    display: grid;
+    gap: var(--kw-s6);
+    align-items: end;
+}
+.kw-intro__copy {
+    display: grid;
+    gap: var(--kw-s4);
+    justify-items: start;
 }
 .kw-intro__claim {
     max-inline-size: 24ch;
@@ -901,6 +943,10 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     font-variation-settings: 'wdth' 88;
     letter-spacing: -0.01em;
     text-wrap: balance;
+}
+.kw-intro__copy .kw-lead {
+    font-size: var(--kw-text-md);
+    line-height: 1.6;
 }
 .kw-intro__stack {
     display: flex;
@@ -914,23 +960,33 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     display: inline-flex;
     align-items: baseline;
     gap: var(--kw-s2);
-    min-block-size: 36px;
     padding: var(--kw-s1) var(--kw-s3);
     border: 1px solid var(--kw-line-strong);
     border-radius: var(--kw-r-pill);
     font-weight: 700;
     font-size: var(--kw-text-sm);
-    line-height: 1.9;
+    line-height: 1.7;
 }
 .kw-intro__stack b {
     font: 700 var(--kw-text-md)/1 var(--kw-font-display);
     font-variation-settings: 'wdth' 88;
 }
+@media (min-width: 640px) {
+    .kw-intro__name {
+        font-size: min(13.3vw, 11.2rem);
+    }
+    .kw-intro__letters > span:first-child {
+        display: inline;
+    }
+}
 @media (min-width: 1024px) {
     .kw-intro {
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-        min-block-size: calc(100svh - 96px);
-        padding-block-start: var(--kw-s5);
+        min-block-size: calc(100svh - 88px);
+        padding-block: var(--kw-s4) var(--kw-s7);
+    }
+    .kw-intro__body {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: var(--kw-s8);
     }
 }
 
@@ -941,9 +997,9 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     margin: 0;
 }
 .kw-compare {
-    --pos: 30%;
+    --pos: 72%;
     position: relative;
-    block-size: clamp(20rem, 46vw, 27rem);
+    block-size: clamp(19rem, 40vh, 25rem);
     overflow: hidden;
     border: 1px solid var(--kw-line-strong);
     border-radius: var(--kw-r-lg);
@@ -1209,8 +1265,48 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
 .kw-reel__track::-webkit-scrollbar {
     display: none;
 }
-.kw-reel__rail {
-    display: none;
+/* Chapters: one short name per card. The current one carries the signal line. */
+.kw-reel__chapters {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--kw-s2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.kw-reel__chapters a {
+    position: relative;
+    display: block;
+    min-block-size: 44px;
+    padding-block-start: var(--kw-s3);
+    overflow: hidden;
+    border-block-start: 3px solid var(--kw-line);
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs)/1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-decoration: none;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: color var(--kw-base) var(--kw-ease);
+}
+.kw-reel__chapters a::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: -3px;
+    block-size: 3px;
+    background: var(--kw-signal);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-reel__chapters a:hover,
+.kw-reel__chapters a[aria-current='true'] {
+    color: var(--kw-ink);
+}
+.kw-reel__chapters a[aria-current='true']::before {
+    transform: scaleX(1);
 }
 .kw-craft {
     position: relative;
@@ -1309,42 +1405,26 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
         overflow: clip;
     }
     .kw-js .kw-reel__track {
-        grid-auto-columns: 31rem;
-        padding-inline-end: 30vw;
+        grid-auto-columns: 33rem;
+        padding-inline: max(var(--kw-gutter), calc(50vw - 16.5rem));
         overflow: visible;
         transform: translateX(calc(var(--p, 0) * var(--dist, 0px) * -1));
         will-change: transform;
     }
-    .kw-js .kw-reel__rail {
-        position: relative;
-        display: block;
-        block-size: 3px;
-        margin-inline: var(--kw-gutter);
-        border-radius: var(--kw-r-pill);
-        background: var(--kw-line);
-    }
-    .kw-js .kw-reel__rail::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: var(--kw-signal);
-        transform: scaleX(var(--p, 0));
-        transform-origin: 0 50%;
-    }
     .kw-js .kw-craft:not([data-active]) {
-        opacity: 0.5;
-        transform: scale(0.965);
+        opacity: 0.55;
+        transform: scale(0.94);
     }
-    .kw-js .kw-craft .kw-fig__row {
+    /* The figure of the card being read assembles node by node. */
+    .kw-js .kw-craft .kw-fig__row > * {
         transition:
-            opacity var(--kw-slow) var(--kw-ease-out),
-            transform var(--kw-slow) var(--kw-ease-out);
-        transition-delay: calc(var(--r, 0) * 90ms + 120ms);
+            opacity 420ms var(--kw-ease-out),
+            transform 420ms var(--kw-ease-out);
+        transition-delay: calc(var(--n, 0) * 75ms + 160ms);
     }
-    .kw-js .kw-craft:not([data-active]) .kw-fig__row {
-        opacity: 0.4;
-        transform: translateX(-10px);
+    .kw-js .kw-craft:not([data-active]) .kw-fig__row > * {
+        opacity: 0;
+        transform: translateY(8px) scale(0.94);
         transition-delay: 0ms;
     }
 }
@@ -1395,7 +1475,6 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
 }
 .kw-js .kw-deck__panel {
     border-block-start: 0;
-    animation: kw-deck-in var(--kw-slow) var(--kw-ease-out) both;
 }
 @keyframes kw-deck-in {
     from {
@@ -1518,9 +1597,6 @@ html[data-reviewing] main ::selection { background: color-mix(in srgb, var(--kw-
     border: 1px solid var(--kw-line);
     border-radius: var(--kw-r-lg);
     background: var(--kw-paper);
-}
-.kw-js .kw-playbook__panel {
-    animation: kw-deck-in var(--kw-slow) var(--kw-ease-out) both;
 }
 .kw-playbook__panel h3 {
     color: var(--kw-ink-2);
@@ -1721,20 +1797,11 @@ html.kw-theming::view-transition-new(root) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .kw-intro__caret,
-    .kw-js .kw-deck__panel,
-    .kw-js .kw-playbook__panel {
+    .kw-js .kw-deck__panel {
         animation: none;
     }
 }
 
-/* The values follow the thesis as one thought, so the gap between them is a group gap. */
-.kw-thesis:has(+ .kw-section > .kw-wrap > .kw-values) {
-    padding-block-end: var(--kw-s7);
-}
-.kw-thesis + .kw-section {
-    padding-block-start: 0;
-}
 .kw-deck__stage .kw-code pre {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -1754,5 +1821,169 @@ html.kw-theming::view-transition-new(root) {
     .kw-pick--lead .kw-pick__chips {
         align-self: start;
         max-inline-size: 30rem;
+    }
+}
+
+/* ---------- The work sheet: the reel rides up over the pinned intro (M5) ---------- */
+.kw-sheet.kw-reel {
+    padding-block: var(--kw-section);
+}
+.kw-sheet .kw-craft {
+    background: var(--kw-paper);
+}
+@media (min-width: 1024px) and (min-height: 760px) and (prefers-reduced-motion: no-preference) {
+    .kw-js .kw-sheet.kw-reel {
+        padding-block: 0;
+    }
+}
+@media (max-width: 639px) {
+    .kw-reel__chapters {
+        display: none;
+    }
+}
+
+/* ---------- The thesis band: the one dark chapter of the page ---------- */
+.kw-thesis--band {
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+}
+.kw-thesis--band > .kw-wrap {
+    gap: var(--kw-s6);
+}
+.kw-thesis--band .kw-eyebrow {
+    color: color-mix(in srgb, var(--kw-on-action) 72%, var(--kw-action));
+}
+.kw-thesis--band .kw-thesis__text {
+    max-inline-size: 20ch;
+    font-size: var(--kw-text-4xl);
+    line-height: 0.98;
+}
+.kw-js .kw-thesis--band .kw-thesis__w {
+    color: color-mix(in srgb, var(--kw-on-action) 30%, var(--kw-action));
+}
+.kw-js .kw-thesis--band .kw-thesis__w[data-on] {
+    color: var(--kw-on-action);
+}
+.kw-thesis--band .kw-thesis__w.is-key {
+    background-size: 0% 74%;
+}
+.kw-thesis--band .kw-thesis__w.is-key[data-on],
+html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
+    background-size: 100% 74%;
+    color: var(--kw-marker-ink);
+}
+.kw-thesis--band .kw-values {
+    margin-block-start: var(--kw-s7);
+}
+.kw-thesis--band .kw-values li {
+    border-block-start-color: color-mix(in srgb, var(--kw-on-action) 40%, var(--kw-action));
+}
+.kw-thesis--band .kw-values p {
+    color: color-mix(in srgb, var(--kw-on-action) 78%, var(--kw-action));
+}
+.kw-thesis--band :focus-visible {
+    outline-color: var(--kw-on-action);
+}
+
+/* ---------- Headings that rise word by word as they are reached ---------- */
+.kw-js [data-rise] .kw-w > span {
+    transform: translateY(112%) rotate(3deg);
+    transition: transform var(--kw-enter) var(--kw-ease-out);
+    transition-delay: calc(var(--i, 0) * 55ms);
+}
+.kw-js [data-rise].is-in .kw-w > span {
+    transform: none;
+}
+
+/* ---------- Deck and playbook: the indicator travels, the content follows ---------- */
+.kw-js .kw-deck .kw-tabs {
+    position: relative;
+}
+.kw-js .kw-deck .kw-tabs [role='tab'][aria-selected='true']::after {
+    display: none;
+}
+.kw-deck .kw-tabs__ink {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: -1px;
+    inline-size: 1px;
+    block-size: 3px;
+    background: var(--kw-signal);
+    transform: translateX(var(--ink-x, 0px)) scaleX(var(--ink-w, 0));
+    transform-origin: 0 50%;
+    transition: transform var(--kw-slow) var(--kw-ease-out);
+    pointer-events: none;
+}
+.kw-js .kw-deck__copy > *,
+.kw-js .kw-playbook__panel > * {
+    animation: kw-deck-in 520ms var(--kw-ease-out) both;
+}
+.kw-js .kw-deck__copy > :nth-child(2),
+.kw-js .kw-playbook__panel > :nth-child(2) {
+    animation-delay: 60ms;
+}
+.kw-js .kw-deck__copy > :nth-child(3),
+.kw-js .kw-playbook__panel > :nth-child(3) {
+    animation-delay: 120ms;
+}
+.kw-js .kw-deck__copy > :nth-child(4),
+.kw-js .kw-playbook__panel > :nth-child(4) {
+    animation-delay: 180ms;
+}
+.kw-js .kw-deck__stage {
+    animation: kw-stage-in 620ms var(--kw-ease-out) both;
+}
+@keyframes kw-stage-in {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+.kw-js .kw-playbook__points li {
+    animation: kw-deck-in 520ms var(--kw-ease-out) both;
+    animation-delay: calc(160ms + var(--k, 0) * 70ms);
+}
+.kw-playbook__points li:nth-child(2) {
+    --k: 1;
+}
+.kw-playbook__points li:nth-child(3) {
+    --k: 2;
+}
+
+/* ---------- Small motions: arrows lean, picks lift ---------- */
+.kw-btn .kw-arrow {
+    transition: transform var(--kw-base) var(--kw-ease-out);
+}
+.kw-btn:hover .kw-arrow {
+    transform: translateX(3px);
+}
+.kw-pick {
+    transition:
+        border-color var(--kw-base) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-ease-out);
+}
+.kw-pick:hover {
+    transform: translateY(-4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-js .kw-intro__letters,
+    .kw-js .kw-intro__caret,
+    .kw-js .kw-deck__copy > *,
+    .kw-js .kw-deck__stage,
+    .kw-js .kw-playbook__panel > *,
+    .kw-js .kw-playbook__points li {
+        animation: none;
+    }
+    .kw-js [data-rise] .kw-w > span {
+        transform: none;
+        transition: none;
+    }
+    .kw-pick:hover {
+        transform: none;
     }
 }

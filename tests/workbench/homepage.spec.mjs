@@ -95,12 +95,25 @@ test('the home page tells the engineering story in one pass', async ({ page }) =
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveCount(1);
     await expect(title).toHaveAccessibleName(fullName);
-    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
+    // M5: the intro is pinned and the work sheet slides over it.
+    await expect(page.locator('.kw-pinwrap > .kw-pin > .kw-intro')).toHaveCount(1);
+    await expect(page.locator('.kw-pinwrap > section.kw-sheet.kw-reel#work')).toHaveCount(1);
+    await expect(page.locator('.kw-reel__chapters [data-chapter]')).toHaveCount(6);
+    await expect(page.locator('.kw-reel__rail')).toHaveCount(0);
     await expect(page.locator('.kw-intro__claim .kw-mark')).toHaveText('modernizing legacy systems');
 
     await expect(page.locator('#work .kw-craft')).toHaveCount(6);
     await expect(page.locator('.kw-thesis__key')).toHaveCount(2);
-    await expect(page.locator('.kw-values > li')).toHaveCount(3);
+    // The values sit inside the thesis band, after the passage, and nowhere else.
+    const band = page.locator('section.kw-thesis.kw-thesis--band');
+    await expect(band).toHaveCount(1);
+    await expect(band.locator('.kw-thesis__text ~ .kw-values > li')).toHaveCount(3);
+    await expect(page.locator('.kw-values')).toHaveCount(1);
+    for (const value of await band.locator('.kw-values > li').all()) {
+        await expect(value.getByRole('heading', { level: 3 })).not.toBeEmpty();
+        await expect(value.locator('p')).not.toBeEmpty();
+    }
     await expect(page.locator('#proof [role="tab"]')).toHaveText(proofTabs);
     await expect(page.locator('#approach [role="tab"]')).toHaveCount(6);
     await expect(page.locator('.kw-picks .kw-pick')).toHaveCount(3);
@@ -239,6 +252,156 @@ test('each craft card names a problem and links to something runnable', async ({
     await expect(page).toHaveURL('/systems/');
 });
 
+test('the name is one fitted h1 that reads as the full name', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const title = page.getByRole('heading', { level: 1 });
+    await expect(title).toHaveCount(1);
+    await expect(title).toHaveAccessibleName(fullName);
+    await expect(title).toHaveAttribute('data-fit', '');
+    // The letters are decoration for assistive technology; the label carries the name.
+    await expect(title.locator('.kw-intro__letters')).toHaveAttribute('aria-hidden', 'true');
+    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
+    await expect(title.locator('.kw-intro__caret')).toHaveAttribute('aria-hidden', 'true');
+
+    // From 640px the name is sized to span its column on one line, with room for the cursor.
+    const fit = () =>
+        title.evaluate((el) => {
+            const letters = el.querySelector('.kw-intro__letters').getBoundingClientRect();
+            return {
+                size: el.style.fontSize,
+                sweep: el.style.getPropertyValue('--name-w'),
+                letters: letters.width,
+                column: el.clientWidth,
+                lines: Math.round(letters.height / parseFloat(getComputedStyle(el).lineHeight)),
+            };
+        });
+    await expect.poll(async () => (await fit()).size).toMatch(/^\d+(\.\d+)?px$/);
+    const wide = await fit();
+    expect(wide.sweep).toMatch(/^\d+(\.\d+)?px$/);
+    expect(wide.letters).toBeLessThanOrEqual(wide.column);
+    expect(wide.letters).toBeGreaterThan(wide.column * 0.8);
+    expect(wide.lines).toBe(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
+
+    // Below 640px the stylesheet sizes it and the script only measures the sweep.
+    await page.setViewportSize({ width: 375, height: 740 });
+    await expect.poll(async () => (await fit()).size).toBe('');
+    expect((await fit()).sweep).toMatch(/^\d+(\.\d+)?px$/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+test('headings that rise are split into words and keep their accessible name', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const names = [
+        'Six problems worth solving properly',
+        'Run the code before you read the CV',
+        'What changes on a team when I join it',
+        'Three places to look first',
+    ];
+    const risen = page.locator('main h2[data-rise]');
+    await expect(risen).toHaveCount(names.length);
+    for (const name of names) {
+        const heading = page.getByRole('heading', { level: 2, name, exact: true });
+        await expect(heading).toHaveCount(1);
+        await expect(heading).toHaveAttribute('aria-label', name);
+        await expect(heading).toHaveText(name);
+        const words = heading.locator('.kw-w');
+        await expect(words).toHaveCount(name.split(' ').length);
+        for (const word of await words.all()) await expect(word).toHaveAttribute('aria-hidden', 'true');
+        // With reduced motion nothing waits to be scrolled to.
+        await expect(heading).toContainClass('is-in');
+        await heading.scrollIntoViewIfNeeded();
+        await expect(heading).toBeVisible();
+    }
+    // The sections still take their names from these headings.
+    await expect(page.getByRole('region', { name: names[1], exact: true })).toHaveAttribute('id', 'proof');
+});
+
+test('the reel chapters mark the current card and a click brings its card to the reading position', async ({
+    page,
+}) => {
+    // The reel is pinned from 1024x760 when motion is allowed: page scroll moves the cards sideways.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const reel = page.locator('#work');
+    const cards = reel.locator('.kw-craft');
+    const chapters = reel.getByRole('list', { name: 'Jump to a piece of work' }).getByRole('link');
+    await expect(chapters).toHaveCount(6);
+    await expect(chapters).toHaveText([
+        /\S/, /\S/, /\S/, /\S/, /\S/, /\S/,
+    ]);
+    for (const [index, id] of ['race', 'ratio', 'snapshot', 'quote', 'gate', 'views'].entries()) {
+        await expect(chapters.nth(index)).toHaveAttribute('href', `#craft-${id}`);
+        await expect(cards.nth(index)).toHaveAttribute('id', `craft-${id}`);
+    }
+    const current = reel.locator('[data-chapter][aria-current="true"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute('data-chapter', 'race');
+
+    // What sits in the middle of the screen: the reading position of the pinned reel.
+    const centred = () =>
+        page.evaluate(() => {
+            const middle = innerWidth / 2;
+            const near = [...document.querySelectorAll('#work .kw-craft')].map((card) => {
+                const box = card.getBoundingClientRect();
+                return Math.abs(box.left + box.width / 2 - middle);
+            });
+            return near.indexOf(Math.min(...near));
+        });
+    for (const index of [3, 5, 1]) {
+        await chapters.nth(index).click();
+        await expect(current).toHaveCount(1);
+        await expect(chapters.nth(index)).toHaveAttribute('aria-current', 'true');
+        await expect(cards.nth(index)).toHaveAttribute('data-active', '');
+        await expect(reel.locator('.kw-craft[data-active]')).toHaveCount(1);
+        await expect.poll(centred).toBe(index);
+        await expect(cards.nth(index)).toBeInViewport({ ratio: 0.9 });
+    }
+    // The link is a scroll control here: it does not leave a fragment in the address.
+    expect(new URL(page.url()).hash).toBe('');
+
+    // Scrolling the page moves the marker too.
+    await page.evaluate(() => {
+        const section = document.getElementById('work');
+        scrollTo({ top: section.getBoundingClientRect().top + scrollY, behavior: 'instant' });
+    });
+    await expect(chapters.nth(0)).toHaveAttribute('aria-current', 'true');
+    await expect(current).toHaveCount(1);
+});
+
+test('where the reel is swiped instead of pinned, the chapters follow the track', async ({ page }) => {
+    // Below 1024px, or with reduced motion, the reel is a swipe carousel; chapters show from 640px.
+    await page.setViewportSize({ width: 768, height: 740 });
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const reel = page.locator('#work');
+    const track = reel.locator('.kw-reel__track');
+    const chapters = reel.locator('[data-chapter]');
+    const current = reel.locator('[data-chapter][aria-current="true"]');
+    await expect(current).toHaveAttribute('data-chapter', 'race');
+
+    await chapters.nth(2).click();
+    await expect(chapters.nth(2)).toHaveAttribute('aria-current', 'true');
+    await expect(current).toHaveCount(1);
+    await expect(reel.locator('.kw-craft').nth(2)).toBeInViewport({ ratio: 0.9 });
+    expect(await track.evaluate((el) => el.scrollLeft)).toBeGreaterThan(0);
+
+    // Swiping the track back marks the first chapter again.
+    await track.evaluate((el) => el.scrollTo({ left: 0, behavior: 'instant' }));
+    await expect(chapters.nth(0)).toHaveAttribute('aria-current', 'true');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768);
+
+    // On a phone the chapters are hidden and the cards are swiped directly.
+    await page.setViewportSize({ width: 375, height: 740 });
+    await expect(reel.locator('.kw-reel__chapters')).toBeHidden();
+    await expect(reel.locator('.kw-craft').first()).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
 test('the compare range moves the divider between the legacy sheet and the application', async ({
     page,
 }) => {
@@ -247,14 +410,53 @@ test('the compare range moves the divider between the legacy sheet and the appli
     const compare = page.locator('[data-compare]');
     const range = page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' });
     const pos = () => compare.evaluate((box) => box.style.getPropertyValue('--pos'));
-    expect(await pos()).toBe('30%');
-    await range.fill('70');
-    expect(await pos()).toBe('70%');
+    expect(await pos()).toBe('72%');
+    await range.fill('40');
+    expect(await pos()).toBe('40%');
     await range.focus();
     await page.keyboard.press('Home');
     expect(await pos()).toBe('4%');
     await page.keyboard.press('End');
     expect(await pos()).toBe('96%');
+    // With reduced motion the divider never moves on its own.
+    await page.evaluate(() => scrollTo({ top: innerHeight, behavior: 'instant' }));
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    expect(await pos()).toBe('96%');
+});
+
+test('the compare follows the page scroll until the reader moves it', async ({ page }) => {
+    await page.goto('/');
+    const compare = page.locator('[data-compare]');
+    const range = page.getByRole('slider', { name: 'Drag to modernize the legacy sheet' });
+    const pos = () => compare.evaluate((box) => parseFloat(box.style.getPropertyValue('--pos')));
+    const scrollToScreen = (part) =>
+        page.evaluate((share) => scrollTo({ top: innerHeight * share, behavior: 'instant' }), part);
+
+    // On arrival the divider sweeps in from the legacy side and rests at its starting value.
+    await expect.poll(pos).toBe(72);
+    expect(Number(await range.inputValue())).toBe(72);
+
+    // Reading down the first screen modernizes the sheet, and scrolling back restores it.
+    await scrollToScreen(0.3);
+    await expect.poll(pos).toBeLessThan(60);
+    const partWay = await pos();
+    expect(partWay).toBeGreaterThan(8);
+    await scrollToScreen(1);
+    await expect.poll(pos).toBe(8);
+    expect(Number(await range.inputValue())).toBe(8);
+    await scrollToScreen(0);
+    await expect.poll(pos).toBe(72);
+
+    // Once the reader moves the divider it is theirs: scrolling no longer changes it.
+    await range.focus({ preventScroll: true });
+    await page.keyboard.press('End');
+    await expect.poll(pos).toBe(96);
+    await scrollToScreen(1);
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)));
+    expect(await pos()).toBe(96);
+    await scrollToScreen(0);
+    await page.evaluate(() => new Promise((resolve) => setTimeout(resolve, 300)));
+    expect(await pos()).toBe(96);
 });
 
 test('the proof deck shows one panel at a time and follows the arrow keys', async ({ page }) => {
@@ -465,6 +667,13 @@ test.describe('home without JavaScript', () => {
         const practices = page.locator('#approach .kw-playbook__panel');
         await expect(practices).toHaveCount(6);
         for (const panel of await practices.all()) await expect(panel).toBeVisible();
+
+        // The values read inside the thesis band, and the rising headings are plain text.
+        await expect(page.locator('.kw-thesis--band .kw-values > li')).toHaveCount(3);
+        const work = page.getByRole('heading', { level: 2, name: 'Six problems worth solving properly' });
+        await expect(work).toBeVisible();
+        await expect(work.locator('.kw-w')).toHaveCount(0);
+        await expect(page.locator('#work [data-chapter]').first()).toHaveAttribute('href', '#craft-race');
 
         await expect(page.locator('.kw-code__line')).toHaveCount(5);
         await expect(page.locator('[data-out="a"]')).toHaveText('Waiting');

@@ -1,12 +1,14 @@
 {{--
-    The home page (T1 Story): the name-first intro, selected work as a sideways reel (M7), the
-    thesis (M14), a deck of runnable proof, the playbook, three Toolbox picks and the contact band.
+    The home page (T1 Story): the pinned name-first intro (M5), selected work as a sideways reel
+    with chapters (M7), the thesis band with its values (M14), a deck of runnable proof, the
+    playbook, three Toolbox picks and the contact band.
     src/pages/index.astro is the static twin and renders the same markup
     (tests/Tall/home-parity.spec.mjs compares them). The copy lives in src/data/home.json.
 
     This whole view is the Livewire component, and only the approval race in the proof deck is live.
-    src/lib/kw moves the compare slider, drives the reel, fills the thesis, reveals sections and runs
-    the tab sets by rewriting the DOM, so every static section carries wire:ignore and keeps that
+    src/lib/kw fits the name, splits the [data-rise] headings, moves the compare slider, drives the
+    reel, fills the thesis, reveals sections and runs the tab sets by rewriting the DOM, so every
+    static section carries wire:ignore and keeps that
     work through a round trip. Elements whose own attributes the scripts set while their children
     stay live carry wire:ignore.self (the proof section's deck and panels).
     Links use plain href (no wire:navigate) because initKw runs once per full page load.
@@ -21,92 +23,111 @@
     };
 @endphp
 <div>
-    <section class="kw-wrap kw-intro" aria-labelledby="hero-h" wire:ignore>
-        <div class="kw-intro__copy">
-            <p class="kw-eyebrow kw-intro__role" data-enter style="--d: 0">{{ $hero['role'] }}</p>
-            <h1 class="kw-intro__name kw-split-ready" id="hero-h" aria-label="{{ $profile['fullName'] }}"><span class="kw-w" style="--i: 0" aria-hidden="true"><span>Youssef</span></span><span class="kw-w" style="--i: 2" aria-hidden="true"><span>Kharbout<i class="kw-intro__caret"></i></span></span></h1>
-            <p class="kw-intro__claim" data-enter style="--d: 350">{{ $hero['claimBefore'] }} <span class="kw-mark" data-draw>{{ $hero['claimMark'] }}</span> {{ $hero['claimAfter'] }}</p>
-            <p class="kw-lead" data-enter style="--d: 500">{{ $hero['lead'] }}</p>
-            <div class="kw-cluster" data-enter style="--d: 650">
-                <a class="kw-btn kw-btn--primary" href="#work">See selected work <span class="kw-arrow" aria-hidden="true">↓</span></a>
-                <a class="kw-btn kw-btn--secondary" href="/cv/">Read my CV</a>
-            </div>
-            <ul class="kw-intro__stack" data-enter style="--d: 750" aria-label="The TALL stack">
-                @foreach ($hero['stack'] as $name)
-                    <li><b aria-hidden="true">{{ mb_substr($name, 0, 1) }}</b>{{ $name }}</li>
-                @endforeach
-            </ul>
-        </div>
-
-        {{-- The cursor from the logo divides a legacy sheet from its modern replacement. Decorative panes; the range input is the control. --}}
-        <figure class="kw-comparewrap" data-enter style="--d: 600">
-            <div class="kw-compare" data-compare>
-                <div class="kw-compare__pane kw-compare__pane--legacy" aria-hidden="true">
-                    <span class="kw-compare__file">{{ $compare['legacyFile'] }}</span>
-                    <div class="kw-compare__sheet">
-                        @foreach (['Request', 'Owner', 'Status', 'Due'] as $cell)<span data-cell="head">{{ $cell }}</span>@endforeach
-                        @foreach ($compare['legacyRows'] as $row)@foreach ($row as $cell)<span @if ($kind = $cellKind($cell)) data-cell="{{ $kind }}"@endif>{{ $cell }}</span>@endforeach @endforeach
-                    </div>
-                    <span class="kw-compare__note">who changed row 4?? do not sort!!</span>
-                </div>
-                <div class="kw-compare__pane kw-compare__pane--modern" aria-hidden="true">
-                    <div class="kw-compare__top">
-                        <span class="kw-compare__title">{{ $compare['modernTitle'] }}</span>
-                        <span class="kw-compare__new">New request</span>
-                    </div>
-                    <ul class="kw-compare__rows">
-                        @foreach ($compare['modernRows'] as $row)
-                            <li><strong>{{ $row['name'] }}</strong><small>{{ $row['owner'] }}</small><span class="kw-pill kw-pill--{{ $row['tone'] }}">{{ $row['status'] }}</span></li>
+    {{-- M5 · The intro is pinned, and the work sheet slides over it. --}}
+    <div class="kw-pinwrap" wire:ignore>
+        <div class="kw-pin">
+            <section class="kw-wrap kw-intro" aria-labelledby="hero-h">
+                <div class="kw-intro__top" data-enter style="--d: 0">
+                    <p class="kw-eyebrow kw-intro__role">{{ $hero['role'] }}</p>
+                    <ul class="kw-intro__stack" aria-label="The TALL stack">
+                        @foreach ($hero['stack'] as $name)
+                            <li><b aria-hidden="true">{{ mb_substr($name, 0, 1) }}</b>{{ $name }}</li>
                         @endforeach
                     </ul>
                 </div>
-                <div class="kw-compare__handle" aria-hidden="true">
-                    <span class="kw-compare__grip">
-                        <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg>
-                    </span>
-                </div>
-                <input class="kw-compare__range" type="range" min="4" max="96" value="30" step="any" aria-label="{{ $compare['label'] }}">
-            </div>
-            <figcaption>
-                <span>{{ $compare['before'] }}</span>
-                <span>{{ $compare['after'] }}</span>
-            </figcaption>
-        </figure>
-    </section>
-
-    {{-- M7 · Selected work: engineering decisions, not job titles --}}
-    <section class="kw-reel" id="work" aria-labelledby="work-h" wire:ignore>
-        <div class="kw-reel__view">
-            <div class="kw-wrap">
-                <div class="kw-sechead">
-                    <div>
-                        <p class="kw-eyebrow">Selected work · how I solved it</p>
-                        <h2 id="work-h">Six problems worth solving properly</h2>
-                        <p>Design and backend decisions from production TALL stack work. Each one names the problem, shows the move that fixed it and links to something you can run.</p>
+                {{-- The cursor types the name in: src/lib/kw/home.ts fits it to the column and measures the sweep. --}}
+                <h1 class="kw-intro__name" id="hero-h" aria-label="{{ $profile['fullName'] }}" data-fit>
+                    <span class="kw-intro__letters" aria-hidden="true"><span>Youssef</span> <span>Kharbout</span></span>
+                    <i class="kw-intro__caret" aria-hidden="true"></i>
+                </h1>
+                <div class="kw-intro__body">
+                    <div class="kw-intro__copy">
+                        <p class="kw-intro__claim" data-enter style="--d: 700">{{ $hero['claimBefore'] }} <span class="kw-mark" data-draw>{{ $hero['claimMark'] }}</span> {{ $hero['claimAfter'] }}</p>
+                        <p class="kw-lead" data-enter style="--d: 820">{{ $hero['lead'] }}</p>
+                        <div class="kw-cluster" data-enter style="--d: 940">
+                            <a class="kw-btn kw-btn--primary" href="#work">See selected work <span class="kw-arrow" aria-hidden="true">↓</span></a>
+                            <a class="kw-btn kw-btn--secondary" href="/cv/">Read my CV</a>
+                        </div>
                     </div>
-                    <a class="kw-btn kw-btn--ghost" href="/systems/">Read the case studies <span class="kw-arrow" aria-hidden="true">→</span></a>
+
+                    {{-- The cursor from the logo divides a legacy sheet from its modern replacement. Decorative panes; the range input is the control. --}}
+                    <figure class="kw-comparewrap" data-enter style="--d: 900">
+                        <div class="kw-compare" data-compare>
+                        <div class="kw-compare__pane kw-compare__pane--legacy" aria-hidden="true">
+                            <span class="kw-compare__file">{{ $compare['legacyFile'] }}</span>
+                            <div class="kw-compare__sheet">
+                                @foreach (['Request', 'Owner', 'Status', 'Due'] as $cell)<span data-cell="head">{{ $cell }}</span>@endforeach
+                                @foreach ($compare['legacyRows'] as $row)@foreach ($row as $cell)<span @if ($kind = $cellKind($cell)) data-cell="{{ $kind }}"@endif>{{ $cell }}</span>@endforeach @endforeach
+                            </div>
+                            <span class="kw-compare__note">who changed row 4?? do not sort!!</span>
+                        </div>
+                        <div class="kw-compare__pane kw-compare__pane--modern" aria-hidden="true">
+                            <div class="kw-compare__top">
+                                <span class="kw-compare__title">{{ $compare['modernTitle'] }}</span>
+                                <span class="kw-compare__new">New request</span>
+                            </div>
+                            <ul class="kw-compare__rows">
+                                @foreach ($compare['modernRows'] as $row)
+                                    <li><strong>{{ $row['name'] }}</strong><small>{{ $row['owner'] }}</small><span class="kw-pill kw-pill--{{ $row['tone'] }}">{{ $row['status'] }}</span></li>
+                                @endforeach
+                            </ul>
+                        </div>
+                        <div class="kw-compare__handle" aria-hidden="true">
+                            <span class="kw-compare__grip">
+                                <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"></path></svg>
+                            </span>
+                        </div>
+                            <input class="kw-compare__range" type="range" min="4" max="96" value="72" step="any" aria-label="{{ $compare['label'] }}">
+                        </div>
+                        <figcaption>
+                            <span>{{ $compare['before'] }}</span>
+                            <span>{{ $compare['after'] }}</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </section>
+        </div>
+
+        {{-- M7 · Selected work: engineering decisions, not job titles --}}
+        <section class="kw-sheet kw-reel" id="work" aria-labelledby="work-h">
+            <div class="kw-reel__view">
+                <div class="kw-wrap">
+                    <div class="kw-sechead">
+                        <div>
+                            <p class="kw-eyebrow">Selected work · how I solved it</p>
+                            <h2 id="work-h" data-rise>Six problems worth solving properly</h2>
+                            <p>Design and backend decisions from production TALL stack work. Each one names the problem, shows the move that fixed it and links to something you can run.</p>
+                        </div>
+                        <a class="kw-btn kw-btn--ghost" href="/systems/">Read the case studies <span class="kw-arrow" aria-hidden="true">→</span></a>
+                    </div>
+                </div>
+                <ol class="kw-reel__track" role="list">
+                    @foreach ($content['craft'] as $item)
+                        <x-kw.craft-card :item="$item" />
+                    @endforeach
+                </ol>
+                <div class="kw-wrap">
+                    <ol class="kw-reel__chapters" role="list" aria-label="Jump to a piece of work">
+                        @foreach ($content['craft'] as $item)
+                            <li><a href="#craft-{{ $item['id'] }}" data-chapter="{{ $item['id'] }}">{{ $item['short'] }}</a></li>
+                        @endforeach
+                    </ol>
                 </div>
             </div>
-            <ol class="kw-reel__track" role="list">
-                @foreach ($content['craft'] as $item)
-                    <x-kw.craft-card :item="$item" />
-                @endforeach
-            </ol>
-            <div class="kw-reel__rail" aria-hidden="true"></div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    {{-- M14 · The thesis fills in as you read it --}}
-    <x-kw.thesis wire:ignore eyebrow="What I add to a team">I turn the systems a team has outgrown into <span class="kw-thesis__key">software it can grow on</span>, so the next change is <span class="kw-thesis__key">easy instead of frightening</span>.</x-kw.thesis>
-    <section class="kw-section" aria-label="What a team gains" wire:ignore>
-        <div class="kw-wrap">
+    {{-- M14 · The thesis fills in as you read it, on the one dark band of the page --}}
+    <x-kw.thesis wire:ignore class="kw-thesis--band" eyebrow="What I add to a team">
+        I turn the systems a team has outgrown into <span class="kw-thesis__key">software it can grow on</span>, so the next change is <span class="kw-thesis__key">easy instead of frightening</span>.
+        <x-slot:after>
             <ul class="kw-values" role="list">
                 @foreach ($content['values'] as $value)
                     <li><h3>{{ $value['title'] }}</h3><p>{{ $value['text'] }}</p></li>
                 @endforeach
             </ul>
-        </div>
-    </section>
+        </x-slot:after>
+    </x-kw.thesis>
 
     {{-- Proof: four runnable checks in one fixed stage. The race in the first panel is live. --}}
     <section class="kw-section" id="proof" aria-labelledby="proof-h">
@@ -114,7 +135,7 @@
             <div class="kw-sechead" wire:ignore>
                 <div>
                     <p class="kw-eyebrow">Proof you can run</p>
-                    <h2 id="proof-h">Run the code before you read the CV</h2>
+                    <h2 id="proof-h" data-rise>Run the code before you read the CV</h2>
                     <p>Four things I claim, each with code that runs in your browser. Pick one and try to break it.</p>
                 </div>
                 <a class="kw-btn kw-btn--ghost" href="/proof/">All the proof <span class="kw-arrow" aria-hidden="true">→</span></a>
@@ -129,7 +150,7 @@
             <div class="kw-sechead">
                 <div>
                     <p class="kw-eyebrow">How I work</p>
-                    <h2 id="how-h">What changes on a team when I join it</h2>
+                    <h2 id="how-h" data-rise>What changes on a team when I join it</h2>
                     <p>Good code is the minimum. These are the habits I bring with it, each one backed by something on this site.</p>
                 </div>
                 <a class="kw-btn kw-btn--ghost" href="/approach/">The full approach <span class="kw-arrow" aria-hidden="true">→</span></a>
@@ -144,7 +165,7 @@
             <div class="kw-sechead">
                 <div>
                     <p class="kw-eyebrow">Toolbox</p>
-                    <h2 id="tools-h">Three places to look first</h2>
+                    <h2 id="tools-h" data-rise>Three places to look first</h2>
                     <p>The Toolbox holds everything reusable on this site. If you have five minutes, these three say the most about how I work.</p>
                 </div>
                 <a class="kw-btn kw-btn--ghost" href="/workbench/">Open the whole Toolbox <span class="kw-arrow" aria-hidden="true">→</span></a>

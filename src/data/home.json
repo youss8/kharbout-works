@@ -135,7 +135,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "Concurrency"
         },
         {
             "id": "ratio",
@@ -190,7 +191,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "Reporting"
         },
         {
             "id": "snapshot",
@@ -249,7 +251,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "History"
         },
         {
             "id": "quote",
@@ -304,7 +307,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "Live feedback"
         },
         {
             "id": "gate",
@@ -353,7 +357,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "Workflow"
         },
         {
             "id": "views",
@@ -404,7 +409,8 @@
                         }
                     ]
                 ]
-            }
+            },
+            "short": "Data tables"
         }
     ],
     "values": [

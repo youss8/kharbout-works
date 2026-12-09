@@ -1,7 +1,8 @@
 ---
 /*
  * The thesis (M14): its words fill in as the reader scrolls (src/lib/kw/thesis.ts). Put the key
- * phrases in span.kw-thesis__key inside the slot; `textDe` is the same passage in German, as HTML.
+ * phrases in span.kw-thesis__key inside the slot, and anything that follows the passage in the
+ * `after` slot; `textDe` is the same passage in German, as HTML.
  * resources/views/components/kw/thesis.blade.php renders the same markup for Laravel.
  */
 import type { HTMLAttributes } from 'astro/types';
@@ -30,5 +31,6 @@ const {
         <p class="kw-thesis__text" data-de={textDe}>
             <slot />
         </p>
+        <slot name="after" />
     </div>
 </section>

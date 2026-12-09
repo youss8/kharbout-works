@@ -112,7 +112,21 @@ test('expanded demo retains the edited leave quote and returns to its launch con
     const demo = page.locator('#leave-engine');
     const expand = demo.getByRole('button', { name: 'Expand demo' });
     await expand.focus();
-    const start = await page.evaluate(() => scrollY);
+    // The page scrolls smoothly to the fragment now, so read the position once it has come to rest.
+    const start = await page.evaluate(
+        () =>
+            new Promise((resolve) => {
+                let last = scrollY;
+                let still = 0;
+                const tick = () => {
+                    still = scrollY === last ? still + 1 : 0;
+                    last = scrollY;
+                    if (still >= 12) resolve(last);
+                    else requestAnimationFrame(tick);
+                };
+                requestAnimationFrame(tick);
+            }),
+    );
     await expand.press('Enter');
     await expect.poll(() => page.evaluate(() => document.fullscreenElement?.id)).toBe('leave-engine');
     await expect(page.locator('.section-rail')).toHaveJSProperty('inert', true);

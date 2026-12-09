@@ -22,7 +22,16 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
 
     const title = page.getByRole('heading', { level: 1 });
     await expect(title).toHaveAccessibleName('Youssef Kharbout');
-    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    await expect(title).toHaveCount(1);
+    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
+    // src/lib/kw/home.ts fits the name and measures the cursor's sweep, inside a wire:ignore subtree.
+    const nameWidth = () => title.evaluate((el) => el.style.getPropertyValue('--name-w'));
+    await expect.poll(nameWidth).toMatch(/^\d+(\.\d+)?px$/);
+    // The [data-rise] headings are split into words and keep their accessible name.
+    const risen = page.locator('main h2[data-rise]');
+    await expect(risen).toHaveCount(4);
+    const proofHeading = page.getByRole('heading', { name: 'Run the code before you read the CV' });
+    await expect(proofHeading.locator('.kw-w')).toHaveCount(8);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
@@ -101,8 +110,17 @@ test('the homepage runs the approval race through Livewire and keeps what the sc
     expect(await tabState()).toEqual(before);
 
     // Livewire morphed the race twice; everything the kw scripts built outside it must survive.
-    await expect(title.locator(':scope > .kw-w')).toHaveCount(2);
+    await expect(title.locator('.kw-intro__letters > span')).toHaveText(['Youssef', 'Kharbout']);
+    await expect.poll(nameWidth).toMatch(/^\d+(\.\d+)?px$/);
     expect(await pos()).toBe('96%');
+    for (const heading of await risen.all()) {
+        await expect(heading).toHaveAttribute('aria-label', /\S/);
+        await expect(heading.locator('.kw-w')).not.toHaveCount(0);
+    }
+    await expect(proofHeading.locator('.kw-w')).toHaveCount(8);
+    // The tab ink the script appended to the tablist is still there, once.
+    await expect(deck.locator('.kw-tabs > .kw-tabs__ink')).toHaveCount(1);
+    await expect(page.locator('.kw-thesis--band .kw-values > li')).toHaveCount(3);
     await expect(deck).toContainClass('is-in');
     await expect(page.locator('.kw-thesis__w')).not.toHaveCount(0);
     await expect(playbook.locator('.kw-playbook__panel').nth(3)).toBeVisible();
