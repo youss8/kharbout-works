@@ -141,6 +141,11 @@ def approved_contact(url):
         return False
     if path in ("/youss8", REPO, REPO + "/blob/main/LICENSE"):
         return True
+    # The Approach page cites the contributing guide and the Proof page links the approval module's folder.
+    if path == REPO + "/blob/main/CONTRIBUTING.md":
+        return (ROOT / "CONTRIBUTING.md").is_file()
+    if path == REPO + "/tree/main/kit/modules/approval-api":
+        return (ROOT / "kit/modules/approval-api").is_dir()
     match = re.fullmatch(
         re.escape(REPO) + r"/blob/[^/]+/(src/content/(?:templates|ai-kit)/[\w.-]+\.md|"
         r"kit/modules/approval-api/(?:app/ApproveRequest\.php|tests/ApprovalTest\.php))",
