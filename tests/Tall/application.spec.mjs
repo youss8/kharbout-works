@@ -116,7 +116,7 @@ test('the workbench recalculates retention through Livewire', async ({ page }) =
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/workbench/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
-    await expect(page).toHaveTitle('Toolbox');
+    await expect(page).toHaveTitle('Toolbox — Kharbout Works');
     const toolbox = page
         .getByRole('navigation', { name: 'Primary navigation' })
         .getByRole('link', { name: 'Toolbox' });

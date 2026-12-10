@@ -10,7 +10,7 @@ use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Layout('layouts.workbench')]
-#[Title('Proposal lifecycle')]
+#[Title('Proposal lifecycle — Kharbout Works')]
 final class StatusGatePreview extends Component
 {
     public function render(): View

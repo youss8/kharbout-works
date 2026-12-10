@@ -16,7 +16,7 @@ test('the Toolbox lists six groups with evidence tags and working links', async 
     request,
 }) => {
     await page.goto('/workbench/');
-    await expect(page).toHaveTitle(/^Toolbox · /);
+    await expect(page).toHaveTitle(/^Toolbox — /);
     const main = page.getByRole('main');
     await expect(main.locator('.kw-pagehead .kw-eyebrow')).toHaveText('Toolbox');
     await expect(main.getByRole('heading', { level: 1 })).toHaveText(
