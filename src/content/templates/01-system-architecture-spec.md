@@ -1,7 +1,7 @@
 ---
 order: 1
 id: 01-system-architecture-spec
-title: System Architecture Spec
+title: System architecture spec
 category: Architecture
 summary: Decide the data boundaries, lifecycle, permissions and rollout for a new operational workflow.
 isStarterPlaceholder: true

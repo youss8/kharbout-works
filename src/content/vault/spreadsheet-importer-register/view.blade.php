@@ -45,7 +45,7 @@
         </form>
     @endif
     @if($payload)
-        <h4>Write payload</h4><pre>{{ json_encode($payload, JSON_PRETTY_PRINT) }}</pre>
-        <h4>Field diff [spec]</h4><pre>{{ json_encode((object)$diff, JSON_PRETTY_PRINT) }}</pre>
+        <h3>Write payload</h3><pre>{{ json_encode($payload, JSON_PRETTY_PRINT) }}</pre>
+        <h3>Field diff [spec]</h3><pre>{{ json_encode((object)$diff, JSON_PRETTY_PRINT) }}</pre>
     @endif
 </section>

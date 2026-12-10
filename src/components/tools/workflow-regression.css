@@ -165,8 +165,8 @@
     background: var(--kw-sunken);
 }
 
-.regression-case__outcomes h4,
-.regression-case__trace h4 {
+.regression-case__outcomes h3,
+.regression-case__trace h3 {
     margin: 0 0 var(--kw-s2);
     font-size: var(--kw-text-md);
 }

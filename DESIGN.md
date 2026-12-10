@@ -256,7 +256,7 @@ All colours come from the CSS custom properties in `kw.css` (`--kw-*`). Hex valu
 | Display | **Bricolage Grotesque** 700, `wdth` 88, `opsz` auto | Page titles (`h1`), section titles (`h2`), card titles at `xl` and above. Never for body text, buttons or labels. |
 | Body | **Atkinson Hyperlegible Next** 400 / 600 / 700 | All prose, UI text, buttons, inputs and `h3` to `h6`. |
 | Mono | **Geist Mono** 400 / 500 | Code, file paths, IDs (`PT-25`), numbers in data tables, evidence and status labels. Never for sentences. |
-| Arabic | **IBM Plex Sans Arabic** 400 / 600 | Any `lang="ar"` content. Set `dir="rtl"` on the element. |
+| Arabic | **IBM Plex Sans Arabic** 400 / 600 | Any `lang="ar"` content. Set `dir="rtl"` on the element. It also sits in the display and body stacks right after the Latin faces, so Arabic inside a heading or button set in those faces still uses it. |
 
 Self-host with Fontsource in production (`@fontsource-variable/bricolage-grotesque`, `@fontsource/atkinson-hyperlegible-next`, `@fontsource-variable/geist-mono`, `@fontsource/ibm-plex-sans-arabic`), `font-display: swap`. Preload only the display and body regular weights.
 
@@ -329,7 +329,7 @@ Every page uses exactly one of these six templates. Before building a page, look
 | Template | Used by | Skeleton |
 | --- | --- | --- |
 | **T1 Story** | Home | The home page is a film in eight scenes; see “The home film” below. |
-| **T2 Index** | Work, Proof, Approach, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
+| **T2 Index** | Work, Proof, Approach, Toolbox, Not found (404) | Page header → grouped cards, each group with one sentence on what it's for. The 404 page (`resources/views/errors/404.blade.php`) keeps the shared shell and offers search, the home page and the five destinations. |
 | **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
 | **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
 | **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. The same frame as every other page. |
@@ -445,7 +445,7 @@ Class names use the `kw-` prefix. Blade components live in `resources/views/comp
 | Empty state | `.kw-empty` | Says what's missing and offers an action (“No kits match ‘pdf’. Clear filters”). |
 | Toast | `.kw-toast` | Bottom of the viewport, 4 seconds, uses the same verb as the action (“Copied”, “Downloaded”). |
 | Footer | `.kw-footer` (`__lead`, `__line`, `__mail`, `__email`, `__rows`, `__row`, `__base`) | Top: a mono eyebrow, one question as an `h2` at `4xl` that rises word by word (M19), and the email address in the display face with a `signal` line drawn under it as the footer is reached, beside a “Copy email” button (`[data-copy-text]`). Middle: three ruled rows, each a mono `h3` label and its links in a line: Explore (the five destinations), Connect (LinkedIn, GitHub, contact details) and Take away (both CV downloads, the MIT licence); a line grows under a link on hover. Base: the Interlock K and name, the copyright line and “Back to top”. Then the footer name. No link columns, no notices. |
-| Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. |
+| Filter bar | `.kw-filterbar` (+ `__group`, `__row`, `__grow`, `__fixed`) | T3 pages only. A surface card holding the search input and the labelled chip groups. Sticky under the header from 1024px. While it is pinned, its helper text and small group labels fold away (a scroll-state container query), so only the controls cover the page. |
 | Result count | `.kw-results` | Directly under the filter bar: “12 of 20 kits” on the left and sort or bulk actions on the right. It updates live (`aria-live="polite"`). |
 | Legend | `.kw-legend` | A `dl` that explains evidence tags or chart marks. |
 | Choice card | `.kw-choice` on a `label.kw-card` | A radio or checkbox decision that needs a sentence of consequence. The checked card gets an `ink` border and a `signal` edge. |
@@ -559,7 +559,9 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 ### Language
 
-The site is in English only. The language switch and the on-page German copy were retired on 9 December 2026; the German CV stays as a PDF download. Older pages may still carry inert `data-de` attributes. Don't add new ones, and remove them when you touch a file.
+The site is in English only. The language switch and the on-page German copy were retired on 9 December 2026 and their inert `data-de` attributes removed on 10 December; the German CV stays as a PDF download and as the CV's "Deutsch / DACH" print format.
+
+Two tools work in a second language because that is what they do, not because the site is translated. The Prompt Builder has an "Interface language" setting (English or Arabic, stored on the device), since it writes and exports Arabic prompts; Prompt Evidence shows the recorded Arabic runs. Both mark Arabic with `lang="ar"` and `dir="rtl"`. Don't add a language setting anywhere else.
 
 ### Rejected patterns
 

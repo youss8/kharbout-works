@@ -433,6 +433,7 @@
             "tab": "Race-safe approval",
             "title": "Two reviewers press Approve at the same second",
             "text": "Real Laravel code, running here. Press both buttons in any order: one approval is saved and the other reviewer is told the truth.",
+            "stageText": "Real Laravel code. Two reviewers approve the same request at once: one approval is saved and the other reviewer is told the truth. Press both buttons yourself further down.",
             "checks": [
                 "One row updated, never two",
                 "Exactly one audit event",

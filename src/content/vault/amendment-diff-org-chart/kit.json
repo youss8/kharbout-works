@@ -2,7 +2,7 @@
   "id": "amendment-diff-org-chart",
   "order": 16,
   "tier": 3,
-  "title": "Signed Contract & Org Chart Explorer",
+  "title": "Signed contract and org chart explorer",
   "category": "Workflows & State",
   "sourceSystems": [
     "SYS-02"

@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import '../../../styles/tokens.css';
 import '../../../styles/vault-preview.css';
 import { supersededBy } from '../../../data/vault-legacy';
+import { provenanceLabel } from '../../../lib/vault-catalogue';
 interface Preview {
     id: string;
     title: string;
@@ -77,10 +78,12 @@ const hasPreferences = ['flush-row-desk-grid', 'saved-views-sticky-filters'].inc
             </nav>
             <h1 class="preview-title">{data.title}</h1>
             <p class="preview-origin type-meta">
-                {data.provenance === 'observed'
-                    ? 'Observed in Codebase'
-                    : 'Observed + Clean-Room [spec]'}
+                {provenanceLabel(
+                    data.provenance === 'observed' ? 'observed' : 'observed-plus-spec',
+                )}
             </p>
+            {/* The kit's own headings start at h3, so the outline needs a level between. */}
+            <h2 class="kw-sr">Live example</h2>
             {hasPreferences && (
                 <p class="preview-storage-note">
                     Changes in this standalone preview last for this visit.

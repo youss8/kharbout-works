@@ -6,35 +6,28 @@
  * title card: data-reel is the destination's name, drawn in outline behind the title.
  *
  * `title` and `lead` take plain text; pages that need markup in them (a .kw-mark, a link) fill the
- * `title` or `lead` slot instead. The *De props carry the German copy, as HTML, for pages with
- * body[data-i18n]. Pass class="kw-wrap" when the header is not already inside one, and `compact`
- * for tool pages. A crumb without `href` is the current page unless it sets current: false.
+ * `title` or `lead` slot instead. Pass class="kw-wrap" when the header is not already inside one,
+ * and `compact` for tool pages. A crumb without `href` is the current page unless it sets current: false.
  * There is no Blade twin yet; a Laravel page that needs one should render the same markup.
  */
 import type { HTMLAttributes } from 'astro/types';
 import { reelOf } from '../../lib/kw/reel';
 
-type Crumb = { label: string; href?: string; de?: string; current?: boolean };
+type Crumb = { label: string; href?: string; current?: boolean };
 
 interface Props extends Omit<HTMLAttributes<'header'>, 'title'> {
     title?: string;
-    titleDe?: string;
     titleId?: string;
     eyebrow?: string;
-    eyebrowDe?: string;
     lead?: string;
-    leadDe?: string;
     crumbs?: Crumb[];
     compact?: boolean;
 }
 const {
     title,
-    titleDe,
     titleId,
     eyebrow,
-    eyebrowDe,
     lead,
-    leadDe,
     crumbs = [],
     compact = false,
     class: className,
@@ -54,32 +47,24 @@ const reel = reelOf(Astro.url.pathname);
     {crumbs.length > 0 && (
         <nav class="kw-crumbs" aria-label="Breadcrumb">
             <ol>
-                {crumbs.map(({ label, href, de, current = !href }) =>
+                {crumbs.map(({ label, href, current = !href }) =>
                     href ? (
                         <li aria-current={current ? 'page' : undefined}>
-                            <a href={href} data-de={de}>
-                                {label}
-                            </a>
+                            <a href={href}>{label}</a>
                         </li>
                     ) : (
-                        <li aria-current={current ? 'page' : undefined} data-de={de}>
-                            {label}
-                        </li>
+                        <li aria-current={current ? 'page' : undefined}>{label}</li>
                     ),
                 )}
             </ol>
         </nav>
     )}
-    {eyebrow && (
-        <p class="kw-eyebrow" data-de={eyebrowDe}>
-            {eyebrow}
-        </p>
-    )}
-    <h1 id={titleId} data-de={titleDe}>
+    {eyebrow && <p class="kw-eyebrow">{eyebrow}</p>}
+    <h1 id={titleId}>
         <slot name="title">{title}</slot>
     </h1>
     {hasLead && (
-        <p class="kw-lead" data-de={leadDe}>
+        <p class="kw-lead">
             <slot name="lead">{lead}</slot>
         </p>
     )}

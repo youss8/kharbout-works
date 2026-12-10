@@ -9,10 +9,6 @@ import { profile } from '../../data/profile';
 interface Props {
     title: string;
     description?: string;
-    /** The page carries German copy (`data-de`), so the header offers EN and DE. */
-    translated?: boolean;
-    /** The German page title, without the site name; src/lib/kw/i18n.ts swaps it in. */
-    deTitle?: string;
 }
 const { title, description = profile.subheadline } = Astro.props;
 const canonicalUrl = new URL(
@@ -83,7 +79,7 @@ const socialImageAlt =
             Prefetch only: a prerendered page would play its headline rise (M3) before anyone sees it.
             Downloads, raw files and new-tab links are left alone. Browsers without Speculation Rules skip this. */}
         <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
-        <title>{title} · {siteName}</title>
+        <title>{title} — {siteName}</title>
     </head>
     <body id="page-top" class="kw-curtain">
         <Header />

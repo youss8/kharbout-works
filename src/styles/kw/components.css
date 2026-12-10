@@ -785,6 +785,8 @@
     scrollbar-width: none;
 }
 .kw-tabs [role='tab'] {
+    /* Tabs keep their label width; the bar scrolls sideways instead of squeezing labels into each other. */
+    flex: none;
     appearance: none;
     background: none;
     border: 0;
@@ -1389,6 +1391,16 @@
         top: calc(72px + var(--kw-s3));
         z-index: 10;
         box-shadow: var(--kw-shadow-1);
+        container-type: scroll-state;
+    }
+    /* Pinned under the header, the bar keeps only its controls: the helper sentence and the small
+       group labels fold away (the groups stay named for assistive tech through aria-labelledby),
+       so the bar no longer covers a third of a laptop screen. Unsupported browsers keep it whole. */
+    @container scroll-state(stuck: top) {
+        .kw-filterbar .kw-field__help,
+        .kw-filterbar__group > span {
+            display: none;
+        }
     }
 }
 .kw-results {
@@ -1857,52 +1869,6 @@ fieldset.kw-stack legend {
 }
 
 /* Hero showcase: real screens of the three systems, one at a time */
-.kw-showcase {
-    display: grid;
-    gap: var(--kw-s3);
-    min-inline-size: 0;
-}
-.kw-showcase__stage {
-    display: grid;
-}
-.kw-showcase__panel {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transition:
-        opacity var(--kw-slow) var(--kw-ease),
-        visibility 0s linear var(--kw-slow);
-}
-.kw-showcase__panel[data-active] {
-    opacity: 1;
-    visibility: visible;
-    transition-delay: 0s;
-}
-.kw-showcase__panel figcaption {
-    display: grid;
-    gap: var(--kw-s1);
-}
-.kw-showcase__title {
-    justify-self: start;
-    font-weight: 700;
-    font-size: var(--kw-text-md);
-    color: var(--kw-ink);
-}
-.kw-showcase__bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--kw-s3);
-}
-.kw-showcase .kw-seg button {
-    min-height: 44px;
-}
-@media (prefers-reduced-motion: reduce) {
-    .kw-showcase__panel {
-        transition: none;
-    }
-}
 
 /* U4 · Outcome-first line */
 .kw-outcome {
@@ -1986,33 +1952,6 @@ fieldset.kw-stack legend {
 }
 
 /* U6 · Language switch */
-.kw-lang {
-    display: inline-flex;
-    padding: 3px;
-    gap: 2px;
-    border-radius: var(--kw-r-md);
-    background: var(--kw-sunken);
-}
-.kw-lang button {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    min-block-size: 36px;
-    min-inline-size: 40px;
-    padding-inline: var(--kw-s2);
-    border-radius: 7px;
-    font: 500 var(--kw-text-xs)/1 var(--kw-font-mono);
-    letter-spacing: 0.06em;
-    color: var(--kw-ink-2);
-    cursor: pointer;
-}
-.kw-lang button[aria-pressed='true'] {
-    background: var(--kw-surface);
-    color: var(--kw-ink);
-    box-shadow:
-        var(--kw-shadow-1),
-        inset 0 -3px 0 var(--kw-signal);
-}
 
 /* U8 · Giant name in the curtain footer */
 .kw-footer__name {

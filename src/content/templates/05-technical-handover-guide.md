@@ -1,7 +1,7 @@
 ---
 order: 5
 id: 05-technical-handover-guide
-title: Technical Handover Guide
+title: Technical handover guide
 category: Handover
 summary: Transfer repository ownership, runtime configuration, scheduled work, operational invariants and acceptance evidence.
 isStarterPlaceholder: true

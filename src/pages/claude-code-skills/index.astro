@@ -120,6 +120,13 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
             <div class="kw-empty" id="empty" hidden>
                 <strong>No guides match these filters</strong>
                 <p id="empty-text">Try another name, agent or category.</p>
+                <button
+                    class="kw-btn kw-btn--secondary kw-btn--sm"
+                    type="button"
+                    data-clear-filters
+                >
+                    Clear filters
+                </button>
             </div>
 
             <div class="kw-stack kw-skills__groups">
@@ -390,14 +397,16 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
     agentSelect.addEventListener('change', () => save(true));
     tested.addEventListener('change', () => save(true));
     query.addEventListener('input', () => save());
-    clear.addEventListener('click', () => {
+    const clearFilters = () => {
         query.value = '';
         select.value = '';
         agentSelect.value = '';
         tested.checked = false;
         save();
         query.focus();
-    });
+    };
+    clear.addEventListener('click', clearFilters);
+    empty.querySelector('[data-clear-filters]')!.addEventListener('click', clearFilters);
     window.addEventListener('popstate', restore);
     restore();
     document.getElementById('search-tools')!.hidden = false;

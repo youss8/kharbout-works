@@ -165,9 +165,9 @@ export default function Example() {
             )}
             {m.payload && (
                 <>
-                    <h4>Write payload</h4>
+                    <h3>Write payload</h3>
                     <pre className="whitespace-pre-wrap">{m.payload}</pre>
-                    <h4>Field diff [spec]</h4>
+                    <h3>Field diff [spec]</h3>
                     <pre className="whitespace-pre-wrap">{m.diff}</pre>
                 </>
             )}

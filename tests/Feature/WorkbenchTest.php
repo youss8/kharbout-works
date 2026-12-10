@@ -43,7 +43,7 @@ final class WorkbenchTest extends TestCase
 
         $this->get('/workbench')
             ->assertOk()
-            ->assertSee('<title>Toolbox</title>', false)
+            ->assertSee('<title>Toolbox — Kharbout Works</title>', false)
             ->assertSee('<p class="kw-eyebrow">Toolbox</p>', false)
             ->assertSee('<h1>Everything you can take and reuse</h1>', false)
             ->assertSeeInOrder([

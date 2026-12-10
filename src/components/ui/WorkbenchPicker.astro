@@ -4,25 +4,23 @@ import { ArrowUpRight } from 'lucide-react';
 /*
  * A list of choices beside the panel each one opens. Only the chosen panel is shown, the chosen
  * link carries aria-current="location", and the URL hash and browser history follow the choice.
- * `labelDe` and an item's `labelDe` carry German copy for pages with body[data-i18n].
  */
 interface Props {
     label: string;
-    labelDe?: string;
-    items: { id: string; label: string; labelDe?: string; context?: string }[];
+    items: { id: string; label: string; context?: string }[];
 }
 
-const { items, label, labelDe } = Astro.props;
+const { items, label } = Astro.props;
 ---
 
 <workbench-picker>
-    <nav class="picker-list" aria-label={label} data-de-label={labelDe}>
-        <h2 data-de={labelDe}>{label}</h2>
+    <nav class="picker-list" aria-label={label}>
+        <h2>{label}</h2>
         {items.map((item) => (
             <a href={`#${item.id}`} data-picker-link>
                 <span>
                     {item.context && <small>{item.context}</small>}
-                    <strong data-de={item.labelDe}>{item.label}</strong>
+                    <strong>{item.label}</strong>
                 </span>
                 <ArrowUpRight size={19} aria-hidden="true" className="directional-icon" />
             </a>

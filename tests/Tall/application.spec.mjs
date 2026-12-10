@@ -116,7 +116,7 @@ test('the workbench recalculates retention through Livewire', async ({ page }) =
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.goto('/workbench/');
     await expect(page.locator('[data-primary-stack="tall"]')).toBeAttached();
-    await expect(page).toHaveTitle('Toolbox');
+    await expect(page).toHaveTitle('Toolbox — Kharbout Works');
     const toolbox = page
         .getByRole('navigation', { name: 'Primary navigation' })
         .getByRole('link', { name: 'Toolbox' });
@@ -219,7 +219,7 @@ test('the native Livewire Vault preview enforces the approval requirements', asy
     await expect(
         page
             .getByRole('navigation', { name: 'Breadcrumb' })
-            .getByRole('link', { name: 'Lifecycle Stepper & Status Gate' }),
+            .getByRole('link', { name: 'Lifecycle stepper and status gate' }),
     ).toHaveAttribute('href', '/vault/#status-gate-lifecycle');
     const change = page.getByRole('button', { name: 'Change status' });
     // The kit stage styles keep every control at least 44px tall.

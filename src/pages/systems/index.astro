@@ -2,7 +2,7 @@
 /*
  * Work: the three case studies as a folder stack of case files, following
  * docs/design/redesign/work.html, then a picker that opens each system's two demos by problem.
- * German copy rides on data-de (body[data-i18n]); figures come from src/content/systems/*.mdx.
+ * Figures come from src/content/systems/*.mdx.
  */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
@@ -27,9 +27,7 @@ const systems = (await getCollection('systems'))
             return {
                 id: demoId,
                 title: told?.title ?? extra?.title ?? sandboxTitles[demoId],
-                titleDe: extra?.titleDe,
                 task: told?.task ?? extra?.task,
-                taskDe: extra?.taskDe,
             };
         });
         return { id, data, copy, workflows, href: `/systems/${id}/` };
@@ -40,49 +38,36 @@ const groups = [
         band: true,
         headingId: 'shipped-h',
         eyebrow: 'Hope Center · in daily use',
-        eyebrowDe: 'Hope Center · im täglichen Einsatz',
         heading: 'Systems teams used every day',
-        headingDe: 'Systeme, die Teams jeden Tag nutzen',
         text: 'Both replaced spreadsheets, paper and email with shared web apps built in Laravel and Livewire.',
-        textDe: 'Beide ersetzten Tabellen, Papier und E-Mails durch gemeinsame Webanwendungen mit Laravel und Livewire.',
     },
     {
         files: systems.filter(({ data }) => data.code === 'SYS-01'),
         band: false,
         headingId: 'held-h',
         eyebrow: 'Solo build · not rolled out',
-        eyebrowDe: 'Alleinentwicklung · nicht ausgerollt',
         heading: 'Built and verified, held before rollout',
-        headingDe: 'Gebaut und geprüft, vor dem Rollout angehalten',
         text: 'This platform was architecture-verified and covered by tests, but internal management held the platform, endpoint agent and MCP server back from live fleet rollout.',
-        textDe: 'Die Plattform wurde architektonisch geprüft und mit Tests abgesichert. Die interne Leitung hat Plattform, Endpoint-Agent und MCP-Server jedoch vor dem Flotten-Rollout angehalten.',
     },
 ];
 const choices = systems.map(({ id, data, copy }) => ({
     id,
     label: copy.problem,
-    labelDe: copy.problemDe,
     context: data.code,
 }));
-const arrow = '<span class="kw-arrow" aria-hidden="true">→</span>';
 // The band shows only the figures that belong to these systems: the people each one served.
 const reach = home.film.reach.items.filter((item) => item.href.startsWith('/systems/'));
 ---
 
 <BaseLayout
     title="Work"
-    deTitle="Projekte"
     description="Three case studies by Youssef Kharbout: project and funding tracking, an HR lifecycle platform and an IT operations helpdesk. Each shows what he owned and links demos you can run."
-    translated
 >
     <PageHead
         class="kw-wrap"
         eyebrow="Work"
-        eyebrowDe="Projekte"
         title="Three systems and what I owned in each"
-        titleDe="Drei Systeme und was ich in jedem verantwortet habe"
         lead="Read how each system was designed, who built what, and the hardest problem in it. Every case study links demos you can run with synthetic data."
-        leadDe="Wie jedes System entworfen wurde, wer was gebaut hat und was das schwierigste Problem war. Jede Fallstudie verlinkt Demos mit synthetischen Daten."
     />
 
     {/* The triptych: the three products as columns that pass each other while the page scrolls
@@ -151,50 +136,38 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
             <div class="kw-wrap">
                 <div class="kw-sechead">
                     <div>
-                        <p class="kw-eyebrow" data-de={group.eyebrowDe}>
-                            {group.eyebrow}
-                        </p>
-                        <h2 id={group.headingId} data-de={group.headingDe}>
-                            {group.heading}
-                        </h2>
-                        <p data-de={group.textDe}>{group.text}</p>
+                        <p class="kw-eyebrow">{group.eyebrow}</p>
+                        <h2 id={group.headingId}>{group.heading}</h2>
+                        <p>{group.text}</p>
                     </div>
                 </div>
                 <div class:list={{ 'kw-stack-cards': group.files.length > 1 }}>
                     {group.files.map(({ data, copy, href }) => (
                         <CaseFile
                             eyebrow={copy.eyebrow}
-                            eyebrowDe={copy.eyebrowDe}
                             title={copy.title}
-                            titleDe={copy.titleDe}
                             titleId={data.code.toLowerCase().replace('-', '') + '-h'}
                             data-scrub="view"
                             href={href}
                             outcome={copy.outcome}
-                            outcomeDe={copy.outcomeDe}
                         >
                             {data.code === 'SYS-01' ? (
                                 <span slot="badge" class="kw-cluster" style="--space: var(--kw-s2)">
-                                    <span
-                                        class="kw-pill kw-pill--wait"
-                                        data-de="Vor dem Rollout angehalten"
-                                    >
+                                    <span class="kw-pill kw-pill--wait">
                                         Held from live fleet rollout
                                     </span>
-                                    <Evidence kind="tested" de="Lauffähige Demo">
-                                        Runnable demo
-                                    </Evidence>
+                                    <Evidence kind="tested">Runnable demo</Evidence>
                                 </span>
                             ) : (
-                                <Evidence slot="badge" kind="tested" de="Lauffähige Demo">
+                                <Evidence slot="badge" kind="tested">
                                     Runnable demo
                                 </Evidence>
                             )}
                             <Fragment slot="facts">
-                                {copy.facts.map(([dt, dtDe, dd, ddDe]) => (
+                                {copy.facts.map(([dt, dd]) => (
                                     <div>
-                                        <dt data-de={dt === dtDe ? undefined : dtDe}>{dt}</dt>
-                                        <dd data-de={ddDe}>{dd}</dd>
+                                        <dt>{dt}</dt>
+                                        <dd>{dd}</dd>
                                     </div>
                                 ))}
                             </Fragment>
@@ -208,7 +181,6 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
                                     <a
                                         class="kw-btn kw-btn--secondary kw-btn--sm"
                                         href={href + '#' + demo.id}
-                                        data-de={`${demo.labelDe} ${arrow}`}
                                     >
                                         {demo.label}{' '}
                                         <span class="kw-arrow" aria-hidden="true">
@@ -235,30 +207,20 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
         <div class="kw-wrap">
             <div class="kw-sechead">
                 <div>
-                    <p class="kw-eyebrow" data-de="Workflow ausprobieren">
-                        Try a workflow
-                    </p>
-                    <h2 id="problems-h" data-de="Beginnen Sie mit Ihrem Problem">
-                        Start from the problem you have
-                    </h2>
-                    <p data-de="Wählen Sie ein betriebliches Problem, um die zwei passenden Demos zu öffnen. Jede läuft mit synthetischen Daten.">
+                    <p class="kw-eyebrow">Try a workflow</p>
+                    <h2 id="problems-h">Start from the problem you have</h2>
+                    <p>
                         Choose an operations problem to open its two demos. Each one runs on
                         synthetic data.
                     </p>
-                    <p
-                        data-de={`Oder spielen Sie ein ganzes Szenario durch: <a href="${sponsorScenario}">Entscheiden, was berichtet wird</a> · <a href="${timesheetScenario}">Einen Stundenzettel abschließen</a>.`}
-                    >
+                    <p>
                         Or replay a whole scenario:{' '}
                         <a href={sponsorScenario}>Decide what to report</a> ·{' '}
                         <a href={timesheetScenario}>Close a timesheet</a>.
                     </p>
                 </div>
             </div>
-            <WorkbenchPicker
-                label="Choose a problem"
-                labelDe="Wählen Sie ein Problem"
-                items={choices}
-            >
+            <WorkbenchPicker label="Choose a problem" items={choices}>
                 {systems.map(({ id, data, copy, workflows, href }) => (
                     <article
                         id={id}
@@ -269,30 +231,17 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
                     >
                         <div class="kw-card__meta">
                             <span class="kw-eyebrow">{data.code}</span>
-                            <Evidence kind="synthetic" de="Synthetische Daten">
-                                Synthetic data
-                            </Evidence>
+                            <Evidence kind="synthetic">Synthetic data</Evidence>
                         </div>
-                        <h3 id={id + '-problem'} data-de={copy.titleDe}>
-                            {copy.title}
-                        </h3>
-                        <nav
-                            aria-label={'Workflows for ' + copy.title}
-                            data-de-label={'Workflows für ' + copy.titleDe}
-                        >
+                        <h3 id={id + '-problem'}>{copy.title}</h3>
+                        <nav aria-label={'Workflows for ' + copy.title}>
                             <ul role="list" class="kw-problem__list">
                                 {workflows.map((workflow) => (
                                     <li>
                                         <a href={href + '#' + workflow.id}>
                                             <span>
-                                                <strong data-de={workflow.titleDe}>
-                                                    {workflow.title}
-                                                </strong>
-                                                {workflow.task && (
-                                                    <small data-de={workflow.taskDe}>
-                                                        {workflow.task}
-                                                    </small>
-                                                )}
+                                                <strong>{workflow.title}</strong>
+                                                {workflow.task && <small>{workflow.task}</small>}
                                             </span>
                                             <span class="kw-arrow" aria-hidden="true">
                                                 →
@@ -303,11 +252,7 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
                             </ul>
                         </nav>
                         <div class="kw-card__foot">
-                            <a
-                                class="kw-btn kw-btn--ghost"
-                                href={href}
-                                data-de={`Fallstudie lesen ${arrow}`}
-                            >
+                            <a class="kw-btn kw-btn--ghost" href={href}>
                                 Read the case study{' '}
                                 <span class="kw-arrow" aria-hidden="true">
                                     →
@@ -322,10 +267,8 @@ const reach = home.film.reach.items.filter((item) => item.href.startsWith('/syst
 
     <section class="kw-wrap kw-section" aria-labelledby="synthetic-h">
         <div class="kw-callout">
-            <strong id="synthetic-h" data-de="Alle Demodaten sind synthetisch">
-                All demo data is synthetic
-            </strong>
-            <p data-de='Die Demos bilden die Regeln jedes Systems mit erfundenen Datensätzen nach. Die Systeme von Hope Center werden beschrieben, nicht offengelegt. Die ganze Berufserfahrung steht im <a href="/cv/">Lebenslauf</a>.'>
+            <strong id="synthetic-h">All demo data is synthetic</strong>
+            <p>
                 The demos reproduce each system's rules with fictional records. Hope Center systems
                 are described, not exposed. <a href="/cv/">Read the CV</a> for the full work
                 history.

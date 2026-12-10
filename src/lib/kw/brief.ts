@@ -1,5 +1,3 @@
-import { t } from './i18n';
-
 /** The 60-second brief dialog and the reading-time labels. */
 export function initBrief(doc: Document): void {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -39,6 +37,6 @@ export function initBrief(doc: Document): void {
         if (!source) return;
         const words = (source.innerText || '').trim().split(/\s+/).filter(Boolean).length;
         const mins = Math.max(1, Math.round(words / 220));
-        el.textContent = t(`${mins} min read`, `${mins} Min. Lesezeit`);
+        el.textContent = `${mins} min read`;
     });
 }

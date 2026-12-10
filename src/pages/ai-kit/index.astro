@@ -135,6 +135,12 @@ const specimenParts = specimenLine
                 const words = this.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
                 return this.items.filter(it => (!this.kind || it.kind === this.kind) && (!this.category || it.category === this.category) && words.every(w => it.text.includes(w)))
             },
+            countFor(key, value) {
+                const words = this.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+                const kind = key === 'kind' ? value : this.kind;
+                const category = key === 'category' ? value : this.category;
+                return this.items.filter(it => (!kind || it.kind === kind) && (!category || it.category === category) && words.every(w => it.text.includes(w))).length
+            },
             init() { this.followHash() },
             resetFilters() { this.query = ''; this.kind = ''; this.category = '' },
             followHash() {
@@ -230,7 +236,10 @@ const specimenParts = specimenLine
                                     x-bind:aria-pressed={`kind === '${k.id}'`}
                                     x-on:click={`kind = '${k.id}'; filter()`}
                                 >
-                                    {k.title} <span class="kw-count">{total('kind', k.id)}</span>
+                                    {k.title}{' '}
+                                    <span class="kw-count" x-text={`countFor('kind', '${k.id}')`}>
+                                        {total('kind', k.id)}
+                                    </span>
                                 </button>
                             ))}
                         </div>
@@ -246,7 +255,9 @@ const specimenParts = specimenLine
                                     x-on:click={`category = '${c}'; filter()`}
                                 >
                                     {c || 'All categories'}{' '}
-                                    <span class="kw-count">{total('category', c)}</span>
+                                    <span class="kw-count" x-text={`countFor('category', '${c}')`}>
+                                        {total('category', c)}
+                                    </span>
                                 </button>
                             ))}
                         </div>

@@ -84,7 +84,7 @@
                 },
                 {
                     "eyebrow": "Installer",
-                    "evidence": "synthetic",
+                    "evidence": "tested",
                     "title": "Kit installer",
                     "href": "/developer/vault-install/",
                     "text": "Inspect the source and dependencies, then run a kit in a clean project."

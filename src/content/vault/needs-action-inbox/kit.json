@@ -2,7 +2,7 @@
   "id": "needs-action-inbox",
   "order": 14,
   "tier": 3,
-  "title": "Needs-Action Digest & Work Inbox",
+  "title": "Needs-action digest and work inbox",
   "category": "Workflows & State",
   "sourceSystems": [
     "SYS-01",

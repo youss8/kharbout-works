@@ -9,19 +9,13 @@ import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'dialog'>, 'title'> {
     eyebrow: string;
-    eyebrowDe?: string;
     title: string;
-    titleDe?: string;
     proofsLabel: string;
-    proofsLabelDe?: string;
 }
 const {
     eyebrow,
-    eyebrowDe,
     title,
-    titleDe,
     proofsLabel,
-    proofsLabelDe,
     class: className,
     id = 'brief',
     'aria-labelledby': labelledBy = 'brief-h',
@@ -32,12 +26,8 @@ const {
 <dialog class:list={['kw-brief', className]} id={id} aria-labelledby={labelledBy} {...attrs}>
     <div class="kw-brief__head">
         <div class="kw-stack" style="--space: var(--kw-s2)">
-            <p class="kw-eyebrow" data-de={eyebrowDe}>
-                {eyebrow}
-            </p>
-            <h2 id="brief-h" data-de={titleDe}>
-                {title}
-            </h2>
+            <p class="kw-eyebrow">{eyebrow}</p>
+            <h2 id="brief-h">{title}</h2>
             <div class="kw-cluster">
                 <slot name="pills" />
             </div>
@@ -54,9 +44,7 @@ const {
             >
                 <path d="M6 6l12 12M18 6 6 18"></path>
             </svg>
-            <span class="kw-sr" data-de="Schließen">
-                Close
-            </span>
+            <span class="kw-sr">Close</span>
         </button>
     </div>
     <div class="kw-brief__body">
@@ -64,9 +52,7 @@ const {
             <slot name="facts" />
         </dl>
         <div class="kw-stack" style="--space: var(--kw-s2)">
-            <p class="kw-eyebrow" data-de={proofsLabelDe}>
-                {proofsLabel}
-            </p>
+            <p class="kw-eyebrow">{proofsLabel}</p>
             <ul class="kw-brief__proofs">
                 <slot name="proofs" />
             </ul>

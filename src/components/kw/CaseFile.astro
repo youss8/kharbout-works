@@ -3,33 +3,18 @@
  * A case file: the system, the outcome it delivered and the facts behind it, beside a real screen.
  * Slots: `badge` (evidence or status beside the eyebrow), `facts` (the dt/dd pairs), `screen`
  * (usually <Screen>) and the default slot for what follows the facts, such as tags or demo links.
- * The *De props carry the German copy for pages with body[data-i18n].
  * resources/views/components/kw/case-file.blade.php renders the same markup for Laravel.
  */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends Omit<HTMLAttributes<'article'>, 'title'> {
     eyebrow: string;
-    eyebrowDe?: string;
     title: string;
-    titleDe?: string;
     titleId?: string;
     href: string;
     outcome: string;
-    outcomeDe?: string;
 }
-const {
-    eyebrow,
-    eyebrowDe,
-    title,
-    titleDe,
-    titleId,
-    href,
-    outcome,
-    outcomeDe,
-    class: className,
-    ...attrs
-} = Astro.props;
+const { eyebrow, title, titleId, href, outcome, class: className, ...attrs } = Astro.props;
 ---
 
 <article
@@ -39,19 +24,15 @@ const {
 >
     <div class="kw-casefile__main">
         <div class="kw-card__meta">
-            <span class="kw-eyebrow" data-de={eyebrowDe}>
-                {eyebrow}
-            </span>
+            <span class="kw-eyebrow">{eyebrow}</span>
             <slot name="badge" />
         </div>
         <h3 class="kw-card__title" id={titleId}>
-            <a class="kw-card__link" href={href} data-de={titleDe}>
+            <a class="kw-card__link" href={href}>
                 {title}
             </a>
         </h3>
-        <p class="kw-outcome" data-de={outcomeDe}>
-            {outcome}
-        </p>
+        <p class="kw-outcome">{outcome}</p>
         <dl class="kw-casefile__facts">
             <slot name="facts" />
         </dl>

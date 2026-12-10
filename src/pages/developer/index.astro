@@ -1,19 +1,19 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import { developerPath, developerTools } from '../../data/developer-tools';
+import toolbox from '../../data/toolbox.json';
 import '../../styles/kw/pages/workspace.css';
 
-type ToolId = (typeof developerTools)[number]['id'];
-
-const [feature, ...tools] = developerTools;
-const evidence: Record<ToolId, { kind: string; label: string }> = {
-    'request-trace': { kind: 'recorded', label: 'Recorded' },
-    'workflow-regression': { kind: 'tested', label: 'CI suite' },
-    'csv-test-packs': { kind: 'synthetic', label: 'Generated' },
-    'vault-install': { kind: 'tested', label: 'Smoke test' },
-    sql: { kind: 'synthetic', label: 'Fictional data' },
-    'stack-parity': { kind: 'recorded', label: 'Recorded' },
+// Evidence comes from the Toolbox data, so a tool carries the same tag on both pages.
+const tags = Object.fromEntries(toolbox.evidence.map(({ tag, label }) => [tag, label]));
+const toolboxItems = toolbox.groups.flatMap((group) => group.items);
+const evidenceFor = (id: (typeof developerTools)[number]['id']) => {
+    const item = toolboxItems.find(({ href }) => href === developerPath(id));
+    if (!item) throw new Error(`No Toolbox entry for the developer tool ${id}`);
+    return { kind: item.evidence, label: tags[item.evidence] };
 };
+const [feature, ...tools] = developerTools;
+const evidence = Object.fromEntries(developerTools.map(({ id }) => [id, evidenceFor(id)]));
 ---
 
 <BaseLayout
@@ -44,7 +44,9 @@ const evidence: Record<ToolId, { kind: string; label: string }> = {
             <div class="kw-stack dv-race__copy">
                 <div class="kw-cluster">
                     <span class="kw-eyebrow">{feature.title}</span>
-                    <span class="kw-evidence kw-evidence--recorded">Recorded test run</span>
+                    <span class={`kw-evidence kw-evidence--${evidence[feature.id].kind}`}>
+                        {evidence[feature.id].label}
+                    </span>
                 </div>
                 <h2 id="dev-feature-title">
                     Two reviewers. <span>One approval.</span>

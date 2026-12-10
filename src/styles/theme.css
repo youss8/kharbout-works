@@ -63,9 +63,14 @@
     --kw-shadow-1: 0 1px 2px rgb(18 48 79 / 0.06), 0 2px 6px -2px rgb(18 48 79 / 0.08);
     --kw-shadow-2: 0 18px 48px -12px rgb(18 48 79 / 0.28), 0 2px 6px rgb(18 48 79 / 0.08);
 
+    /* IBM Plex Sans Arabic follows the Latin faces, so Arabic text inside a display or body run
+       (a heading, a rail link, a button) still gets the site's Arabic face, not a system font. */
     --kw-font-display:
-        'Bricolage Grotesque Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
-    --kw-font-body: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+        'Bricolage Grotesque Variable', 'Atkinson Hyperlegible Next', 'IBM Plex Sans Arabic',
+        system-ui, sans-serif;
+    --kw-font-body:
+        'Atkinson Hyperlegible Next', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI',
+        sans-serif;
     --kw-font-mono: 'Geist Mono Variable', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     --kw-font-arabic: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
 

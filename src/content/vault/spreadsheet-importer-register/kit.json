@@ -2,7 +2,7 @@
   "id": "spreadsheet-importer-register",
   "order": 15,
   "tier": 3,
-  "title": "CSV Importer & Config-Driven Register",
+  "title": "CSV importer and config-driven register",
   "category": "Tables & Queues",
   "sourceSystems": [
     "SYS-01"

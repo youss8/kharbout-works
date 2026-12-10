@@ -1,10 +1,8 @@
 ---
 /*
  * The CV follows the T6 document template (docs/design/redesign/cv.html).
- * Two languages meet here:
- * - The site language (header EN/DE, `data-de`) translates the screen-only contents and hiring brief.
- * - The CV mode (“English / International”, “Deutsch / DACH”) sets the printed document's language.
- * A German site reader gets the DACH mode pressed on load. scripts/export-public-cv.mjs presses the
+ * The CV mode (“English / International”, “Deutsch / DACH”) sets the printed document's language;
+ * the screen-only contents and hiring brief stay in English. scripts/export-public-cv.mjs presses the
  * mode buttons and reads `.cv-sheet[lang]`, so their names and the `CV ·` title prefix stay as they are.
  */
 import { existsSync } from 'node:fs';
@@ -20,17 +18,9 @@ const hasPortrait = existsSync(resolve('public', 'photo.jpg'));
 /** An Alpine expression that follows the CV mode. */
 const localized = (english: string, german: string) =>
     `dach ? ${JSON.stringify(german)} : ${JSON.stringify(english)}`;
-// src/lib/kw applies the site language before Alpine starts and marks it on <html lang>.
 const cvState = `{
     dach: false,
-    site: 'en',
     employer: ${JSON.stringify(position.defaultOrgLabel)},
-    init() {
-        if (document.documentElement.lang === 'de') {
-            this.site = 'de';
-            this.dach = true;
-        }
-    },
 }`;
 
 const germanLocation = 'Aleppo, Syrien';
@@ -48,43 +38,34 @@ const mastheadFacts = [
     ['Location', 'Standort', availability.location, germanLocation],
 ] as const;
 const contents = [
-    ['hiring-brief', 'Hiring brief', 'Kurzprofil für Recruiter'],
-    ['experience', 'Experience', 'Berufserfahrung'],
-    ['timeline', 'Career and relocation', 'Werdegang und Umzug'],
-    ['technical-stack', 'Technical stack', 'Technologien'],
-    ['education', 'Education', 'Ausbildung'],
-    ['languages', 'Languages', 'Sprachen'],
-    ['leadership', 'Leadership', 'Ehrenamt und Führung'],
-    ['contact', 'Contact', 'Kontakt'],
-    ['downloads', 'Downloads', 'Downloads'],
+    ['hiring-brief', 'Hiring brief'],
+    ['experience', 'Experience'],
+    ['timeline', 'Career and relocation'],
+    ['technical-stack', 'Technical stack'],
+    ['education', 'Education'],
+    ['languages', 'Languages'],
+    ['leadership', 'Leadership'],
+    ['contact', 'Contact'],
+    ['downloads', 'Downloads'],
 ] as const;
 const evidence = [
     {
         href: selectedWork.tracking.href,
-        title: [selectedWork.tracking.title, 'Projekt-, Spender- und Fördermittelverwaltung'],
-        text: [
-            'Built the Laravel backend, tabbed workflows and automated tests for Hope Center’s first shared system for projects, donors, indicators and funding.',
-            'Laravel-Backend, Workflows in Tabs und automatisierte Tests für das erste gemeinsame System von Hope Center für Projekte, Spender, Indikatoren und Fördermittel.',
-        ],
-        action: ['Read the Tracking case study', 'Fallstudie Projektsteuerung lesen'],
+        title: selectedWork.tracking.title,
+        text: 'Built the Laravel backend, tabbed workflows and automated tests for Hope Center’s first shared system for projects, donors, indicators and funding.',
+        action: 'Read the Tracking case study',
     },
     {
         href: selectedWork.hr.href,
-        title: [selectedWork.hr.title, 'HR-Lebenszyklus und Urlaubsfreigaben'],
-        text: [
-            'Co-built the core and interface for Hope Center’s first digital HR workflows, used for contracts, employee records and leave.',
-            'Kern und Oberfläche der ersten digitalen HR-Abläufe von Hope Center mitentwickelt – für Verträge, Personalakten und Urlaub.',
-        ],
-        action: ['Read the HR case study', 'HR-Fallstudie lesen'],
+        title: selectedWork.hr.title,
+        text: 'Co-built the core and interface for Hope Center’s first digital HR workflows, used for contracts, employee records and leave.',
+        action: 'Read the HR case study',
     },
     {
         href: '/developer/request-trace/',
-        title: ['Laravel approval API', 'Laravel-Freigabe-API'],
-        text: [
-            'Explore a reproducible test of concurrent approvals and request retries.',
-            'Ein reproduzierbarer Test für gleichzeitige Freigaben und wiederholte Anfragen.',
-        ],
-        action: ['Open the replay and tests', 'Wiedergabe und Tests öffnen'],
+        title: 'Laravel approval API',
+        text: 'Explore a reproducible test of concurrent approvals and request retries.',
+        action: 'Open the replay and tests',
     },
 ] as const;
 const germanHighlights = [
@@ -171,21 +152,17 @@ const contactRows = [
 <BaseLayout
     title={`CV · ${fullName}`}
     description={`${fullName} · ${headline}. English and German CV, Tracking case study, and Laravel work samples.`}
-    translated
-    deTitle={`Lebenslauf · ${fullName}`}
 >
     <div class="kw-wrap kw-with-aside cv-page" x-data={cvState}>
         <nav class="kw-aside kw-noprint no-print cv-contents" aria-labelledby="cv-contents-h">
             <div class="kw-stack" style="--space: var(--kw-s3)">
-                <p class="kw-eyebrow" id="cv-contents-h" data-de="In diesem Lebenslauf">
+                <p class="kw-eyebrow" id="cv-contents-h">
                     In this CV
                 </p>
                 <ul role="list" class="kw-stack kw-small" style="--space: var(--kw-s2)">
-                    {contents.map(([id, english, german]) => (
+                    {contents.map(([id, label]) => (
                         <li>
-                            <a href={'#' + id} data-de={german}>
-                                {english}
-                            </a>
+                            <a href={'#' + id}>{label}</a>
                         </li>
                     ))}
                 </ul>
@@ -235,33 +212,23 @@ const contactRows = [
                 id="hiring-brief"
                 aria-labelledby="brief-h"
                 lang="en"
-                x-bind:lang="site"
             >
-                <h2 id="brief-h" data-de="Kurzprofil für Recruiter">
-                    Hiring brief
-                </h2>
+                <h2 id="brief-h">Hiring brief</h2>
                 <p class="kw-muted">
-                    <span data-de="Die direkten Belege hinter diesem Lebenslauf, in drei Links.">
-                        The direct evidence behind this CV, in three links.
-                    </span>{' '}
-                    <a href="#downloads" data-de="PDFs herunterladen">
-                        Download the PDFs
-                    </a>
-                    .
+                    <span>The direct evidence behind this CV, in three links.</span>{' '}
+                    <a href="#downloads">Download the PDFs</a>.
                 </p>
                 <ul role="list" class="kw-cards" style="--min: 13rem">
                     {evidence.map(({ href, title, text, action }) => (
                         <li class="kw-card">
                             <h3 class="kw-card__title kw-card__title--sm">
-                                <a class="kw-card__link" href={href} data-de={title[1]}>
-                                    {title[0]}
+                                <a class="kw-card__link" href={href}>
+                                    {title}
                                 </a>
                             </h3>
-                            <p class="kw-card__text kw-small" data-de={text[1]}>
-                                {text[0]}
-                            </p>
+                            <p class="kw-card__text kw-small">{text}</p>
                             <p class="kw-card__foot kw-small">
-                                <span data-de={action[1]}>{action[0]}</span>
+                                <span>{action}</span>
                                 <span class="kw-arrow" aria-hidden="true">
                                     →
                                 </span>

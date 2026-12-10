@@ -30,8 +30,16 @@
     min-inline-size: 0;
     max-inline-size: 100%;
 }
+/* The two formats stay side by side on a phone: each takes half the track and its label wraps. */
 .cv-settings .kw-seg {
-    flex-wrap: wrap;
+    display: flex;
+    max-inline-size: 26rem;
+}
+.cv-settings .kw-seg button {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    padding-block: var(--kw-s1);
+    line-height: 1.25;
 }
 .cv-highlights {
     padding-inline-start: 1.25em;

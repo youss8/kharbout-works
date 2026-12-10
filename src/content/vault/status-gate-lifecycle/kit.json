@@ -2,7 +2,7 @@
   "id": "status-gate-lifecycle",
   "order": 13,
   "tier": 3,
-  "title": "Lifecycle Stepper & Status Gate",
+  "title": "Lifecycle stepper and status gate",
   "category": "Workflows & State",
   "sourceSystems": [
     "SYS-03"
