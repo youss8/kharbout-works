@@ -785,6 +785,8 @@
     scrollbar-width: none;
 }
 .kw-tabs [role='tab'] {
+    /* Tabs keep their label width; the bar scrolls sideways instead of squeezing labels into each other. */
+    flex: none;
     appearance: none;
     background: none;
     border: 0;

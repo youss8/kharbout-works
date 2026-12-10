@@ -620,9 +620,11 @@
     padding: 0.4rem 0.7rem;
     border-radius: 99px;
     background: var(--kw-signal);
-    color: white;
+    color: var(--kw-on-action);
     white-space: nowrap;
-    transform: translate(-50%, -50%);
+    /* The label leans to the side the line is travelling away from, so it stays inside the
+       clipped stage at both ends of the wipe (it sat half outside it at 0% and 100%). */
+    transform: translate(calc(var(--p) * -100% + 0.5rem - var(--p) * 1rem), -50%);
 }
 
 /* ---- 04 Selected work ---- */
@@ -1162,6 +1164,14 @@
 }
 
 /* ---- Small screens: the same film, cut for portrait ---- */
+/* On a phone there is no free corner: the fixed counter would sit on links and card text, so it
+   is left out there. It is decorative (aria-hidden); every scene still names itself in its eyebrow. */
+@media (max-width: 639.98px) {
+    .cine-scene {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .cine-scene em {
         display: none;
