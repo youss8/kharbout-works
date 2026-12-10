@@ -42,3 +42,14 @@ export const evidenceFor = (test: string | undefined) =>
         : ({ modifier: 'synthetic', label: 'Synthetic' } as const);
 
 export const kitEvidence = (id: string) => evidenceFor(kitTests(id));
+
+/** The three Vault kits the approval workflow recipe joins, in the order its desk uses them. */
+export const approvalRecipeKits = [
+    'status-gate-lifecycle',
+    'fail-closed-role-drawer',
+    'needs-action-inbox',
+] as const;
+
+/** Extra search words for a kit: the recipes it belongs to, so “approval” finds the approval kits. */
+export const recipeKeywords = (id: string): string =>
+    (approvalRecipeKits as readonly string[]).includes(id) ? 'approval workflow recipe' : '';

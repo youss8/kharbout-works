@@ -189,7 +189,7 @@ test('category, alias search and history lead to a copyable guide', async ({ pag
     await expect(search).toHaveValue('docx');
     await search.fill('unmatched-xxxx');
     await expect(page.locator('#empty')).toBeVisible();
-    await page.getByRole('button', { name: 'Clear filters' }).press('Enter');
+    await page.locator('#empty').getByRole('button', { name: 'Clear filters' }).press('Enter');
     await expect(search).toBeFocused();
     await expect(page.locator('#count')).toHaveText(guides.length + ' guides');
 });

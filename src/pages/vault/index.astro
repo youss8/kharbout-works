@@ -10,6 +10,7 @@ import {
     kitSystems,
     kitTests,
     provenanceLabel,
+    recipeKeywords,
     systemNames,
     tierLabels,
 } from '../../lib/vault-catalogue';
@@ -250,6 +251,7 @@ const pad = (order: number) => String(order).padStart(2, '0');
                                                 item.data.summary,
                                                 ...item.data.sourceIds,
                                                 ...item.data.interactionSpecs,
+                                                recipeKeywords(item.id),
                                             ]
                                                 .join(' ')
                                                 .toLowerCase()}
