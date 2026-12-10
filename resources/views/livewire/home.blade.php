@@ -77,7 +77,7 @@
         {{-- 02 · Thesis --}}
         <section class="cine-thesis cine-band" id="thesis" data-scene="{{ $film['scenes'][1] }}" aria-label="{{ $film['thesisEyebrow'] }}">
             <p class="cine-eyebrow">{{ $film['thesisEyebrow'] }}</p>
-            <p class="cine-thesis__text" data-cine-fill>I turn the systems a team has outgrown into <span class="cine-key">software it can grow on</span>, so the next change is <span class="cine-key">easy instead of frightening</span>.</p>
+            <h2 class="cine-thesis__text" data-cine-fill>I turn the systems a team has outgrown into <span class="cine-key">software it can grow on</span>, so the next change is <span class="cine-key">easy instead of frightening</span>.</h2>
             <ul class="cine-values" role="list">
                 @foreach ($content['values'] as $value)
                     <li><span class="cine-mono">{{ $pad($loop->iteration) }}</span><h3>{{ $value['title'] }}</h3><p>{{ $value['text'] }}</p></li>

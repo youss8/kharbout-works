@@ -29,7 +29,7 @@ function disposition(allowed: boolean) {
 function Decision({ title, outcome }: { title: string; outcome: Result['expected'] }) {
     return (
         <div>
-            <h4>{title}</h4>
+            <h3>{title}</h3>
             <dl>
                 <div>
                     <dt>Decision</dt>
@@ -79,16 +79,16 @@ function CaseResult({ row }: { row: Result }) {
                     </div>
                     <div className="regression-case__trace">
                         <div>
-                            <h4>Baseline evaluation</h4>
+                            <h3>Baseline evaluation</h3>
                             <p>{row.baseline.reason}</p>
                         </div>
                         <div>
-                            <h4>Candidate evaluation</h4>
+                            <h3>Candidate evaluation</h3>
                             <p>{row.candidate.reason}</p>
                         </div>
                         {row.removedGuards.length > 0 && (
                             <div>
-                                <h4>Removed guards</h4>
+                                <h3>Removed guards</h3>
                                 <p>
                                     <code dir="ltr">{row.removedGuards.join(', ')}</code>
                                 </p>
@@ -96,7 +96,7 @@ function CaseResult({ row }: { row: Result }) {
                         )}
                         {row.addedGuards.length > 0 && (
                             <div>
-                                <h4>Added guards</h4>
+                                <h3>Added guards</h3>
                                 <p>
                                     <code dir="ltr">{row.addedGuards.join(', ')}</code>
                                 </p>
