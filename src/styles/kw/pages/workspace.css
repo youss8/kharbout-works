@@ -89,7 +89,12 @@
     white-space: nowrap;
 }
 @media (max-width: 767px) {
+    /* On a phone the numeral sits under the breadcrumb, behind the title, so the trail stays clear. */
+    .ws-head__slate {
+        inset-block-start: 2.75rem;
+    }
     .ws-head__slate b {
+        font-size: 4.75rem;
         -webkit-text-stroke-width: 2px;
         -webkit-text-stroke-color: color-mix(in srgb, var(--kw-ink) 13%, var(--kw-paper));
     }
