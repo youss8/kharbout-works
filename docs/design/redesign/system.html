@@ -6,6 +6,8 @@
 <title>Design system — Kharbout Works</title>
 <meta name="description" content="The living style guide for Blueprint: every token and component from DESIGN.md with its states, in both themes.">
 <link rel="stylesheet" href="kw.css">
+<!-- The reel (DESIGN.md section 6): its canonical source is the production file, loaded here as is. -->
+<link rel="stylesheet" href="../../../src/styles/kw/reel.css">
 <style>
 /* Demo internals: page-scoped, tokens only (DESIGN.md section 7). */
 .kw-swatch { inline-size: 100%; block-size: 56px; border-radius: var(--kw-r-md); border: 1px solid var(--kw-line); }
@@ -21,7 +23,7 @@
 <main id="main">
   <div class="kw-wrap">
     <header class="kw-pagehead">
-      <p class="kw-eyebrow">Reference · DESIGN.md v2.0</p>
+      <p class="kw-eyebrow">Reference · DESIGN.md v3.2</p>
       <h1>Design system</h1>
       <p class="kw-lead">Every token and component of “Blueprint” with its states. Build from these parts, and change DESIGN.md first when something is missing.</p>
       <div class="kw-cluster">
@@ -39,7 +41,7 @@
             <li><a href="#radius">Radius and elevation</a></li><li><a href="#buttons">Buttons and links</a></li><li><a href="#labels">Evidence, pills, chips, tags</a></li>
             <li><a href="#cards">Cards, doors, facts</a></li><li><a href="#nav">Header, crumbs, tabs</a></li><li><a href="#forms">Forms and search</a></li>
             <li><a href="#code">Code, frame, table</a></li><li><a href="#feedback">Callouts, empty, toast</a></li><li><a href="#tracks">Status tracks</a></li>
-            <li><a href="#mark">Highlighter mark</a></li><li><a href="#rtl">Arabic and RTL</a></li><li><a href="#motion">Motion</a></li>
+            <li><a href="#mark">Highlighter mark</a></li><li><a href="#rtl">Arabic and RTL</a></li><li><a href="#reel">The reel</a></li><li><a href="#motion">Motion</a></li>
           </ol>
         </nav>
       </aside>
@@ -388,6 +390,48 @@
             <p>ابدأ بمهمة. أضف ما يحتاج المساعد إلى معرفته، ثم حرِّر الموجّه وصدّره.</p>
             <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button">انسخ الموجّه</button><span class="kw-pill kw-pill--wait">مطلوب</span></div>
           </div>
+        </section>
+
+        <!-- The reel -->
+        <section id="reel" class="kw-stack" style="--space: var(--kw-s4)" aria-labelledby="reel-h">
+          <h2 id="reel-h">The reel</h2>
+          <p class="kw-rule">The home film’s language on every other page: a title card opens the page, one band wears the opposite theme, and a closing card leads to the next destination. The rules live in <code>src/styles/kw/reel.css</code>; each destination’s own scroll set piece is in <code>scenes.css</code> and is listed in DESIGN.md section 6.</p>
+          <div class="kw-well">
+            <p class="kw-small">Title card: <code>.kw-pagehead[data-reel][data-reel-no]</code>. Shown here as a <code>div</code> so this page keeps one page header.</p>
+            <div class="kw-pagehead" data-reel="Proof" data-reel-no="02" style="min-height: 22rem">
+              <p class="kw-eyebrow">Proof</p>
+              <p class="kw-title-xl" style="font-size: clamp(2.5rem, 1rem + 6vw, 5.5rem); line-height: 0.92; letter-spacing: -0.045em; max-width: 14ch">Run the code before you read the CV</p>
+              <p class="kw-lead">One lead sentence that says what the reader can do here.</p>
+            </div>
+          </div>
+          <section class="kw-band kw-band--panel" aria-label="Band specimen">
+            <div class="kw-sechead">
+              <div>
+                <p class="kw-eyebrow">Band · .kw-band</p>
+                <h3 class="kw-title-xl">One scene in the opposite theme</h3>
+                <p>Every token is swapped inside the band, so cards, buttons and links need no band rules.</p>
+              </div>
+              <a class="kw-runlink" href="#reel">Run link <span class="kw-arrow" aria-hidden="true">→</span></a>
+            </div>
+            <ul class="kw-values kw-values--no" role="list">
+              <li><h3>Numbered values</h3><p>A short set of parallel statements under one rule.</p></li>
+              <li><h3>Buttons keep their fill</h3><p><a class="kw-btn kw-btn--primary" href="#reel">Primary</a> <a class="kw-btn kw-btn--secondary" href="#reel">Secondary</a></p></li>
+              <li><h3>Status keeps its meaning</h3><p><span class="kw-pill kw-pill--pass">Approved</span> <span class="kw-pill kw-pill--wait">Pending</span></p></li>
+            </ul>
+          </section>
+          <div class="kw-well">
+            <p class="kw-small">Reach (<code>ul.kw-reach</code>) and the scene numeral (<code>.kw-bignum</code>). The figures below are the ones on the Work page.</p>
+            <ul class="kw-reach" role="list">
+              <li><b>20</b><p>people across five teams on the first shared system for projects, donors and funding</p></li>
+              <li><b>50</b><p>staff on the first digital contracts, records and leave workflows</p></li>
+            </ul>
+            <span class="kw-bignum" aria-hidden="true">03</span>
+          </div>
+          <a class="kw-next" href="#reel" style="margin-block-start: 0; border-radius: 20px">
+            <span class="kw-next__kicker">Next · 03 / 05</span>
+            <span class="kw-next__title">Approach <span class="kw-next__arrow" aria-hidden="true">→</span></span>
+            <span class="kw-next__line">The closing card: the last thing in main on every page but the home page.</span>
+          </a>
         </section>
 
         <!-- Motion -->
