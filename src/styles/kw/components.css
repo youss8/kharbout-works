@@ -1391,6 +1391,16 @@
         top: calc(72px + var(--kw-s3));
         z-index: 10;
         box-shadow: var(--kw-shadow-1);
+        container-type: scroll-state;
+    }
+    /* Pinned under the header, the bar keeps only its controls: the helper sentence and the small
+       group labels fold away (the groups stay named for assistive tech through aria-labelledby),
+       so the bar no longer covers a third of a laptop screen. Unsupported browsers keep it whole. */
+    @container scroll-state(stuck: top) {
+        .kw-filterbar .kw-field__help,
+        .kw-filterbar__group > span {
+            display: none;
+        }
     }
 }
 .kw-results {
