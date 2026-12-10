@@ -89,8 +89,10 @@
     --kw-s9: 96px;
     --kw-s10: 128px;
     --kw-section: clamp(64px, 9vw, 128px);
-    --kw-gutter: clamp(16px, 4vw, 40px);
-    --kw-max: 1240px;
+    --kw-gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --kw-max: 1776px;
+    /* Inline padding for a full-bleed scene, so its content meets the same edge as .kw-wrap. */
+    --kw-edge: max(var(--kw-gutter), calc((100% - var(--kw-max)) / 2));
 
     --kw-r-sm: 6px;
     --kw-r-md: 10px;
@@ -381,7 +383,7 @@ dialog,
 .error-card {
     padding: 0.75rem 1rem;
     border: 1px solid var(--status-crit);
-    border-inline-start-width: 3px;
+    border-inline-start-width: 1px;
     background: var(--status-crit-tint);
     color: var(--status-crit);
 }

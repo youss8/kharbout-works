@@ -16,7 +16,7 @@
     --kw0-pass: var(--kw-pass);
     --kw0-wait: var(--kw-wait);
     --kw0-fail: var(--kw-fail);
-    --kw-reel-pad: clamp(1.25rem, 4vw, 4.5rem);
+    --kw-reel-pad: var(--kw-edge);
     --kw-reel-ease: cubic-bezier(0.22, 1, 0.36, 1);
     --kw-reel-deep: color-mix(in srgb, black 80%, var(--kw-signal));
 }
@@ -510,6 +510,31 @@ section:focus-within > * > * > .kw-bignum {
     .cv-sheet > section:not(.kw-band) > h2:not(.kw-sr) {
         padding-block-start: var(--kw-s5);
         border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+    }
+    /* From 1280px the document fills the frame: each heading stands in a label column
+       and its section reads beside it, so nothing is left empty at the side. */
+    @media (min-width: 1280px) {
+        .cv-sheet {
+            max-inline-size: none;
+        }
+        .cv-sheet > section:not(.kw-band):has(> h2:not(.kw-sr)) {
+            position: relative;
+            min-block-size: 8rem;
+            padding-block-start: var(--kw-s5);
+            padding-inline-start: calc(25% + var(--kw-s5));
+            border-block-start: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
+        }
+        .cv-sheet > section:not(.kw-band) > h2:not(.kw-sr) {
+            position: absolute;
+            inset-block-start: var(--kw-s5);
+            inset-inline-start: 0;
+            inline-size: 25%;
+            padding-block-start: 0;
+            border-block-start: 0;
+        }
+        .cv-sheet > section:not(.kw-band) > :is(p, .kw-prose, .cv-role, .kw-track) {
+            max-inline-size: 68ch;
+        }
     }
     .cv-sheet > .kw-band--panel .kw-facts {
         border-color: var(--kw-line);

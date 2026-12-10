@@ -18,7 +18,7 @@
     --c-outline: color-mix(in srgb, var(--kw-ink) 34%, transparent);
     --c-shadow: color-mix(in srgb, black 26%, transparent);
     --c-deep: color-mix(in srgb, black 80%, var(--kw-signal));
-    --c-pad: clamp(1.25rem, 4vw, 4.5rem);
+    --c-pad: var(--kw-edge);
     --c-ease: cubic-bezier(0.22, 1, 0.36, 1);
     color: var(--c-fg);
     overflow-x: clip;

@@ -276,7 +276,7 @@
 .ws-strip--ledger {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-    border-block-start: 2px solid var(--kw-ink);
+    border-block-start: 1px solid var(--kw-ink);
     border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
 }
 .ws-strip--ledger li {
@@ -340,7 +340,7 @@
     place-items: center;
     inline-size: 2rem;
     block-size: 2rem;
-    border: 2px solid var(--kw-ink);
+    border: 1px solid var(--kw-ink);
     border-radius: 50%;
     background: var(--kw-paper);
     font: 700 var(--kw-text-xs) / 1 var(--kw-font-mono);
@@ -381,7 +381,7 @@
         transform-origin: 100% 50%;
     }
     .ws-strip--rail li:nth-last-child(2)::after {
-        background: linear-gradient(to right, var(--kw-ink), var(--kw-signal));
+        background: var(--kw-signal);
     }
     @media (prefers-reduced-motion: no-preference) {
         .ws-strip--rail li:not(:last-child)::after {

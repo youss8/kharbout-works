@@ -325,7 +325,7 @@
 
 /* Missing details read like kw-callout--wait. */
 .builder-missing {
-    border-inline-start: 4px solid var(--kw-wait);
+    border-inline-start: 1px solid var(--kw-wait);
     background: var(--kw-wait-bg);
 }
 

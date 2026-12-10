@@ -1,5 +1,5 @@
 ---
-version: 3.2
+version: 3.3
 name: "Kharbout Works — Blueprint"
 description: "Design system for Youssef Kharbout's portfolio and toolbox. Every page, component and agent edit follows this file."
 supersedes: "Marked Up yellow palette (v2, retired 2026-12-02)"
@@ -91,7 +91,7 @@ typography:
     4xl: "clamp(2.75rem, 1.4rem + 5.4vw, 5.75rem)"
 spacing: { base: 4px, scale: [4, 8, 12, 16, 24, 32, 48, 64, 96, 128] }
 radius: { sm: 6px, md: 10px, lg: 16px, pill: 999px }
-grid: { max: 1240px, columns: { phone: 4, tablet: 8, desktop: 12 }, gap: 24px, gutter: "clamp(16px, 4vw, 40px)" }
+grid: { max: 1776px, columns: { phone: 4, tablet: 8, desktop: 12 }, gap: 24px, gutter: "clamp(1.25rem, 4vw, 4.5rem)" }
 breakpoints: { sm: 640px, md: 1024px, lg: 1280px }
 motion: { fast: 120ms, base: 200ms, slow: 320ms, enter: 900ms, mark: 700ms, page: 650ms, stagger: 70ms, ease: "cubic-bezier(0.2, 0.8, 0.2, 1)", ease-out: "cubic-bezier(0.16, 1, 0.3, 1)" }
 ---
@@ -284,7 +284,9 @@ Self-host with Fontsource in production (`@fontsource-variable/bricolage-grotesq
 
 ### Grid
 
-- Container: `.kw-wrap`, max width **1240px**, inline padding `clamp(16px, 4vw, 40px)`.
+- **One frame for every page.** Since 10 December 2026 every page, at every depth, sets its content between the same two edges, the ones the home film uses. Container: `.kw-wrap`, max width **1776px** (a 1920px page), inline padding `--kw-gutter` = `clamp(1.25rem, 4vw, 4.5rem)`: 20px on a phone, 72px on a wide desktop. Past 1920px the content stays capped and centred while floors and bands still reach the screen edge.
+- **Full-bleed scenes use `--kw-edge`** as their inline padding (`max(var(--kw-gutter), calc((100% - var(--kw-max)) / 2))`), so their content meets the frame. `--kw-reel-pad` and the film's `--c-pad` are this value. Never give a page, set piece or section a max width or side padding of its own; `tests/frame.test.mjs` checks for it.
+- Nothing is centred in empty space. A narrow block (prose at 68ch, a lead at 60ch) starts on the frame's leading edge or in a grid column with something beside it. The CV from 1280px sets each section's heading in a label column a quarter of the width, with the section beside it.
 - Columns: **4** below 640px, **8** from 640px, **12** from 1024px. Gap 24px. Use `.kw-grid` with `--span` on children, or CSS Grid `auto-fit` with `minmax(min(100%, 18rem), 1fr)` for card collections.
 - Breakpoints are **mobile-first** `min-width` queries at 640, 1024 and 1280. No other breakpoints. Prefer container queries (`@container`) inside components.
 - The page never scrolls horizontally at 320px. Tables scroll inside their own `.kw-scroll` wrapper.
@@ -309,13 +311,13 @@ Use `gap` on flex and grid parents. **Never** use margins on children to space s
 - **Stack** (`.kw-stack`): vertical flex with `gap: var(--space, var(--kw-s4))`.
 - **Cluster** (`.kw-cluster`): horizontal wrap flex with `gap: var(--kw-s3)` and `align-items: center`, for buttons, tags and meta.
 - **Split** (`.kw-split`): two columns from 1024px (`7fr 5fr` by default). It stacks below that.
-- **Cards** (`.kw-cards`): auto-fit grid with `minmax(min(100%, 18rem), 1fr)`.
+- **Cards** (`.kw-cards`): auto-fit grid with `minmax(min(100%, 18rem), 1fr)`. A row with few cards stretches to fill the frame, so no column is left empty; a single card keeps a width of 36rem.
 - **Sidebar layout** (`.kw-with-aside`): content plus a sticky 16rem aside from 1024px. Use it for filters, document contents and workspaces.
 
 ### Radius, borders and elevation
 
 - Radius: `sm` 6px (tags, inputs, code), `md` 10px (buttons, small cards), `lg` 16px (panels, large cards, preview frames), `pill` (chips, status pills).
-- Borders: 1px `line`. On hover a card's border becomes `line-strong`. Never use a border thicker than 1px except the 3px focus ring.
+- Borders: 1px `line`. On hover a card's border becomes `line-strong`. Never use a border thicker than 1px: that includes the coloured leading edge of a callout, an outcome line or a result, and the rule over a section. The exceptions are state marks, not borders: the 3px focus ring, the tab and current-link underline, and a `kbd` key's lower edge. Never blend two colours in a line or fill.
 - Elevation: `--kw-shadow-1` for resting cards that float over content, `--kw-shadow-2` for menus, the command palette and popovers. Don't stack shadows and borders on the same element.
 
 ---
@@ -330,8 +332,8 @@ Every page uses exactly one of these six templates. Before building a page, look
 | **T2 Index** | Work, Proof, Approach, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
 | **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
 | **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
-| **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. Full width up to 1440px. |
-| **T6 Document** | CV, setup guides, reports in `docs/` | Narrow 68ch column, contents aside, print stylesheet |
+| **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. The same frame as every other page. |
+| **T6 Document** | CV, setup guides, reports in `docs/` | Contents aside, prose at 68ch set on the frame (never centred), print stylesheet |
 
 ### The home film (`.cine`)
 

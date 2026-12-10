@@ -81,7 +81,7 @@
     display: grid;
     gap: var(--kw-s1);
     padding: var(--kw-s3) var(--kw-s4);
-    border-inline-start: 4px solid var(--kw-pass);
+    border-inline-start: 1px solid var(--kw-pass);
     border-radius: var(--kw-r-md);
     background: var(--kw-pass-bg);
     color: var(--kw-pass);
@@ -212,7 +212,7 @@
     gap: var(--kw-s2);
     margin: 0;
     padding: var(--kw-s3) var(--kw-s4);
-    border-inline-start: 4px solid var(--kw-pass);
+    border-inline-start: 1px solid var(--kw-pass);
     border-radius: var(--kw-r-md);
     background: var(--kw-pass-bg);
     color: var(--kw-pass);

@@ -107,7 +107,7 @@
     align-content: start;
     gap: var(--kw-s2);
     padding-block-start: var(--kw-s3);
-    border-block-start: 2px solid var(--kw-ink);
+    border-block-start: 1px solid var(--kw-ink);
 }
 .kw-case__reference {
     min-inline-size: 0;

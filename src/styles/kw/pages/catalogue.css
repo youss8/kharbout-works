@@ -64,7 +64,7 @@
     justify-content: space-between;
     gap: var(--kw-s2) var(--kw-s4);
     padding-block-start: var(--kw-s4);
-    border-block-start: 2px solid var(--kw-ink);
+    border-block-start: 1px solid var(--kw-ink);
 }
 .kw-skills__list {
     --min: 17rem;
@@ -632,7 +632,7 @@
 }
 .kw-lab__result {
     padding: var(--kw-s2) var(--kw-s3);
-    border-inline-start: 4px solid var(--kw-signal);
+    border-inline-start: 1px solid var(--kw-signal);
     border-radius: var(--kw-r-sm);
     background: var(--kw-marker-tint);
     color: var(--kw-ink);
@@ -1064,7 +1064,7 @@
 .kw-skill__check p {
     max-inline-size: 30ch;
     padding-inline-start: var(--kw-s5);
-    border-inline-start: 4px solid var(--kw-signal);
+    border-inline-start: 1px solid var(--kw-signal);
     font: 700 clamp(1.3rem, 1rem + 1.3vw, 2rem) / 1.14 var(--kw-font-display);
     font-variation-settings: 'wdth' 86;
     letter-spacing: -0.02em;
@@ -1331,7 +1331,7 @@
     align-items: center;
     gap: var(--kw-s3);
     padding-block-end: var(--kw-s4);
-    border-block-end: 2px solid var(--kw-ink);
+    border-block-end: 1px solid var(--kw-ink);
     color: var(--kw-signal-strong);
     font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
     letter-spacing: 0.08em;
