@@ -34,8 +34,8 @@ export function approveLane(state: RaceState, lane: string): RaceState {
 }
 
 /**
- * x-data="homeRace". Each output keeps the text it was rendered with (Waiting, or Wartet once
- * src/lib/kw/i18n.ts has applied the German data-de copy) for as long as its lane has no answer.
+ * x-data="homeRace". Each output keeps the text it was rendered with (Waiting) for as long as its
+ * lane has no answer.
  */
 function homeRace() {
     return {

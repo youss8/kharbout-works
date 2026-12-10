@@ -6,19 +6,11 @@
   const html = document.documentElement;
   const section = document.body.dataset.section || '';
 
-  /* ---------- Language (U6): English everywhere, German where a page is translated ---------- */
-  const translated = document.body.hasAttribute('data-i18n');
-  let lang = 'en';
-  try { lang = (translated && localStorage.getItem('kw-lang')) || 'en'; } catch {}
-  const t = (en, de) => (lang === 'de' ? de : en);
+  /* ---------- Language: the site is in English only (the EN/DE switch was retired on 9 December 2026) ---------- */
+  const lang = 'en';
+  const t = (en) => en;
   window.kwLang = lang;
   window.kwT = t;
-  if (lang === 'de') {
-    html.lang = 'de';
-    if (document.body.dataset.deTitle) document.title = document.body.dataset.deTitle;
-    document.querySelectorAll('[data-de]').forEach((el) => { el.dataset.en = el.innerHTML; el.innerHTML = el.dataset.de; });
-    document.querySelectorAll('[data-de-label]').forEach((el) => el.setAttribute('aria-label', el.dataset.deLabel));
-  }
 
   /* ---------- Theme ---------- */
   const stored = (() => { try { return localStorage.getItem('kw-theme'); } catch { return null; } })();
@@ -57,7 +49,6 @@
       <nav class="kw-nav" aria-label="${t('Main', 'Hauptnavigation')}"><ul>${nav.map(([k, l, h]) => `<li><a href="${h}"${k === section ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
       <div class="kw-header__tools">
         <button class="kw-search" type="button" data-open-palette aria-haspopup="dialog">${icon.search}<span class="kw-search__label">${t('Search', 'Suche')}</span><kbd>${isMac ? '⌘' : 'Ctrl'} K</kbd><span class="kw-sr">${t('Search the site', 'Website durchsuchen')}</span></button>
-        ${translated ? `<div class="kw-lang" role="group" aria-label="${t('Language', 'Sprache')}"><button type="button" lang="en" data-lang="en" aria-pressed="${lang === 'en'}">EN</button><button type="button" lang="de" data-lang="de" aria-pressed="${lang === 'de'}">DE</button></div>` : ''}
         <a class="kw-btn kw-btn--secondary kw-btn--sm" href="cv.html#contact">${t('Contact', 'Kontakt')}</a>
         <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" type="button" aria-expanded="false" aria-controls="kw-mobile-nav" data-menu>${icon.menu}<span class="kw-sr">Menu</span></button>
       </div>
@@ -633,21 +624,13 @@
 })();
 
 /* ==========================================================================
-   Recruiter upgrades: language switch, 60-second brief, thesis fill,
+   Recruiter upgrades: 60-second brief, thesis fill,
    reading time, footer name fit (INSPIRATION.md U1–U8)
    ========================================================================== */
 (() => {
   const T = window.kwT || ((a) => a);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* U6 · Switching language reloads the page, so the highlighter wipe plays. */
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-lang]');
-    if (!b || b.getAttribute('aria-pressed') === 'true') return;
-    try { localStorage.setItem('kw-lang', b.dataset.lang); } catch {}
-    location.reload();
-  });
-  if (window.kwLang === 'de') document.querySelector('.kw-seg [data-value="de"]')?.click();
 
   /* U1 · The 60-second brief. */
   const brief = document.getElementById('brief');

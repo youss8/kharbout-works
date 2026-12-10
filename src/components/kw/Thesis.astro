@@ -2,33 +2,24 @@
 /*
  * The thesis (M14): its words fill in as the reader scrolls (src/lib/kw/thesis.ts). Put the key
  * phrases in span.kw-thesis__key inside the slot, and anything that follows the passage in the
- * `after` slot; `textDe` is the same passage in German, as HTML.
+ * `after` slot.
  * resources/views/components/kw/thesis.blade.php renders the same markup for Laravel.
  */
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'section'> {
     eyebrow: string;
-    eyebrowDe?: string;
-    textDe?: string;
     headingId?: string;
 }
-const {
-    eyebrow,
-    eyebrowDe,
-    textDe,
-    headingId = 'thesis-h',
-    class: className,
-    ...attrs
-} = Astro.props;
+const { eyebrow, headingId = 'thesis-h', class: className, ...attrs } = Astro.props;
 ---
 
 <section class:list={['kw-thesis', className]} aria-labelledby={headingId} {...attrs}>
     <div class="kw-wrap kw-stack" style="--space: var(--kw-s5)">
-        <p class="kw-eyebrow" id={headingId} data-de={eyebrowDe}>
+        <p class="kw-eyebrow" id={headingId}>
             {eyebrow}
         </p>
-        <p class="kw-thesis__text" data-de={textDe}>
+        <p class="kw-thesis__text">
             <slot />
         </p>
         <slot name="after" />

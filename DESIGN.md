@@ -559,7 +559,9 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 
 ### Language
 
-The site is in English only. The language switch and the on-page German copy were retired on 9 December 2026; the German CV stays as a PDF download. Older pages may still carry inert `data-de` attributes. Don't add new ones, and remove them when you touch a file.
+The site is in English only. The language switch and the on-page German copy were retired on 9 December 2026 and their inert `data-de` attributes removed on 10 December; the German CV stays as a PDF download and as the CV's "Deutsch / DACH" print format.
+
+Two tools work in a second language because that is what they do, not because the site is translated. The Prompt Builder has an "Interface language" setting (English or Arabic, stored on the device), since it writes and exports Arabic prompts; Prompt Evidence shows the recorded Arabic runs. Both mark Arabic with `lang="ar"` and `dir="rtl"`. Don't add a language setting anywhere else.
 
 ### Rejected patterns
 
