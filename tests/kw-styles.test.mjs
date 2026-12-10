@@ -184,7 +184,7 @@ test('text highlights keep marker', () => {
         for (const selector of ['.kw-mark', '::selection', '.kw-thesis__w.is-key']) {
             assert.match(blockFor(text, selector), marker, `${name}: ${selector} should use marker`);
         }
-        // Reader marks are `.kw-mark .kw-mark--reader` (src/lib/kw/reviewer.ts), so they take the
+        // Reader marks are `.kw-mark .kw-mark--reader` (the retired reviewer mode), so they take the
         // .kw-mark fill. Their own block must not paint over it with anything else.
         const reader = blockFor(text, '.kw-mark--reader');
         assert.ok(reader, `${name}: missing .kw-mark--reader`);
