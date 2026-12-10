@@ -219,7 +219,7 @@ test('the native Livewire Vault preview enforces the approval requirements', asy
     await expect(
         page
             .getByRole('navigation', { name: 'Breadcrumb' })
-            .getByRole('link', { name: 'Lifecycle Stepper & Status Gate' }),
+            .getByRole('link', { name: 'Lifecycle stepper and status gate' }),
     ).toHaveAttribute('href', '/vault/#status-gate-lifecycle');
     const change = page.getByRole('button', { name: 'Change status' });
     // The kit stage styles keep every control at least 44px tall.

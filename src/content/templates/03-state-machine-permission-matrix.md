@@ -1,7 +1,7 @@
 ---
 order: 3
 id: 03-state-machine-permission-matrix
-title: State Machine & Permission Matrix
+title: State machine and permission matrix
 category: Operations
 summary: Define allowed state transitions, the actors who may request them and the evidence each transition requires.
 isStarterPlaceholder: true

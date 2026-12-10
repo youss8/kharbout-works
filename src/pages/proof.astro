@@ -78,7 +78,7 @@ const checks = [
                         <div class="pf-claim__copy">
                             <p class="pf-claim__no">{`${pad(index + 1)} · ${proof.tab}`}</p>
                             <h3>{proof.title}</h3>
-                            <p>{proof.text}</p>
+                            <p>{proof.stageText ?? proof.text}</p>
                             <a class="kw-runlink" href={proof.links[0].href}>
                                 {proof.links[0].label}{' '}
                                 <span class="kw-arrow" aria-hidden="true">

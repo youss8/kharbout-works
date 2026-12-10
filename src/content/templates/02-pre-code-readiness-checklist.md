@@ -1,7 +1,7 @@
 ---
 order: 2
 id: 02-pre-code-readiness-checklist
-title: Pre-Code Readiness Checklist
+title: Pre-code readiness checklist
 category: Planning
 summary: Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation.
 isStarterPlaceholder: true

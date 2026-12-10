@@ -208,7 +208,7 @@ test('command actions persist the theme and navigate to live indexed assets', as
     await search(page).fill('config driven register');
     const asset = dialog
         .getByRole('option')
-        .filter({ hasText: 'CSV Importer & Config-Driven Register' });
+        .filter({ hasText: 'CSV importer and config-driven register' });
     await expect(asset).toBeVisible();
     await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
     await asset.click();
@@ -230,7 +230,7 @@ test('Arabic, keyboard layout and typo matches lead to the same indexed destinat
     for (const query of ['الْعَائِـدَات', 'hguhz]hj', 'retrns']) {
         await search(page).fill(query);
         const first = assets.getByRole('option').first();
-        await expect(first).toContainText('Bilingual Ask Palette');
+        await expect(first).toContainText('Bilingual ask palette');
         if (query !== 'retrns')
             await expect(first.locator('bdi[lang=ar] .ask-match').first()).toBeVisible();
     }
@@ -241,7 +241,7 @@ test('Arabic, keyboard layout and typo matches lead to the same indexed destinat
     await expect(page.locator('#ask-query')).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Control+k');
     await expect(search(page)).toBeFocused();
-    await expect(assets.getByRole('option').first()).toContainText('Bilingual Ask Palette');
+    await expect(assets.getByRole('option').first()).toContainText('Bilingual ask palette');
 });
 
 test('unreadable search index offers a retry and restores results for the pending query', async ({

@@ -2,7 +2,7 @@
   "id": "bilingual-ask-palette",
   "order": 12,
   "tier": 3,
-  "title": "Bilingual Ask Palette",
+  "title": "Bilingual ask palette",
   "category": "Navigation & Shell",
   "sourceSystems": [
     "SYS-03"

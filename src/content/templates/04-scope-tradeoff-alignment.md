@@ -1,7 +1,7 @@
 ---
 order: 4
 id: 04-scope-tradeoff-alignment
-title: Scope & Priority Trade-Off Matrix
+title: Scope and priority trade-off matrix
 category: Planning
 summary: Compare the delivery, capacity and verification impact of late scope changes before agreeing a release decision.
 isStarterPlaceholder: true

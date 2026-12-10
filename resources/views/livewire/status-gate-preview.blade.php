@@ -4,7 +4,7 @@
         <nav class="kw-crumbs" aria-label="Breadcrumb">
             <ol>
                 <li><a href="/vault/">Vault</a></li>
-                <li><a href="/vault/#status-gate-lifecycle">Lifecycle Stepper &amp; Status Gate</a></li>
+                <li><a href="/vault/#status-gate-lifecycle">Lifecycle stepper and status gate</a></li>
                 <li aria-current="page">Livewire preview</li>
             </ol>
         </nav>
