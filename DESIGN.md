@@ -329,7 +329,7 @@ Every page uses exactly one of these six templates. Before building a page, look
 | Template | Used by | Skeleton |
 | --- | --- | --- |
 | **T1 Story** | Home | The home page is a film in eight scenes; see “The home film” below. |
-| **T2 Index** | Work, Proof, Approach, Toolbox | Page header → grouped cards, each group with one sentence on what it's for |
+| **T2 Index** | Work, Proof, Approach, Toolbox, Not found (404) | Page header → grouped cards, each group with one sentence on what it's for. The 404 page (`resources/views/errors/404.blade.php`) keeps the shared shell and offers search, the home page and the five destinations. |
 | **T3 Catalogue** | Vault, Claude Code skills, prompt blueprints, templates, Lab | Page header → search + filter bar (sticky) → result count → card grid → empty state |
 | **T4 Detail** | Case study, kit, skill, blueprint, template | Breadcrumb → title + summary + evidence tags (+ reading time) → primary action → body with sticky contents aside → related items. **Case studies** always follow: problem → what I designed → what I built → decisions and why → toughest problem → runnable workflows → **outcomes** → stack and scale, and stay readable on a phone. |
 | **T5 Workspace** | Developer tools, Prompt Builder, KPI report check, workflow tester, scenarios, Livewire previews | Compact header (title, one-line task, help link) → toolbar → panes (input / result) → status bar. The same frame as every other page. |
