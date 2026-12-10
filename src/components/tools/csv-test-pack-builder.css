@@ -198,7 +198,7 @@
     color: var(--kw-ink);
     background: var(--kw-fail-bg);
     border: 0;
-    border-inline-start: 4px solid var(--kw-fail);
+    border-inline-start: 1px solid var(--kw-fail);
     border-radius: var(--kw-r-md);
     font-size: var(--kw-text-sm);
     font-weight: 600;

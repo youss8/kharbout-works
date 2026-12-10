@@ -160,7 +160,7 @@
     padding: 0.6rem;
     background: var(--accent-tint);
     color: var(--accent-primary);
-    border-inline-start: 2px solid var(--accent-primary);
+    border-inline-start: 1px solid var(--accent-primary);
     font-weight: 600;
 }
 .hr-inbox p,
@@ -177,13 +177,13 @@
 .hr-timeline li {
     display: grid;
     gap: 0.15rem;
-    border-inline-start: 2px solid var(--border-strong);
+    border-inline-start: 1px solid var(--border-strong);
     padding: 0.2rem 0.65rem 0.65rem;
     font-size: 0.82rem;
 }
 .hr-notice:not(:empty) {
     padding: 0.65rem;
-    border-inline-start: 2px solid var(--accent-primary);
+    border-inline-start: 1px solid var(--accent-primary);
     margin-block-start: 0.8rem;
 }
 .hr-desk details {
@@ -204,7 +204,7 @@
     margin-block-start: 1rem;
 }
 .hr-watermark {
-    border: 2px dashed var(--border-strong);
+    border: 1px dashed var(--border-strong);
     padding: 0.25rem 0.55rem;
     color: var(--ink-secondary);
     font: 700 1.35rem/1.2 var(--font-mono);

@@ -179,7 +179,7 @@
     display: grid;
     gap: var(--kw-s2);
     padding: var(--kw-s4) var(--kw-s5);
-    border-inline-start: 4px solid var(--kw-control);
+    border-inline-start: 1px solid var(--kw-control);
     border-radius: var(--kw-r-md);
     background: var(--kw-sunken);
 }
@@ -335,7 +335,7 @@
 .workflow-tester__messages {
     margin-block-start: var(--kw-s2);
     padding: var(--kw-s3) var(--kw-s4) var(--kw-s3) var(--kw-s6);
-    border-inline-start: 4px solid;
+    border-inline-start: 1px solid;
     border-radius: var(--kw-r-md);
     list-style: disc;
 }

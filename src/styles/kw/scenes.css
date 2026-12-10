@@ -392,7 +392,7 @@
 }
 @media (min-width: 1024px) {
     .ap-strip {
-        padding-inline: calc(var(--kw-reel-pad) + 3.5rem);
+        padding-inline: var(--kw-edge);
     }
     /* The sprocket holes down both edges of the strip. */
     .ap-strip::before,
@@ -408,10 +408,10 @@
         );
     }
     .ap-strip::before {
-        inset-inline-start: var(--kw-reel-pad);
+        inset-inline-start: calc(var(--kw-edge) - 2rem);
     }
     .ap-strip::after {
-        inset-inline-end: var(--kw-reel-pad);
+        inset-inline-end: calc(var(--kw-edge) - 2rem);
     }
     .ap-frame {
         min-height: 88svh;
@@ -460,9 +460,7 @@
         grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
         gap: clamp(2rem, 5vw, 5rem);
         align-items: start;
-        max-width: calc(1440px + 2 * var(--kw-reel-pad));
-        margin-inline: auto;
-        padding: var(--kw-s8) var(--kw-reel-pad) 0;
+        padding: var(--kw-s8) var(--kw-edge) 0;
     }
     .tb-rail {
         position: sticky;

@@ -294,7 +294,7 @@
     gap: var(--kw-s2);
     padding-block: var(--kw-s6);
     padding-inline-start: var(--kw-s5);
-    border-inline-start: 3px solid var(--kw-line);
+    border-inline-start: 1px solid var(--kw-line);
     transition:
         opacity var(--kw-slow) var(--kw-ease),
         border-color var(--kw-slow) var(--kw-ease);

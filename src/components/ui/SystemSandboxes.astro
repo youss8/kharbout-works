@@ -262,7 +262,7 @@ const demoCodes = [
         overflow: auto;
         overscroll-behavior: contain;
         scroll-padding-block-start: 5.5rem;
-        padding: 0 max(var(--kw-gutter), calc((100vw - 96rem) / 2)) var(--kw-s6);
+        padding: 0 max(var(--kw-gutter), calc((100vw - var(--kw-max)) / 2)) var(--kw-s6);
         color: var(--kw-ink);
         background: var(--kw-surface);
     }
@@ -283,7 +283,7 @@ const demoCodes = [
         }
     }
     .featured-sandboxes .sandbox {
-        border-block-start: 4px solid var(--kw-ink);
+        border-block-start: 1px solid var(--kw-ink);
     }
     .workflow-footer {
         display: flex;

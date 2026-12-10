@@ -27,7 +27,7 @@
 
 .sql-lab [role='alert'] {
     padding: var(--kw-s3) var(--kw-s4);
-    border-inline-start: 4px solid var(--kw-fail);
+    border-inline-start: 1px solid var(--kw-fail);
     border-radius: var(--kw-r-md);
     background: var(--kw-fail-bg);
     color: var(--kw-ink);

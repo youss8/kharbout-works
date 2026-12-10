@@ -373,7 +373,7 @@
 
 .scenario-comparison:not(:empty) {
     padding-block: var(--kw-s5) var(--kw-s4);
-    border-block-start: 2px solid var(--kw-ink);
+    border-block-start: 1px solid var(--kw-ink);
 }
 
 .scenario-comparison > div {
