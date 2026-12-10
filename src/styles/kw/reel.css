@@ -353,7 +353,8 @@ component-vault[data-view='kit'] .kw-pagehead[data-reel]::after {
     font-stretch: 78%;
     font-variation-settings: 'wdth' 78;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.05em;
+    /* No negative tracking: an overlapping digit's fill would cut into its neighbour's outline. */
+    letter-spacing: 0;
     -webkit-text-stroke: 3px color-mix(in srgb, var(--kw-ink) 38%, var(--kw-paper));
     paint-order: stroke fill;
     transition:
