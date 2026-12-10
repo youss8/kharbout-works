@@ -159,7 +159,10 @@ test('command palette resolves every intent, navigates options and restores focu
     await query.press('ControlOrMeta+a');
     await query.pressSequentially('zzqqxxww');
     await expect(query).toHaveValue('zzqqxxww');
-    await expect(dialog.getByRole('status').filter({ hasText: 'No results' })).toBeVisible();
+    // WebKit on CI's software renderer has taken longer than the default five seconds to settle here.
+    await expect(dialog.getByRole('status').filter({ hasText: 'No results' })).toBeVisible({
+        timeout: 20_000,
+    });
     await page.keyboard.press('Escape');
     await expect(dialog).not.toBeVisible();
     await expect(trigger).toBeFocused();
