@@ -1,0 +1,49 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "portfolio",
+      "runtimeExecutable": "php",
+      "runtimeArgs": [
+        "artisan",
+        "serve",
+        "--port=8137"
+      ],
+      "port": 8137
+    },
+    {
+      "name": "cinematic",
+      "runtimeExecutable": "php",
+      "runtimeArgs": [
+        "-S",
+        "127.0.0.1:8141",
+        "-t",
+        "docs/design/cinematic"
+      ],
+      "port": 8141
+    },
+    {
+      "name": "astro",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:resources",
+        "--",
+        "--port",
+        "4327"
+      ],
+      "port": 4327
+    },
+    {
+      "name": "concept",
+      "runtimeExecutable": "php",
+      "runtimeArgs": [
+        "-S",
+        "127.0.0.1:8143",
+        "-t",
+        "docs/design/redesign"
+      ],
+      "port": 8143
+    }
+  ]
+}
