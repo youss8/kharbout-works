@@ -187,16 +187,14 @@
     font-style: normal;
 }
 
-/* ---- The opening test run. It clears itself after 4s if the script never arrives. ---- */
+/* ---- The opening title. The brand writes itself in the middle of the screen, then flies to its
+   place in the header while the veil clears. film-scenes.ts plays it; the inline script on the page
+   adds .cine-opening only when it will play. Both clear themselves after 4s if the script never
+   arrives. ---- */
 .cine-pre {
     position: fixed;
     inset: 0;
     z-index: 80;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    padding: var(--c-pad);
-    background: var(--c-bg);
     animation: cine-pre-out 0.01s 4s forwards;
 }
 @keyframes cine-pre-out {
@@ -204,32 +202,60 @@
         visibility: hidden;
     }
 }
-.cine-pre__log {
-    display: grid;
-    gap: 0.5rem;
-    color: var(--c-muted);
-}
-.cine-pre__log li::before {
-    content: '✓ ';
-}
-.cine-pre__count {
-    font: 700 clamp(5rem, 20vw, 17rem) / 0.8 var(--kw-font-display);
-    font-stretch: 80%;
-    letter-spacing: -0.05em;
-    text-align: right;
-}
-.cine-pre__count small {
-    display: block;
-    margin-top: 1rem;
-    color: var(--c-accent);
-}
-.cine-pre__bar {
+.cine-pre__veil {
     position: absolute;
-    inset: 0 0 auto 0;
-    height: 3px;
+    inset: 0;
+    background: var(--c-bg);
+}
+/* The same lockup as the header's, at the header's size. The script scales it up from its top left
+   corner, so at scale 1 it lies exactly over the header brand. Hidden until the script places it. */
+.cine-pre__brand {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform-origin: 0 0;
+}
+/* The name stands faint; its ink copy (::after) is uncovered left to right as --cine-ink runs 0 to 1. */
+.cine-pre__brand .kw-brand__name {
+    position: relative;
+    display: inline-block;
+    color: color-mix(in srgb, var(--kw-ink) 14%, transparent);
+}
+.cine-pre__brand .kw-brand__name::after {
+    content: attr(data-ink);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--kw-ink);
+    clip-path: inset(-20% calc((1 - var(--cine-ink, 0)) * 100%) -20% 0);
+}
+/* The header's hover transition would trail behind the script's own tween. */
+.cine-pre__brand .kw-brand__mark {
+    transition: none;
+}
+.cine-pre__caret {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 2px;
+    height: 1.15em;
+    margin-top: -0.575em;
     background: var(--kw-signal);
-    transform: scaleX(0);
-    transform-origin: left;
+}
+/* main lies under the sticky header; lifted over it, the title covers the whole screen. */
+@media (prefers-reduced-motion: no-preference) {
+    /* Written with the element names so it outweighs the curtain footer's own z-index on main. */
+    html.cine-opening body main {
+        position: relative;
+        z-index: 60;
+        animation: cine-main-down 0.01s 4s forwards;
+    }
+}
+@keyframes cine-main-down {
+    to {
+        z-index: 1;
+    }
 }
 
 /* ---- 01 Intro ---- */

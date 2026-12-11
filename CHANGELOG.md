@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The home page opens on a new title: the Kharbout Works logo fills with ink in the middle of the screen while the page loads, then rides up to its place in the header as the cover lifts. A click or a key speeds it up. It replaces the "100 checks passed" counter and its checklist.
 - Added a "Page not found" page that keeps the header, search and footer and links to the five destinations, in place of the bare server error.
 - Every tab title now reads "Page — Kharbout Works", including the Toolbox and the Livewire lifecycle preview, which had no site name.
 - Vault search finds the three kits of the approval workflow recipe when you search "approval". The AI toolkit's kind and category counts follow the other active filters, and the Claude Code skills empty state offers Clear filters.
