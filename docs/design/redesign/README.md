@@ -28,6 +28,12 @@ Then open http://127.0.0.1:4810/. Press Ctrl K (⌘ K on macOS) to search, and u
 | `shoot.mjs` | Desktop, phone and dark screenshots (reduced motion) for review | — |
 | `motioncheck.mjs` | Scrolls every page with motion on and reports script errors, overflow and stuck reveals | — |
 | `capture-screens.mjs` | Captures the real demo panels from a served build into `public/screens/` for the product screens | — |
+| `the-request.html` | Concept (10 December 2026): the portfolio as one request the visitor reviews section by section, with design notes that can be switched off | Concept |
+| `the-room.html`, `the-room.js` | Concept (10 December 2026): a walkable 3D developer's room built with three.js, with the site running on the desk computer. Its Night switch is the theme switch and shares the stored `yok-theme` choice | Concept |
+| `models/`, `textures/` | Furniture, props, materials and window views for the room. Sources and licences are in `models/CREDITS.txt`; the Google Scanned Objects are CC BY 4.0 and must stay credited wherever the room is shown | — |
+| `../cinematic/` | Concept (9 December 2026) for the scroll-directed home film. The film is now in production (DESIGN.md section 6), so this folder is a record, not a reference | Concept |
+
+The three concepts are explorations, not part of the design system. The room and the cinematic film deliberately try patterns that DESIGN.md section 9 rejects for the live site (a 3D scene, an intro sequence), and the room loads three.js from a CDN. Nothing from them reaches production until it is written into DESIGN.md and `kw.css`. To view the room, serve this folder (it loads models over HTTP) and open `/the-room.html`.
 
 ## The big changes
 

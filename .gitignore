@@ -38,3 +38,6 @@ Homestead.json
 Homestead.yaml
 Thumbs.db
 VAULT_EXTRACTION_*.md
+
+# Shareable bundles of the design concepts, rebuilt from docs/design on demand
+/kharbout-room-concept.zip
