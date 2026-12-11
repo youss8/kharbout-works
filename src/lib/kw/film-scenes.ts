@@ -18,6 +18,8 @@ import Lenis from 'lenis';
 
 const SEEN = 'kw-film-seen';
 const OPENING = 'cine-opening';
+// Set by the page's inline script: the title card waits unseen until this script builds it.
+const ARMING = 'cine-arming';
 
 export async function playFilm(doc: Document, root: HTMLElement): Promise<void> {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -32,7 +34,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
 
     if (reduced) {
         cover?.remove();
-        doc.documentElement.classList.remove(OPENING);
+        doc.documentElement.classList.remove(OPENING, ARMING);
         sceneCounter();
         return;
     }
@@ -63,6 +65,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
     sceneCounter(); // after the pinned scenes, so it measures the page with their spacers in place
     ScrollTrigger.refresh();
     intro();
+    sway();
 
     // The approval race changes the height of its scene; every trigger below it must be measured again.
     let height = root.offsetHeight;
@@ -76,18 +79,9 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
 
     /**
      * The opening title: the brand writes itself in the middle of the screen and flies to its place
-     * in the header while the veil clears. Then the name rises letter by letter.
+     * in the header while the veil clears. Then the title card is built (titleCard, below).
      */
     function intro(): void {
-        const chars = $$('[data-cine-chars]').map(
-            (el) => SplitText.create(el, { type: 'chars', aria: 'none' }).chars,
-        );
-        // Both copies of the name move together: first names, then surnames.
-        const first = [...(chars[0] ?? []), ...(chars[2] ?? [])];
-        const last = [...(chars[1] ?? []), ...(chars[3] ?? [])];
-        gsap.set('.cine-hero__arch', { clipPath: 'inset(100% 0 0 0)' });
-        gsap.set('.cine-hero__arch img', { scale: 1.35 });
-
         const film = gsap.timeline({ defaults: { ease: 'expo.out' } });
         const brand = cover ? $('.cine-pre__brand', cover) : null;
         const slot = doc.querySelector<HTMLElement>('[data-kw-head] .kw-brand');
@@ -122,7 +116,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
 
             // The ink waits at 82% for the portrait, the heaviest thing on the first screen, so
             // the title is a true loading state. It never waits more than 2.5s.
-            const portrait = $<HTMLImageElement>('.cine-hero__arch img');
+            const portrait = $<HTMLImageElement>('.cine-hero__bust img');
             let ready = !portrait || portrait.complete;
             const loaded = ready
                 ? Promise.resolve()
@@ -192,55 +186,241 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             cover?.remove();
             doc.documentElement.classList.remove(OPENING);
         }
-        film.to(
-            '.cine-hero__arch',
-            { clipPath: 'inset(0% 0 0 0)', duration: 1.4 },
-            titled ? 'dock+=0.45' : 0,
+        film.addLabel('card', titled ? 'dock+=0.45' : 0.05);
+        titleCard(film);
+        doc.documentElement.classList.remove(ARMING);
+    }
+
+    /**
+     * Builds the title card on the timeline, from the label "card".
+     *
+     * One orange cursor does the work. It stands up at the start of the name, which waits as a
+     * drafted outline, and inks the name in as it crosses it. Then it leaves the name, lands on the
+     * stack that has been built meanwhile, and opens into the tile the portrait rises out of.
+     * The cursor is the tile itself, moved and scaled from where it rests (the FLIP technique:
+     * measure the resting place first, then animate transforms only, so nothing is laid out again).
+     */
+    function titleCard(film: gsap.core.Timeline): void {
+        const hero = $('.cine-hero');
+        const name = $('.cine-hero__name');
+        const tile = $('.cine-hero__tile');
+        const bust = $('.cine-hero__bust img');
+        const claim = $('.cine-hero__claim');
+        const lines = $$('.cine-hero__line');
+        const slabs = $$('.cine-hero__stack li');
+        if (!hero || !name || !tile) return;
+
+        // Measured before anything is moved: the cursor's path runs between two resting places.
+        const title = name.getBoundingClientRect();
+        const seat = tile.getBoundingClientRect();
+        const runs = lines.map((line) => line.getBoundingClientRect());
+        const caret = Math.max(8, title.height * 0.03);
+        const seatX = seat.left + seat.width / 2;
+        const seatY = seat.top + seat.height / 2;
+        // The cursor's centre line, in screen pixels. Each line of the name is inked up to it.
+        const pass = { x: title.left - caret };
+        const ink = () => {
+            gsap.set(tile, { x: pass.x - seatX });
+            lines.forEach((line, i) => {
+                const done = gsap.utils.clamp(0, 1, (pass.x - runs[i].left) / runs[i].width);
+                line.style.setProperty('--cine-ink', done.toFixed(4));
+            });
+        };
+
+        name.classList.add('is-drafting');
+        gsap.set(tile, {
+            y: title.top + title.height / 2 - seatY,
+            scaleX: caret / seat.width,
+            scaleY: 0,
+        });
+        ink();
+        gsap.set(bust, { yPercent: 101 });
+        gsap.set(slabs, { y: -56, opacity: 0 });
+
+        film.from(
+            '.cine-hero__slate > *',
+            { y: -10, opacity: 0, stagger: 0.1, duration: 0.7 },
+            'card',
         )
-            .to('.cine-hero__arch img', { scale: 1, duration: 1.8 }, '<')
-            .from(first, { yPercent: 110, stagger: 0.045, duration: 1.1 }, '<0.1')
-            .from(last, { yPercent: 110, stagger: 0.045, duration: 1.1 }, '<0.12')
-            .from(
-                '.cine-hero__tall span',
-                { opacity: 0, scale: 1.25, stagger: { each: 0.09, from: 'center' }, duration: 1.4 },
-                '<',
+            .fromTo(
+                '.cine-hero__slate',
+                { '--cine-rule': 0 },
+                { '--cine-rule': 1, duration: 1.2, ease: 'expo.inOut' },
+                'card',
+            )
+            .from('.cine-hero__ground', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 'card')
+            // The name is drafted first: an outline, waiting for ink.
+            .from(lines, { opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, 'card')
+            // The cursor stands up at the start of the name and inks it in. The clock starts.
+            .to(tile, { scaleY: title.height / seat.height, duration: 0.45 }, 'card+=0.1')
+            .add(() => clock(), 'card+=0.4')
+            .to(
+                pass,
+                { x: title.right + caret, duration: 1.1, ease: 'power2.inOut', onUpdate: ink },
+                'card+=0.4',
+            )
+            .add(() => name.classList.remove('is-drafting'), 'card+=1.5')
+            // Meanwhile the stack is built from the ground up, and measured.
+            .to(
+                [...slabs].reverse(),
+                { y: 0, opacity: 1, duration: 0.7, stagger: 0.1, ease: 'back.out(1.6)' },
+                'card+=0.6',
             )
             .from(
-                '.cine-hero__side > *, .cine-hero__cue',
-                { y: 24, opacity: 0, stagger: 0.06, duration: 0.9 },
-                '<0.35',
-            );
+                '.cine-hero__dim',
+                { scaleY: 0, transformOrigin: '50% 100%', duration: 0.9, ease: 'expo.inOut' },
+                'card+=0.9',
+            )
+            .from(
+                '.cine-hero__dim i',
+                { opacity: 0, duration: 0.4, ease: 'power2.out' },
+                'card+=1.6',
+            )
+            // The cursor leaves the name, lands on the stack and opens into the tile.
+            .to(tile, { x: 0, y: 0, scaleY: 1, duration: 0.75, ease: 'expo.inOut' }, 'card+=1.5')
+            .to(tile, { scaleX: 1, duration: 0.7 }, 'card+=2.05')
+            .to(bust, { yPercent: 0, duration: 0.95 }, 'card+=2.3');
+
+        if (claim) {
+            // The claim rises line by line out of a mask, then the highlighter runs over the key
+            // phrase. The split is undone afterwards, so the claim wraps freely when the window changes.
+            const split = SplitText.create(claim, { type: 'lines', mask: 'lines', aria: 'none' });
+            const marks = $$('mark', claim);
+            gsap.set(marks, { '--cine-mark': 0 });
+            film.from(split.lines, { yPercent: 110, duration: 0.95, stagger: 0.09 }, 'card+=1.05')
+                .to(
+                    marks,
+                    { '--cine-mark': 1, duration: 0.8, stagger: 0.3, ease: 'power2.inOut' },
+                    'card+=1.8',
+                )
+                .add(() => split.revert(), 'card+=2.62');
+        }
+
+        film.from(
+            '.cine-hero__actions a, .cine-hero__cue > *',
+            { y: 16, opacity: 0, stagger: 0.08, duration: 0.8 },
+            'card+=2',
+        ).add(() => {
+            hero.classList.add('is-live');
+            leaving(hero);
+        }, 'card+=2.7');
+    }
+
+    /**
+     * The title card comes apart as the reader scrolls away: the words lift and dim, and each part
+     * of the tower rises further than the one below it. Set up once the card stands, so it never
+     * fights the tweens that build it. Only on wide screens: in one column the card is taller
+     * than the screen and is read by scrolling.
+     */
+    function leaving(hero: HTMLElement): void {
+        const star = $('.cine-hero__star', hero);
+        const slabs = $$('.cine-hero__stack li', hero);
+        const tile = () => star?.offsetWidth ?? 0;
+        gsap.matchMedia().add('(min-width: 901px)', () => {
+            const away = gsap.timeline({
+                defaults: { ease: 'none', immediateRender: false },
+                scrollTrigger: {
+                    trigger: hero,
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true,
+                    invalidateOnRefresh: true,
+                    // The words follow through a custom property that film.css turns into the picture.
+                    onUpdate: ({ progress }) =>
+                        hero.style.setProperty('--cine-leave', progress.toFixed(4)),
+                },
+            });
+            // Explicit start values: a scrubbed tween must not read them from a part in mid-flight.
+            [star, ...slabs].forEach((part, i) => {
+                if (part) away.fromTo(part, { y: 0 }, { y: () => -tile() * (0.72 - i * 0.15) }, 0);
+            });
+            return () => hero.style.setProperty('--cine-leave', '0');
+        });
+    }
+
+    /** The slate's clock: time since "action", in film frames (24 a second), while the card is on screen. */
+    function clock(): void {
+        const hero = $('.cine-hero');
+        const readout = $('[data-cine-timecode]');
+        if (!hero || !readout) return;
+        const two = (value: number) => String(value).padStart(2, '0');
+        const started = performance.now();
+        let shown = -1;
+        const tick = () => {
+            const frames = Math.floor(((performance.now() - started) / 1000) * 24);
+            if (frames === shown) return;
+            shown = frames;
+            const seconds = Math.floor(frames / 24);
+            readout.textContent = [
+                Math.floor(seconds / 3600),
+                Math.floor(seconds / 60) % 60,
+                seconds % 60,
+                frames % 24,
+            ]
+                .map(two)
+                .join(':');
+        };
+        ScrollTrigger.create({
+            trigger: hero,
+            start: 'top bottom',
+            end: 'bottom top',
+            onToggle: ({ isActive }) =>
+                isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick),
+        });
+        if (ScrollTrigger.isInViewport(hero)) gsap.ticker.add(tick);
+    }
+
+    /**
+     * The tower sways after the pointer, as a tall stack does: each part follows a little later
+     * and a little further than the one below it, and the name drifts the other way. quickTo
+     * reuses one tween for each part instead of making a new one on every pointer event.
+     */
+    function sway(): void {
+        const hero = $('.cine-hero');
+        const star = $('.cine-hero__star');
+        if (!hero || !star || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        const parts = [star, ...$$('.cine-hero__stack li')];
+        const reach = [30, 19, 12, 6, 2];
+        gsap.set(star, { transformOrigin: '50% 100%' });
+        const follow = parts.map((part, i) =>
+            gsap.quickTo(part, 'x', { duration: 1.15 - i * 0.14, ease: 'power3.out' }),
+        );
+        const lean = gsap.quickTo(star, 'rotation', { duration: 1.2, ease: 'power3.out' });
+        const face = gsap.quickTo('.cine-hero__bust img', 'x', {
+            duration: 1.4,
+            ease: 'power3.out',
+        });
+        const drift = gsap.quickTo('.cine-hero__name', 'x', { duration: 1.3, ease: 'power3.out' });
+        const move = (side: number) => {
+            follow.forEach((to, i) => to(side * (reach[i] ?? 0)));
+            lean(side * 2.4);
+            face(side * 7);
+            drift(side * -9);
+        };
+        hero.addEventListener('pointermove', (event) => {
+            // The card is built first; it answers the pointer once it stands.
+            if (hero.classList.contains('is-live')) move((event.clientX / innerWidth - 0.5) * 2);
+        });
+        hero.addEventListener('pointerleave', () => move(0));
+        // Pointed at, the portrait leans in a little further out of its tile.
+        const leanIn = (scale: number) =>
+            gsap.to('.cine-hero__bust img', {
+                scale,
+                transformOrigin: '50% 100%',
+                duration: 0.6,
+                ease: 'power3.out',
+                overwrite: 'auto',
+            });
+        star.addEventListener('pointerenter', () => {
+            if (hero.classList.contains('is-live')) leanIn(1.045);
+        });
+        star.addEventListener('pointerleave', () => leanIn(1));
     }
 
     function scenes(): void {
         const media = gsap.matchMedia();
 
-        // 01 · The name parts like curtains and the portrait leans in as the reader leaves.
-        gsap.timeline({
-            scrollTrigger: {
-                trigger: '.cine-hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true,
-            },
-        })
-            .to('.cine-hero__line--a', { xPercent: -22 }, 0)
-            .to('.cine-hero__line--b', { xPercent: 22 }, 0)
-            .to('.cine-hero__tall span:nth-child(-n+2)', { xPercent: -40, stagger: -0.05 }, 0)
-            .to('.cine-hero__tall span:nth-child(n+4)', { xPercent: 40, stagger: 0.05 }, 0)
-            .to('.cine-hero__arch', { scale: 1.1 }, 0)
-            .to('.cine-hero__side, .cine-hero__cue', { opacity: 0, y: -40 }, 0);
-
-        // The portrait follows the pointer a little: it reads as a person, not a picture.
-        const portrait = $('.cine-hero__arch img');
-        if (portrait) {
-            const moveX = gsap.quickTo(portrait, 'x', { duration: 0.9, ease: 'power3' });
-            const moveY = gsap.quickTo(portrait, 'y', { duration: 0.9, ease: 'power3' });
-            $('.cine-hero')?.addEventListener('pointermove', (event) => {
-                moveX((event.clientX / innerWidth - 0.5) * -22);
-                moveY((event.clientY / innerHeight - 0.5) * -14);
-            });
-        }
+        // 01 · The title card is built by intro(), and comes apart as the reader leaves (leaving()).
 
         // 02 · The thesis inks itself in as it is read.
         $$('[data-cine-fill]').forEach((el) => {
@@ -435,6 +615,8 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             hud.hidden = root.getBoundingClientRect().bottom < innerHeight * 0.5;
             if (at === current) return;
             current = at;
+            // The title card names its scene on the slate, so the counter shows from scene two.
+            hud.classList.toggle('is-intro', at === 0);
             number.textContent = String(at + 1).padStart(2, '0');
             name.textContent = sections[at].dataset.scene ?? '';
         };

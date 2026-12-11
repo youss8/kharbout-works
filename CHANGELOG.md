@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The home page's first screen is a new title card. The name stands at poster size with the claim under it, and the portrait rises out of an orange tile that stands on the four parts of the TALL stack. An orange cursor inks the name in, then lands on the stack and opens into the tile. The tower sways after the pointer and comes apart as you scroll on. It replaces the one-sentence first screen.
 - The home page opens on a new title: the Kharbout Works logo fills with ink in the middle of the screen while the page loads, then rides up to its place in the header as the cover lifts. A click or a key speeds it up. It replaces the "100 checks passed" counter and its checklist.
 - Added a "Page not found" page that keeps the header, search and footer and links to the five destinations, in place of the bare server error.
 - Every tab title now reads "Page — Kharbout Works", including the Toolbox and the Livewire lifecycle preview, which had no site name.

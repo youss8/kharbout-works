@@ -743,8 +743,27 @@
         "line": "Have a system that needs a future?"
     },
     "film": {
-        "where": "Aleppo, Syria → Germany, 2027/28",
         "cue": "Scroll to roll the film",
+        "claimJoin": "is a",
+        "stackLabel": "The TALL stack",
+        "slate": {
+            "rec": "Rec",
+            "scene": "Scene",
+            "tall": "TALL",
+            "layers": ["Styling", "Interaction", "Application", "Live UI"]
+        },
+        "heroActions": [
+            {
+                "label": "See the work",
+                "href": "#work",
+                "arrow": "↓"
+            },
+            {
+                "label": "Open the CV",
+                "href": "/cv/",
+                "arrow": "→"
+            }
+        ],
         "thesisEyebrow": "What I add to a team",
         "cutover": {
             "eyebrow": "The cutover",

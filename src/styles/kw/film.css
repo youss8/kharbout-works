@@ -186,6 +186,16 @@
     border-left: 1px solid var(--kw-line-strong);
     font-style: normal;
 }
+/* On the title card the slate already names the scene, so the counter waits for scene two. */
+.cine-scene {
+    transition:
+        opacity 0.4s,
+        transform 0.4s var(--kw-ease-out);
+}
+.cine-scene.is-intro {
+    opacity: 0;
+    transform: translateY(0.75rem);
+}
 
 /* ---- The opening title. The brand writes itself in the middle of the screen, then flies to its
    place in the header while the veil clears. film-scenes.ts plays it; the inline script on the page
@@ -258,201 +268,436 @@
     }
 }
 
-/* ---- 01 Intro ---- */
+/* ---- 01 Intro: the title card ----
+   The film opens on its title. The name is set at poster size, with the claim under it and the
+   highlighter over the phrase that matters. Beside it the portrait breaks out of an orange tile
+   (the logo's tile shape, in the logo cursor's colour) that stands on the four parts of the stack:
+   a tall stack, measured by the dimension line at its side. A slate line runs over the card and
+   a ground line under it.
+
+   Every size follows --h-name or --h-tile, and both follow the screen's width and height, so
+   the card keeps its proportions on a short laptop and on a wide desktop. */
 .cine-hero {
-    --name-b: clamp(2.75rem, 7svh, 5rem);
+    --h-name: clamp(4.25rem, min(14.6vw, 32svh), 19.5rem);
+    --h-tile: clamp(9rem, min(19vw, 32svh), 22rem);
     position: relative;
+    display: grid;
+    grid-template:
+        'slate slate' auto
+        'lead tower' minmax(0, 1fr)
+        'ground ground' auto
+        'actions cue' auto / minmax(0, 1fr) auto;
     height: calc(100svh - var(--cine-head, 4.75rem));
-    min-height: 600px;
+    min-height: 40rem;
+    padding: 0 var(--c-pad);
     overflow: hidden;
     background: var(--c-bg);
     isolation: isolate;
 }
-.cine-hero::before {
+/* Until the film script takes the card over it waits unseen, so it never shows finished and then
+   starts again. The page's inline script adds .cine-arming only when motion is allowed, and the
+   card shows itself after 4s if the film script never arrives. */
+html.cine-arming .cine-hero > * {
+    visibility: hidden;
+    animation: cine-arm-out 0.01s 4s forwards;
+}
+@keyframes cine-arm-out {
+    to {
+        visibility: visible;
+    }
+}
+
+/* The slate: what a camera assistant writes on the board before a take. */
+.cine-hero__slate {
+    grid-area: slate;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 0.85rem;
+    color: var(--c-muted);
+    white-space: nowrap;
+}
+/* The rule under the slate. The script draws it left to right (--cine-rule, 0 to 1). */
+.cine-hero__slate::after {
     content: '';
     position: absolute;
-    inset: 0;
-    z-index: 0;
-    background: radial-gradient(
-        60% 55% at 50% 62%,
-        color-mix(in srgb, var(--kw-surface) 90%, transparent),
-        transparent 70%
-    );
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--c-line);
+    transform: scaleX(var(--cine-rule, 1));
+    transform-origin: 0 50%;
 }
-.cine-hero__side {
-    position: absolute;
-    top: clamp(1.5rem, 8svh, 5rem);
-    z-index: 4;
-    width: min(22rem, 26vw);
+.cine-hero__slate em {
+    font-style: normal;
 }
-.cine-hero__side--l {
-    left: var(--c-pad);
-}
-.cine-hero__side--r {
-    right: var(--c-pad);
-    display: grid;
-    gap: 0.6rem;
-    justify-items: end;
-    width: auto;
-    color: var(--c-muted);
-}
-.cine-hero__role {
-    margin-bottom: 1rem;
-    color: var(--c-accent);
-}
-.cine-hero__claim {
-    font: 400 clamp(1.15rem, 1.6vw, 1.55rem) / 1.3 var(--kw-font-display);
-    letter-spacing: -0.01em;
-}
-.cine-hero__claim mark {
-    background: none;
-    box-shadow: inset 0 -0.55em 0 color-mix(in srgb, var(--kw-signal) 80%, transparent);
-    color: inherit;
-}
-.cine-hero__avail {
+.cine-hero__rec {
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    color: var(--c-fg);
-    white-space: nowrap;
 }
-.cine-hero__avail i {
-    width: 8px;
-    height: 8px;
+.cine-hero__rec::before {
+    content: '';
+    width: 0.55rem;
+    height: 0.55rem;
     border-radius: 50%;
-    background: var(--kw-pass);
-    animation: cine-ping 2s infinite;
+    background: var(--kw-signal);
+    animation: cine-rec 1.6s steps(1) infinite;
 }
-@keyframes cine-ping {
-    from {
-        box-shadow: 0 0 0 0 color-mix(in srgb, var(--kw-pass) 60%, transparent);
-    }
-    to {
-        box-shadow: 0 0 0 12px transparent;
+.cine-hero__rec b {
+    color: var(--c-fg);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+@keyframes cine-rec {
+    50% {
+        opacity: 0.2;
     }
 }
-/* The stack, with the developer standing in the middle of it. */
-.cine-hero__tall {
-    --w: calc(min(78svh, 54vw) * 0.8);
-    position: absolute;
-    inset: 50% var(--c-pad) auto;
+
+.cine-hero__lead {
+    grid-area: lead;
+    position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr var(--w) 1fr 1fr;
-    justify-items: center;
-    transform: translateY(-46%);
+    gap: clamp(1rem, 3.4svh, 2.5rem);
+    align-self: center;
+    min-width: 0;
+    padding-block: 1.25rem;
 }
-.cine-hero__tall span {
-    display: grid;
-    gap: 0.75rem;
-    justify-items: center;
+/* Leaving: as the card scrolls away the script runs --cine-leave from 0 to 1, and the words lift
+   and dim. (The tower's parts are moved by the script itself: it owns their transforms, and it
+   switches the translate property off on anything it animates.) */
+.cine-hero__lead {
+    opacity: calc(1 - var(--cine-leave, 0) * 0.9);
+    translate: 0 calc(var(--cine-leave, 0) * -5rem);
 }
-.cine-hero__tall b {
-    font: 800 clamp(5rem, 17vw, 42svh) / 0.8 var(--kw-font-display);
-    font-stretch: 78%;
-    color: transparent;
-    -webkit-text-stroke: 1.5px var(--c-outline);
-    transition:
-        color 0.4s,
-        -webkit-text-stroke-color 0.4s;
+.cine-hero__slate,
+.cine-hero__actions,
+.cine-hero__cue,
+.cine-hero__dim {
+    opacity: calc(1 - var(--cine-leave, 0) * 2.5);
 }
-.cine-hero__tall span:hover b {
-    color: var(--kw-signal);
-    -webkit-text-stroke-color: var(--kw-signal);
-}
-.cine-hero__tall small {
-    color: var(--c-muted);
-}
-/*
- * The name is set twice: once in the page colour behind the portrait, once in white clipped to the
- * portrait. Every letter keeps contrast whether it sits on the page or on the black sweater.
- */
+/* The name: two lines of condensed capitals that lock into one block. */
 .cine .cine-hero__name {
-    position: absolute;
-    inset: auto 0 var(--name-b) 0;
-    z-index: 1;
-    display: flex;
-    justify-content: center;
-    gap: 0.22em;
+    display: grid;
+    justify-items: start;
     margin: 0;
     color: var(--c-fg);
-    font: 800 clamp(3rem, 10.9vw, 15rem) / 0.8 var(--kw-font-display);
-    font-stretch: 78%;
-    letter-spacing: -0.04em;
+    font: 800 var(--h-name) / 0.8 var(--kw-font-display);
+    font-stretch: 75%;
+    letter-spacing: -0.035em;
     text-transform: uppercase;
-    white-space: nowrap;
-    pointer-events: none;
-}
-.cine .cine-hero__name--in {
-    inset: auto auto var(--name-b) 50%;
-    width: 100vw;
-    margin-left: -50vw;
-    color: white;
 }
 .cine-hero__line {
+    position: relative;
     display: block;
+    white-space: nowrap;
+}
+/* The K carries more space on its left than the Y, so the second line is pulled out until both
+   lines stand on the frame's edge. */
+.cine-hero__line--b {
+    margin-inline-start: -0.053em;
+}
+/* While the script inks the name in, the letters stand as a drafted outline (stroke first, under
+   a fill in the floor's colour) and the ink copy (::after) is uncovered left to right behind the
+   cursor as --cine-ink runs 0 to 1. At rest there is one copy, in ink. */
+.cine-hero__name.is-drafting .cine-hero__line {
+    color: var(--c-bg);
+    -webkit-text-stroke: 1.5px var(--c-outline);
+    paint-order: stroke fill;
+}
+.cine-hero__name.is-drafting .cine-hero__line::after {
+    content: attr(data-ink);
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--c-fg);
+    -webkit-text-stroke: 0 transparent;
+    clip-path: inset(-25% calc((1 - var(--cine-ink, 0)) * 100%) -25% -5%);
+}
+.cine-hero__claim {
+    max-width: 23em;
+    color: var(--c-soft);
+    font: 500 clamp(1.2rem, min(2.05vw, 4.6svh), 2.6rem) / 1.16 var(--kw-font-display);
+    font-stretch: 88%;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.cine-hero__claim strong {
+    color: var(--c-fg);
+    font-weight: 700;
+}
+/* The highlighter stroke, with the slanted ends of a real marker. --cine-mark runs 0 to 1 when the
+   script draws it; at rest it is drawn. */
+.cine-hero__claim mark {
+    margin-inline: -0.16em;
+    padding-inline: 0.16em;
+    background: linear-gradient(
+            100deg,
+            transparent 0.2em,
+            var(--kw-marker) 0.24em,
+            var(--kw-marker) calc(100% - 0.3em),
+            transparent calc(100% - 0.26em)
+        )
+        0 64% / calc(var(--cine-mark, 1) * 100%) 84% no-repeat;
+    color: var(--kw-marker-ink);
+    font-weight: 700;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+/* From 640px the marked phrase stays on one line, so the stroke is one stroke. */
+@media (min-width: 640px) {
+    .cine-hero__claim mark {
+        white-space: nowrap;
+    }
+}
+
+/* The tower: the portrait's tile on the four parts of the stack. It stands on the ground line. */
+.cine-hero__tower {
+    grid-area: tower;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    align-self: end;
+    width: calc(var(--h-tile) * 1.5);
+    margin-inline-start: calc(var(--h-tile) * 0.3);
+}
+.cine-hero__star {
+    position: relative;
+    width: var(--h-tile);
+    height: var(--h-tile);
+    margin: 0;
+}
+/* The tile is the logo's tile (the same corner, 22 in 120) in the logo cursor's colour. On arrival
+   it is the cursor that inks the name, and it opens into this square. */
+.cine-hero__tile {
+    position: absolute;
+    inset: 0;
+    border-radius: calc(var(--h-tile) * 0.183);
+    background: var(--kw-signal);
+}
+/* The cut-out is clipped by the tile's sides and foot only, so the head rises over its top edge.
+   The picture is 1.55 tiles wide: 1024px of photograph is never shown wider than about 545px. */
+.cine-hero__bust {
+    position: absolute;
+    inset: auto 0 0;
+    height: 142%;
     overflow: hidden;
-    padding-block: 0.04em;
+    border-radius: 0 0 calc(var(--h-tile) * 0.183) calc(var(--h-tile) * 0.183);
 }
-.cine-hero__line > span {
-    display: inline-block;
-}
-.cine-hero__portrait {
+.cine-hero__bust img {
     position: absolute;
     bottom: 0;
-    left: 50%;
-    z-index: 2;
-    height: min(78svh, 54vw);
-    aspect-ratio: 4 / 5;
-    transform: translateX(-50%);
-    clip-path: inset(0 round 50vw 50vw 0 0);
-}
-.cine-hero__arch {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 50vw 50vw 0 0;
-    background: var(--kw-signal);
-    transform-origin: 50% 100%;
-}
-.cine-hero__arch img {
+    left: -27.5%;
     display: block;
-    width: 100%;
+    width: 155%;
     max-width: none;
-    height: 108%;
-    object-fit: cover;
-    object-position: 50% 0;
-    filter: grayscale(1) contrast(1.12) brightness(1.04);
-    mix-blend-mode: multiply;
+    height: auto;
 }
-.cine-hero__cue {
-    position: absolute;
-    right: var(--c-pad);
-    bottom: 1.5rem;
-    z-index: 4;
+.cine-hero__stack {
+    display: grid;
+    justify-items: center;
+    gap: 3px;
+    width: 100%;
+    margin-top: 3px;
+}
+/* Each part is a slab of its own width, set a little off the one below, as a stack built by hand. */
+.cine-hero__stack li {
+    position: relative;
+    left: calc(var(--h-tile) * var(--dx, 0));
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: calc(var(--h-tile) * var(--w, 1.3));
+    height: calc(var(--h-tile) * 0.19);
+    padding-inline: calc(var(--h-tile) * 0.085);
+    border-radius: calc(var(--h-tile) * 0.052);
+    background: var(--kw-ink);
+    color: var(--kw-paper);
+}
+.cine-hero__stack li:nth-child(1) {
+    --w: 1.3;
+    --dx: 0.05;
+}
+.cine-hero__stack li:nth-child(2) {
+    --w: 1.14;
+    --dx: -0.07;
+    background: color-mix(in srgb, var(--kw-ink) 82%, var(--kw-steel));
+}
+.cine-hero__stack li:nth-child(3) {
+    --w: 1.42;
+    --dx: 0.02;
+}
+.cine-hero__stack li:nth-child(4) {
+    --w: 1.24;
+    --dx: -0.04;
+    background: color-mix(in srgb, var(--kw-ink) 82%, var(--kw-steel));
+}
+.cine-hero__stack b {
+    font: 800 max(0.8rem, calc(var(--h-tile) * 0.07)) / 1 var(--kw-font-display);
+    font-stretch: 80%;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.cine-hero__stack span {
+    color: color-mix(in srgb, var(--kw-paper) 78%, var(--kw-ink));
+    font-size: max(0.66rem, calc(var(--h-tile) * 0.037));
+    white-space: nowrap;
+}
+/* The dimension line of a drawing, from the tile's top edge to the ground. It reads "TALL". */
+.cine-hero__dim {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--h-tile) * -0.14);
+    display: grid;
+    place-items: center;
+    width: 1px;
+    background: var(--c-outline);
+    color: var(--c-fg);
+}
+.cine-hero__dim::before,
+.cine-hero__dim::after {
+    content: '';
+    position: absolute;
+    left: -5px;
+    width: 11px;
+    height: 1px;
+    background: var(--c-outline);
+}
+.cine-hero__dim::before {
+    top: 0;
+}
+.cine-hero__dim::after {
+    bottom: 0;
+}
+.cine-hero__dim i {
+    padding: 0.8rem 0.3rem;
+    background: var(--c-bg);
+    font-style: normal;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+}
+
+/* The ground line the tower stands on. */
+.cine-hero__ground {
+    grid-area: ground;
+    height: 1px;
+    background: var(--c-line);
+    transform-origin: 0 50%;
+}
+/* Under the ground line: the two ways on, and the cue to scroll. */
+.cine-hero__actions,
+.cine-hero__cue {
+    display: flex;
+    align-items: center;
+    padding-block: 1.1rem;
+}
+.cine-hero__actions {
+    grid-area: actions;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+}
+/* The one primary action on the first screen: a slab like the stack's, with the arrow on a tile. */
+.cine-hero__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 3.25rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.35rem;
+    border-radius: 0.9rem;
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+    font-weight: 700;
+    text-decoration: none;
+}
+.cine-hero__go span {
+    display: grid;
+    place-items: center;
+    width: 2.45rem;
+    height: 2.45rem;
+    border-radius: 0.6rem;
+    background: var(--kw-signal);
+    color: var(--c-deep);
+    transition: transform 0.35s var(--c-ease);
+}
+.cine-hero__go:hover span {
+    transform: translateY(3px);
+}
+/* The second action is plain words. A line is drawn under them when they are pointed at. */
+.cine-hero__more {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    transition: gap 0.35s var(--c-ease);
+}
+.cine-hero__more::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.5rem;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.45s var(--c-ease);
+}
+.cine-hero__more:hover,
+.cine-hero__more:focus-visible {
+    gap: 0.85rem;
+}
+.cine-hero__more:hover::after,
+.cine-hero__more:focus-visible::after {
+    transform: scaleX(1);
+}
+.cine-hero__cue {
+    grid-area: cue;
+    justify-content: flex-end;
+    gap: 0.9rem;
     color: var(--c-muted);
     text-decoration: none;
 }
+/* A dot rides down a short line, over and over: the cue to scroll. */
 .cine-hero__cue i {
+    position: relative;
     width: 1px;
-    height: 3rem;
-    background: currentColor;
-    transform-origin: top;
-    animation: cine-cue 1.8s var(--c-ease) infinite;
+    height: 2.25rem;
+    background: var(--c-outline);
+}
+.cine-hero__cue i::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -2.5px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--kw-signal);
+    animation: cine-cue 2s var(--c-ease) infinite;
 }
 @keyframes cine-cue {
     0% {
-        transform: scaleY(0);
+        opacity: 0;
+        transform: translateY(-3px);
     }
-    60% {
-        transform: scaleY(1);
+    25%,
+    70% {
+        opacity: 1;
     }
     100% {
         opacity: 0;
-        transform: scaleY(1);
+        transform: translateY(2.05rem);
     }
 }
 
@@ -1203,30 +1448,75 @@
     .cine-scene em {
         display: none;
     }
-    .cine-hero__side {
-        top: 1rem;
-        width: auto;
+    /* The title card in one column: the name and claim, the two ways on, then the tower on the
+       ground line. The section grows with its content. */
+    .cine-hero {
+        --h-name: clamp(3.5rem, 21vw, 11rem);
+        --h-tile: clamp(9.5rem, 50vw, 13rem);
+        grid-template:
+            'slate' auto
+            'lead' auto
+            'actions' auto
+            'tower' auto
+            'ground' auto
+            'cue' auto / minmax(0, 1fr);
+        height: auto;
+        min-height: calc(100svh - var(--cine-head, 4.75rem));
     }
-    .cine-hero__side--l {
-        right: var(--c-pad);
-    }
-    .cine-hero__side--r,
-    .cine-hero__tall,
-    .cine-hero__cue span {
-        display: none;
+    .cine-hero__lead {
+        padding-block: 1.75rem 0;
     }
     .cine-hero__claim {
-        max-width: 20rem;
-        font-size: 1.1rem;
+        font-size: clamp(1.2rem, 5.4vw, 1.9rem);
     }
-    .cine-hero__portrait {
-        height: min(64svh, 118vw);
+    .cine-hero__actions {
+        padding-block: 1.5rem 0;
     }
-    .cine .cine-hero__name {
-        bottom: 3.75rem;
-        display: block;
-        font-size: 16.5vw;
-        text-align: center;
+    .cine-hero__tower {
+        justify-self: end;
+        margin-block-start: calc(var(--h-tile) * 0.5);
+    }
+    /* A narrow phone has no room for the scene's name beside the clock. */
+    @media (max-width: 479.98px) {
+        .cine-hero__slate em {
+            display: none;
+        }
+    }
+    /* From 640px the tower stands beside the claim and the two actions instead of under them,
+       so the whole card is on the first screen. The lead gives up its box (display: contents)
+       and the name, which is wider than the first column, runs across both. */
+    @media (min-width: 640px) {
+        .cine-hero {
+            --h-tile: clamp(10rem, 27vw, 14rem);
+            grid-template:
+                'slate slate' auto
+                'name name' auto
+                'claim tower' auto
+                'actions tower' 1fr
+                'ground ground' auto
+                'cue cue' auto / minmax(0, 1fr) auto;
+            column-gap: 1.5rem;
+        }
+        .cine-hero__lead {
+            display: contents;
+        }
+        .cine .cine-hero__name {
+            grid-area: name;
+            padding-block: 1.75rem 0;
+        }
+        /* Sized from the first column's width, so the marked phrase fits on one line beside the tower. */
+        .cine-hero__claim {
+            grid-area: claim;
+            align-self: start;
+            margin-top: 1.75rem;
+            font-size: clamp(1.25rem, calc(3.6vw - 2px), 1.9rem);
+        }
+        .cine-hero__actions {
+            align-self: start;
+        }
+        .cine-hero__tower {
+            margin-block-start: calc(var(--h-tile) * 0.62);
+        }
     }
     .cine-values,
     .cine-cut__inner,
@@ -1275,8 +1565,8 @@
         display: none;
     }
     .cine-marquee div,
-    .cine-hero__cue i,
-    .cine-hero__avail i,
+    .cine-hero__cue i::after,
+    .cine-hero__rec::before,
     .cine-term li,
     .cine-lane,
     .cine-rig__record b {

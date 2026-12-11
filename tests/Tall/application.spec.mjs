@@ -27,15 +27,15 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    // src/lib/kw/film-scenes.ts lifts the cover, then pins two scenes, splits the headings into
-    // lines and the name into letters, and adds its layers to <body>. All of that changes the DOM
-    // inside or around a Livewire component, so it is measured before and after each round trip.
+    // src/lib/kw/film-scenes.ts lifts the cover, takes over the title card, pins two scenes, splits
+    // the headings into lines, and adds its layers to <body>. All of that changes the DOM inside
+    // or around a Livewire component, so it is measured before and after each round trip.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     const built = () =>
         page.evaluate(() => ({
             pinned: [...document.querySelectorAll('.pin-spacer > section')].map((scene) => scene.id),
             driven: document.querySelector('.cine-work').classList.contains('is-driven'),
-            letters: document.querySelectorAll('.cine-hero__name [data-cine-chars] > *').length,
+            card: !document.documentElement.classList.contains('cine-arming'),
             headings: [...document.querySelectorAll('main h2[data-cine-rise]')].map(
                 (heading) => heading.childElementCount > 0,
             ),
@@ -48,7 +48,7 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
     expect(before).toEqual({
         pinned: ['cutover', 'work'],
         driven: true,
-        letters: 30,
+        card: true,
         headings: [true, true, true, true, true],
         thesisWords: true,
         layers: 1,
