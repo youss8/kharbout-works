@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-notes="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The request (concept) — Kharbout Works</title>
+<meta name="description" content="Concept: the portfolio as one request the visitor reviews, section by section.">
+<link rel="stylesheet" href="kw.css">
+<style>
+/* Concept internals: "the request". Tokens only. Parts that would move into
+   DESIGN.md and kw.css if this is built are prefixed rq-. */
+html { scroll-behavior: smooth; scroll-padding-block-start: 6rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Shell (the production pill header, drawn here without kw.js) */
+.rq-head { position: sticky; top: 0; z-index: 50; padding-block: var(--kw-s3); }
+.rq-head__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--kw-s4); min-block-size: 64px; padding-inline: var(--kw-s4); border: 1px solid var(--kw-line); border-radius: var(--kw-r-pill); background: color-mix(in srgb, var(--kw-surface) 88%, transparent); backdrop-filter: blur(12px); }
+.rq-head .kw-brand__name { display: none; font: 700 var(--kw-text-lg)/1 var(--kw-font-display); font-variation-settings: "wdth" 88; }
+.rq-head nav { display: none; }
+.rq-head nav ul { display: flex; gap: var(--kw-s1); margin: 0; padding: 0; list-style: none; }
+.rq-head nav a { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: var(--kw-s4); border-radius: var(--kw-r-pill); color: var(--kw-ink-2); font-weight: 600; text-decoration: none; }
+.rq-head nav a:hover { color: var(--kw-ink); background: var(--kw-sunken); }
+.rq-head__tools { display: flex; align-items: center; gap: var(--kw-s2); }
+.rq-theme { appearance: none; display: inline-flex; align-items: center; justify-content: center; inline-size: 44px; block-size: 44px; border: 1px solid var(--kw-control); border-radius: var(--kw-r-pill); background: var(--kw-surface); color: var(--kw-ink); cursor: pointer; }
+.rq-theme svg { inline-size: 20px; block-size: 20px; }
+[data-theme="light"] .rq-theme .rq-sun, [data-theme="dark"] .rq-theme .rq-moon { display: none; }
+@media (min-width: 640px) { .rq-head .kw-brand__name { display: inline; } }
+@media (min-width: 1024px) { .rq-head nav { display: block; } }
+
+/* Hero */
+.rq-hero { padding-block: var(--kw-s7) var(--kw-s8); }
+.rq-hero__grid { display: grid; gap: var(--kw-s7); }
+.rq-hero__copy { display: grid; gap: var(--kw-s5); align-content: start; }
+.rq-name { font: 700 clamp(3.25rem, 1rem + 9.5vw, 9.5rem)/0.88 var(--kw-font-display); font-variation-settings: "wdth" 75; letter-spacing: -0.04em; }
+.rq-claim { max-inline-size: 26ch; font: 700 var(--kw-text-2xl)/1.12 var(--kw-font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.02em; text-wrap: balance; }
+.rq-roles { display: grid; gap: var(--kw-s3); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.rq-roles legend { padding: 0; margin-block-end: var(--kw-s3); }
+.rq-roles legend strong { display: block; font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.01em; }
+.rq-roles legend span { display: block; margin-block-start: var(--kw-s2); color: var(--kw-ink-2); }
+.rq-roles .kw-choice { box-shadow: none; }
+.rq-roles .kw-choice:has(input:checked) { box-shadow: inset 1px 0 0 var(--kw-signal); }
+.rq-roles small { display: block; color: var(--kw-ink-2); font-size: var(--kw-text-sm); }
+@media (min-width: 1024px) { .rq-hero__grid { grid-template-columns: 7fr 5fr; align-items: end; gap: var(--kw-s8); } }
+
+/* Body: the ticket rail and the steps */
+.rq-body { display: grid; gap: var(--kw-s7); padding-block-end: var(--kw-section); }
+.rq-steps { display: grid; gap: var(--kw-section); min-inline-size: 0; }
+@media (min-width: 1024px) {
+  .rq-body { grid-template-columns: 21rem minmax(0, 1fr); gap: var(--kw-s8); align-items: start; }
+  .rq-ticket { position: sticky; top: 6.5rem; max-block-size: calc(100dvh - 7.5rem); overflow: auto; }
+}
+
+/* The ticket */
+.rq-ticket { display: grid; gap: var(--kw-s4); padding: var(--kw-s5); border: 1px solid var(--kw-line); border-radius: var(--kw-r-lg); background: var(--kw-surface); }
+.rq-ticket__head { display: flex; align-items: center; justify-content: space-between; gap: var(--kw-s3); }
+.rq-ticket__title { font: 700 var(--kw-text-xl)/1.15 var(--kw-font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.01em; }
+.rq-pairs { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--kw-s2) var(--kw-s4); margin: 0; font-size: var(--kw-text-sm); }
+.rq-pairs dt { color: var(--kw-ink-3); font: 500 var(--kw-text-xs)/1.9 var(--kw-font-mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.rq-pairs dd { margin: 0; font-weight: 600; }
+.rq-ticket .kw-track--vertical li { padding-block-end: var(--kw-s2); }
+.rq-ticket .kw-track__btn { min-block-size: 44px; }
+.rq-ticket .kw-track__btn strong { margin-block-start: -3px; }
+.rq-log { display: grid; gap: var(--kw-s2); padding-block-start: var(--kw-s4); border-block-start: 1px solid var(--kw-line); }
+.rq-log ol { display: grid; gap: var(--kw-s1); margin: 0; padding: 0; list-style: none; font: 400 var(--kw-text-xs)/1.5 var(--kw-font-mono); color: var(--kw-ink-2); }
+.rq-log li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: var(--kw-s2); }
+.rq-log time { color: var(--kw-ink-3); }
+.rq-log li:first-child { color: var(--kw-ink); }
+
+/* A step */
+.rq-step { display: grid; gap: var(--kw-s6); min-inline-size: 0; }
+.rq-step__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--kw-s3); padding-block-end: var(--kw-s3); border-block-end: 1px solid var(--kw-ink); }
+.rq-step__head { display: grid; gap: var(--kw-s4); }
+.rq-step__head h2 { max-inline-size: 20ch; font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4.25rem); line-height: 1; letter-spacing: -0.03em; text-wrap: balance; }
+.rq-foryou { display: grid; gap: var(--kw-s2); max-inline-size: 68ch; padding: var(--kw-s4) var(--kw-s5); border-radius: var(--kw-r-md); background: var(--kw-sunken); }
+.rq-foryou a { font-weight: 700; }
+.rq-note { display: grid; gap: var(--kw-s1); max-inline-size: 68ch; padding: var(--kw-s3) var(--kw-s4); border: 1px dashed var(--kw-control); border-radius: var(--kw-r-md); color: var(--kw-ink-2); font-size: var(--kw-text-sm); }
+[data-notes="off"] .rq-note { display: none; }
+
+/* Work */
+.rq-files { display: grid; gap: var(--kw-s5); grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.rq-files .kw-pill, .rq-checks .kw-pill { align-self: start; flex: none; }
+.rq-files .kw-card > p:last-of-type { flex: 1; }
+.rq-files .kw-card { gap: var(--kw-s4); padding: var(--kw-s6); border-radius: 20px; }
+.rq-files h3 { font: 700 var(--kw-text-xl)/1.12 var(--kw-font-display); font-variation-settings: "wdth" 88; letter-spacing: -0.01em; }
+.rq-files h3 a { text-decoration: none; }
+.rq-files h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.rq-files p { color: var(--kw-ink-2); }
+.rq-files .rq-own { color: var(--kw-ink); font-weight: 600; }
+.rq-rows { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: var(--kw-s7); }
+.rq-rows li { display: grid; gap: var(--kw-s1); padding-block: var(--kw-s4); border-block-start: 1px solid var(--kw-line); }
+.rq-rows strong { font: 700 var(--kw-text-lg)/1.2 var(--kw-font-display); font-variation-settings: "wdth" 88; }
+.rq-rows span { color: var(--kw-ink-2); }
+
+/* Proof: the race */
+.rq-race { display: grid; gap: var(--kw-s5); }
+.rq-race__lanes { display: grid; gap: var(--kw-s4); }
+.rq-race__lane { display: grid; gap: var(--kw-s3); align-content: start; }
+.rq-race__out { min-block-size: 1.5em; font: 500 var(--kw-text-sm)/1.45 var(--kw-font-mono); }
+.rq-race .kw-btn--secondary { background: transparent; color: var(--kw-on-action); border-color: var(--dim); }
+.rq-race .kw-btn--secondary:hover { border-color: var(--kw-on-action); }
+.rq-race .kw-btn--ghost { color: var(--kw-on-action); justify-self: start; }
+.rq-race .kw-btn--ghost:hover { background: var(--rule); }
+.rq-race .kw-console__lines:empty::after { content: "Nothing has happened yet. Press both buttons."; color: var(--dim); }
+@media (min-width: 640px) { .rq-race__lanes { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1280px) { .rq-proof { display: grid; grid-template-columns: 5fr 7fr; gap: var(--kw-s7); align-items: start; } }
+.rq-proof__copy { display: grid; gap: var(--kw-s4); align-content: start; max-inline-size: 60ch; }
+.rq-proof__copy p { color: var(--kw-ink-2); }
+.rq-proof__copy p strong { color: var(--kw-ink); }
+
+/* Toolbox figures */
+.rq-take { display: grid; gap: var(--kw-s6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin: 0; padding: 0; list-style: none; }
+.rq-take li { display: grid; gap: var(--kw-s3); align-content: start; padding-block-start: var(--kw-s4); border-block-start: 1px solid var(--kw-ink); }
+.rq-take b { font: 700 clamp(4rem, 2rem + 7vw, 8.5rem)/0.85 var(--kw-font-display); font-variation-settings: "wdth" 75; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.rq-take p { color: var(--kw-ink-2); max-inline-size: 32ch; }
+.rq-take a { font-weight: 700; }
+
+/* History */
+.rq-history .kw-track--vertical li { padding-block-end: var(--kw-s6); font-size: var(--kw-text-md); }
+.rq-history .kw-track strong { font: 700 var(--kw-text-xl)/1.2 var(--kw-font-display); font-variation-settings: "wdth" 88; margin-block-start: -4px; }
+.rq-history .kw-track p { max-inline-size: 60ch; margin-block-start: var(--kw-s2); color: var(--kw-ink-2); font-weight: 400; }
+
+/* Decision: the page's one inverted panel (data-theme is flipped by the script) */
+.rq-decision { display: grid; gap: var(--kw-s6); padding: clamp(1.5rem, 1rem + 3vw, 4rem); border-radius: 20px; }
+.rq-decision h2 { max-inline-size: 16ch; font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem); line-height: 0.96; letter-spacing: -0.035em; text-wrap: balance; }
+.rq-decision > p { max-inline-size: 60ch; color: var(--kw-ink-2); font-size: var(--kw-text-lg); line-height: 1.45; }
+.rq-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--kw-s3) var(--kw-s6); margin: 0; padding: 0; list-style: none; }
+.rq-checks li { display: flex; align-items: center; justify-content: space-between; gap: var(--kw-s3); padding-block: var(--kw-s3); border-block-start: 1px solid var(--kw-line); font-weight: 600; }
+.rq-result { display: grid; gap: var(--kw-s3); padding-block-start: var(--kw-s5); border-block-start: 1px solid var(--kw-line); }
+.rq-result[hidden] { display: none; }
+.rq-result code { font-size: var(--kw-text-sm); }
+.rq-mail { font: 700 clamp(1.4rem, 0.9rem + 2.4vw, 3rem)/1.1 var(--kw-font-display); font-variation-settings: "wdth" 80; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+
+.rq-foot { padding-block: var(--kw-s6); border-block-start: 1px solid var(--kw-line); color: var(--kw-ink-2); font-size: var(--kw-text-sm); }
+</style>
+</head>
+<body>
+<a class="kw-skip" href="#main">Skip to content</a>
+
+<header class="rq-head">
+  <div class="kw-wrap">
+    <div class="rq-head__bar">
+      <a class="kw-brand" href="index.html" aria-label="Kharbout Works, home"><svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><rect class="kw-brand__tile" width="120" height="120" rx="22"></rect><polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon><rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect><polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64"></polygon><polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"></polygon></svg><span class="kw-brand__name">Kharbout Works</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#proof">Proof</a></li>
+          <li><a href="#approach">Approach</a></li>
+          <li><a href="#toolbox">Toolbox</a></li>
+          <li><a href="#history">CV</a></li>
+        </ul>
+      </nav>
+      <div class="rq-head__tools">
+        <button class="rq-theme" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
+          <svg class="rq-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+          <svg class="rq-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+        </button>
+        <a class="kw-btn kw-btn--secondary kw-btn--sm" href="#decision">Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- Hero: the request is opened -->
+  <section class="kw-wrap rq-hero" aria-labelledby="hero-h">
+    <div class="rq-hero__grid">
+      <div class="rq-hero__copy">
+        <p class="kw-eyebrow">Request YK-2027 · TALL stack developer · remote from February 2027</p>
+        <h1 class="rq-name" id="hero-h">Youssef Kharbout</h1>
+        <p class="rq-claim">TALL Stack Developer who specializes in <span class="kw-mark">modernizing legacy systems</span> into scalable web solutions</p>
+        <p class="kw-lead">I build approval workflows for a living, so this page is one. It is a single request, to hire me, and you are its reviewer. Read the steps, run the proof, then make the decision.</p>
+        <div class="kw-cluster">
+          <a class="kw-btn kw-btn--primary" href="#work" data-role-cta>Start the review <span class="kw-arrow" aria-hidden="true">↓</span></a>
+          <button class="kw-btn kw-btn--ghost" type="button" data-notes-toggle aria-pressed="true">Design notes: on</button>
+        </div>
+      </div>
+
+      <fieldset class="rq-roles">
+        <legend><strong>Review it as</strong><span>The same request, scoped to what you came for. My applications do this with roles.</span></legend>
+        <label class="kw-card kw-choice"><input type="radio" name="role" value="recruiter" checked><span><strong>Recruiter or hiring manager</strong><small>Who he is, whether he fits, and the CV.</small></span></label>
+        <label class="kw-card kw-choice"><input type="radio" name="role" value="engineer"><span><strong>Engineer</strong><small>Proof first: run the code and read the tests.</small></span></label>
+        <label class="kw-card kw-choice"><input type="radio" name="role" value="developer"><span><strong>Developer</strong><small>Something to reuse: kits, tools and templates.</small></span></label>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · the interactive idea</span>Baian's desk is where a systems administrator works. My work has no desk: it is a request moving through states, roles and checks. So the visitor gets the reviewer's seat, and the ticket beside the page is the one object that follows them.</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <div class="kw-wrap rq-body">
+
+    <!-- The ticket: sticky in its own column from 1024px -->
+    <aside class="rq-ticket" aria-label="The request you are reviewing">
+      <div class="rq-ticket__head">
+        <p class="kw-eyebrow">Request YK-2027</p>
+        <span class="kw-pill kw-pill--info" data-ticket-status>Opened</span>
+      </div>
+      <p class="rq-ticket__title">Hire a TALL stack developer</p>
+      <dl class="rq-pairs">
+        <dt>From</dt><dd>Youssef Kharbout</dd>
+        <dt>Reviewer</dt><dd data-reviewer>You, as recruiter</dd>
+        <dt>Start</dt><dd>Remote from February 2027</dd>
+      </dl>
+      <ol class="kw-track kw-track--vertical" aria-label="Review steps" data-track>
+        <li data-for="request" data-state="current"><button class="kw-track__btn" type="button"><strong>Opened</strong><span>What is being asked</span></button></li>
+        <li data-for="work"><button class="kw-track__btn" type="button"><strong>Work</strong><span>Three systems</span></button></li>
+        <li data-for="proof"><button class="kw-track__btn" type="button"><strong>Proof</strong><span>One race to run</span></button></li>
+        <li data-for="approach"><button class="kw-track__btn" type="button"><strong>Approach</strong><span>Six habits</span></button></li>
+        <li data-for="toolbox"><button class="kw-track__btn" type="button"><strong>Toolbox</strong><span>Things to take</span></button></li>
+        <li data-for="history"><button class="kw-track__btn" type="button"><strong>History</strong><span>The record so far</span></button></li>
+        <li data-for="decision"><button class="kw-track__btn" type="button"><strong>Decision</strong><span>Yours to make</span></button></li>
+      </ol>
+      <div class="rq-log">
+        <p class="kw-eyebrow">Audit log</p>
+        <ol role="log" aria-label="Audit log of this review" data-log></ol>
+      </div>
+    </aside>
+
+    <div class="rq-steps">
+
+      <!-- 01 Opened -->
+      <section class="rq-step" id="request" data-step aria-labelledby="request-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 01 · Opened</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="request-h">What this request asks you to approve</h2>
+          <p class="kw-lead">I take the spreadsheets, paper trails and ageing codebases a business has outgrown and rebuild them as fast, tested Laravel and Livewire applications. I own the work from data model to interface, and document it so the next developer can move quickly.</p>
+        </div>
+        <ul class="kw-values">
+          <li><h3>I read the legacy system before I replace it</h3><p>Old sheets and old code hold years of business rules. I map what they really do, so the new system keeps the rules people rely on and drops only the pain.</p></li>
+          <li><h3>I ship the change in small, safe steps</h3><p>Importers, parallel runs and tests for the risky cases mean a team moves off the old way without a frightening switch-over day.</p></li>
+          <li><h3>I leave the codebase easier than I found it</h3><p>Reusable components, written decisions and a readable history, so the next feature is cheaper for whoever builds it.</p></li>
+        </ul>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="Next is Work: three systems, who used them and exactly what I owned in each. &lt;a href='#work'&gt;Go to Work&lt;/a&gt;"
+           data-engineer="You can skip the introduction. Proof has an approval you can try to break. &lt;a href='#proof'&gt;Go to Proof&lt;/a&gt;"
+           data-developer="The Toolbox is what you came for: kits, tools and templates with source. &lt;a href='#toolbox'&gt;Go to the Toolbox&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 1</span>The introduction in three statements, as on today's home page. The grey line above it changes with the role chosen at the top, and it is the only part of a section that does.</p>
+      </section>
+
+      <!-- 02 Work -->
+      <section class="rq-step" id="work" data-step aria-labelledby="work-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 02 · Work</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="work-h">Three systems, and what I owned in each</h2>
+          <p class="kw-lead">These are the files attached to the request. Each one opens a case study with a live demo.</p>
+        </div>
+        <div class="rq-files">
+          <article class="kw-card">
+            <p class="kw-eyebrow">File A · Laravel, MySQL</p>
+            <h3><a href="/systems/03-portfolio-kpi-engine/">Funding, portfolio and KPI analytics</a></h3>
+            <p class="rq-own">Primary architect and full-stack builder: about 80% of the code on a three-developer team.</p>
+            <p>The first shared system for projects, donors, indicators and funding. Nearly 20 people across five teams used it.</p>
+            <span class="kw-pill kw-pill--pass">Shipped and used</span>
+          </article>
+          <article class="kw-card">
+            <p class="kw-eyebrow">File B · Laravel, Livewire</p>
+            <h3><a href="/systems/02-hr-lifecycle-crm/">HR lifecycle and leave approvals</a></h3>
+            <p class="rq-own">Core contributor and co-architect on a three-developer team.</p>
+            <p>The first digital contracts, employee records and leave workflows. Five HR colleagues and about 50 staff used it.</p>
+            <span class="kw-pill kw-pill--pass">Shipped and used</span>
+          </article>
+          <article class="kw-card">
+            <p class="kw-eyebrow">File C · Laravel, Livewire</p>
+            <h3><a href="/systems/01-it-ops-helpdesk/">IT operations and asset helpdesk</a></h3>
+            <p class="rq-own">Solo architecture and build.</p>
+            <p>A service-desk queue with SLA timers and an endpoint estate monitor. The architecture was verified, and the rollout to the live fleet was held.</p>
+            <span class="kw-pill kw-pill--wait">Held before rollout</span>
+          </article>
+        </div>
+        <div class="kw-stack">
+          <h3 class="kw-eyebrow">Six problems worth solving properly</h3>
+          <ul class="rq-rows">
+            <li><strong>The double-click that can’t double-approve</strong><span>Backend · concurrency</span></li>
+            <li><strong>One number, two engines</strong><span>Backend · reporting</span></li>
+            <li><strong>Terms frozen at signature</strong><span>Data modelling · history</span></li>
+            <li><strong>The answer before you submit</strong><span>Livewire · live feedback</span></li>
+            <li><strong>A workflow that refuses illegal moves</strong><span>Interface · workflow</span></li>
+            <li><strong>Filters that remember you</strong><span>Interface · data tables</span></li>
+          </ul>
+        </div>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="The second line of each file is my share of the work, stated as the case study states it."
+           data-engineer="Each of the six problems opens to the problem, my move and a diagram. The first one is live in the next step."
+           data-developer="Two of the six ship as kits you can install: the status gate and the saved views. &lt;a href='#toolbox'&gt;See the Toolbox&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 2</span>Case studies become files attached to the request, each with an honest status pill. The third says “Held before rollout” because that is what happened. In the build, each card carries its real product screen.</p>
+      </section>
+
+      <!-- 03 Proof -->
+      <section class="rq-step" id="proof" data-step aria-labelledby="proof-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 03 · Proof</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="proof-h">Run the code before you read the CV</h2>
+        </div>
+        <div class="rq-proof">
+          <div class="rq-proof__copy">
+            <p><strong>The problem.</strong> Two reviewers press Approve in the same second, or one browser retries a lost response.</p>
+            <p><strong>My move.</strong> An idempotency key is reserved inside the transaction, and the update only matches the version the reviewer saw. One approval is saved, one audit event is written, and the loser gets a clear 409.</p>
+            <p>Be both reviewers. Press the two buttons in either order, as fast as you like.</p>
+            <div class="kw-cluster">
+              <span class="kw-evidence kw-evidence--synthetic">Simulated on this page</span>
+              <a href="/developer/request-trace/">Replay the recorded Laravel run</a>
+            </div>
+          </div>
+          <div class="kw-console rq-race" data-race>
+            <div class="kw-console__bar"><span>request #41</span><span data-race-state>version 1 · in review</span></div>
+            <div class="rq-race__lanes">
+              <div class="rq-race__lane">
+                <button class="kw-btn kw-btn--secondary" type="button" data-approve="A">Approve as reviewer A</button>
+                <p class="rq-race__out" data-out="A" aria-live="polite">loaded version 1</p>
+              </div>
+              <div class="rq-race__lane">
+                <button class="kw-btn kw-btn--secondary" type="button" data-approve="B">Approve as reviewer B</button>
+                <p class="rq-race__out" data-out="B" aria-live="polite">loaded version 1</p>
+              </div>
+            </div>
+            <ol class="kw-console__lines" data-race-lines></ol>
+            <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-race-reset>Reset the race</button>
+          </div>
+        </div>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="You don’t need to read code here. Press both buttons: only one approval can ever be saved, and that is the point."
+           data-engineer="The real thing is a Laravel 13 API with PDO SQLite. Download it and run composer test. &lt;a href='/developer/request-trace/'&gt;Open the request trace&lt;/a&gt;"
+           data-developer="The same guard ships in the approval workflow recipe. &lt;a href='/vault/recipes/approval-workflow/'&gt;Open the recipe&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 3</span>The one place the visitor's hands are on my work. The same rule comes back at the end of the page: the final Approve button can only succeed once.</p>
+      </section>
+
+      <!-- 04 Approach -->
+      <section class="rq-step" id="approach" data-step aria-labelledby="approach-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 04 · Approach</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="approach-h">What changes on a team when I join it</h2>
+          <p class="kw-lead">Good code is the minimum. These are the habits I bring with it, each one backed by something on this site.</p>
+        </div>
+        <ul class="rq-rows">
+          <li><strong>Resources and references</strong><span>I answer a question once, then turn the answer into something the whole team can reuse.</span></li>
+          <li><strong>Confidential data</strong><span>Production data stays in production. Everything I show or test with is built to be safe to share.</span></li>
+          <li><strong>Git and repository discipline</strong><span>History is documentation. A reviewer should understand a change from the branch name down.</span></li>
+          <li><strong>Plans for multi-developer teams</strong><span>I break a project into streams that can move in parallel without colliding.</span></li>
+          <li><strong>AI in the workflow</strong><span>I use AI where it removes repetition, with tests and a human on every merge.</span></li>
+          <li><strong>Retiring the old way</strong><span>Moving a team off spreadsheets and paper is a people project as much as a code one.</span></li>
+        </ul>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="These six are what a team lead would notice in my first month. &lt;a href='/approach/'&gt;Read the full approach&lt;/a&gt;"
+           data-engineer="The Git habit is checkable: the contributing guide and the commit history of this site are public. &lt;a href='/approach/'&gt;Read the full approach&lt;/a&gt;"
+           data-developer="The planning templates behind the fourth habit are free to copy. &lt;a href='/templates/'&gt;Open the templates&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 4</span>A quiet section on purpose, after the race. In the build each row opens to its three specifics and its evidence link, as the playbook does today.</p>
+      </section>
+
+      <!-- 05 Toolbox -->
+      <section class="rq-step" id="toolbox" data-step aria-labelledby="toolbox-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 05 · Toolbox</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="toolbox-h">Take something with you</h2>
+          <p class="kw-lead">Whatever you decide, the reusable parts are yours under the MIT licence.</p>
+        </div>
+        <ul class="rq-take">
+          <li><b>20</b><p>interface kits in the Vault, each with source, tests and install steps</p><a href="/vault/">Browse the Vault</a></li>
+          <li><b>11</b><p>prompt blueprints, with recorded runs you can check and repeat</p><a href="/ai-kit/">Open the AI kit</a></li>
+          <li><b>5</b><p>planning templates, from architecture spec to handover guide</p><a href="/templates/">Open the templates</a></li>
+        </ul>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="You can pass this step. It shows that I document and share work, which matters on a team."
+           data-engineer="The developer tools sit here too: request trace, workflow regression, CSV test packs and a SQL lab. &lt;a href='/workbench/'&gt;Open the Toolbox&lt;/a&gt;"
+           data-developer="Start with the Vault. Each kit runs in Alpine, React and Livewire from the same source. &lt;a href='/vault/'&gt;Browse the Vault&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 5</span>Three figures the README can back, set large. Nothing else competes with them.</p>
+      </section>
+
+      <!-- 06 History -->
+      <section class="rq-step rq-history" id="history" data-step aria-labelledby="history-h">
+        <div class="rq-step__bar"><p class="kw-eyebrow">Step 06 · History</p><span class="kw-pill kw-pill--wait" data-step-pill>Not reached</span></div>
+        <div class="rq-step__head">
+          <h2 id="history-h">The record so far</h2>
+          <p class="kw-lead">Every record I build keeps its history. This is mine.</p>
+        </div>
+        <ol class="kw-track kw-track--vertical" aria-label="Career history">
+          <li data-state="done"><strong>Scout youth leader</strong><span>Since 2015</span><p>I mentor young people and lead training workshops.</p></li>
+          <li data-state="done"><strong>Full-stack web developer and IT systems specialist, Hope Center</strong><span>November 2024 to January 2027 · Aleppo, Syria</span><p>Built the tracking system that replaced spreadsheets, email and verbal handoffs for nearly 20 colleagues, and co-built the first digital HR workflows for about 50 staff.</p></li>
+          <li data-state="done"><strong>Computer Science Engineer, University of Aleppo</strong><span>September 2025 · five-year degree</span><p>Arabic native, English C1 (EF SET), German A1.2 and studying toward B1.</p></li>
+          <li data-state="current"><strong>Open to remote work</strong><span>From February 2027</span></li>
+          <li><strong>Relocation to Germany</strong><span>Target: late 2027 or early 2028</span></li>
+        </ol>
+        <div class="kw-cluster">
+          <a class="kw-btn kw-btn--secondary" href="/cv/">Read my CV</a>
+        </div>
+        <p class="rq-foryou" data-foryou
+           data-recruiter="The CV has the same record on one page, in English and German, with PDFs. &lt;a href='/cv/'&gt;Read my CV&lt;/a&gt;"
+           data-engineer="The stack in one line: PHP, Laravel, Livewire, Alpine.js, Tailwind CSS, MySQL, PostgreSQL, Pest and Playwright."
+           data-developer="This site’s own history is public too. &lt;a href='https://github.com/youss8/kharbout-works'&gt;Read the repository ↗&lt;/a&gt;"></p>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 6</span>The CV drawn with the same status track as an approval, because a career is a real sequence. The current step is the one that matters to a recruiter: when I can start.</p>
+      </section>
+
+      <!-- 07 Decision -->
+      <section class="rq-step" id="decision" data-step aria-labelledby="decision-h">
+        <div class="rq-decision" data-theme="dark" data-invert>
+          <p class="kw-eyebrow">Step 07 · Decision</p>
+          <h2 id="decision-h">Hiring a TALL stack developer for 2027?</h2>
+          <p>You have the request, the files and the proof. The last transition is yours, and like every transition I build, it can only happen once.</p>
+          <ul class="rq-checks" aria-label="What you have read" data-checks>
+            <li data-check="work">Work <span class="kw-pill kw-pill--wait">Not read</span></li>
+            <li data-check="proof">Proof <span class="kw-pill kw-pill--wait">Not run</span></li>
+            <li data-check="approach">Approach <span class="kw-pill kw-pill--wait">Not read</span></li>
+            <li data-check="history">History <span class="kw-pill kw-pill--wait">Not read</span></li>
+          </ul>
+          <div class="kw-cluster">
+            <button class="kw-btn kw-btn--primary" type="button" data-decide>Approve the request</button>
+            <a class="kw-btn kw-btn--secondary" href="/cv/">Request changes: read my CV</a>
+          </div>
+          <div class="rq-result" data-result hidden aria-live="polite">
+            <code data-result-line></code>
+            <a class="rq-mail" href="mailto:youssefkharbout3@gmail.com">youssefkharbout3@gmail.com</a>
+            <p>Write to me directly and tell me what you are building.</p>
+          </div>
+        </div>
+        <p class="rq-note"><span class="kw-eyebrow">Design note · section 7</span>Contact as the request's final transition. The list shows what this visitor has really read, never blocks the button, and a second press answers 409, the same rule as the race. The header's Contact button always comes straight here.</p>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<footer class="kw-wrap rq-foot">
+  <p>Concept sketch for Kharbout Works. It uses Blueprint tokens and real copy from the site; the links point at the live paths and the race is simulated in the browser.</p>
+</footer>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---- Audit log ---- */
+  const logEl = $('[data-log]');
+  const log = (text) => {
+    const li = document.createElement('li');
+    const t = document.createElement('time');
+    t.textContent = new Date().toLocaleTimeString('en-GB');
+    const s = document.createElement('span');
+    s.textContent = text;
+    li.append(t, s);
+    logEl.prepend(li);
+    while (logEl.children.length > 4) logEl.lastElementChild.remove();
+  };
+
+  /* ---- Theme (light by default; the decision panel is always the opposite) ---- */
+  const themeBtn = $('[data-theme-toggle]');
+  const applyTheme = (theme) => {
+    html.dataset.theme = theme;
+    themeBtn.setAttribute('aria-pressed', String(theme === 'dark'));
+    $$('[data-invert]').forEach((el) => (el.dataset.theme = theme === 'dark' ? 'light' : 'dark'));
+  };
+  let stored = null;
+  try { stored = localStorage.getItem('kw-theme'); } catch {}
+  applyTheme(stored === 'dark' ? 'dark' : 'light');
+  themeBtn.addEventListener('click', () => {
+    const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+    const run = () => applyTheme(next);
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(run); else run();
+    try { localStorage.setItem('kw-theme', next); } catch {}
+  });
+
+  /* ---- Design notes ---- */
+  const notesBtn = $('[data-notes-toggle]');
+  notesBtn.addEventListener('click', () => {
+    const on = html.dataset.notes !== 'on';
+    html.dataset.notes = on ? 'on' : 'off';
+    notesBtn.setAttribute('aria-pressed', String(on));
+    notesBtn.textContent = `Design notes: ${on ? 'on' : 'off'}`;
+  });
+
+  /* ---- Role: one request, three scopes ---- */
+  const roles = {
+    recruiter: { label: 'You, as recruiter', cta: 'Start the review', href: '#work' },
+    engineer: { label: 'You, as engineer', cta: 'Run the proof', href: '#proof' },
+    developer: { label: 'You, as developer', cta: 'Open the Toolbox', href: '#toolbox' },
+  };
+  const cta = $('[data-role-cta]');
+  const setRole = (role, announce) => {
+    const r = roles[role];
+    $('[data-reviewer]').textContent = r.label;
+    cta.firstChild.textContent = r.cta + ' ';
+    cta.setAttribute('href', r.href);
+    /* The role notes are written in this file, so they are safe to set as markup. */
+    $$('[data-foryou]').forEach((el) => {
+      el.innerHTML = `<span class="kw-eyebrow">For ${role === 'engineer' ? 'an' : 'a'} ${role}</span><span>${el.dataset[role]}</span>`;
+    });
+    if (announce) log(`reviewer set to ${role}`);
+  };
+  $$('input[name="role"]').forEach((input) => input.addEventListener('change', () => setRole(input.value, true)));
+
+  /* ---- The track follows the reader ---- */
+  const steps = $$('[data-step]');
+  const trackItems = $$('[data-track] li');
+  const status = $('[data-ticket-status]');
+  const seen = new Set(['request']);
+  let current = 'request';
+  let approved = false;
+  const pillText = { wait: 'Not reached', info: 'Reading', pass: 'Read' };
+  const setPill = (el, kind, text) => { el.className = `kw-pill kw-pill--${kind}`; el.textContent = text; };
+
+  const render = () => {
+    trackItems.forEach((li) => {
+      const id = li.dataset.for;
+      const state = id === 'decision' && approved ? 'done' : id === current ? 'current' : seen.has(id) ? 'done' : 'upcoming';
+      li.dataset.state = state;
+      $('button', li).setAttribute('aria-current', state === 'current' ? 'step' : 'false');
+    });
+    steps.forEach((step) => {
+      const pill = $('[data-step-pill]', step);
+      if (!pill) return;
+      const kind = step.id === current ? 'info' : seen.has(step.id) ? 'pass' : 'wait';
+      setPill(pill, kind, pillText[kind]);
+    });
+    $$('[data-check]').forEach((li) => {
+      const id = li.dataset.check;
+      const done = id === 'proof' ? raceRun : seen.has(id) && current !== id;
+      const word = id === 'proof' ? 'run' : 'read';
+      setPill($('.kw-pill', li), done ? 'pass' : 'wait', done ? word[0].toUpperCase() + word.slice(1) : `Not ${word}`);
+    });
+    if (approved) setPill(status, 'pass', 'Approved');
+    else if (seen.size > 1) setPill(status, 'wait', 'In review');
+    else setPill(status, 'info', 'Opened');
+  };
+
+  const names = { request: 'request opened', work: 'Work opened', proof: 'Proof opened', approach: 'Approach opened', toolbox: 'Toolbox opened', history: 'History opened', decision: 'reached the decision' };
+  let raceRun = false;
+  const reach = (id) => {
+    if (id === current && seen.has(id)) return;
+    current = id;
+    if (!seen.has(id)) { seen.add(id); log(names[id]); }
+    render();
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) reach(e.target.id); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  steps.forEach((s) => io.observe(s));
+  trackItems.forEach((li) => $('button', li).addEventListener('click', () => {
+    document.getElementById(li.dataset.for).scrollIntoView({ block: 'start' });
+  }));
+
+  /* ---- The race: one approval, however it is pressed ---- */
+  const race = $('[data-race]');
+  const lines = $('[data-race-lines]', race);
+  const raceState = $('[data-race-state]', race);
+  let winner = null;
+  const line = (k, text) => { const li = document.createElement('li'); li.dataset.k = k; li.textContent = text; lines.append(li); };
+  $$('[data-approve]', race).forEach((btn) => btn.addEventListener('click', () => {
+    const who = btn.dataset.approve;
+    const out = $(`[data-out="${who}"]`, race);
+    if (!winner) {
+      winner = who;
+      out.textContent = '200 OK · approved';
+      raceState.textContent = 'version 2 · approved';
+      line('cmd', `reviewer ${who}: POST /requests/41/approve`);
+      line('step', 'UPDATE … WHERE version = 1 matched 1 row, version is now 2');
+      line('ok', '1 audit event written');
+    } else if (who === winner) {
+      out.textContent = '200 OK · same key, same answer';
+      line('cmd', `reviewer ${who}: retry with the same idempotency key`);
+      line('ok', 'stored response returned, nothing written twice');
+    } else {
+      out.textContent = '409 Conflict · stale_version';
+      line('cmd', `reviewer ${who}: POST /requests/41/approve`);
+      line('warn', 'UPDATE … WHERE version = 1 matched 0 rows, stale_version returned');
+    }
+    if (!raceRun) { raceRun = true; log('race run: 1 approval saved'); render(); }
+  }));
+  $('[data-race-reset]', race).addEventListener('click', () => {
+    winner = null;
+    lines.replaceChildren();
+    raceState.textContent = 'version 1 · in review';
+    $$('[data-out]', race).forEach((o) => (o.textContent = 'loaded version 1'));
+  });
+
+  /* ---- The decision: the same rule ---- */
+  const result = $('[data-result]');
+  const resultLine = $('[data-result-line]');
+  $('[data-decide]').addEventListener('click', () => {
+    result.hidden = false;
+    if (!approved) {
+      approved = true;
+      resultLine.textContent = '200 OK · request YK-2027 approved at version 2 · 1 audit event written';
+      log('approved by reviewer');
+      render();
+    } else {
+      resultLine.textContent = '409 Conflict · already approved. One approval is saved, however many times the button is pressed.';
+      log('second approval refused: 409');
+    }
+  });
+
+  log('request opened');
+  setRole('recruiter', false);
+  render();
+})();
+</script>
+</body>
+</html>
