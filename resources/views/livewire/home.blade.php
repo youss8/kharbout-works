@@ -26,6 +26,10 @@
     $won = $raceVersion === 2;
     $lost = in_array(409, array_column($raceResults, 'status'), true);
     $pad = static fn (int $number): string => str_pad((string) $number, 2, '0', STR_PAD_LEFT);
+    // The claim names the role first. On the title card the role is set stronger than the words after it.
+    $claimLink = str_starts_with($hero['claimBefore'], $hero['role'])
+        ? substr($hero['claimBefore'], strlen($hero['role']))
+        : ' '.$hero['claimBefore'];
 @endphp
 <div class="cine" data-film>
     <div class="cine__reel" wire:ignore>
@@ -44,38 +48,42 @@
                 <i class="cine-pre__caret"></i>
             </span>
         </div>
-        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); else document.documentElement.classList.add('cine-opening'); } catch { document.documentElement.classList.add('cine-opening'); }</script>
+        {{-- The title card is built by the film script. Until it arrives the card waits unseen (cine-arming), so it never shows finished and then starts over. --}}
+        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); else document.documentElement.classList.add('cine-opening'); } catch { document.documentElement.classList.add('cine-opening'); } if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cine-arming');</script>
         <noscript><style>.cine-pre { display: none; }</style></noscript>
 
-        {{-- 01 · Intro: the developer stands in the middle of the TALL stack --}}
+        {{-- 01 · Intro: the title card. The name at poster size, the claim, and the portrait standing on the TALL stack. --}}
         <section class="cine-hero" data-scene="{{ $film['scenes'][0] }}" aria-labelledby="hero-h">
-            <div class="cine-hero__side cine-hero__side--l">
-                <p class="cine-mono cine-hero__role">{{ $hero['role'] }}</p>
-                <p class="cine-hero__claim">{{ $hero['claimBefore'] }} <mark>{{ $hero['claimMark'] }}</mark> {{ $hero['claimAfter'] }}</p>
+            <p class="cine-hero__slate cine-mono" aria-hidden="true">
+                <span class="cine-hero__rec">{{ $film['slate']['rec'] }} <b data-cine-timecode>00:00:00:00</b></span>
+                <span>{{ $film['slate']['scene'] }} 01 / {{ $pad(count($film['scenes'])) }} <em>— {{ $film['scenes'][0] }}</em></span>
+            </p>
+            <div class="cine-hero__lead">
+                {{-- kw-split-ready keeps src/lib/kw/motion.ts from splitting the name: the film inks it in. --}}
+                <h1 class="cine-hero__name kw-split-ready" id="hero-h" aria-label="{{ $profile['fullName'] }}">
+                    <span class="cine-hero__line cine-hero__line--a" aria-hidden="true" data-ink="Youssef">Youssef</span>
+                    <span class="cine-hero__line cine-hero__line--b" aria-hidden="true" data-ink="Kharbout">Kharbout</span>
+                </h1>
+                <p class="cine-hero__claim">{{ $film['claimJoin'] }} <strong>{{ $hero['role'] }}</strong>{{ $claimLink }} <mark>{{ $hero['claimMark'] }}</mark> {{ $hero['claimAfter'] }}</p>
             </div>
-            <div class="cine-hero__side cine-hero__side--r">
-                <p class="cine-mono cine-hero__avail"><i></i>{{ $profile['remote'] }}</p>
-                <p class="cine-mono cine-hero__where">{{ $film['where'] }}</p>
+            <div class="cine-hero__tower">
+                <figure class="cine-hero__star">
+                    <i class="cine-hero__tile"></i>
+                    <span class="cine-hero__bust"><img src="/portrait.webp" alt="{{ $profile['fullName'] }}, smiling, in a black sweater and round glasses" width="1024" height="920" fetchpriority="high"></span>
+                </figure>
+                <ul class="cine-hero__stack" role="list" aria-label="{{ $film['stackLabel'] }}">
+                    @foreach ($hero['stack'] as $name)
+                        <li><b>{{ $name }}</b> <span class="cine-mono">{{ $film['slate']['layers'][$loop->index] }}</span></li>
+                    @endforeach
+                </ul>
+                <span class="cine-hero__dim cine-mono" aria-hidden="true"><i>{{ $film['slate']['tall'] }}</i></span>
             </div>
-            <div class="cine-hero__tall" aria-hidden="true">
-                @foreach ($hero['stack'] as $name)
-                    @if ($loop->index === 2)<i></i>@endif
-                    <span><b>{{ mb_substr($name, 0, 1) }}</b><small class="cine-mono">{{ $name }}</small></span>
+            <i class="cine-hero__ground" aria-hidden="true"></i>
+            <p class="cine-hero__actions">
+                @foreach ($film['heroActions'] as $action)
+                    <a class="{{ $loop->first ? 'cine-hero__go' : 'cine-hero__more' }}" href="{{ $action['href'] }}">{{ $action['label'] }} <span aria-hidden="true">{{ $action['arrow'] }}</span></a>
                 @endforeach
-            </div>
-            {{-- kw-split-ready keeps src/lib/kw/motion.ts from splitting the name: the film animates its letters. --}}
-            <h1 class="cine-hero__name kw-split-ready" id="hero-h" aria-label="{{ $profile['fullName'] }}">
-                <span class="cine-hero__line cine-hero__line--a" aria-hidden="true"><span data-cine-chars>Youssef</span></span>
-                <span class="cine-hero__line cine-hero__line--b" aria-hidden="true"><span data-cine-chars>Kharbout</span></span>
-            </h1>
-            <figure class="cine-hero__portrait">
-                <div class="cine-hero__arch"><img src="/portrait.webp" alt="{{ $profile['fullName'] }}, smiling, in a black sweater and round glasses" width="1024" height="920" fetchpriority="high"></div>
-                {{-- The same name again in white, clipped to the portrait (see film.css). --}}
-                <div class="cine-hero__name cine-hero__name--in" aria-hidden="true">
-                    <span class="cine-hero__line cine-hero__line--a"><span data-cine-chars>Youssef</span></span>
-                    <span class="cine-hero__line cine-hero__line--b"><span data-cine-chars>Kharbout</span></span>
-                </div>
-            </figure>
+            </p>
             <a class="cine-hero__cue cine-mono" href="#thesis" aria-label="{{ $film['cue'] }}"><span>{{ $film['cue'] }}</span><i></i></a>
         </section>
 

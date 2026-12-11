@@ -100,11 +100,54 @@ test('the home page plays the film in eight scenes', async ({ page }) => {
     expect(
         await page.locator('main [data-scene]').evaluateAll((all) => all.map((scene) => scene.dataset.scene)),
     ).toEqual(scenes);
-    // The cover lifts, and the script adds its counter: "01 / 08 Intro".
+    // The cover lifts, and the script adds its counter. On the title card the slate names the
+    // scene, so the counter stays out of sight until scene two.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
-    await expect(page.locator('.cine-scene')).toContainText('/ 08');
-    await expect(page.locator('.cine-hero__claim mark')).toHaveText('modernizing legacy systems');
-    await expect(page.getByRole('img', { name: /^Youssef Kharbout, smiling/ })).toBeVisible();
+    const counter = page.locator('.cine-scene');
+    await expect(counter).toContainText('/ 08');
+    await expect(counter).toHaveClass(/is-intro/);
+    await expect(page.locator('.cine-hero__slate')).toContainText('Scene 01 / 08 — Intro');
+    // The script builds the title card and then hands it to the reader.
+    const card = page.locator('.cine-hero');
+    await expect(card).toHaveClass(/is-live/);
+    await expect(page.locator('html')).not.toHaveClass(/cine-arming/);
+    await expect(card.locator('.cine-hero__name')).not.toHaveClass(/is-drafting/);
+    await expect(card.locator('[data-cine-timecode]')).not.toHaveText('00:00:00:00');
+    await expect(card.locator('.cine-hero__claim')).toHaveText(
+        'is a TALL Stack Developer who specializes in modernizing legacy systems into scalable web solutions',
+    );
+    await expect(card.locator('.cine-hero__claim strong')).toHaveText('TALL Stack Developer');
+    await expect(card.locator('.cine-hero__claim mark')).toHaveText('modernizing legacy systems');
+    // The portrait rises out of its tile: the head stands over the tile's top edge.
+    const portrait = page.getByRole('img', { name: /^Youssef Kharbout, smiling/ });
+    await expect(portrait).toBeVisible();
+    const [tile, face] = await Promise.all([
+        card.locator('.cine-hero__tile').boundingBox(),
+        portrait.boundingBox(),
+    ]);
+    expect(face.y).toBeLessThan(tile.y - tile.height * 0.2);
+    expect(Math.abs(face.y + face.height - (tile.y + tile.height))).toBeLessThan(2);
+    // The first screen offers the work and the CV, and carries no availability or location line.
+    const actions = page.locator('.cine-hero__actions a');
+    await expect(actions).toHaveText([/^See the work/, /^Open the CV/]);
+    await expect(actions.nth(0)).toHaveAttribute('href', '#work');
+    await expect(actions.nth(1)).toHaveAttribute('href', '/cv/');
+    await expect(card).not.toContainText(/February 2027|Aleppo/);
+    // "TALL Stack Developer" is said once, in the claim; the stack is a list of its four parts,
+    // each with what it is for, standing under the portrait.
+    expect((await card.innerText()).match(/tall stack developer/gi)).toHaveLength(1);
+    const stack = page.getByRole('list', { name: 'The TALL stack' }).getByRole('listitem');
+    await expect(stack).toHaveText([
+        'Tailwind CSS Styling',
+        'Alpine.js Interaction',
+        'Laravel Application',
+        'Livewire Live UI',
+    ]);
+    const slabs = await stack.evaluateAll((items) =>
+        items.map((item) => Math.round(item.getBoundingClientRect().top)),
+    );
+    expect(slabs).toEqual([...slabs].sort((a, b) => a - b));
+    expect(slabs[0]).toBeGreaterThanOrEqual(Math.round(tile.y + tile.height));
 
     await expect(page.locator('#work .cine-card:not(.cine-card--end)')).toHaveCount(6);
     await expect(page.locator('#work .kw-fig')).toHaveCount(6);
@@ -271,6 +314,8 @@ for (const height of [640, 420]) {
     test(`at 1024x${height} the footer's first link scrolls into view`, async ({ page }) => {
         await page.setViewportSize({ width: 1024, height });
         await page.goto('/');
+        // The opening title covers the whole page on a first visit; the footer is read once it has lifted.
+        await expect(page.locator('.cine-pre')).toHaveCount(0);
         const first = page.locator('.kw-footer a[href]').first();
         // The curtain reveals the footer at the end of the page, so read it from there.
         await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
@@ -359,6 +404,8 @@ test('with reduced motion nothing is pinned, split or covered, and the scene cou
 
 test('the header stays on screen after scrolling down', async ({ page }) => {
     await page.goto('/');
+    // The opening title covers the header too on a first visit; it takes clicks once the title has lifted.
+    await expect(page.locator('.cine-pre')).toHaveCount(0);
     const header = page.locator('.kw-header');
     const bar = header.locator('.kw-header__bar');
     await expect(header).not.toHaveAttribute('data-scrolled');
@@ -382,7 +429,7 @@ test('the header stays on screen after scrolling down', async ({ page }) => {
     await expect(header).not.toHaveAttribute('data-scrolled');
 });
 
-test('the name is one h1 that reads as the full name, set in two matching layers', async ({ page }) => {
+test('the name is one h1 that reads as the full name, set once in two lines', async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
@@ -395,21 +442,42 @@ test('the name is one h1 that reads as the full name, set in two matching layers
     for (const line of await title.locator('.cine-hero__line').all()) {
         await expect(line).toHaveAttribute('aria-hidden', 'true');
     }
-    // The white copy inside the portrait sits exactly on the page-coloured copy behind it.
-    const copy = page.locator('.cine-hero__portrait .cine-hero__name--in');
-    await expect(copy).toHaveAttribute('aria-hidden', 'true');
-    const boxes = (root) =>
-        root.locator('[data-cine-chars]').evaluateAll((words) =>
-            words.map((word) => {
-                const box = word.getBoundingClientRect();
-                return [box.x, box.y, box.width, box.height].map(Math.round);
-            }),
-        );
-    expect(await boxes(copy)).toEqual(await boxes(title));
+    // The name is set once. Each line carries its own text for the ink the script lays over it,
+    // and at rest (here, with reduced motion) it is not drafted and nothing lies over it.
+    const lines = title.locator('.cine-hero__line');
+    await expect(lines).toHaveCount(2);
+    await expect(lines.nth(0)).toHaveAttribute('data-ink', 'Youssef');
+    await expect(lines.nth(1)).toHaveAttribute('data-ink', 'Kharbout');
+    await expect(title).not.toHaveClass(/is-drafting/);
+    // Both lines stand on the frame's leading edge, and the name is the widest thing in its column.
+    const edges = await lines.evaluateAll((all) =>
+        all.map((line) => {
+            const range = document.createRange();
+            range.selectNodeContents(line);
+            return Math.round(range.getBoundingClientRect().left);
+        }),
+    );
+    expect(Math.abs(edges[0] - edges[1])).toBeLessThan(24);
+    const fits = () =>
+        page.evaluate(() => {
+            const card = document.querySelector('.cine-hero').getBoundingClientRect();
+            const name = document.querySelector('.cine-hero__name').getBoundingClientRect();
+            const tower = document.querySelector('.cine-hero__tower').getBoundingClientRect();
+            return {
+                nameInside: name.left >= card.left && name.right <= card.right,
+                towerInside: tower.left >= card.left && tower.right <= card.right + 1,
+                apart: name.right <= tower.left || name.bottom <= tower.top,
+            };
+        });
+    expect(await fits()).toEqual({ nameInside: true, towerInside: true, apart: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1280);
 
+    // A tablet stands the tower beside the claim; a phone stacks the card in one column.
+    await page.setViewportSize({ width: 768, height: 1024 });
+    expect(await fits()).toEqual({ nameInside: true, towerInside: true, apart: true });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(768);
     await page.setViewportSize({ width: 375, height: 740 });
-    expect(await boxes(copy)).toEqual(await boxes(title));
+    expect(await fits()).toEqual({ nameInside: true, towerInside: true, apart: true });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
