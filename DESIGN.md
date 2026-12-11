@@ -340,6 +340,7 @@ Every page uses exactly one of these six templates. Before building a page, look
 The home page is the one page that does not use the `kw-` component set for its body. It was rebuilt in December 2026 as a scroll-directed film, at Youssef’s request, with the rules above set aside for that page only. The header, footer, command palette and theme switch are still the shared `kw-` shell.
 
 - **Scenes, in order:** Intro (portrait inside the TALL letters, the name as the `h1`) → Thesis (band) → The cutover (the legacy sheet wipes into the application as the reader scrolls) → Selected work (a reel of six cards) → Proof (the live approval race) → Reach (four numbers, band) → Approach (six stacked habits) → Contact.
+- **Opening title (M25):** on the first visit of a session the page opens on a plain `paper` screen that covers the header too. The brand lockup (`.cine-pre__brand`, the header's own `.kw-brand` markup) arrives in the middle: the mark settles and the name stands faint, then ink fills the name left to right behind a `signal` caret, as a loading bar fills. The ink holds at 82% until the portrait has loaded (2.5 seconds at most), so the title is a true loading state. The veil (`.cine-pre__veil`) then lifts like a curtain while the lockup rides up to the header brand's exact place, and the real brand takes over on the last frame. About 3 seconds on a warm connection; a click, a key or the wheel runs the rest at three times the speed. It is skipped on a return visit in the same session, with reduced motion and with scripts off, and it clears itself after 4 seconds if the script never arrives. No counters, checklists or other copy on it. This is the one opening sequence on the site; the "preloaders and intro sequences" rejection in section 9 still holds for every other page.
 - **Files:** `src/styles/kw/film.css` (classes prefixed `cine-`), `src/lib/kw/film.ts` and `film-scenes.ts` (GSAP ScrollTrigger and SplitText, Lenis), `resources/views/livewire/home.blade.php` and `src/pages/index.astro`. Copy lives in `src/data/home.json` under `film`.
 - **Still binding on the film:** colours come only from `--kw-*` tokens, so both themes work and the bands invert; the three site fonts; the CSS is the resting state, so the page reads in full with scripts off and with reduced motion; one `h1`; no sideways page scroll from 320px.
 - **Livewire:** only the race rig is live. Every scene the script pins, splits or wraps sits in a `wire:ignore` block, and the layers the script creates (cursor, scene counter) go on `<body>`.
@@ -543,6 +544,7 @@ Every animation on this site comes from one idea: **a reviewer reading a file an
 | M23 | **Title drift** | The outlined destination name behind a title card drifts down and sideways as the first screen scrolls away, through a scroll-driven animation (`animation-timeline: scroll(root)`). Where that is unsupported, or with reduced motion, it stays still. | Title cards |
 | M24 | **Set pieces** | The five scroll-driven set pieces in section 6 (the test run, the triptych, the film strip, the index wall, the drawn line), driven by `--p` from `scrub.ts`. Transform, opacity and background position only. Off with reduced motion. | One per destination page |
 | M22 | **Doors** | The door that is pointed at or focused grows (`flex-grow`) over 700ms while the others narrow, and its content fades up once it is wide. | Toolbox doors on Home |
+| M25 | **Opening title** | The brand lockup fills with ink in the middle of a full-screen `paper` cover, then moves and scales onto the header brand while the cover lifts (see “The home film”). Transform, opacity and clip-path only. Off with reduced motion. | Home, once per session |
 
 ### Rules
 
@@ -565,7 +567,7 @@ Two tools work in a second language because that is what they do, not because th
 
 ### Rejected patterns
 
-These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences, WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait hero, purple or neon glows, gradients, glows and pointer-tracking lights in brand colour (only the transparent hard edges that draw the highlighter stroke are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
+These were researched and rejected for this site (see [INSPIRATION.md](docs/design/redesign/INSPIRATION.md)): preloaders and intro sequences (the home film's opening title, M25, is the one exception, at Youssef's request), WebGL or 3D heroes, a dark background with one hot accent, bento grids, a portrait hero, purple or neon glows, gradients, glows and pointer-tracking lights in brand colour (only the transparent hard edges that draw the highlighter stroke are allowed), and template layouts. Each one either delays a recruiter or makes the site look like the crowd.
 
 ### Copy rules
 

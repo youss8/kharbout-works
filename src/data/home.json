@@ -743,13 +743,6 @@
         "line": "Have a system that needs a future?"
     },
     "film": {
-        "checks": [
-            "data model",
-            "policies and roles",
-            "race conditions",
-            "interface states"
-        ],
-        "checksLabel": "checks passed",
         "where": "Aleppo, Syria → Germany, 2027/28",
         "cue": "Scroll to roll the film",
         "thesisEyebrow": "What I add to a team",

@@ -29,17 +29,22 @@
 @endphp
 <div class="cine" data-film>
     <div class="cine__reel" wire:ignore>
-        {{-- The opening cover: a test run. The script lifts it; the inline script skips it on a return visit. --}}
+        {{-- The opening title: the brand writes itself in the middle of the screen, then takes its place in the header. The inline script skips it on a return visit. --}}
         <div class="cine-pre" aria-hidden="true">
-            <ul class="cine-pre__log cine-mono">
-                @foreach ($film['checks'] as $check)
-                    <li>{{ $check }}</li>
-                @endforeach
-            </ul>
-            <p class="cine-pre__count"><span data-cine-pre>100</span><small class="cine-mono">{{ $film['checksLabel'] }}</small></p>
-            <i class="cine-pre__bar"></i>
+            <i class="cine-pre__veil"></i>
+            <span class="kw-brand cine-pre__brand">
+                <svg class="kw-brand__mark" viewBox="0 0 120 120" focusable="false">
+                    <rect class="kw-brand__tile" width="120" height="120" rx="22"></rect>
+                    <polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon>
+                    <rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect>
+                    <polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64"></polygon>
+                    <polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"></polygon>
+                </svg>
+                <span class="kw-brand__name" data-ink="Kharbout Works">Kharbout Works</span>
+                <i class="cine-pre__caret"></i>
+            </span>
         </div>
-        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); } catch {}</script>
+        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); else document.documentElement.classList.add('cine-opening'); } catch { document.documentElement.classList.add('cine-opening'); }</script>
         <noscript><style>.cine-pre { display: none; }</style></noscript>
 
         {{-- 01 · Intro: the developer stands in the middle of the TALL stack --}}

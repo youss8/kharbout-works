@@ -20,5 +20,6 @@ export function initFilm(doc: Document): void {
             // The page reads without its motion; the opening cover must not stay over it.
             console.error('[kw] film failed to start:', error);
             doc.querySelector('.cine-pre')?.remove();
+            doc.documentElement.classList.remove('cine-opening');
         });
 }

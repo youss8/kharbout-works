@@ -17,6 +17,7 @@ import Lenis from 'lenis';
  */
 
 const SEEN = 'kw-film-seen';
+const OPENING = 'cine-opening';
 
 export async function playFilm(doc: Document, root: HTMLElement): Promise<void> {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -31,6 +32,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
 
     if (reduced) {
         cover?.remove();
+        doc.documentElement.classList.remove(OPENING);
         sceneCounter();
         return;
     }
@@ -72,7 +74,10 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         timer = window.setTimeout(() => ScrollTrigger.refresh(), 200);
     }).observe(root);
 
-    /** The cover counts a test run and lifts like a curtain, then the name rises letter by letter. */
+    /**
+     * The opening title: the brand writes itself in the middle of the screen and flies to its place
+     * in the header while the veil clears. Then the name rises letter by letter.
+     */
     function intro(): void {
         const chars = $$('[data-cine-chars]').map(
             (el) => SplitText.create(el, { type: 'chars', aria: 'none' }).chars,
@@ -84,40 +89,113 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         gsap.set('.cine-hero__arch img', { scale: 1.35 });
 
         const film = gsap.timeline({ defaults: { ease: 'expo.out' } });
-        if (cover) {
-            const count = { value: 0 };
-            const out = $('[data-cine-pre]', cover);
+        const brand = cover ? $('.cine-pre__brand', cover) : null;
+        const slot = doc.querySelector<HTMLElement>('[data-kw-head] .kw-brand');
+        const titled = Boolean(cover && brand && slot);
+        if (cover && brand && slot) {
+            const main = cover.closest<HTMLElement>('main');
+            const name = $('.kw-brand__name', brand);
+            const slotName = $('.kw-brand__name', slot);
+            const caret = $('.cine-pre__caret', brand);
+            // The script has arrived, so the 4s CSS fallbacks must not cut the title short.
+            cover.style.animation = 'none';
+            if (main) main.style.animation = 'none';
             lenis.stop();
             window.scrollTo(0, 0);
-            film.from('.cine-pre__log li', { opacity: 0, stagger: 0.12, duration: 0.25 })
+
+            // The lockup is the header brand at the header's size, scaled from its top left corner,
+            // so at scale 1 and the header brand's position the two lie exactly over each other.
+            const width = brand.offsetWidth;
+            const height = brand.offsetHeight;
+            const scale = Math.min(3, (innerWidth * 0.72) / width);
+            const to = slot.getBoundingClientRect();
+            const inset = name?.offsetLeft ?? 0;
+            const run = name?.offsetWidth ?? 0;
+            gsap.set(brand, {
+                x: (innerWidth - width * scale) / 2,
+                y: (innerHeight - height * scale) / 2,
+                scale,
+                opacity: 1,
+            });
+            gsap.set(name, { '--cine-ink': 0 });
+            gsap.set(caret, { x: inset, opacity: 0 });
+
+            // The ink waits at 82% for the portrait, the heaviest thing on the first screen, so
+            // the title is a true loading state. It never waits more than 2.5s.
+            const portrait = $<HTMLImageElement>('.cine-hero__arch img');
+            let ready = !portrait || portrait.complete;
+            const loaded = ready
+                ? Promise.resolve()
+                : Promise.race([
+                      portrait!.decode().catch(() => undefined),
+                      new Promise((resolve) => setTimeout(resolve, 2500)),
+                  ]).then(() => {
+                      ready = true;
+                  });
+            // A click, a key or a turn of the wheel runs the rest of the title at three times the speed.
+            const hurry = () => film.timeScale(3);
+            const impatient = ['pointerdown', 'keydown', 'wheel'] as const;
+            impatient.forEach((type) => addEventListener(type, hurry, { passive: true }));
+            // The real brand waits out of sight; it takes over from the copy on the last frame.
+            gsap.set(slot, { visibility: 'hidden' });
+
+            film.from('.cine-pre__brand .kw-brand__mark', {
+                scale: 0.6,
+                opacity: 0,
+                transformOrigin: '50% 50%',
+                duration: 0.7,
+            })
+                // The name stands faint from the start, so nothing shifts while the page loads.
+                .from(name, { opacity: 0, duration: 0.5, ease: 'power2.out' }, 0.15)
+                .set(caret, { opacity: 1 }, 0.3)
+                // Ink fills it left to right behind the caret, as a loading bar fills.
+                .to(name, { '--cine-ink': 0.82, duration: 0.85, ease: 'power2.inOut' }, 0.3)
+                .to(caret, { x: inset + run * 0.82, duration: 0.85, ease: 'power2.inOut' }, 0.3)
+                .addPause('>', () => {
+                    if (ready) film.play();
+                    else void loaded.then(() => film.play());
+                })
+                .to(name, { '--cine-ink': 1, duration: 0.35, ease: 'power2.out' })
+                .to(caret, { x: inset + run + 3, duration: 0.35, ease: 'power2.out' }, '<')
+                .to(caret, { opacity: 0, duration: 0.14, repeat: 1, yoyo: true, ease: 'none' })
+                .to(caret, { opacity: 0, duration: 0.14, ease: 'none' })
+                .addLabel('dock', '+=0.05')
+                // The veil lifts like a curtain and the lockup rides up with it to the header.
                 .to(
-                    count,
-                    {
-                        value: 100,
-                        duration: 1,
-                        ease: 'power2.inOut',
-                        onUpdate: () => {
-                            if (out) out.textContent = String(Math.round(count.value));
-                        },
-                    },
-                    0,
+                    brand,
+                    { x: to.left, y: to.top, scale: 1, duration: 1.1, ease: 'expo.inOut' },
+                    'dock',
                 )
-                .to('.cine-pre__bar', { scaleX: 1, duration: 1, ease: 'power2.inOut' }, 0)
-                .to(cover, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' }, '+=0.1')
-                .add(() => {
-                    lenis.start();
-                    cover.remove();
-                    try {
-                        sessionStorage.setItem(SEEN, '1');
-                    } catch {
-                        // Without session storage the cover simply plays on every visit.
-                    }
-                });
+                .to(
+                    '.cine-pre__veil',
+                    { yPercent: -100, duration: 1.1, ease: 'expo.inOut' },
+                    'dock',
+                );
+            // On a narrow phone the header shows the mark alone, so the name leaves on the way.
+            if (slotName && getComputedStyle(slotName).display === 'none')
+                film.to(name, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 'dock');
+            film.add(() => {
+                gsap.set(slot, { clearProps: 'visibility' });
+                impatient.forEach((type) => removeEventListener(type, hurry));
+                film.timeScale(1);
+                cover.remove();
+                doc.documentElement.classList.remove(OPENING);
+                if (main) main.style.animation = '';
+                lenis.start();
+                try {
+                    sessionStorage.setItem(SEEN, '1');
+                } catch {
+                    // Without session storage the title simply plays on every visit.
+                }
+            }, 'dock+=1.1');
+        } else {
+            cover?.remove();
+            doc.documentElement.classList.remove(OPENING);
         }
         film.to(
             '.cine-hero__arch',
             { clipPath: 'inset(0% 0 0 0)', duration: 1.4 },
-            cover ? '-=0.5' : 0,
+            titled ? 'dock+=0.45' : 0,
         )
             .to('.cine-hero__arch img', { scale: 1, duration: 1.8 }, '<')
             .from(first, { yPercent: 110, stagger: 0.045, duration: 1.1 }, '<0.1')
