@@ -1,0 +1,19 @@
+3D models used by the-room.html
+
+Poly Haven (https://polyhaven.com), CC0:
+  sofa_03, modern_arm_chair_01, modern_coffee_table_01, side_table_01, ceramic_vase_01, gamepad,
+  potted_plant_01, potted_plant_02, potted_plant_04, book_encyclopedia_set_01, desk_lamp_arm_01,
+  office_notepads, round_spectacles, rubber_duck_toy
+
+ShareTextures (https://www.sharetextures.com), CC0:
+  armchair_15
+
+Google Scanned Objects, Google Research, via Gazebo Fuel (https://app.gazebosim.org/GoogleResearch),
+Creative Commons Attribution 4.0 International. Credit is required wherever these are shown:
+  gso_blackwidow  Razer_Blackwidow_Tournament_Edition_Keyboard
+  gso_taipan      Razer_Taipan_Black_Ambidextrous_Gaming_Mouse
+  gso_kraken      Razer_Kraken_Pro_headset_Full_size_Black
+
+Materials and window views in ../textures, Poly Haven (https://polyhaven.com), CC0:
+  herringbone_parquet, natural_walnut_veneer, plastered_wall_04 (materials)
+  canary_wharf, shanghai_bund (panoramas seen through the window)
