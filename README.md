@@ -33,11 +33,12 @@ composer install
 cp .env.example .env
 php artisan key:generate
 npm ci
-npm run build
 npm run dev
 ```
 
-Use `npm run dev:resources` to develop the Astro resources on port 4321 and `npm run build:resources` to refresh the resources Laravel serves. The main application uses file-backed sessions and synthetic fixtures and starts without a database.
+`npm run dev` runs the whole site on one address, http://127.0.0.1:8000. It starts Laravel and Vite, which hot-reloads the Blade and Tailwind assets. It also rebuilds the Astro resources whenever their sources change. A rebuild takes about 20 seconds; reload the page when the terminal says the pages are updated. If a build fails, the last working pages stay online. Press Ctrl+C to stop everything. The main application uses file-backed sessions and synthetic fixtures and starts without a database.
+
+For instant hot reload while you work on one Astro page, also run `npm run dev:resources` and open it on port 4321. `npm run build` produces the production assets.
 
 Open the [local workbench](http://127.0.0.1:8000). Browse the [systems](http://127.0.0.1:8000/systems/), [vault](http://127.0.0.1:8000/vault/), [AI toolkit](http://127.0.0.1:8000/ai-kit/), [templates](http://127.0.0.1:8000/templates/), [lab](http://127.0.0.1:8000/lab/) and [CV](http://127.0.0.1:8000/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
 
