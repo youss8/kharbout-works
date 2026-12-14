@@ -252,8 +252,7 @@ const STATE = `(() => {
         morph: (() => { try { return sessionStorage.getItem('kw-morph'); } catch { return null; } })(),
         filmSeen: (() => { try { return sessionStorage.getItem('kw-film-seen'); } catch { return null; } })(),
         cover: Boolean(document.querySelector('.cine-pre')),
-        opening: Boolean(document.querySelector('.cine-brand-ink')),
-        ink: timed.filter((a) => a.animationName === 'cine-ink').map((a) => a.startTime),
+        opening: root.classList.contains('cine-opening'),
     };
 })()`;
 
@@ -266,6 +265,8 @@ test.afterEach(async () => {
 test('a prerendered page holds its headline rise until it is shown', async ({ baseURL }) => {
     tab = await openTab();
     await tab.goto(new URL('/', baseURL).href);
+    // The opening title covers the home page; the link can only be pressed once the cover has lifted.
+    await tab.untilTrue(`!document.querySelector('.cine-pre')`, 20_000);
     await tab.press('.kw-nav a[href="/approach/"]');
     await tab.untilWaitingPage('/approach/');
     await pause(HOLD);
@@ -309,10 +310,10 @@ test('a prerendered page holds its headline rise until it is shown', async ({ ba
     expect(await tab.evaluate('window.__kwWipe')).toBe(true);
 });
 
-test('the home ink waits for activation and never covers the poster', async ({
+test('the home opening title waits for the reader and is not used up by a prerender', async ({
     baseURL,
 }) => {
-    // Longer than the ink animation, so it would already be over if it played out of sight.
+    // Longer than the whole opening title, so a title that played out of sight would be over by now.
     const hold = 4500;
     tab = await openTab();
     await tab.goto(new URL('/approach/', baseURL).href);
@@ -324,28 +325,31 @@ test('the home ink waits for activation and never covers the poster', async ({
     expect(before.prerendering).toBe(true);
     expect(before.waitMark).toBe(true);
     expect(before.started).toBe(false);
-    expect(before.cover).toBe(false);
-    expect(before.opening).toBe(false);
-    expect(before.ink).toHaveLength(0);
+    expect(before.cover).toBe(true);
+    expect(before.opening).toBe(true);
     expect(before.filmSeen).toBeNull();
     expect(before.running).toBe(0);
     expect(before.moved).toBe(0);
 
     await tab.release();
     await tab.untilTrue(`location.pathname === '/' && document.prerendering === false`);
-    await tab.untilTrue(
-        `document.getAnimations().some(a => a.animationName === 'cine-ink' && a.startTime != null)`,
-    );
     const after = await tab.evaluate(STATE);
     expect(after.activationStart).toBeGreaterThan(0);
     expect(after.age).toBeGreaterThan(hold);
     expect(after.waitMark).toBe(false);
     expect(after.started).toBe(true);
-    expect(after.cover).toBe(false);
-    expect(after.opening).toBe(true);
-    expect(after.filmSeen).toBe('1');
-    expect(after.ink).toHaveLength(2);
-    for (const start of after.ink) expect(start).toBeGreaterThanOrEqual(after.activationStart - 1);
+    // The title is only now starting: the cover is still up and the "seen once" flag is not set.
+    expect(after.cover).toBe(true);
+    expect(after.filmSeen).toBeNull();
+
+    // It then plays through, lifts the cover and records that this visit has seen it.
+    await tab.untilTrue(
+        `!document.querySelector('.cine-pre') && sessionStorage.getItem('kw-film-seen') === '1'`,
+        20_000,
+    );
+    expect(await tab.evaluate(`document.documentElement.classList.contains('cine-opening')`)).toBe(
+        false,
+    );
 });
 
 test('with reduced motion a prerendered page shows its final state at once', async ({

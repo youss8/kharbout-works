@@ -96,11 +96,11 @@ test('the home page plays the film in six scenes', async ({ page }) => {
     expect(
         await page.locator('main [data-scene]').evaluateAll((all) => all.map((scene) => scene.dataset.scene)),
     ).toEqual(scenes);
-    // The first screen is the poster itself.
+    // The cover lifts. The film carries no slate, no scene counter and no cutover scene.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     await expect(page.locator('.cine-scene, .cine-cut, [data-cine-stage]')).toHaveCount(0);
     await expect(page.locator('.cine-hero__slate, [data-cine-timecode]')).toHaveCount(0);
-    // Decorative ink can play over a readable title.
+    // The script builds the title card and then hands it to the reader.
     const card = page.locator('.cine-hero');
     await expect(card).toHaveClass(/is-live/);
     await expect(page.locator('html')).not.toHaveClass(/cine-arming/);

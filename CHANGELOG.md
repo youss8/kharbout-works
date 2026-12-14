@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- The home page's opening is back: on the first visit of a session the brand writes itself in the middle of the screen while the portrait loads, then rides up into the header, and the orange cursor builds the title card. A link straight to a section (`/#work`) still opens on that section.
 - The Work page and its three case studies moved from `/systems/` to `/work/`. The old addresses redirect to the new ones.
 - Rebuilt the Work page around what was built in each of ten projects. Each project is a full-screen poster with my part, the layers I built, one before and after, and a real excerpt of the code; the next poster opens out of the corner as you scroll. A stack map sets every project against Tailwind CSS, Alpine.js, Laravel, Livewire and the layers around them, and a project file per project lists the work layer by layer, what it changed, code from the front end and the back end, and the hardest problems.
 - Removed the Proof page (`/proof/`) and its link in the header. The site has four destinations: Work, Approach, Toolbox and CV. The developer tools it linked to are still in the Toolbox.

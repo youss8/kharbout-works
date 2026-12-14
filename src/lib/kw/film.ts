@@ -24,20 +24,6 @@ export function initFilm(doc: Document): void {
     addEventListener('resize', measure, { passive: true });
 
     initCardControls(root);
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    // The title card is readable before the animation bundle or portrait has arrived.
-    if (!location.hash) {
-        root.querySelector('.cine-hero')?.classList.add('is-live');
-        try {
-            if (!sessionStorage.getItem('kw-film-seen')) {
-                head?.classList.add('cine-brand-ink');
-                sessionStorage.setItem('kw-film-seen', '1');
-            }
-        } catch {
-            // The header works without session storage.
-        }
-    }
 
     // Pinning the reel moves sections below it. Realign a direct link once, unless the
     // visitor has already moved on while the scene bundle or fonts were loading.
@@ -61,7 +47,12 @@ export function initFilm(doc: Document): void {
             target.scrollIntoView({ behavior: 'instant' });
             target.focus({ preventScroll: true });
         })
-        .catch((error) => console.error('[kw] film failed to start:', error))
+        .catch((error) => {
+            // The page reads without its motion; the opening cover must not stay over it.
+            console.error('[kw] film failed to start:', error);
+            doc.querySelector('.cine-pre')?.remove();
+            doc.documentElement.classList.remove('cine-opening', 'cine-arming');
+        })
         .finally(() => pending.abort());
 }
 
