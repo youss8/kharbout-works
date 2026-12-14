@@ -43,7 +43,13 @@ const socialImageAlt =
 <html lang="en" data-theme="light" prefix="og: https://ogp.me/ns#">
     <head>
         <meta charset="utf-8" />
-        <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link
+            rel="preload"
+            href={displayFont}
+            as="font"
+            type="font/woff2"
+            crossorigin="anonymous"
+        />
         <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
         {/* M1 opt-in, inline so it is active before the arriving page resolves its view transition.
             In an external stylesheet it can still be loading at that point, and Chromium then skips
