@@ -19,6 +19,12 @@
         ? substr($hero['claimBefore'], strlen($hero['role']))
         : ' '.$hero['claimBefore'];
 @endphp
+{{-- Only this page has the film, so only this page loads its stylesheet (resources/css/home.css).
+     The scene script is not preloaded here: measured on a slow connection it reached the page no
+     sooner and held the stylesheet, and so the first paint, back by most of a second. --}}
+@push('head')
+    @vite('resources/css/home.css', 'build')
+@endpush
 <div class="cine" data-film>
     <div class="cine__reel" wire:ignore>
         {{-- The opening title: the brand writes itself in the middle of the screen, then takes its place in the header. The inline script skips it on a return visit. --}}

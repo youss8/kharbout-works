@@ -31,6 +31,10 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
     const cover = $('.cine-pre');
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
+    // A page prerendered on hover loads this script long before it is shown, and GSAP's clock does
+    // not run out of sight. Bring it up to now, or the first frame would treat the wait as time the
+    // film had already played and skip the opening title.
+    gsap.ticker.tick();
 
     if (reduced) {
         cover?.remove();
