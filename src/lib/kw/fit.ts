@@ -30,7 +30,7 @@ export function initFooterCurtain(doc: Document): void {
     // A sticky footer behind an opaque main still participates in the first
     // viewport's layout while its display type is being measured. Activate the
     // curtain only when the final scene approaches, before the footer is seen.
-    const lastScene = doc.querySelector('main > .kw-next, main .cine-contact');
+    const lastScene = doc.querySelector('main > .kw-next, main #contact[data-scene]');
     if (lastScene && 'IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
             ([entry]) => footer.classList.toggle('kw-footer--near', entry.isIntersecting),
