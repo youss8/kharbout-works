@@ -22,7 +22,19 @@
 }
 
 /* ---------- 1. Title card ---------- */
+/* Match the condensed title while the self-hosted display font arrives.
+   The measure below is the same 15 zeroes in Bricolage at its title width. */
+@font-face {
+    font-family: 'KW Title Fallback';
+    src:
+        local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'),
+        local('Roboto Bold');
+    font-weight: 600 900;
+    size-adjust: 76%;
+    unicode-range: U+0000-00FF, U+2000-206F;
+}
 .kw-pagehead[data-reel]:not(.kw-pagehead--compact) {
+    --kw-font-display: 'Bricolage Grotesque Variable', 'KW Title Fallback', var(--kw-font-body);
     position: relative;
     isolation: isolate;
     align-content: end;
@@ -32,7 +44,7 @@
     border-block-end: 1px solid color-mix(in srgb, var(--kw-ink) 16%, transparent);
 }
 .kw-pagehead[data-reel]:not(.kw-pagehead--compact) h1 {
-    max-width: 15ch;
+    max-width: 7.8em;
     font-size: clamp(2.75rem, 1rem + 7.4vw, 7.25rem);
     font-variation-settings: 'wdth' 80;
     line-height: 0.92;

@@ -1,10 +1,24 @@
 import Alpine from 'alpinejs';
 import home from './data/portfolio-home.json';
 import { initKw } from './lib/kw';
-import registerAsk from './components/layout/ask-palette';
+import registerAsk, { isSearchShortcut } from './components/layout/ask-palette';
 
 async function start() {
     registerAsk(Alpine);
+    // A page-specific demo can still be downloading after the load event.
+    // Remember the first search request until Alpine has bound the dialog.
+    let searchRequested = false;
+    const requestSearch = () => {
+        searchRequested = true;
+    };
+    const earlyShortcut = (event) => {
+        if (isSearchShortcut(event)) {
+            event.preventDefault();
+            requestSearch();
+        }
+    };
+    window.addEventListener('keydown', earlyShortcut);
+    window.addEventListener('yok-open-ask', requestSearch);
     // Before the feature imports, so the header controls respond as soon as the page loads.
     try {
         initKw({ email: home.email });
@@ -48,7 +62,10 @@ async function start() {
         }),
     );
     window.Alpine = Alpine;
+    window.removeEventListener('keydown', earlyShortcut);
+    window.removeEventListener('yok-open-ask', requestSearch);
     Alpine.start();
+    if (searchRequested) window.dispatchEvent(new CustomEvent('yok-open-ask'));
 }
 
 void start();

@@ -85,6 +85,15 @@ function matchedArabicAlias(item: Option, query: string): Parts {
     return bilingualSearch(query, { items: aliases })[0]?.highlights ?? [];
 }
 
+export function isSearchShortcut(event: KeyboardEvent): boolean {
+    return (
+        !event.isComposing &&
+        !event.altKey &&
+        (event.ctrlKey || event.metaKey) &&
+        event.key.toLowerCase() === 'k'
+    );
+}
+
 export default function registerAsk(AlpineClient: typeof Alpine) {
     AlpineClient.data('commandPalette', () => {
         let index: CommandIndex | undefined;
@@ -228,12 +237,7 @@ export default function registerAsk(AlpineClient: typeof Alpine) {
                 returnFocus = null;
             },
             shortcut(event: KeyboardEvent) {
-                if (
-                    !event.isComposing &&
-                    !event.altKey &&
-                    (event.ctrlKey || event.metaKey) &&
-                    event.key.toLowerCase() === 'k'
-                ) {
+                if (isSearchShortcut(event)) {
                     event.preventDefault();
                     this.open();
                 }
