@@ -1,9 +1,8 @@
 import type Alpine from 'alpinejs';
 
 /**
- * The approval race on the static home page. The Laravel home answers it with
- * App\Livewire\Home::approve() and resetRace(); Vercel serves the static build, which has no
- * Livewire, so this Alpine component gives the same answers with the same strings in the browser.
+ * Browser simulation for /proof/. The recorded Laravel requests are available in
+ * Request Debugger. Here each click updates only the current page's state.
  */
 
 export type Lane = 'a' | 'b';
@@ -23,7 +22,6 @@ export function initialRace(): RaceState {
 
 /** Reviewer `lane` approves version 1, as ApproveRequest::run() would answer it. */
 export function approveLane(state: RaceState, lane: string): RaceState {
-    // Home::approve() refuses other lanes with a 422; here there is nothing to refuse them to.
     if (!isLane(lane)) return state;
     // A lane that already has an answer gets it again, like an idempotent retry.
     if (state.results[lane]) return state;

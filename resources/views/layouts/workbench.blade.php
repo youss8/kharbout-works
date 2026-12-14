@@ -2,6 +2,10 @@
 <html lang="en" data-theme="light" data-primary-stack="tall">
     <head>
         <meta charset="utf-8">
+        @unless (Vite::isRunningHot())
+            <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+            <link rel="preload" href="{{ Vite::asset('node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2') }}" as="font" type="font/woff2" crossorigin="anonymous">
+        @endunless
         {{-- M1 opt-in, inline so it is active before the arriving page resolves its view transition.
              In an external stylesheet it can still be loading at that point, and Chromium then skips
              the wipe with "ViewTransition opt-in disabled". kw/motion.css keeps the same rule. --}}

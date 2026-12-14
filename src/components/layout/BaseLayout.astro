@@ -1,5 +1,7 @@
 ---
 import '../../styles/tokens.css';
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import bodyFont from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 import Header from '../kw/Header.astro';
 import Footer from '../kw/Footer.astro';
 import NextReel from '../kw/NextReel.astro';
@@ -41,6 +43,8 @@ const socialImageAlt =
 <html lang="en" data-theme="light" prefix="og: https://ogp.me/ns#">
     <head>
         <meta charset="utf-8" />
+        <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin="anonymous" />
         {/* M1 opt-in, inline so it is active before the arriving page resolves its view transition.
             In an external stylesheet it can still be loading at that point, and Chromium then skips
             the wipe with "ViewTransition opt-in disabled". kw/motion.css keeps the same rule. */}

@@ -27,7 +27,7 @@ final class HomeTest extends TestCase
             ->assertSee('class="cine" data-film', false)
             ->assertSee('<h1 class="cine-hero__name kw-split-ready" id="hero-h" aria-label="Youssef Kharbout">', false)
             ->assertSee('<img src="/portrait.webp" alt="Youssef Kharbout, smiling, in a black sweater and round glasses"', false)
-            ->assertSee('<section class="cine-work" id="work" data-scene="Six problems" aria-labelledby="work-h">', false)
+            ->assertSee('<section class="cine-work" id="work" tabindex="-1" data-scene="Six problems" aria-labelledby="work-h">', false)
             ->assertSee('<h2 id="work-h" data-cine-rise>Six problems worth solving properly</h2>', false)
             ->assertSee('<article class="cine-card" id="craft-architecture">', false)
             ->assertSee('modernizing legacy systems')

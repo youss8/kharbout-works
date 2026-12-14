@@ -191,8 +191,7 @@
 .cs-cut__frame {
     display: grid;
     gap: var(--kw-s6);
-    inline-size: min(100%, 92rem);
-    margin-inline: auto;
+    /* The shared edge already caps the content width on wide screens. */
     padding-inline: var(--kw-reel-pad);
 }
 .cs-cut__frame > * {

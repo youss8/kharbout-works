@@ -338,8 +338,8 @@
             "id": "race",
             "tab": "Race-safe approval",
             "title": "Two reviewers press Approve at the same second",
-            "text": "Real Laravel code, running here. Press both buttons in any order: one approval is saved and the other reviewer is told the truth.",
-            "stageText": "Real Laravel code. Two reviewers approve the same request at once: one approval is saved and the other reviewer is told the truth. Press both buttons yourself further down.",
+            "text": "Try the browser simulation. Press Approve in either order, then compare the simulated responses with the recorded Laravel test.",
+            "stageText": "In the recorded Laravel test, two reviewers submit the same request at once. One approval succeeds and the other returns a conflict. Try the browser simulation below.",
             "checks": [
                 "One row updated, never two",
                 "Exactly one audit event",
@@ -385,7 +385,7 @@
                 },
                 {
                     "k": "done",
-                    "t": "Now press both buttons yourself"
+                    "t": "Try both buttons in the browser simulation"
                 }
             ]
         },
@@ -481,7 +481,7 @@
             "id": "parity",
             "tab": "Stack parity",
             "title": "The same workflow test in React and Livewire",
-            "text": "One workflow, two front-end stacks, one set of expectations. Follow the test through both and compare what each returns.",
+            "text": "Run the workflow in React and compare each step with the recorded Livewire test.",
             "checks": [
                 "Identical expectations for both stacks",
                 "Server actions verified, not mocked",
@@ -505,7 +505,7 @@
                 },
                 {
                     "k": "step",
-                    "t": "Run it through the Livewire component"
+                    "t": "Load the recorded Livewire result"
                 },
                 {
                     "k": "step",
@@ -671,6 +671,8 @@
         "work": {
             "eyebrow": "Engineering judgment · on every project",
             "title": "Six problems worth solving properly",
+            "previous": "Previous card",
+            "next": "Next card",
             "problem": "The problem",
             "move": "How I handle it",
             "endKicker": "Next reel",

@@ -27,7 +27,7 @@ test('the homepage is served by Livewire and the film builds on it', async ({
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    // src/lib/kw/film-scenes.ts lifts the cover, takes over the title card, pins the reel of work, splits
+    // src/lib/kw/film-scenes.ts pins the reel of work, splits
     // the headings into lines, and adds its cursor to <body>. All of that changes the DOM inside
     // or around a Livewire component, so it is measured here.
     await expect(page.locator('.cine-pre')).toHaveCount(0);

@@ -1,19 +1,20 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import {
-    createKpiReport,
     exportKpiReport,
     formatKpiPercent,
-    kpiCsvMaxBytes,
     kpiFields,
-    readKpiCsv,
-    validateKpiMapping,
+    reviewKpiCsv,
 } from '../../lib/tools/kpi-report';
-import type { KpiDataset, KpiMapping, KpiReport } from '../../lib/tools/kpi-report';
+import type { KpiMapping, KpiReport, KpiReview } from '../../lib/tools/kpi-report';
+import type { KpiRequest, KpiResponse } from './kpi-report.worker';
 import { useClientReady } from '../../lib/use-client-ready';
 import './kpi-report-check.css';
 
 const pageSize = 25;
+const sampleName = 'September retention sample';
+// Laying out thousands of lines in a visible textarea can take longer than parsing the file.
+const automaticPreviewLength = 16_384;
 const numberFormatter = new Intl.NumberFormat('en');
 
 function downloadReport(report: KpiReport) {
@@ -191,60 +192,86 @@ function ReportResults({ report }: { report: KpiReport }) {
 export default function KpiReportCheck({ sample }: { sample: string }) {
     const ready = useClientReady();
     const [draft, setDraft] = useState(sample);
-    const [dataset, setDataset] = useState<KpiDataset | null>(() => readKpiCsv(sample));
-    const [mapping, setMapping] = useState<KpiMapping | null>(() => dataset?.mapping ?? null);
-    const [source, setSource] = useState('September retention sample');
+    const [showDraft, setShowDraft] = useState(true);
+    // Keep the three-row example in the server-rendered page. User data only runs in a worker.
+    const [review, setReview] = useState<KpiReview | null>(() => reviewKpiCsv(sample));
+    const [source, setSource] = useState(sampleName);
     const [error, setError] = useState('');
     const [revision, setRevision] = useState(0);
-    const readVersion = useRef(0);
-    const mappingError = dataset && mapping ? validateKpiMapping(dataset, mapping) : null;
-    const report = useMemo(
-        () => (dataset && mapping && !mappingError ? createKpiReport(dataset, mapping) : null),
-        [dataset, mapping, mappingError],
-    );
+    const [busy, setBusy] = useState(false);
+    const active = useRef<Worker | null>(null);
+    const report = review?.report;
+    const mappingError = review?.mappingError;
+    useEffect(() => () => active.current?.terminate(), []);
 
-    function load(text: string, sourceName: string) {
-        readVersion.current++;
+    function cancel() {
+        active.current?.terminate();
+        active.current = null;
+        setBusy(false);
+    }
+
+    function replaceDraft(text: string) {
+        cancel();
         setDraft(text);
-        setRevision((current) => current + 1);
+        setShowDraft(true);
+        setSource('');
+        setError('');
+        setReview(null);
+    }
+
+    function load(input: string | File, name: string, mapping?: KpiMapping) {
+        cancel();
+        setError('');
+        setReview(
+            mapping && review ? { ...review, mapping, mappingError: null, report: null } : null,
+        );
+        if (!mapping) setSource('');
+        const failure = 'The CSV checker could not start. Reload the page and try again.';
+        let worker: Worker;
         try {
-            const next = readKpiCsv(text);
-            setDataset(next);
-            setMapping(next.mapping);
-            setSource(sourceName);
-            setError('');
-        } catch (reason) {
-            setDataset(null);
-            setMapping(null);
-            setSource('');
-            setError(
-                reason instanceof Error ? reason.message : 'Check the CSV file and try again.',
-            );
+            worker = new Worker(new URL('./kpi-report.worker.ts', import.meta.url), {
+                type: 'module',
+            });
+        } catch {
+            setError(failure);
+            return;
+        }
+        active.current = worker;
+        setBusy(true);
+        worker.onmessage = ({ data }: MessageEvent<KpiResponse>) => {
+            if (active.current !== worker) return;
+            cancel();
+            if (data.text !== undefined) {
+                setDraft(data.text);
+                setShowDraft(data.text.length <= automaticPreviewLength);
+            }
+            if ('error' in data) {
+                setError(data.error);
+                return;
+            }
+            setSource(name);
+            setReview(data.review);
+            setRevision((current) => current + 1);
+        };
+        function fail() {
+            if (active.current !== worker) return;
+            cancel();
+            setError(failure);
+        }
+        worker.onerror = fail;
+        worker.onmessageerror = fail;
+        try {
+            worker.postMessage({ input, mapping } satisfies KpiRequest);
+        } catch {
+            fail();
         }
     }
 
-    async function chooseFile(event: ChangeEvent<HTMLInputElement>) {
+    function chooseFile(event: ChangeEvent<HTMLInputElement>) {
         const file = event.currentTarget.files?.[0];
         event.currentTarget.value = '';
         if (!file) return;
-        const version = ++readVersion.current;
-        setDataset(null);
-        setMapping(null);
-        setError('');
-        if (file.size > kpiCsvMaxBytes) {
-            setSource('');
-            setError('Choose a CSV under 2 MiB or split it into smaller reports.');
-            return;
-        }
-        setSource('Reading CSV…');
-        try {
-            const text = await file.text();
-            if (readVersion.current === version) load(text, file.name);
-        } catch {
-            if (readVersion.current !== version) return;
-            setError('The file could not be read. Choose it again or paste the CSV.');
-            setSource('');
-        }
+        load(file, file.name);
     }
 
     return (
@@ -264,44 +291,59 @@ export default function KpiReportCheck({ sample }: { sample: string }) {
                         type="file"
                         accept=".csv,text/csv"
                         aria-describedby="kpi-check-file-help"
-                        onChange={(event) => {
-                            void chooseFile(event);
-                        }}
+                        onChange={chooseFile}
                     />
                     <label htmlFor="kpi-check-paste">Or paste CSV</label>
                     <textarea
                         id="kpi-check-paste"
                         spellCheck={false}
-                        value={draft}
+                        value={showDraft ? draft : ''}
+                        placeholder={
+                            showDraft ? undefined : 'Paste another CSV or edit the uploaded file.'
+                        }
                         rows={6}
                         dir="auto"
-                        onChange={(event) => {
-                            readVersion.current++;
-                            setDraft(event.target.value);
-                            setSource('');
-                            setError('');
-                            setDataset(null);
-                            setMapping(null);
-                        }}
+                        onChange={(event) => replaceDraft(event.target.value)}
                     />
                     <div className="kpi-check-actions">
                         <button
                             type="button"
                             className="kpi-check-primary"
-                            onClick={() => load(draft, 'Pasted CSV')}
+                            onClick={() =>
+                                showDraft ? load(draft, 'Pasted CSV') : setShowDraft(true)
+                            }
                         >
-                            Read pasted CSV
+                            {showDraft ? 'Read pasted CSV' : 'Edit uploaded CSV'}
                         </button>
                         <button
                             type="button"
-                            onClick={() => load(sample, 'September retention sample')}
+                            onClick={() => {
+                                replaceDraft(sample);
+                                setReview(reviewKpiCsv(sample));
+                                setRevision((current) => current + 1);
+                                setSource(sampleName);
+                            }}
                         >
                             Load sample
                         </button>
+                        {busy && (
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    cancel();
+                                    setReview(null);
+                                    setSource('Check cancelled.');
+                                }}
+                            >
+                                Cancel
+                            </button>
+                        )}
                     </div>
                     <p className="kpi-check-note kpi-check-source-status" role="status">
-                        {source && <bdi>{source}</bdi>}
-                        {dataset && ` · ${numberFormatter.format(dataset.records.length)} records`}
+                        {busy ? 'Reading CSV…' : source && <bdi>{source}</bdi>}
+                        {!busy &&
+                            review &&
+                            ` · ${numberFormatter.format(review.recordCount)} records`}
                     </p>
                     {error && (
                         <p role="alert" className="kpi-check-alert">
@@ -309,7 +351,7 @@ export default function KpiReportCheck({ sample }: { sample: string }) {
                         </p>
                     )}
                 </div>
-                {dataset && mapping && (
+                {review && (
                     <fieldset className="kpi-check-mapping">
                         <legend>Map columns</legend>
                         <div>
@@ -321,17 +363,16 @@ export default function KpiReportCheck({ sample }: { sample: string }) {
                                         aria-describedby={
                                             mappingError ? 'kpi-check-mapping-error' : undefined
                                         }
-                                        value={mapping[key]}
+                                        value={review.mapping[key]}
                                         onChange={(event) => {
-                                            setMapping({
-                                                ...mapping,
+                                            load(draft, source, {
+                                                ...review.mapping,
                                                 [key]: Number(event.target.value),
                                             });
-                                            setRevision((current) => current + 1);
                                         }}
                                     >
                                         <option value={-1}>Choose a column</option>
-                                        {dataset.headers.map((column, index) => (
+                                        {review.headers.map((column, index) => (
                                             <option key={index} value={index}>
                                                 {column || 'Unnamed'} · column {index + 1}
                                             </option>
@@ -367,9 +408,11 @@ export default function KpiReportCheck({ sample }: { sample: string }) {
                     <ReportResults key={revision} report={report} />
                 ) : (
                     <p className="kpi-check-empty">
-                        {dataset
-                            ? 'Map the four fields to calculate the rates.'
-                            : 'Read a CSV or load the sample to calculate the rates.'}
+                        {busy
+                            ? 'Checking records…'
+                            : review
+                              ? 'Map the four fields to calculate the rates.'
+                              : 'Read a CSV or load the sample to calculate the rates.'}
                     </p>
                 )}
             </section>

@@ -5,8 +5,21 @@ import {
     createKpiReport,
     exportKpiReport,
     readKpiCsv,
+    reviewKpiCsv,
     validateKpiMapping,
 } from '../src/lib/tools/kpi-report.ts';
+
+test('KPI review returns mapping choices without raw records and recalculates on remap', () => {
+    const csv = 'Location,Month,Result,Possible\nNorth,Q2,2,4';
+    const initial = reviewKpiCsv(csv);
+    assert.equal(initial.recordCount, 1);
+    assert.equal('records' in initial, false);
+    assert.equal(initial.report, null);
+    assert.match(initial.mappingError, /Choose a CSV column/);
+    const mapped = reviewKpiCsv(csv, { ...initial.mapping, numerator: 2, denominator: 3 });
+    assert.equal(mapped.mappingError, null);
+    assert.equal(mapped.report.periods[0].pooled, 50);
+});
 
 test('KPI report separates reporting periods, measured zero, and excluded records', () => {
     const dataset = readKpiCsv(

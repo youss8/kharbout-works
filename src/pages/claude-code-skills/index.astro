@@ -345,12 +345,9 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
         }
         count.textContent = plural(matches);
         empty.hidden = matches > 0;
-        emptyText.textContent =
-            tested.checked && agentSelect.value
-                ? 'No example has been tested in ' +
-                  agentSelect.value +
-                  ' yet. Turn off Tested examples only or pick another agent.'
-                : 'Try another name, agent or category.';
+        emptyText.textContent = tested.checked
+            ? 'No tested examples match these filters. Change the search or clear the filters.'
+            : 'Try another name, agent or category.';
         clear.hidden = !query.value && !select.value && !agentSelect.value && !tested.checked;
     }
 

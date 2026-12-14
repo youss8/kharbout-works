@@ -135,77 +135,6 @@
     background: transparent;
     box-shadow: inset 0 0 0 1.5px var(--kw-signal);
 }
-/* ---- The opening title. The brand writes itself in the middle of the screen, then flies to its
-   place in the header while the veil clears. film-scenes.ts plays it; the inline script on the page
-   adds .cine-opening only when it will play. Both clear themselves after 4s if the script never
-   arrives. ---- */
-.cine-pre {
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    animation: cine-pre-out 0.01s 4s forwards;
-}
-@keyframes cine-pre-out {
-    to {
-        visibility: hidden;
-    }
-}
-.cine-pre__veil {
-    position: absolute;
-    inset: 0;
-    background: var(--c-bg);
-}
-/* The same lockup as the header's, at the header's size. The script scales it up from its top left
-   corner, so at scale 1 it lies exactly over the header brand. Hidden until the script places it. */
-.cine-pre__brand {
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
-    transform-origin: 0 0;
-}
-/* The name stands faint; its ink copy (::after) is uncovered left to right as --cine-ink runs 0 to 1. */
-.cine-pre__brand .kw-brand__name {
-    position: relative;
-    display: inline-block;
-    color: color-mix(in srgb, var(--kw-ink) 14%, transparent);
-}
-.cine-pre__brand .kw-brand__name::after {
-    content: attr(data-ink);
-    position: absolute;
-    top: 0;
-    left: 0;
-    color: var(--kw-ink);
-    clip-path: inset(-20% calc((1 - var(--cine-ink, 0)) * 100%) -20% 0);
-}
-/* The header's hover transition would trail behind the script's own tween. */
-.cine-pre__brand .kw-brand__mark {
-    transition: none;
-}
-.cine-pre__caret {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    width: 2px;
-    height: 1.15em;
-    margin-top: -0.575em;
-    background: var(--kw-signal);
-}
-/* main lies under the sticky header; lifted over it, the title covers the whole screen. */
-@media (prefers-reduced-motion: no-preference) {
-    /* Written with the element names so it outweighs the curtain footer's own z-index on main. */
-    html.cine-opening body main {
-        position: relative;
-        z-index: 60;
-        animation: cine-main-down 0.01s 4s forwards;
-    }
-}
-@keyframes cine-main-down {
-    to {
-        z-index: 1;
-    }
-}
-
 /* ---- 01 Intro: the title card ----
    The film opens on its title. The name is set at poster size, with the claim under it and the
    highlighter over the phrase that matters. Beside it the portrait breaks out of an orange tile
@@ -230,19 +159,6 @@
     background: var(--c-bg);
     isolation: isolate;
 }
-/* Until the film script takes the card over it waits unseen, so it never shows finished and then
-   starts again. The page's inline script adds .cine-arming only when motion is allowed, and the
-   card shows itself after 4s if the film script never arrives. */
-html.cine-arming .cine-hero > * {
-    visibility: hidden;
-    animation: cine-arm-out 0.01s 4s forwards;
-}
-@keyframes cine-arm-out {
-    to {
-        visibility: visible;
-    }
-}
-
 .cine-hero__lead {
     grid-area: lead;
     position: relative;
@@ -297,22 +213,62 @@ html.cine-arming .cine-hero > * {
 .cine-hero__line--b {
     margin-inline-start: -0.053em;
 }
-/* While the script inks the name in, the letters stand as a drafted outline (stroke first, under
-   a fill in the floor's colour) and the ink copy (::after) is uncovered left to right behind the
-   cursor as --cine-ink runs 0 to 1. At rest there is one copy, in ink. */
-.cine-hero__name.is-drafting .cine-hero__line {
-    color: var(--c-bg);
-    -webkit-text-stroke: 1.5px var(--c-outline);
-    paint-order: stroke fill;
+/* The ink travels across legible letters. The real text and links are present from first paint.
+   The header gets the original orange caret on a first visit, without a second logo or a veil. */
+@media (prefers-reduced-motion: no-preference) {
+    .cine-brand-ink .kw-brand__name {
+        position: relative;
+    }
+    .cine-brand-ink .kw-brand__name::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-inline-start: 2px solid var(--kw-signal);
+        pointer-events: none;
+        animation: cine-caret var(--kw-mark-dur) var(--kw-ease-out) both;
+    }
+    .cine-hero.is-live .cine-hero__line::after {
+        content: attr(data-ink);
+        position: absolute;
+        inset: 0;
+        color: var(--c-soft);
+        pointer-events: none;
+        animation: cine-ink var(--kw-mark-dur) var(--kw-ease-out) both;
+    }
+    .cine-hero.is-live .cine-hero__line--b::after {
+        animation-delay: var(--kw-stagger);
+    }
+    .cine-hero.is-live .cine-hero__ground {
+        animation: cine-ground var(--kw-enter) var(--kw-ease-out);
+    }
+    .cine-hero.is-live .cine-hero__tile {
+        transform-origin: 50% 100%;
+        animation: cine-tile var(--kw-enter) var(--kw-ease-out);
+    }
 }
-.cine-hero__name.is-drafting .cine-hero__line::after {
-    content: attr(data-ink);
-    position: absolute;
-    top: 0;
-    left: 0;
-    color: var(--c-fg);
-    -webkit-text-stroke: 0 transparent;
-    clip-path: inset(-25% calc((1 - var(--cine-ink, 0)) * 100%) -25% -5%);
+@keyframes cine-caret {
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+@keyframes cine-ink {
+    from {
+        clip-path: inset(-25% -5% -25% -5%);
+    }
+    to {
+        clip-path: inset(-25% -5% -25% 105%);
+    }
+}
+@keyframes cine-ground {
+    from {
+        transform: scaleX(0);
+    }
+}
+@keyframes cine-tile {
+    from {
+        transform: scale(0.92);
+    }
 }
 .cine-hero__claim {
     max-width: 23em;
@@ -326,8 +282,7 @@ html.cine-arming .cine-hero > * {
     color: var(--c-fg);
     font-weight: 700;
 }
-/* The highlighter stroke, with the slanted ends of a real marker. --cine-mark runs 0 to 1 when the
-   script draws it; at rest it is drawn. */
+/* The highlighter stroke, with the slanted ends of a real marker. */
 .cine-hero__claim mark {
     margin-inline: -0.16em;
     padding-inline: 0.16em;
@@ -338,7 +293,7 @@ html.cine-arming .cine-hero > * {
             var(--kw-marker) calc(100% - 0.3em),
             transparent calc(100% - 0.26em)
         )
-        0 64% / calc(var(--cine-mark, 1) * 100%) 84% no-repeat;
+        0 64% / 100% 84% no-repeat;
     color: var(--kw-marker-ink);
     font-weight: 700;
     -webkit-box-decoration-break: clone;
@@ -368,8 +323,7 @@ html.cine-arming .cine-hero > * {
     height: var(--h-tile);
     margin: 0;
 }
-/* The tile is the logo's tile (the same corner, 22 in 120) in the logo cursor's colour. On arrival
-   it is the cursor that inks the name, and it opens into this square. */
+/* The tile has the logo's corners (22 in 120) and cursor colour. */
 .cine-hero__tile {
     position: absolute;
     inset: 0;
@@ -638,6 +592,19 @@ html.cine-arming .cine-hero > * {
     font: 700 2.25rem / 1 var(--kw-font-display);
     letter-spacing: -0.02em;
 }
+.cine-work .cine-work__controls,
+.cine-work:not(.is-driven) .cine-work__bar {
+    display: none;
+}
+.kw-js .cine-work:not(.is-driven) .cine-work__controls {
+    display: flex;
+    padding-inline: var(--c-pad);
+    padding-block-end: var(--kw-s4);
+}
+.cine-work__controls .kw-btn {
+    padding-inline: var(--kw-s3);
+    border-radius: var(--kw-r-pill);
+}
 /* Resting state: a reel the reader swipes. On wide screens the script pins the scene and drives it. */
 .cine-work__viewport {
     display: flex;
@@ -657,6 +624,13 @@ html.cine-arming .cine-hero > * {
     gap: clamp(1rem, 2vw, 2rem);
     padding: 0 var(--c-pad);
     will-change: transform;
+}
+/* The native reel needs space to center its first and last cards on very wide screens. */
+@media (min-width: 901px) {
+    .cine-work:not(.is-driven) .cine-work__track {
+        padding-inline-start: max(var(--c-pad), 50vw - 540px);
+        padding-inline-end: max(var(--c-pad), 50vw - 280px);
+    }
 }
 .cine-card {
     position: relative;
@@ -1066,9 +1040,6 @@ html.cine-arming .cine-hero > * {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cine-pre {
-        display: none;
-    }
     .cine-hero__cue i::after {
         animation: none !important;
     }

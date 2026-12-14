@@ -155,8 +155,20 @@ export default function registerAsk(AlpineClient: typeof Alpine) {
                 );
                 const term = query.trim(),
                     groups: ResultGroup[] = [];
+                // A word in an action's description (e.g. “remote work”) must not outrank
+                // an exact page title. Keep direct actions like Print CV for the same URL.
+                const queryLabel = term.toLowerCase();
+                const exact = hits.findIndex(
+                    ({ item }) => item.kind === 'Page' && item.label.toLowerCase() === queryLabel,
+                );
+                if (exact > 0) hits.unshift(...hits.splice(exact, 1));
+                const action = hits.find(({ item }) => item.group === 'actions');
+                const order: Group[] =
+                    exact >= 0 && action?.item.href !== hits[0].item.href
+                        ? ['pages', 'actions', 'assets']
+                        : ['actions', 'pages', 'assets'];
                 let position = 0;
-                for (const group of ['actions', 'pages', 'assets'] as const) {
+                for (const group of order) {
                     const limit = term || kinds.length ? 10 : group === 'actions' ? 2 : 4;
                     const matches = hits
                         .filter(

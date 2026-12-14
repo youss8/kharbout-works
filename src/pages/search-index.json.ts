@@ -4,6 +4,7 @@ import type { CommandIndex, SearchEntry } from '../data/command-index';
 import { vaultAliases } from '../data/command-index';
 import { siteName } from '../data/brand';
 import { profile } from '../data/profile';
+import navigation from '../data/navigation.json';
 import { labProjects } from '../data/lab';
 import { developerPath, developerTools } from '../data/developer-tools';
 import { sandboxTitles } from '../data/sandbox-directory';
@@ -18,16 +19,7 @@ const pages = [
         'Youssef Kharbout · TALL stack portfolio',
         'Youssef Kharbout’s profile, availability and systems overview.',
     ],
-    [
-        '/workbench/',
-        'Workbench',
-        'Try workflow demos and browse reusable components, guides and templates.',
-    ],
-    [
-        '/systems/',
-        'Work',
-        'Three case studies: what Youssef owned in each, with demos you can run.',
-    ],
+    ...navigation.primary.map(({ href, label, line }) => [href, label, line]),
     [
         '/vault/',
         'Component vault',
@@ -48,11 +40,6 @@ const pages = [
         '/claude-code-skills/',
         'Claude Code skills',
         'Browse skill guides, example prompts and setup instructions by task.',
-    ],
-    [
-        '/cv/',
-        'Interactive CV',
-        'Hiring brief, project evidence, English and German downloads, and private PDF printing.',
     ],
     [
         '/scenarios/sponsor-report/',
@@ -93,14 +80,29 @@ const pages = [
 ];
 const pageAliases: Record<string, string[]> = {
     '/': [siteName, 'الصفحة الرئيسية', 'نبذة عن يوسف'],
-    '/workbench/': ['tools and resources', 'workflow previews', 'مساحة العمل', 'الأدوات والموارد'],
+    '/workbench/': [
+        'Workbench',
+        'tools and resources',
+        'workflow previews',
+        'مساحة العمل',
+        'الأدوات والموارد',
+    ],
     '/systems/': ['الأنظمة', 'دراسات الحالة', 'مقارنة الأنظمة'],
+    '/proof/': ['engineering evidence', 'إثبات', 'أدلة عملية'],
+    '/approach/': ['how I work', 'منهجية العمل', 'طريقة العمل'],
     '/vault/': ['مكتبة المكونات', 'خزنة المكونات', 'أمثلة تفاعلية'],
     '/ai-kit/': ['الذكاء الاصطناعي', 'أدوات هندسية', 'قوالب الأوامر'],
     '/templates/': ['نماذج التشغيل', 'القوالب', 'التسليم الفني'],
     '/lab/': ['المختبر', 'تجارب ونماذج أولية'],
     '/claude-code-skills/': ['Claude skills directory', 'مهارات كلود', 'دليل المهارات'],
-    '/cv/': ['hiring brief', 'resume PDF', 'السيرة الذاتية', 'السيرة المهنية', 'طباعة'],
+    '/cv/': [
+        'Interactive CV',
+        'hiring brief',
+        'resume PDF',
+        'السيرة الذاتية',
+        'السيرة المهنية',
+        'طباعة',
+    ],
     '/scenarios/sponsor-report/': ['run the scenario', 'reporting cutoff', 'سيناريو تقرير الممول'],
     '/scenarios/close-timesheet/': ['attendance close', 'overtime credit', 'إغلاق سجل الدوام'],
     '/templates/workflow-tester/': ['permission matrix', 'state machine', 'اختبار الصلاحيات'],
@@ -411,7 +413,7 @@ export const GET: APIRoute = async () => {
             {
                 terms: ['dark', 'light', 'theme', 'داكن', 'فاتح', 'المظهر', 'الوضع الليلي'],
                 title: 'Switch theme',
-                summary: 'Change the workbench theme on this device.',
+                summary: 'Change the site theme on this device.',
                 action: 'theme',
             },
             {

@@ -145,35 +145,35 @@
                     "eyebrow": "Template",
                     "evidence": "guide",
                     "title": "System architecture spec",
-                    "href": "/templates/",
+                    "href": "/templates/#01-system-architecture-spec",
                     "text": "Decide the data boundaries, lifecycle, permissions and rollout for a new operational workflow."
                 },
                 {
                     "eyebrow": "Template",
                     "evidence": "guide",
                     "title": "Pre-code readiness checklist",
-                    "href": "/templates/",
+                    "href": "/templates/#02-pre-code-readiness-checklist",
                     "text": "Confirm ownership and evidence for integrity, concurrent writes, accessibility and recovery before implementation."
                 },
                 {
                     "eyebrow": "Template",
                     "evidence": "guide",
                     "title": "State machine and permission matrix",
-                    "href": "/templates/",
+                    "href": "/templates/#03-state-machine-permission-matrix",
                     "text": "Define allowed state transitions, the actors who may request them and the evidence each transition requires."
                 },
                 {
                     "eyebrow": "Template",
                     "evidence": "guide",
                     "title": "Scope and priority trade-off matrix",
-                    "href": "/templates/",
+                    "href": "/templates/#04-scope-tradeoff-alignment",
                     "text": "Compare the delivery, capacity and verification impact of late scope changes before agreeing a release decision."
                 },
                 {
                     "eyebrow": "Template",
                     "evidence": "guide",
                     "title": "Technical handover guide",
-                    "href": "/templates/",
+                    "href": "/templates/#05-technical-handover-guide",
                     "text": "Transfer repository ownership, runtime configuration, scheduled work, operational invariants and acceptance evidence."
                 },
                 {
@@ -264,28 +264,28 @@
                     "eyebrow": "Lab",
                     "evidence": "synthetic",
                     "title": "Plan your perfect date",
-                    "href": "/lab/",
+                    "href": "/lab/#date-planner",
                     "text": "Match preferences, a time window and a spending limit to a two-stop itinerary."
                 },
                 {
                     "eyebrow": "Lab",
                     "evidence": "synthetic",
                     "title": "Daily habit tracker",
-                    "href": "/lab/",
+                    "href": "/lab/#habit-tracker",
                     "text": "Check in on a calendar and see how a missed day changes a streak."
                 },
                 {
                     "eyebrow": "Lab",
                     "evidence": "synthetic",
                     "title": "Landing page UX redesigns",
-                    "href": "/lab/",
+                    "href": "/lab/#landing-redesign",
                     "text": "Compare two treatments of the same workshop brief, then try the agenda in each."
                 },
                 {
                     "eyebrow": "Lab",
                     "evidence": "synthetic",
                     "title": "Customize your own meal",
-                    "href": "/lab/",
+                    "href": "/lab/#meal-configurator",
                     "text": "Compose a bowl within dietary constraints and see its price and nutrition change."
                 }
             ]

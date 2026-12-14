@@ -8,7 +8,9 @@ async function openReport(page) {
     await expect(page.locator('.kpi-check')).not.toHaveAttribute('inert');
     await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('KPI Report Check');
     await expect(
-        page.getByRole('navigation', { name: 'Breadcrumb' }).getByRole('link', { name: 'Operations templates' }),
+        page
+            .getByRole('navigation', { name: 'Breadcrumb' })
+            .getByRole('link', { name: 'Operations templates' }),
     ).toHaveAttribute('href', '/templates/');
     await expect(page.locator('.kw-workspace .kpi-check')).toBeVisible();
 }
@@ -76,4 +78,55 @@ test('file import and recovery work on a narrow keyboard and RTL layout', async 
     await jump.focus();
     await page.keyboard.press('Enter');
     await expect(page.getByRole('heading', { name: 'Validation report' })).toBeFocused();
+});
+
+test('a full-size file is checked in a worker with opt-in text editing', async ({ page }) => {
+    await openReport(page);
+    const csv = [
+        'Site,Period,Numerator,Denominator',
+        ...Array.from({ length: 10_000 }, (_, i) => `Site ${i + 1},2026-09,52,70`),
+    ].join('\n');
+    const file = page.getByLabel('Choose a CSV file');
+    const upload = (text) =>
+        file.setInputFiles({ name: 'large.csv', mimeType: 'text/csv', buffer: Buffer.from(text) });
+    const started = page.waitForEvent('worker');
+    await upload(csv);
+    await started;
+    await expect(page.getByText('520,000 of 700,000 across sites')).toBeVisible();
+    await expect(page.getByText('74.3%', { exact: true })).toHaveCount(2);
+    await expect(page.locator('.kpi-check-table tbody tr')).toHaveCount(25);
+    const paste = page.getByLabel('Or paste CSV');
+    await expect(paste).toHaveValue('');
+    await page.getByRole('button', { name: 'Edit uploaded CSV' }).click();
+    await expect(paste).toHaveValue(csv);
+    await upload(csv + '\nAnother site,2026-09,52,70');
+    await expect(page.getByRole('alert')).toContainText('Use up to 10,000 data records');
+    await expect(page.getByRole('button', { name: 'Download validation CSV' })).toHaveCount(0);
+    await expect(paste).toHaveValue('');
+});
+
+test('cancelling a pending CSV check keeps the draft and allows a retry', async ({ page }) => {
+    await page.addInitScript(() => {
+        let holdFirstRequest = true;
+        window.Worker = class extends Worker {
+            postMessage(message, ...rest) {
+                if (holdFirstRequest && message?.input) {
+                    holdFirstRequest = false;
+                    return;
+                }
+                super.postMessage(message, ...rest);
+            }
+        };
+    });
+    await openReport(page);
+    const csv = 'Site,Period,Numerator,Denominator\nSouth,Q1,2,5';
+    const paste = page.getByLabel('Or paste CSV');
+    const read = page.getByRole('button', { name: 'Read pasted CSV' });
+    await paste.fill(csv);
+    await read.click();
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(page.getByText('Check cancelled.')).toBeVisible();
+    await expect(paste).toHaveValue(csv);
+    await read.click();
+    await expect(page.getByText('40.0%', { exact: true })).toHaveCount(2);
 });
