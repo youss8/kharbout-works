@@ -100,11 +100,11 @@ test('the home page plays the film in six scenes', async ({ page }) => {
     expect(
         await page.locator('main [data-scene]').evaluateAll((all) => all.map((scene) => scene.dataset.scene)),
     ).toEqual(scenes);
-    // The cover lifts. The film carries no slate, no scene counter and no cutover scene.
+    // The first screen is the poster itself.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     await expect(page.locator('.cine-scene, .cine-cut, [data-cine-stage]')).toHaveCount(0);
     await expect(page.locator('.cine-hero__slate, [data-cine-timecode]')).toHaveCount(0);
-    // The script builds the title card and then hands it to the reader.
+    // Decorative ink can play over a readable title.
     const card = page.locator('.cine-hero');
     await expect(card).toHaveClass(/is-live/);
     await expect(page.locator('html')).not.toHaveClass(/cine-arming/);
@@ -310,7 +310,6 @@ for (const height of [640, 420]) {
     test(`at 1024x${height} the footer's first link scrolls into view`, async ({ page }) => {
         await page.setViewportSize({ width: 1024, height });
         await page.goto('/');
-        // The opening title covers the whole page on a first visit; the footer is read once it has lifted.
         await expect(page.locator('.cine-pre')).toHaveCount(0);
         const first = page.locator('.kw-footer a[href]').first();
         // The curtain reveals the footer at the end of the page, so read it from there.
@@ -405,7 +404,6 @@ test('with reduced motion nothing is pinned, split, covered or added to the page
 
 test('the header stays on screen after scrolling down', async ({ page }) => {
     await page.goto('/');
-    // The opening title covers the header too on a first visit; it takes clicks once the title has lifted.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     const header = page.locator('.kw-header');
     const bar = header.locator('.kw-header__bar');
@@ -572,7 +570,6 @@ test.describe('home without JavaScript', () => {
         const title = page.getByRole('heading', { level: 1 });
         await expect(title).toHaveAccessibleName(fullName);
         await expect(title).toBeVisible();
-        // The opening cover is lifted by the script, so without scripts it must never show.
         await expect(page.locator('.cine-pre')).toBeHidden();
 
         const thesis = page.locator('.cine-thesis__text');

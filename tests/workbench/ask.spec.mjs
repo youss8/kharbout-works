@@ -30,6 +30,25 @@ const resultGroups = [answerGroup, 'Systems, sandboxes & pages', 'Vault, AI tool
 const search = (page) =>
     page.getByRole('combobox', { name: 'Search pages, assets and quick actions' });
 
+test('primary navigation labels open their own pages from command search', async ({ page }) => {
+    await page.goto('/workbench/');
+    const links = await page
+        .getByRole('navigation', { name: 'Primary navigation' })
+        .getByRole('link')
+        .evaluateAll((anchors) => anchors.map((a) => [a.innerText.trim(), a.href]));
+    expect(links).toHaveLength(5);
+    for (const [label, href] of links) {
+        await page.keyboard.press('Control+k');
+        await search(page).fill(label);
+        await expect(page.getByRole('option').first().locator('strong')).toHaveText(
+            label === 'CV' ? 'Open the print-ready CV' : label,
+        );
+        await search(page).press('Enter');
+        await expect(page).toHaveURL(href);
+        await page.waitForLoadState('load');
+    }
+});
+
 test('a search scope narrows results and resets when the palette reopens', async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('Control+k');
@@ -60,6 +79,8 @@ test('command index covers each public collection and resolves internal anchors'
     const count = (kind) => entries.filter((entry) => entry.kind === kind).length;
     const builderEnabled = entries.some(entry => entry.href === '/ai-kit/prompt-builder/');
     const additions = [
+        '/proof/',
+        '/approach/',
         '/workbench/',
         '/scenarios/sponsor-report/',
         '/scenarios/close-timesheet/',

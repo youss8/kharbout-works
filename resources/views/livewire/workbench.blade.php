@@ -113,14 +113,15 @@
                 </ul>
             </div>
 
-            <section id="featured-workflows" class="kw-pane" aria-labelledby="instrument-title">
+            <section id="featured-workflows" class="kw-pane" aria-labelledby="instrument-title" x-data="readingPanel($wire)">
                 <div class="kw-pane__head" data-workbench-controls>
                     <div class="kw-seg flex-wrap" role="group" aria-label="Choose a workflow">
                         @foreach ($instruments as $id => $option)
                             <button
                                 type="button"
                                 wire:key="workbench-instrument-{{ $id }}"
-                                wire:click="selectInstrument('{{ $id }}')"
+                                x-on:click="choose('selectInstrument', '{{ $id }}')"
+                                x-bind:disabled="pending"
                                 aria-pressed="{{ $instrument === $id ? 'true' : 'false' }}"
                             >{{ $option['label'] }}</button>
                         @endforeach
@@ -139,13 +140,19 @@
                                 type="button"
                                 class="min-h-11 cursor-pointer rounded-md border border-strong bg-surface px-3 text-sm font-semibold text-ink-secondary hover:border-accent hover:text-ink aria-pressed:border-accent aria-pressed:bg-accent-tint aria-pressed:text-accent"
                                 wire:key="workbench-reading-{{ $instrument }}-{{ $id }}"
-                                wire:click="selectReading('{{ $id }}')"
+                                x-on:click="choose('selectReading', '{{ $id }}')"
+                                x-bind:disabled="pending"
                                 aria-pressed="{{ $reading === $id ? 'true' : 'false' }}"
                             >{{ $option['label'] }}</button>
                         @endforeach
                     </div>
 
-                    <div class="rounded-md bg-subtle p-4">
+                    <div class="kw-cluster" x-cloak x-show="failed" data-workbench-controls>
+                        <p role="alert" class="kw-pill kw-pill--fail">Update failed. Showing the previous reading.</p>
+                        <button type="button" class="kw-btn kw-btn--secondary" x-on:click="retry()">Retry</button>
+                    </div>
+                    <div class="rounded-md bg-subtle p-4" x-bind:aria-busy="pending">
+                        <span class="kw-sr" aria-live="polite" x-text="pending ? 'Updating reading…' : ''"></span>
                         <output class="block" role="status" aria-live="polite" aria-atomic="true">
                             <span class="block text-sm font-semibold text-ink-secondary">{{ $result['label'] }}</span>
                             <strong class="mt-1 block font-display text-4xl leading-tight font-bold text-ink" data-reading-value>{{ $result['value'] }}</strong>

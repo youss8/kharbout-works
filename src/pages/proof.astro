@@ -39,13 +39,13 @@ const checks = [
 
 <BaseLayout
     title="Proof you can run"
-    description="Runnable proof of Youssef Kharbout’s Laravel and Livewire work: a race-safe approval, workflow regression tests, SQL checks and stack parity."
+    description="Explore Youssef Kharbout’s browser demos, replay recorded Laravel tests and download the approval app to verify the result."
 >
     <div class="kw-wrap">
         <PageHead
             eyebrow="Proof"
             title="Run the code before you read the CV"
-            lead="Four things I claim about my work, each with code that runs in your browser. Pick one and try to break it."
+            lead="Try four browser demos, replay the recorded tests or download the Laravel app to run it yourself."
         />
     </div>
     {/* The test run: on a wide screen the stage stays put and scrolling runs the four claims in order
@@ -74,7 +74,7 @@ const checks = [
             </div>
             <ol class="pf-run__claims" role="list">
                 {content.proofs.map((proof, index) => (
-                    <li class="pf-claim" style={`--i: ${index}`}>
+                    <li class="pf-claim" data-scrub-step={index} style={`--i: ${index}`}>
                         <div class="pf-claim__copy">
                             <p class="pf-claim__no">{`${pad(index + 1)} · ${proof.tab}`}</p>
                             <h3>{proof.title}</h3>
@@ -112,7 +112,7 @@ const checks = [
                 <div>
                     <p class="kw-eyebrow">Your turn</p>
                     <h2 id="deck-h" data-rise>
-                        Now run them yourself
+                        Try the browser demos
                     </h2>
                 </div>
             </div>

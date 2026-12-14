@@ -27,6 +27,19 @@ export function initFooterName(doc: Document): void {
 export function initFooterCurtain(doc: Document): void {
     const footer = doc.querySelector<HTMLElement>('.kw-footer');
     if (!footer) return;
+    // A sticky footer behind an opaque main still participates in the first
+    // viewport's layout while its display type is being measured. Activate the
+    // curtain only when the final scene approaches, before the footer is seen.
+    const lastScene = doc.querySelector('main > .kw-next, main #contact[data-scene]');
+    if (lastScene && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+            ([entry]) => footer.classList.toggle('kw-footer--near', entry.isIntersecting),
+            { rootMargin: '100% 0px' },
+        );
+        observer.observe(lastScene);
+    } else {
+        footer.classList.add('kw-footer--near');
+    }
     let frame = 0;
     const measure = () => {
         frame = 0;

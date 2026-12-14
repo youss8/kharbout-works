@@ -185,6 +185,22 @@ export function createKpiReport(dataset: KpiDataset, mapping: KpiMapping) {
 
 export type KpiReport = ReturnType<typeof createKpiReport>;
 
+/** The UI only needs column metadata and the results, not a second copy of every CSV record. */
+export function reviewKpiCsv(text: string, selected?: KpiMapping) {
+    const dataset = readKpiCsv(text);
+    const mapping = selected ?? dataset.mapping;
+    const mappingError = validateKpiMapping(dataset, mapping);
+    return {
+        headers: dataset.headers,
+        recordCount: dataset.records.length,
+        mapping,
+        mappingError,
+        report: mappingError ? null : createKpiReport(dataset, mapping),
+    };
+}
+
+export type KpiReview = ReturnType<typeof reviewKpiCsv>;
+
 const percentFormatter = new Intl.NumberFormat('en', {
     maximumFractionDigits: 1,
     minimumFractionDigits: 1,

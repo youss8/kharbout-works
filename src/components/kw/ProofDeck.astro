@@ -1,9 +1,7 @@
 ---
 /*
  * The proof deck (.kw-deck): every proof in src/data/home.json as a tab, in one fixed stage. The
- * approval race is live: src/lib/home-race.ts answers each lane with Home::approve()'s strings.
- * resources/views/components/kw/proof-deck.blade.php renders the same markup for Laravel, where
- * Livewire answers the race.
+ * approval race simulates the recorded Laravel responses entirely in the browser.
  */
 import Evidence from './Evidence.astro';
 import ProofPanel from './ProofPanel.astro';
@@ -36,8 +34,26 @@ const lanes = [
         <ProofPanel proof={proof} tabbed>
             {proof.live === 'race' && (
                 <Fragment>
-                    {/* Live: src/lib/home-race.ts answers each lane with Home::approve()'s strings. */}
-                    <div class="kw-race" data-race x-data="homeRace">
+                    <div
+                        class="kw-race"
+                        data-race
+                        x-data="homeRace"
+                        role="group"
+                        aria-labelledby="race-label"
+                    >
+                        <div class="kw-cluster">
+                            <Evidence id="race-label" kind="synthetic">
+                                Browser simulation
+                            </Evidence>
+                            <button
+                                class="kw-btn kw-btn--ghost kw-btn--sm"
+                                type="button"
+                                data-race-reset
+                                x-on:click="reset()"
+                            >
+                                Reset
+                            </button>
+                        </div>
                         <div class="kw-race__lanes">
                             {lanes.map(([lane, reviewer]) => (
                                 <div class="kw-race__lane">
@@ -62,17 +78,6 @@ const lanes = [
                                     </p>
                                 </div>
                             ))}
-                        </div>
-                        <div class="kw-cluster">
-                            <Evidence kind="recorded">Matches the recorded test</Evidence>
-                            <button
-                                class="kw-btn kw-btn--ghost kw-btn--sm"
-                                type="button"
-                                data-race-reset
-                                x-on:click="reset()"
-                            >
-                                Reset
-                            </button>
                         </div>
                     </div>
                 </Fragment>

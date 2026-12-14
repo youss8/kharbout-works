@@ -74,7 +74,7 @@ const socialImageAlt =
                             document.documentElement.dataset.theme =
                                 localStorage.getItem('yok-theme') === 'dark' ? 'dark' : 'light';
                         } catch {
-                            /* Without storage the page keeps the theme it was rendered in. */
+                            // Keep the rendered theme if storage is unavailable.
                         }
                         document.documentElement.removeAttribute('data-kw-wait');
                     },

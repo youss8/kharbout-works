@@ -27,29 +27,10 @@
 @endpush
 <div class="cine" data-film>
     <div class="cine__reel" wire:ignore>
-        {{-- The opening title: the brand writes itself in the middle of the screen, then takes its place in the header. The inline script skips it on a return visit. --}}
-        <div class="cine-pre" aria-hidden="true">
-            <i class="cine-pre__veil"></i>
-            <span class="kw-brand cine-pre__brand">
-                <svg class="kw-brand__mark" viewBox="0 0 120 120" focusable="false">
-                    <rect class="kw-brand__tile" width="120" height="120" rx="22"></rect>
-                    <polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon>
-                    <rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect>
-                    <polygon class="kw-brand__shade" points="48.25,60 52,60 52,64 45.45,64"></polygon>
-                    <polygon class="kw-brand__bracket" points="70.65,24 87.75,24 62.55,60 45.45,60"></polygon>
-                </svg>
-                <span class="kw-brand__name" data-ink="Kharbout Works">Kharbout Works</span>
-                <i class="cine-pre__caret"></i>
-            </span>
-        </div>
-        {{-- The title card is built by the film script. Until it arrives the card waits unseen (cine-arming), so it never shows finished and then starts over. --}}
-        <script>try { if (sessionStorage.getItem('kw-film-seen')) document.currentScript.previousElementSibling.remove(); else document.documentElement.classList.add('cine-opening'); } catch { document.documentElement.classList.add('cine-opening'); } if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('cine-arming');</script>
-        <noscript><style>.cine-pre { display: none; }</style></noscript>
-
         {{-- 01 · Intro: the title card. The name at poster size, the claim, and the portrait standing on the TALL stack. --}}
         <section class="cine-hero" data-scene="{{ $film['scenes'][0] }}" aria-labelledby="hero-h">
             <div class="cine-hero__lead">
-                {{-- kw-split-ready keeps src/lib/kw/motion.ts from splitting the name: the film inks it in. --}}
+                {{-- kw-split-ready keeps src/lib/kw/motion.ts from splitting the name: the film inks it in place. --}}
                 <h1 class="cine-hero__name kw-split-ready" id="hero-h" aria-label="{{ $profile['fullName'] }}">
                     <span class="cine-hero__line cine-hero__line--a" aria-hidden="true" data-ink="Youssef">Youssef</span>
                     <span class="cine-hero__line cine-hero__line--b" aria-hidden="true" data-ink="Kharbout">Kharbout</span>
@@ -78,21 +59,25 @@
         </section>
 
         {{-- 02 · Thesis --}}
-        <section class="cine-thesis cine-band" id="thesis" data-scene="{{ $film['scenes'][1] }}" aria-label="{{ $film['thesisEyebrow'] }}">
+        <section class="cine-thesis cine-band" id="thesis" tabindex="-1" data-scene="{{ $film['scenes'][1] }}" aria-label="{{ $film['thesisEyebrow'] }}">
             <p class="cine-eyebrow">{{ $film['thesisEyebrow'] }}</p>
             <h2 class="cine-thesis__text" data-cine-fill>I turn the systems a team has outgrown into <span class="cine-key">software it can grow on</span>, so the next change is <span class="cine-key">easy instead of frightening</span>.</h2>
         </section>
 
         {{-- 03 · Six problems: a reel of six cards on how I engineer. Swiped at rest; pinned and driven by scroll on wide screens. --}}
-        <section class="cine-work" id="work" data-scene="{{ $film['scenes'][2] }}" aria-labelledby="work-h">
+        <section class="cine-work" id="work" tabindex="-1" data-scene="{{ $film['scenes'][2] }}" aria-labelledby="work-h">
             <div class="cine-work__head">
                 <div>
                     <p class="cine-eyebrow">{{ $film['work']['eyebrow'] }}</p>
                     <h2 id="work-h" data-cine-rise>{{ $film['work']['title'] }}</h2>
                 </div>
-                <p class="cine-work__count cine-mono" aria-hidden="true"><b data-cine-work-no>01</b> / {{ $pad(count($film['work']['items'])) }}</p>
+                <p class="cine-work__count cine-mono" aria-live="polite" aria-atomic="true"><b data-cine-work-no>01</b> / {{ $pad(count($film['work']['items'])) }}</p>
             </div>
-            <div class="cine-work__viewport">
+            <div class="cine-work__controls kw-cluster">
+                <button class="kw-btn kw-btn--secondary" type="button" aria-controls="work-cards" data-cine-prev>{{ $film['work']['previous'] }}</button>
+                <button class="kw-btn kw-btn--secondary" type="button" aria-controls="work-cards" data-cine-next>{{ $film['work']['next'] }}</button>
+            </div>
+            <div class="cine-work__viewport" id="work-cards">
                 <div class="cine-work__track">
                     @foreach ($film['work']['items'] as $item)
                         <article class="cine-card" id="craft-{{ $item['id'] }}">
@@ -135,7 +120,7 @@
         </section>
 
         {{-- 05 · Approach: six habits that stack like a review queue --}}
-        <section class="cine-approach" id="approach" data-scene="{{ $film['scenes'][4] }}" aria-labelledby="how-h">
+        <section class="cine-approach" id="approach" tabindex="-1" data-scene="{{ $film['scenes'][4] }}" aria-labelledby="how-h">
             <div class="cine-approach__head">
                 <p class="cine-eyebrow">{{ $film['approach']['eyebrow'] }}</p>
                 <h2 id="how-h" data-cine-rise>{{ $film['approach']['title'] }}</h2>
@@ -164,7 +149,7 @@
         </section>
 
         {{-- 06 · Contact: the last frame before the footer --}}
-        <section class="cine-contact" id="contact" data-scene="{{ $film['scenes'][5] }}" aria-labelledby="contact-h">
+        <section class="cine-contact" id="contact" tabindex="-1" data-scene="{{ $film['scenes'][5] }}" aria-labelledby="contact-h">
             <div class="cine-contact__ask">
                 <p class="cine-eyebrow">{{ $film['contact']['eyebrow'] }}</p>
                 <h2 class="cine-contact__title" id="contact-h" data-cine-rise>{{ $film['contact']['title'] }}</h2>

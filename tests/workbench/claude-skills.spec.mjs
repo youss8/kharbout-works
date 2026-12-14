@@ -211,6 +211,18 @@ test('mobile RTL layout and keyboard search open both halves of Grill Me & Hando
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
 });
 
+test('empty results describe the search without denying earlier tested examples', async ({ page }) => {
+    await page.goto(directory + '?agent=Codex&tested=1');
+    const guide = page.getByRole('heading', { name: 'UX Copy', exact: true });
+    const search = page.getByRole('searchbox', { name: 'Search guides' });
+    await expect(guide).toBeVisible();
+    await search.fill('PDF');
+    await expect(page.locator('#empty-text')).toContainText('No tested examples match these filters');
+    await search.clear();
+    await expect(guide).toBeVisible();
+    await expect(page.locator('#empty')).toBeHidden();
+});
+
 test('Codex filter shows original skills and restores the selection from the URL', async ({ page }) => {
     await page.goto(directory);
     const agents = page.getByRole('combobox', { name: 'Agent for the original skill' });

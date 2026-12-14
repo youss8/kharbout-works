@@ -56,7 +56,7 @@ test('the Toolbox lists six groups with evidence tags and working links', async 
         }
     }
     for (const href of hrefs) {
-        expect(href).toMatch(/^\/[a-z0-9/-]*\/$/);
+        expect(href).toMatch(/^\/[a-z0-9/-]*\/(#[a-z0-9-]+)?$/);
         expect((await request.get(href)).ok(), href).toBe(true);
     }
 
@@ -64,6 +64,23 @@ test('the Toolbox lists six groups with evidence tags and working links', async 
     await expect(
         page.getByRole('combobox', { name: 'Search pages, assets and quick actions' }),
     ).toBeFocused();
+});
+
+test('all nine template and prototype cards select the advertised item', async ({ page }) => {
+    await page.goto('/workbench/');
+    const cards = await page
+        .locator(
+            '#planning-templates article a[href^="/templates/#"], #side-projects article a[href^="/lab/#"]',
+        )
+        .evaluateAll((anchors) => anchors.map((a) => [a.textContent.trim(), a.href]));
+    expect(cards).toHaveLength(9);
+    for (const [title, href] of cards) {
+        await page.goto(href);
+        const chosen = page.locator('.template-reader > article:visible, [data-picker-panel]:visible');
+        await expect(chosen).toHaveCount(1);
+        await expect(chosen).toHaveAttribute('id', new URL(href).hash.slice(1));
+        await expect(chosen.locator('h2').first()).toHaveText(title);
+    }
 });
 
 test('at 320px in dark mode the Toolbox fits and its readings stay usable', async ({ page }) => {

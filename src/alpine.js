@@ -3,10 +3,24 @@ import home from './data/portfolio-home.json';
 import { initKw } from './lib/kw';
 import { preloadFilm } from './lib/kw/film';
 import { whenShown } from './lib/kw/shown';
-import registerAsk from './components/layout/ask-palette';
+import registerAsk, { isSearchShortcut } from './components/layout/ask-palette';
 
 async function start() {
     registerAsk(Alpine);
+    // A page-specific demo can still be downloading after the load event.
+    // Remember the first search request until Alpine has bound the dialog.
+    let searchRequested = false;
+    const requestSearch = () => {
+        searchRequested = true;
+    };
+    const earlyShortcut = (event) => {
+        if (isSearchShortcut(event)) {
+            event.preventDefault();
+            requestSearch();
+        }
+    };
+    window.addEventListener('keydown', earlyShortcut);
+    window.addEventListener('yok-open-ask', requestSearch);
     // A page prerendered on hover is not on screen yet. Its motion and its Alpine components start
     // when the reader opens it (whenShown); an ordinary load starts them here, at once, as before.
     // Only downloads happen ahead: the film's script and the feature modules below.
@@ -57,7 +71,12 @@ async function start() {
     );
     window.Alpine = Alpine;
     // Asked for after initKw above, so on a prerendered page it still starts after it.
-    whenShown(() => Alpine.start());
+    whenShown(() => {
+        window.removeEventListener('keydown', earlyShortcut);
+        window.removeEventListener('yok-open-ask', requestSearch);
+        Alpine.start();
+        if (searchRequested) window.dispatchEvent(new CustomEvent('yok-open-ask'));
+    });
 }
 
 void start();

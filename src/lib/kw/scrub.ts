@@ -7,6 +7,7 @@ import { isLivewireOwned } from './motion';
  *   data-scrub="view"  from the moment its top enters the viewport until its foot leaves it;
  *   data-scrub="pin"   across its own height minus one screen, for a tall section with a sticky stage.
  * With data-steps="4" it also carries data-step="0" to "3", the step that progress has reached.
+ * Focus inside a [data-scrub-step] shows that step in full until focus moves away.
  * A nav marked [data-spy] has the link to the section being read marked aria-current="true".
  *
  * The CSS does the rest, and only under html.kw-scrub, which this file adds. With reduced motion
@@ -39,13 +40,15 @@ export function initScrub(doc: Document): void {
                     el.dataset.scrub === 'pin'
                         ? -top / Math.max(1, height - vh)
                         : (vh - top) / (vh + height);
-                const p = Math.min(1, Math.max(0, raw));
-                el.style.setProperty('--p', p.toFixed(4));
+                let p = Math.min(1, Math.max(0, raw));
                 const steps = Number(el.dataset.steps);
                 if (steps > 0) {
-                    const step = String(Math.min(steps - 1, Math.floor(p * steps)));
+                    const focused = focusedSteps.get(el);
+                    const step = String(focused ?? Math.min(steps - 1, Math.floor(p * steps)));
+                    if (focused !== undefined) p = (focused + 1) / steps;
                     if (el.dataset.step !== step) el.dataset.step = step;
                 }
+                el.style.setProperty('--p', p.toFixed(4));
             }
         }
         for (const { links, targets } of spies) {
@@ -64,6 +67,23 @@ export function initScrub(doc: Document): void {
         queued = true;
         requestAnimationFrame(update);
     };
+    const focusedSteps = new Map<HTMLElement, number>();
+    if (!reduce) {
+        for (const item of doc.querySelectorAll<HTMLElement>('[data-scrub-step]')) {
+            const scene = item.closest<HTMLElement>('[data-scrub]');
+            if (!scene) continue;
+            const onFocus = () => {
+                focusedSteps.set(scene, Number(item.dataset.scrubStep));
+                queue();
+            };
+            item.addEventListener('focusin', onFocus);
+            item.addEventListener('focusout', () => {
+                focusedSteps.delete(scene);
+                queue();
+            });
+            if (item.contains(doc.activeElement)) onFocus();
+        }
+    }
     addEventListener('scroll', queue, { passive: true });
     addEventListener('resize', queue, { passive: true });
     update();
