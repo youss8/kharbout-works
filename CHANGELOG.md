@@ -2,7 +2,15 @@
 
 ## Unreleased
 
-- The home page's first screen is a new title card. The name stands at poster size with the claim under it, and the portrait rises out of an orange tile that stands on the four parts of the TALL stack. An orange cursor inks the name in, then lands on the stack and opens into the tile. The tower sways after the pointer and comes apart as you scroll on. It replaces the one-sentence first screen.
+- The footer is simpler on every page: the question and the email, two short link groups (LinkedIn and GitHub, the CV as PDF in English and German) and one base line. It no longer repeats the header's five links.
+- The home page ends on a short closing band with two buttons, "Read my CV" and "Contact me"; the scrolling strip, the paragraph and the extra links are gone. The three numbered statements were removed from "How I work".
+- The home page's six cards now explain how Youssef engineers (data modeling, debugging, security, AI agents, operations and product judgment) instead of retelling six projects. The Proof scene with the live approval race left the home page; the race is still on the Proof page. The home page has six scenes.
+- Removed the cutover scene and the scene counter in the bottom corner from the home page, which now has seven scenes. The three numbered statements moved from the thesis band into "How I work". The portrait no longer shows a thin orange edge under it in dark mode.
+- The theme switch is one round button that swaps between the sun and the moon.
+- On the home title card, "See the work" and "Open the CV" are two buttons of the same shape, the cue reads "Scroll to explore Youssef", and the line beside the tower is one unbroken colour. The thesis sentence is fully inked by the time it is on screen.
+- The home title card lost its recording line (the dot, the clock and "Scene 01 / 08"). The name and the portrait now hold still once the card is built, and can't be selected or dragged. The line beside the tower reads "TALL stack".
+- Removed the "Skip to content" link from every page.
+- The home page's first screen is a new title card. The name stands at poster size with the claim under it, and the portrait rises out of an orange tile that stands on the four parts of the TALL stack. An orange cursor inks the name in, then lands on the stack and opens into the tile. The tower comes apart as you scroll on. It replaces the one-sentence first screen.
 - The home page opens on a new title: the Kharbout Works logo fills with ink in the middle of the screen while the page loads, then rides up to its place in the header as the cover lifts. A click or a key speeds it up. It replaces the "100 checks passed" counter and its checklist.
 - Added a "Page not found" page that keeps the header, search and footer and links to the five destinations, in place of the bare server error.
 - Every tab title now reads "Page — Kharbout Works", including the Toolbox and the Livewire lifecycle preview, which had no site name.

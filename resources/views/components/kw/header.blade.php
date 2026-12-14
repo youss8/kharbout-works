@@ -11,7 +11,6 @@
     $primary = $navigation['primary'];
     $contact = $navigation['contact'];
 @endphp
-<a class="kw-skip no-print" href="#main-content">Skip to content</a>
 <header class="kw-header no-print" data-kw-head>
     <div class="kw-wrap">
         <div class="kw-header__bar">
@@ -34,7 +33,6 @@
             </nav>
             <div class="kw-header__tools">
                 <button class="kw-themeswitch" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>
-                    <span class="kw-themeswitch__thumb" aria-hidden="true"></span>
                     <svg class="kw-icon kw-themeswitch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                     <svg class="kw-icon kw-themeswitch__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
                 </button>

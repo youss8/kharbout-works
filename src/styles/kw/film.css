@@ -1,5 +1,5 @@
 /*
- * The home page as a film in eight scenes (.cine). resources/views/livewire/home.blade.php and
+ * The home page as a film in six scenes (.cine). resources/views/livewire/home.blade.php and
  * src/pages/index.astro render the markup; src/lib/kw/film.ts directs the motion.
  *
  * Every rule here is the resting state: with scripts off, or with reduced motion, each scene reads
@@ -96,28 +96,7 @@
     gap: 0.9rem;
     color: var(--c-accent);
 }
-.cine-pill {
-    display: inline-block;
-    padding: 0.35rem 0.6rem;
-    border-radius: 99px;
-    font: 700 0.72rem / 1 var(--kw-font-body);
-    font-style: normal;
-    white-space: nowrap;
-}
-.cine-pill[data-tone='pass'] {
-    background: var(--kw-pass-bg);
-    color: var(--kw-pass);
-}
-.cine-pill[data-tone='wait'] {
-    background: var(--kw-wait-bg);
-    color: var(--kw-wait);
-}
-.cine-pill[data-tone='info'] {
-    background: var(--kw-info-bg);
-    color: var(--kw-info);
-}
-
-/* ---- Layers the script adds to the body: the cursor and the scene counter ---- */
+/* ---- Layers the script adds to the body: the cursor ---- */
 .cine-cursor {
     position: fixed;
     top: 0;
@@ -156,47 +135,6 @@
     background: transparent;
     box-shadow: inset 0 0 0 1.5px var(--kw-signal);
 }
-.cine-scene {
-    position: fixed;
-    bottom: 1.25rem;
-    left: clamp(1.25rem, 4vw, 4.5rem);
-    z-index: 40;
-    display: flex;
-    align-items: baseline;
-    gap: 0.5rem;
-    padding: 0.5rem 0.85rem;
-    border: 1px solid var(--kw-line);
-    border-radius: 99px;
-    background: var(--kw-surface);
-    color: var(--kw-ink);
-    font-family: var(--kw-font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    pointer-events: none;
-}
-.cine-scene b {
-    color: var(--kw-signal-strong);
-    font: 700 1.1rem / 1 var(--kw-font-display);
-    letter-spacing: -0.02em;
-}
-.cine-scene em {
-    margin-left: 0.35rem;
-    padding-left: 0.75rem;
-    border-left: 1px solid var(--kw-line-strong);
-    font-style: normal;
-}
-/* On the title card the slate already names the scene, so the counter waits for scene two. */
-.cine-scene {
-    transition:
-        opacity 0.4s,
-        transform 0.4s var(--kw-ease-out);
-}
-.cine-scene.is-intro {
-    opacity: 0;
-    transform: translateY(0.75rem);
-}
-
 /* ---- The opening title. The brand writes itself in the middle of the screen, then flies to its
    place in the header while the veil clears. film-scenes.ts plays it; the inline script on the page
    adds .cine-opening only when it will play. Both clear themselves after 4s if the script never
@@ -272,8 +210,7 @@
    The film opens on its title. The name is set at poster size, with the claim under it and the
    highlighter over the phrase that matters. Beside it the portrait breaks out of an orange tile
    (the logo's tile shape, in the logo cursor's colour) that stands on the four parts of the stack:
-   a tall stack, measured by the dimension line at its side. A slate line runs over the card and
-   a ground line under it.
+   a tall stack, measured by the dimension line at its side. A ground line runs under the card.
 
    Every size follows --h-name or --h-tile, and both follow the screen's width and height, so
    the card keeps its proportions on a short laptop and on a wide desktop. */
@@ -283,7 +220,6 @@
     position: relative;
     display: grid;
     grid-template:
-        'slate slate' auto
         'lead tower' minmax(0, 1fr)
         'ground ground' auto
         'actions cue' auto / minmax(0, 1fr) auto;
@@ -307,55 +243,6 @@ html.cine-arming .cine-hero > * {
     }
 }
 
-/* The slate: what a camera assistant writes on the board before a take. */
-.cine-hero__slate {
-    grid-area: slate;
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    padding-block: 0.85rem;
-    color: var(--c-muted);
-    white-space: nowrap;
-}
-/* The rule under the slate. The script draws it left to right (--cine-rule, 0 to 1). */
-.cine-hero__slate::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    height: 1px;
-    background: var(--c-line);
-    transform: scaleX(var(--cine-rule, 1));
-    transform-origin: 0 50%;
-}
-.cine-hero__slate em {
-    font-style: normal;
-}
-.cine-hero__rec {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-}
-.cine-hero__rec::before {
-    content: '';
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: var(--kw-signal);
-    animation: cine-rec 1.6s steps(1) infinite;
-}
-.cine-hero__rec b {
-    color: var(--c-fg);
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-}
-@keyframes cine-rec {
-    50% {
-        opacity: 0.2;
-    }
-}
-
 .cine-hero__lead {
     grid-area: lead;
     position: relative;
@@ -373,7 +260,6 @@ html.cine-arming .cine-hero > * {
     opacity: calc(1 - var(--cine-leave, 0) * 0.9);
     translate: 0 calc(var(--cine-leave, 0) * -5rem);
 }
-.cine-hero__slate,
 .cine-hero__actions,
 .cine-hero__cue,
 .cine-hero__dim {
@@ -389,6 +275,17 @@ html.cine-arming .cine-hero > * {
     font-stretch: 75%;
     letter-spacing: -0.035em;
     text-transform: uppercase;
+}
+/* The name and the portrait are a picture, not controls: no selecting, no dragging. */
+.cine-hero__name,
+.cine-hero__star {
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: default;
+}
+.cine-hero__bust img {
+    pointer-events: none;
+    -webkit-user-drag: none;
 }
 .cine-hero__line {
     position: relative;
@@ -481,12 +378,14 @@ html.cine-arming .cine-hero > * {
 }
 /* The cut-out is clipped by the tile's sides and foot only, so the head rises over its top edge.
    The picture is 1.55 tiles wide: 1024px of photograph is never shown wider than about 545px. */
+/* The picture's box is 1px larger than the tile at the sides and the foot, so the sweater covers
+   the tile's edge there: no hairline of signal shows round the foot on a dark floor. */
 .cine-hero__bust {
     position: absolute;
-    inset: auto 0 0;
+    inset: auto -1px -1px;
     height: 142%;
     overflow: hidden;
-    border-radius: 0 0 calc(var(--h-tile) * 0.183) calc(var(--h-tile) * 0.183);
+    border-radius: 0 0 calc(var(--h-tile) * 0.183 + 1px) calc(var(--h-tile) * 0.183 + 1px);
 }
 .cine-hero__bust img {
     position: absolute;
@@ -549,7 +448,7 @@ html.cine-arming .cine-hero > * {
     font-size: max(0.66rem, calc(var(--h-tile) * 0.037));
     white-space: nowrap;
 }
-/* The dimension line of a drawing, from the tile's top edge to the ground. It reads "TALL". */
+/* The dimension line of a drawing, from the tile's top edge to the ground. It reads "TALL stack". */
 .cine-hero__dim {
     position: absolute;
     top: 0;
@@ -576,9 +475,9 @@ html.cine-arming .cine-hero > * {
 .cine-hero__dim::after {
     bottom: 0;
 }
+/* The label stands beside the line, so the line runs unbroken in one colour. */
 .cine-hero__dim i {
     padding: 0.8rem 0.3rem;
-    background: var(--c-bg);
     font-style: normal;
     font-weight: 500;
     letter-spacing: 0.32em;
@@ -603,63 +502,57 @@ html.cine-arming .cine-hero > * {
 .cine-hero__actions {
     grid-area: actions;
     flex-wrap: wrap;
-    gap: 0.75rem 2rem;
+    gap: 0.75rem;
 }
-/* The one primary action on the first screen: a slab like the stack's, with the arrow on a tile. */
-.cine-hero__go {
+/* The two ways on are two buttons of one size and shape (the header's Contact pill): the work is
+   filled, the CV is outlined. Each arrow moves the way its link leads when the button is pointed at. */
+.cine-hero__go,
+.cine-hero__more {
     display: inline-flex;
     align-items: center;
-    gap: 1rem;
+    justify-content: center;
+    gap: 0.7rem;
     min-height: 3.25rem;
-    padding: 0.4rem 0.4rem 0.4rem 1.35rem;
-    border-radius: 0.9rem;
+    padding: 0.5rem 1.6rem;
+    border: 1.5px solid var(--kw-action);
+    border-radius: var(--kw-r-pill);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background-color 0.3s var(--c-ease),
+        color 0.3s var(--c-ease),
+        border-color 0.3s var(--c-ease);
+}
+.cine-hero__go {
     background: var(--kw-action);
     color: var(--kw-on-action);
-    font-weight: 700;
-    text-decoration: none;
 }
-.cine-hero__go span {
-    display: grid;
-    place-items: center;
-    width: 2.45rem;
-    height: 2.45rem;
-    border-radius: 0.6rem;
-    background: var(--kw-signal);
-    color: var(--c-deep);
-    transition: transform 0.35s var(--c-ease);
-}
-.cine-hero__go:hover span {
-    transform: translateY(3px);
-}
-/* The second action is plain words. A line is drawn under them when they are pointed at. */
 .cine-hero__more {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 2.75rem;
-    color: inherit;
-    font-weight: 700;
-    text-decoration: none;
-    transition: gap 0.35s var(--c-ease);
-}
-.cine-hero__more::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0.5rem;
-    height: 1px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    transition: transform 0.45s var(--c-ease);
+    border-color: var(--kw-control);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
 }
 .cine-hero__more:hover,
 .cine-hero__more:focus-visible {
-    gap: 0.85rem;
+    border-color: var(--kw-ink);
 }
-.cine-hero__more:hover::after,
-.cine-hero__more:focus-visible::after {
-    transform: scaleX(1);
+.cine-hero__go span,
+.cine-hero__more span {
+    transition: transform 0.35s var(--c-ease);
+}
+.cine-hero__go:hover span,
+.cine-hero__go:focus-visible span {
+    transform: translateY(3px);
+}
+.cine-hero__more:hover span,
+.cine-hero__more:focus-visible span {
+    transform: translateX(4px);
+}
+.cine-hero__more:dir(rtl):hover span,
+.cine-hero__more:dir(rtl):focus-visible span {
+    transform: translateX(-4px);
 }
 .cine-hero__cue {
     grid-area: cue;
@@ -715,191 +608,7 @@ html.cine-arming .cine-hero > * {
 .cine-key {
     color: var(--c-accent);
 }
-.cine-values {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.5rem, 3vw, 3.5rem);
-    margin-top: clamp(4rem, 10vh, 8rem);
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--c-line);
-}
-.cine-values span {
-    display: block;
-    margin-bottom: 1rem;
-    color: var(--c-accent);
-}
-.cine-values h3 {
-    margin-bottom: 0.75rem;
-}
-.cine-values p {
-    color: var(--c-muted);
-}
-
-/* ---- 03 The cutover ---- */
-.cine-cut {
-    display: grid;
-    align-items: center;
-    min-height: 100svh;
-    padding: 6.5rem var(--c-pad) 4rem;
-    background: var(--c-bg);
-}
-.cine-cut__inner {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: clamp(2rem, 5vw, 5rem);
-    align-items: center;
-}
-.cine-cut h2 {
-    font-size: clamp(2rem, 4.2vw, 4rem);
-}
-.cine-cut__lead {
-    max-width: 34rem;
-    margin-top: 1.5rem;
-    color: var(--c-muted);
-}
-.cine-cut__meter {
-    display: flex;
-    gap: 3rem;
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--c-line);
-}
-.cine-cut__meter dt {
-    margin-bottom: 0.4rem;
-    color: var(--c-muted);
-}
-.cine-cut__meter dd {
-    color: var(--c-accent);
-    font: 700 clamp(2.5rem, 4vw, 3.75rem) / 1 var(--kw-font-display);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    text-transform: none;
-}
-.cine-cut__stage {
-    --p: 0.5;
-    position: relative;
-    aspect-ratio: 16 / 11;
-    overflow: hidden;
-    border-radius: 14px;
-    box-shadow:
-        0 50px 120px -30px var(--c-shadow),
-        0 0 0 1px var(--c-line);
-}
-.cine-pane {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-}
-.cine-pane__bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.85rem 1.1rem;
-}
-.cine-pane__note {
-    margin-top: auto;
-    padding: 0.85rem 1.1rem;
-}
-.cine-sheet {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1.5fr 0.8fr;
-    font-size: clamp(0.62rem, 0.95vw, 0.82rem);
-}
-.cine-sheet > * {
-    min-width: 0;
-    overflow: hidden;
-    padding: 0.7rem 0.8rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-.cine-pane--legacy {
-    background: var(--kw-sunken);
-    color: var(--kw-ink-2);
-    font-family: var(--kw-font-mono);
-}
-.cine-pane--legacy .cine-pane__bar {
-    background: var(--kw-pass);
-    color: var(--kw-surface);
-}
-.cine-pane--legacy .cine-sheet > * {
-    margin: -1px 0 0 -1px;
-    border: 1px solid var(--kw-line-strong);
-    background: var(--kw-surface);
-}
-.cine-pane--legacy .cine-sheet b {
-    background: var(--kw-sunken);
-    font-weight: 600;
-}
-.cine-pane--legacy .cine-sheet [data-cell='warn'] {
-    background: var(--kw-wait-bg);
-}
-.cine-pane--legacy .cine-sheet [data-cell='error'] {
-    background: var(--kw-fail-bg);
-    color: var(--kw-fail);
-}
-.cine-pane--legacy .cine-pane__note {
-    color: var(--kw-fail);
-    transform: rotate(-1.2deg);
-}
-.cine-pane--modern {
-    background: var(--kw-surface);
-    color: var(--kw-ink);
-    clip-path: inset(0 calc((1 - var(--p)) * 100%) 0 0);
-}
-.cine-pane--modern .cine-pane__bar {
-    border-bottom: 1px solid var(--kw-line);
-    font: 700 1.05rem var(--kw-font-display);
-}
-.cine-pane__new {
-    padding: 0.45rem 0.8rem;
-    border-radius: 6px;
-    background: var(--kw-action);
-    color: var(--kw-on-action);
-    font: 700 0.72rem var(--kw-font-body);
-}
-.cine-sheet--modern > * {
-    display: flex;
-    align-items: center;
-    padding-block: 0.85rem;
-    border-bottom: 1px solid var(--kw-line);
-}
-.cine-sheet--modern b {
-    background: var(--kw-paper);
-    color: var(--kw-ink-3);
-    font: 0.68rem var(--kw-font-mono);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-}
-.cine-pane--modern .cine-pane__note {
-    color: var(--kw-ink-3);
-    font-size: 0.8rem;
-}
-.cine-cut__handle {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc(var(--p) * 100%);
-    width: 3px;
-    margin-left: -1.5px;
-    background: var(--kw-signal);
-    box-shadow: 0 0 30px 4px color-mix(in srgb, var(--kw-signal) 60%, transparent);
-}
-.cine-cut__handle span {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    padding: 0.4rem 0.7rem;
-    border-radius: 99px;
-    background: var(--kw-signal);
-    color: var(--kw-on-action);
-    white-space: nowrap;
-    /* The label leans to the side the line is travelling away from, so it stays inside the
-       clipped stage at both ends of the wipe (it sat half outside it at 0% and 100%). */
-    transform: translate(calc(var(--p) * -100% + 0.5rem - var(--p) * 1rem), -50%);
-}
-
-/* ---- 04 Selected work ---- */
+/* ---- 03 Six problems ---- */
 .cine-work {
     display: flex;
     flex-direction: column;
@@ -1055,217 +764,7 @@ html.cine-arming .cine-hero > * {
     transform-origin: left;
 }
 
-/* ---- 05 Proof ---- */
-.cine-proof {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(2rem, 6vw, 6rem);
-    align-items: center;
-    padding: clamp(6rem, 14vh, 10rem) var(--c-pad);
-    background: var(--c-bg);
-}
-.cine-proof__lead {
-    max-width: 34rem;
-    margin-top: 1.5rem;
-    color: var(--c-muted);
-}
-.cine-checks {
-    display: grid;
-    gap: 0.6rem;
-    margin-top: 1.5rem;
-}
-.cine-checks li {
-    display: flex;
-    gap: 0.7rem;
-    align-items: baseline;
-}
-.cine-checks li::before {
-    content: '✓';
-    color: var(--kw-pass);
-    font-weight: 700;
-}
-.cine-proof__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem 1.75rem;
-    margin-top: 2rem;
-}
-.cine-proof__more {
-    margin-top: 2.5rem;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--c-line);
-}
-.cine-proof__more > p {
-    margin-bottom: 0.9rem;
-    color: var(--c-muted);
-}
-.cine-proof__more ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.75rem;
-}
-.cine-rig {
-    display: grid;
-    gap: 1.25rem;
-    padding: clamp(1.25rem, 2.4vw, 2rem);
-    border-radius: 20px;
-    background: var(--c-surface);
-    box-shadow:
-        inset 0 0 0 1px var(--c-line),
-        0 40px 100px -40px var(--c-shadow);
-}
-.cine-rig__record {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--c-line);
-}
-.cine-rig__record .cine-pill {
-    margin-left: auto;
-}
-.cine-rig__record b {
-    display: inline-block;
-    font-size: 1rem;
-}
-.cine-rig__record b[data-version='2'] {
-    color: var(--kw-pass);
-    animation: cine-pop 0.5s var(--c-ease);
-}
-@keyframes cine-pop {
-    from {
-        transform: scale(2.4);
-    }
-}
-.cine-rig__lanes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-}
-.cine-lane {
-    display: grid;
-    gap: 0.9rem;
-    padding: 1.1rem;
-    border-radius: 14px;
-    background: var(--c-bg);
-    box-shadow: inset 0 0 0 1px var(--c-line);
-}
-.cine-lane > p:first-child {
-    color: var(--c-muted);
-}
-.cine-lane:has([data-status='200']) {
-    box-shadow: inset 0 0 0 2px var(--kw-pass);
-}
-.cine-lane:has([data-status='409']) {
-    box-shadow: inset 0 0 0 2px var(--kw-fail);
-    animation: cine-shake 0.4s;
-}
-@keyframes cine-shake {
-    25% {
-        transform: translateX(-6px);
-    }
-    50% {
-        transform: translateX(5px);
-    }
-    75% {
-        transform: translateX(-3px);
-    }
-}
-.cine-lane__out {
-    min-height: 2.6em;
-    color: var(--c-muted);
-    font-family: var(--kw-font-mono);
-    font-size: 0.75rem;
-}
-.cine-lane__out[data-status='200'] {
-    color: var(--kw-pass);
-}
-.cine-lane__out[data-status='409'] {
-    color: var(--kw-fail);
-}
-.cine-btn {
-    padding: 0.9rem 1rem;
-    border: 0;
-    border-radius: 10px;
-    background: var(--kw-action);
-    color: var(--kw-on-action);
-    font: 700 1rem var(--kw-font-body);
-    cursor: pointer;
-    transition:
-        transform 0.15s,
-        opacity 0.2s;
-}
-.cine-btn:active {
-    transform: scale(0.96);
-}
-.cine-btn:disabled {
-    opacity: 0.45;
-    cursor: default;
-}
-/* The terminal stays a dark screen in both themes. */
-.cine-term {
-    --t-fg: var(--kw-paper);
-    --t-ok: color-mix(in srgb, var(--kw-pass) 50%, white);
-    --t-bad: color-mix(in srgb, var(--kw-fail) 45%, white);
-    display: grid;
-    gap: 0.4rem;
-    align-content: start;
-    min-height: 8.5rem;
-    padding: 1rem 1.1rem;
-    border-radius: 12px;
-    background: var(--kw-ink);
-    color: color-mix(in srgb, var(--t-fg) 70%, transparent);
-    font-family: var(--kw-font-mono);
-    font-size: 0.78rem;
-}
-[data-theme='dark'] .cine-term {
-    --t-fg: var(--kw-ink);
-    --t-ok: var(--kw-pass);
-    --t-bad: var(--kw-fail);
-    background: var(--kw-sunken);
-}
-.cine-term li:not([hidden]) {
-    animation: cine-line 0.35s var(--c-ease) both;
-}
-@keyframes cine-line {
-    from {
-        opacity: 0;
-        transform: translateY(6px);
-    }
-}
-.cine-term li[data-k='cmd'] {
-    color: var(--t-fg);
-}
-.cine-term li[data-k='cmd']::before {
-    content: '$ ';
-    color: var(--kw-signal);
-}
-.cine-term li[data-k='ok'] {
-    color: var(--t-ok);
-}
-.cine-term li[data-k='ok']::before {
-    content: '✓ ';
-}
-.cine-term li[data-k='warn'] {
-    color: var(--t-bad);
-}
-.cine-term li[data-k='warn']::before {
-    content: '✕ ';
-}
-.cine-rig__reset {
-    justify-self: start;
-    padding: 0.55rem 1rem;
-    border: 1px solid var(--c-line);
-    border-radius: 99px;
-    background: none;
-    color: inherit;
-    cursor: pointer;
-}
-.cine-rig__reset:hover {
-    border-color: currentColor;
-}
-
-/* ---- 06 Reach ---- */
+/* ---- 04 Reach ---- */
 .cine-reach {
     padding: clamp(5rem, 13vh, 9rem) var(--c-pad);
 }
@@ -1297,7 +796,7 @@ html.cine-arming .cine-hero > * {
     color: var(--c-muted);
 }
 
-/* ---- 07 Approach ---- */
+/* ---- 05 Approach ---- */
 .cine-approach {
     padding: clamp(6rem, 14vh, 10rem) var(--c-pad) 12vh;
     background: var(--c-bg);
@@ -1366,87 +865,116 @@ html.cine-arming .cine-hero > * {
     background: var(--kw-signal);
 }
 
-/* ---- 08 Contact ---- */
+/* ---- 06 Contact ---- */
+/* The closing band: the question on the leading side, the two ways on at the other end. It is a
+   short band, not a full screen, and it says nothing the two buttons do not. */
 .cine-contact {
     position: relative;
-    padding: clamp(7rem, 16vh, 11rem) var(--c-pad) clamp(4rem, 10vh, 7rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: center;
+    padding: clamp(3.5rem, 9vh, 6rem) var(--c-pad);
     overflow: hidden;
     border-radius: 0 0 28px 28px;
     background: var(--kw-signal);
     color: var(--c-deep);
 }
-.cine-contact .cine-eyebrow,
-.cine-contact .cine-link:hover {
+.cine-contact .cine-eyebrow {
     color: inherit;
 }
 .cine .cine-contact__title {
-    max-width: 12ch;
-    font-size: clamp(3rem, 9.5vw, 11rem);
+    max-width: 16ch;
+    margin-top: 1rem;
+    font-size: clamp(2.25rem, 5.2vw, 5.25rem);
     font-weight: 800;
     font-stretch: 78%;
-    line-height: 0.88;
-    letter-spacing: -0.05em;
-}
-.cine-contact__lead {
-    max-width: 38rem;
-    margin-top: 2rem;
-    font-size: 1.15rem;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
 }
 .cine-contact__cta {
     display: flex;
     flex-wrap: wrap;
-    gap: 1.5rem 2.25rem;
+    gap: 1.25rem clamp(1.25rem, 2.5vw, 2.5rem);
     align-items: center;
-    margin-top: 2.5rem;
 }
+/* The CV: an outlined pill that fills when it is pointed at. */
+.cine-contact__cv {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 3.5rem;
+    padding: 0.5rem 1.75rem;
+    border: 1.5px solid var(--c-deep);
+    border-radius: var(--kw-r-pill);
+    color: var(--c-deep);
+    font: 700 1.1rem var(--kw-font-display);
+    text-decoration: none;
+    transition:
+        background-color 0.3s var(--c-ease),
+        color 0.3s var(--c-ease);
+}
+.cine-contact__cv span {
+    transition: transform 0.35s var(--c-ease);
+}
+.cine-contact__cv:hover,
+.cine-contact__cv:focus-visible {
+    background: var(--c-deep);
+    color: var(--kw-signal);
+}
+.cine-contact__cv:hover span,
+.cine-contact__cv:focus-visible span {
+    transform: translateX(4px);
+}
+/* Contact: the round button. It springs in, follows the pointer a little (the script), and a ring
+   opens round it when it is pointed at. */
 .cine-bigbtn {
+    position: relative;
     display: inline-grid;
-    place-items: center;
-    width: clamp(9rem, 13vw, 12rem);
+    place-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    width: clamp(9rem, 12vw, 11.5rem);
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--c-deep);
     color: white;
-    font: 700 1.1rem var(--kw-font-display);
+    font: 700 1.15rem var(--kw-font-display);
     text-align: center;
     text-decoration: none;
 }
-.cine-marquee {
+.cine-bigbtn i {
+    font-style: normal;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: transform 0.4s var(--c-ease);
+}
+.cine-bigbtn::after {
+    content: '';
     position: absolute;
-    inset: 1.75rem 0 auto 0;
-    overflow: hidden;
-    font-size: 0.85rem;
-    white-space: nowrap;
+    inset: 0;
+    border: 1.5px solid var(--c-deep);
+    border-radius: 50%;
+    opacity: 0;
+    transition:
+        inset 0.45s var(--c-ease),
+        opacity 0.3s var(--c-ease);
 }
-.cine-marquee div {
-    display: inline-flex;
-    animation: cine-marquee 28s linear infinite;
+.cine-bigbtn:hover::after,
+.cine-bigbtn:focus-visible::after {
+    inset: -0.75rem;
+    opacity: 1;
 }
-.cine-marquee span {
-    padding-inline: 1.5rem;
-}
-.cine-marquee span::after {
-    content: '✦';
-    margin-left: 3rem;
-}
-@keyframes cine-marquee {
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* On a phone there is no free corner: the fixed counter would sit on links and card text, so it
-   is left out there. It is decorative (aria-hidden); every scene still names itself in its eyebrow. */
-@media (max-width: 639.98px) {
-    .cine-scene {
-        display: none;
-    }
+.cine-bigbtn:hover i,
+.cine-bigbtn:focus-visible i {
+    transform: translate(4px, -4px);
 }
 
 /* ---- Small screens: the same film, cut for portrait ---- */
 @media (max-width: 900px) {
-    .cine-scene em {
-        display: none;
+    .cine-contact {
+        grid-template-columns: 1fr;
     }
     /* The title card in one column: the name and claim, the two ways on, then the tower on the
        ground line. The section grows with its content. */
@@ -1454,7 +982,6 @@ html.cine-arming .cine-hero > * {
         --h-name: clamp(3.5rem, 21vw, 11rem);
         --h-tile: clamp(9.5rem, 50vw, 13rem);
         grid-template:
-            'slate' auto
             'lead' auto
             'actions' auto
             'tower' auto
@@ -1476,12 +1003,6 @@ html.cine-arming .cine-hero > * {
         justify-self: end;
         margin-block-start: calc(var(--h-tile) * 0.5);
     }
-    /* A narrow phone has no room for the scene's name beside the clock. */
-    @media (max-width: 479.98px) {
-        .cine-hero__slate em {
-            display: none;
-        }
-    }
     /* From 640px the tower stands beside the claim and the two actions instead of under them,
        so the whole card is on the first screen. The lead gives up its box (display: contents)
        and the name, which is wider than the first column, runs across both. */
@@ -1489,7 +1010,6 @@ html.cine-arming .cine-hero > * {
         .cine-hero {
             --h-tile: clamp(10rem, 27vw, 14rem);
             grid-template:
-                'slate slate' auto
                 'name name' auto
                 'claim tower' auto
                 'actions tower' 1fr
@@ -1518,18 +1038,6 @@ html.cine-arming .cine-hero > * {
             margin-block-start: calc(var(--h-tile) * 0.62);
         }
     }
-    .cine-values,
-    .cine-cut__inner,
-    .cine-proof {
-        grid-template-columns: 1fr;
-    }
-    .cine-cut__lead {
-        display: none;
-    }
-    .cine-cut__meter {
-        margin-top: 1.25rem;
-        padding-top: 1rem;
-    }
     .cine-card {
         grid-template-columns: 1fr;
         width: 86vw;
@@ -1555,21 +1063,13 @@ html.cine-arming .cine-hero > * {
         grid-template-columns: 1fr;
         min-height: 0;
     }
-    .cine-rig__lanes {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cine-pre {
         display: none;
     }
-    .cine-marquee div,
-    .cine-hero__cue i::after,
-    .cine-hero__rec::before,
-    .cine-term li,
-    .cine-lane,
-    .cine-rig__record b {
+    .cine-hero__cue i::after {
         animation: none !important;
     }
     .cine-habit {

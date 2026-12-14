@@ -1,84 +1,68 @@
 ---
 /*
- * The Blueprint footer: a contact lead, three link rows and the fitted name. resources/views/components/kw/footer.blade.php renders the same markup
+ * The Blueprint footer: a question and the email, two short link groups beside them, the brand line and the fitted name. resources/views/components/kw/footer.blade.php renders the same markup
  * for the Laravel pages, and tests/Tall/application.spec.mjs compares the two.
  * src/lib/kw/fit.ts sizes .kw-footer__name to the column.
  */
 import home from '../../data/portfolio-home.json';
 import content from '../../data/home.json';
-import navigation from '../../data/navigation.json';
 ---
 
 <footer class="kw-footer no-print">
     <div class="kw-wrap">
-        <div class="kw-footer__lead">
-            <p class="kw-eyebrow">{content.footer.eyebrow}</p>
-            <h2 class="kw-footer__line" data-rise>
-                {content.footer.line}
-            </h2>
-            <div class="kw-footer__mail">
-                <a class="kw-footer__email" href={`mailto:${home.email}`}>
-                    <span>{home.email}</span>
-                    <span class="kw-arrow" aria-hidden="true">
-                        ↗
-                    </span>
-                </a>
-                <button
-                    class="kw-btn kw-btn--secondary"
-                    type="button"
-                    data-copy-text={home.email}
-                    data-copied="Copied"
-                >
-                    Copy email
-                </button>
+        <div class="kw-footer__main">
+            <div class="kw-footer__lead">
+                <h2 class="kw-footer__line" data-rise>
+                    {content.footer.line}
+                </h2>
+                <div class="kw-footer__mail">
+                    <a class="kw-footer__email" href={'mailto:' + home.email}>
+                        <span>{home.email}</span>
+                        <span class="kw-arrow" aria-hidden="true">
+                            ↗
+                        </span>
+                    </a>
+                    <button
+                        class="kw-btn kw-btn--secondary"
+                        type="button"
+                        data-copy-text={home.email}
+                        data-copied="Copied"
+                    >
+                        Copy email
+                    </button>
+                </div>
             </div>
-        </div>
-        <div class="kw-footer__rows">
-            <nav class="kw-footer__row" aria-labelledby="footer-explore">
-                <h3 id="footer-explore">Explore</h3>
-                <ul>
-                    {navigation.primary.map((item) => (
+            <div class="kw-footer__rows">
+                <div class="kw-footer__row">
+                    <h3>Elsewhere</h3>
+                    <ul>
                         <li>
-                            <a href={item.href}>{item.label}</a>
+                            <a href={home.linkedin}>
+                                LinkedIn <span aria-hidden="true">↗</span>
+                            </a>
                         </li>
-                    ))}
-                </ul>
-            </nav>
-            <div class="kw-footer__row">
-                <h3>Connect</h3>
-                <ul>
-                    <li>
-                        <a href={home.linkedin}>
-                            LinkedIn <span aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href={home.github}>
-                            GitHub <span aria-hidden="true">↗</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href={navigation.contact.href}>Contact details</a>
-                    </li>
-                </ul>
-            </div>
-            <div class="kw-footer__row">
-                <h3>Take away</h3>
-                <ul>
-                    <li>
-                        <a href="/cv-international.pdf" download>
-                            CV in English (PDF) <span aria-hidden="true">↓</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="/cv-dach.pdf" download>
-                            CV in German (PDF) <span aria-hidden="true">↓</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href={`${home.repoUrl}/blob/main/LICENSE`}>MIT licence</a>
-                    </li>
-                </ul>
+                        <li>
+                            <a href={home.github}>
+                                GitHub <span aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="kw-footer__row">
+                    <h3>CV as PDF</h3>
+                    <ul>
+                        <li>
+                            <a href="/cv-international.pdf" download>
+                                English <span aria-hidden="true">↓</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/cv-dach.pdf" download>
+                                German <span aria-hidden="true">↓</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </div>
         <div class="kw-footer__base">
@@ -106,7 +90,12 @@ import navigation from '../../data/navigation.json';
                 </svg>
                 <span>Kharbout Works</span>
             </a>
-            <p>© 2026 Youssef Kharbout</p>
+            <p>
+                © 2026 Youssef Kharbout ·{' '}
+                <a class="kw-footer__legal" href={`${home.repoUrl}/blob/main/LICENSE`}>
+                    MIT licence
+                </a>
+            </p>
             <a class="kw-footer__top" href="#page-top">
                 Back to top <span aria-hidden="true">↑</span>
             </a>

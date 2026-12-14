@@ -1,5 +1,6 @@
 {{--
-    The Blueprint footer: a question and the email, three link rows, the brand and the fitted name.
+    The Blueprint footer: a question and the email, two short link groups beside them, the brand
+    line and the fitted name.
     The question is a [data-rise] heading that src/lib/kw/home.ts splits into words; the footer sits
     in the layout, outside every Livewire component, so nothing morphs it.
     src/components/kw/Footer.astro renders the same markup for the static pages, and
@@ -8,42 +9,32 @@
 @php
     $home = \Illuminate\Support\Facades\File::json(base_path('src/data/portfolio-home.json'));
     $content = \Illuminate\Support\Facades\File::json(base_path('src/data/home.json'));
-    $navigation = \Illuminate\Support\Facades\File::json(base_path('src/data/navigation.json'));
 @endphp
 <footer class="kw-footer no-print">
     <div class="kw-wrap">
-        <div class="kw-footer__lead">
-            <p class="kw-eyebrow">{{ $content['footer']['eyebrow'] }}</p>
-            <h2 class="kw-footer__line" data-rise>{{ $content['footer']['line'] }}</h2>
-            <div class="kw-footer__mail">
-                <a class="kw-footer__email" href="mailto:{{ $home['email'] }}"><span>{{ $home['email'] }}</span><span class="kw-arrow" aria-hidden="true">↗</span></a>
-                <button class="kw-btn kw-btn--secondary" type="button" data-copy-text="{{ $home['email'] }}" data-copied="Copied">Copy email</button>
+        <div class="kw-footer__main">
+            <div class="kw-footer__lead">
+                <h2 class="kw-footer__line" data-rise>{{ $content['footer']['line'] }}</h2>
+                <div class="kw-footer__mail">
+                    <a class="kw-footer__email" href="mailto:{{ $home['email'] }}"><span>{{ $home['email'] }}</span><span class="kw-arrow" aria-hidden="true">↗</span></a>
+                    <button class="kw-btn kw-btn--secondary" type="button" data-copy-text="{{ $home['email'] }}" data-copied="Copied">Copy email</button>
+                </div>
             </div>
-        </div>
-        <div class="kw-footer__rows">
-            <nav class="kw-footer__row" aria-labelledby="footer-explore">
-                <h3 id="footer-explore">Explore</h3>
-                <ul>
-                    @foreach ($navigation['primary'] as $item)
-                        <li><a href="{{ $item['href'] }}">{{ $item['label'] }}</a></li>
-                    @endforeach
-                </ul>
-            </nav>
-            <div class="kw-footer__row">
-                <h3>Connect</h3>
-                <ul>
-                    <li><a href="{{ $home['linkedin'] }}">LinkedIn <span aria-hidden="true">↗</span></a></li>
-                    <li><a href="{{ $home['github'] }}">GitHub <span aria-hidden="true">↗</span></a></li>
-                    <li><a href="{{ $navigation['contact']['href'] }}">Contact details</a></li>
-                </ul>
-            </div>
-            <div class="kw-footer__row">
-                <h3>Take away</h3>
-                <ul>
-                    <li><a href="/cv-international.pdf" download>CV in English (PDF) <span aria-hidden="true">↓</span></a></li>
-                    <li><a href="/cv-dach.pdf" download>CV in German (PDF) <span aria-hidden="true">↓</span></a></li>
-                    <li><a href="{{ $home['repoUrl'] }}/blob/main/LICENSE">MIT licence</a></li>
-                </ul>
+            <div class="kw-footer__rows">
+                <div class="kw-footer__row">
+                    <h3>Elsewhere</h3>
+                    <ul>
+                        <li><a href="{{ $home['linkedin'] }}">LinkedIn <span aria-hidden="true">↗</span></a></li>
+                        <li><a href="{{ $home['github'] }}">GitHub <span aria-hidden="true">↗</span></a></li>
+                    </ul>
+                </div>
+                <div class="kw-footer__row">
+                    <h3>CV as PDF</h3>
+                    <ul>
+                        <li><a href="/cv-international.pdf" download>English <span aria-hidden="true">↓</span></a></li>
+                        <li><a href="/cv-dach.pdf" download>German <span aria-hidden="true">↓</span></a></li>
+                    </ul>
+                </div>
             </div>
         </div>
         <div class="kw-footer__base">
@@ -57,7 +48,7 @@
                 </svg>
                 <span>Kharbout Works</span>
             </a>
-            <p>© 2026 Youssef Kharbout</p>
+            <p>© 2026 Youssef Kharbout · <a class="kw-footer__legal" href="{{ $home['repoUrl'] }}/blob/main/LICENSE">MIT licence</a></p>
             <a class="kw-footer__top" href="#page-top">Back to top <span aria-hidden="true">↑</span></a>
         </div>
         <p class="kw-footer__name" aria-hidden="true">Youssef <em>Kharbout</em></p>
