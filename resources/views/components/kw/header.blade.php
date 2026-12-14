@@ -1,5 +1,5 @@
 {{--
-    The Blueprint header: a floating bar with the brand, five links, the theme switch and Contact.
+    The Blueprint header: a floating bar with the brand, four links, the theme switch and Contact.
     src/components/kw/Header.astro renders the same markup for the static pages, and
     tests/Tall/application.spec.mjs compares the two. Behaviour (theme switch, drawer) lives in
     src/lib/kw/shell.ts.

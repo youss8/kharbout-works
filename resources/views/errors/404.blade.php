@@ -1,6 +1,6 @@
 {{--
     The page a reader reaches through an old or mistyped link. It keeps the shared shell (header,
-    footer, command palette), says what happened and offers the five destinations and search.
+    footer, command palette), says what happened and offers the four destinations and search.
 --}}
 @php
     $navigation = \Illuminate\Support\Facades\File::json(base_path('src/data/navigation.json'));
@@ -10,7 +10,7 @@
         <header class="kw-pagehead">
             <p class="kw-eyebrow">Error 404</p>
             <h1>This page isn’t here</h1>
-            <p class="kw-lead">The link may be out of date or mistyped. Search the site, or pick up from one of the five destinations below.</p>
+            <p class="kw-lead">The link may be out of date or mistyped. Search the site, or pick up from one of the four destinations below.</p>
             <div class="kw-cluster">
                 <button class="kw-btn kw-btn--primary" type="button" aria-haspopup="dialog" data-ask-open>Search the site</button>
                 <a class="kw-btn kw-btn--secondary" href="/">Go to the home page</a>

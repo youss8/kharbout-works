@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const tracking = '/systems/03-portfolio-kpi-engine/';
-const hr = '/systems/02-hr-lifecycle-crm/';
+const tracking = '/work/03-portfolio-kpi-engine/';
+const hr = '/work/02-hr-lifecycle-crm/';
 const demos = [
     ['KPI cockpit', tracking + '#kpi-cockpit', 'KPI performance and pooled ratios', '#modeling'],
     [
@@ -36,7 +36,7 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await average.press('Enter');
     await expect(result).toContainText('59.6%');
     await expect(average).toBeFocused();
-    await choices.getByRole('button', { name: 'HR workflows' }).press('Space');
+    await choices.getByRole('button', { name: 'Staff workflows' }).press('Space');
     await expect(result).toContainText('16h');
     const days = preview.getByRole('list', { name: 'Day-by-day quote' });
     await expect(days).toContainText('Holiday');
@@ -54,7 +54,7 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await expect(inspector.locator('.result-value')).toHaveText('59.6%');
 
     await page.goto('/workbench/');
-    await choices.getByRole('button', { name: 'HR workflows' }).click();
+    await choices.getByRole('button', { name: 'Staff workflows' }).click();
     await preview.getByRole('link', { name: 'Open leave approval desk' }).click();
     const leave = page.locator('#leave-engine');
     await expect(leave.locator('.hr-total')).toHaveText('Quoted hours · 16h');
@@ -63,16 +63,12 @@ test('the two Workbench previews match their full workflow results', async ({ pa
 });
 
 const fullName = 'Youssef Kharbout';
-const win = '200 OK · approved, version 2 · 1 audit event';
-const conflict = '409 Conflict · stale_version · state approved';
 const navLinks = [
-    ['Work', '/systems/'],
-    ['Proof', '/proof/'],
+    ['Work', '/work/'],
     ['Approach', '/approach/'],
     ['Toolbox', '/workbench/'],
     ['CV', '/cv/'],
 ];
-const proofTabs = ['Race-safe approval', 'Workflow regression', 'SQL you can trust', 'Stack parity'];
 
 const collectErrors = (page) => {
     const errors = [];
@@ -155,8 +151,6 @@ test('the home page plays the film in six scenes', async ({ page }) => {
     await expect(band.locator('.cine-key')).toHaveCount(2);
     await expect(page.locator('.cine-values')).toHaveCount(0);
     await expect(page.locator('#approach .cine-approach__head + .cine-approach__stack')).toHaveCount(1);
-    // The proof scene and its live race are gone from the home page; they live on /proof/.
-    await expect(page.locator('#proof, .cine-proof, [data-race]')).toHaveCount(0);
     await expect(page.locator('.cine-reach__grid > li')).toHaveCount(4);
     await expect(page.locator('#approach .cine-habit')).toHaveCount(6);
     await expect(page.locator('#contact').getByRole('link', { name: 'Contact me' })).toHaveAttribute(
@@ -164,7 +158,7 @@ test('the home page plays the film in six scenes', async ({ page }) => {
         /^mailto:/,
     );
     // The page before the film is gone.
-    await expect(page.locator('.kw-intro, .kw-stage, .kw-deck, .kw-playbook, .kw-picks, [data-compare]')).toHaveCount(0);
+    await expect(page.locator('.kw-intro, .kw-stage, .kw-playbook, .kw-picks, [data-compare]')).toHaveCount(0);
 
     const footer = page.locator('.kw-footer__name');
     await footer.scrollIntoViewIfNeeded();
@@ -173,7 +167,7 @@ test('the home page plays the film in six scenes', async ({ page }) => {
     expect(errors).toEqual([]);
 });
 
-test('the header carries five links, the theme switch and Contact, and nothing else', async ({
+test('the header carries four links, the theme switch and Contact, and nothing else', async ({
     page,
 }) => {
     await page.goto('/');
@@ -250,7 +244,6 @@ test('every internal link on the home page resolves', async ({ page, request }) 
 });
 
 for (const [path, heading] of [
-    ['/proof/', 'Run the code before you read the CV'],
     ['/approach/', 'What changes on a team when I join it'],
 ]) {
     test(`${path} loads with one headline and marks its header link`, async ({ page }) => {
@@ -269,27 +262,6 @@ for (const [path, heading] of [
         expect(errors).toEqual([]);
     });
 }
-
-test('the Proof page runs the same deck, consoles and race', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.goto('/proof/');
-    const deck = page.locator('.kw-deck');
-    const tabs = deck.getByRole('tab');
-    await expect(tabs).toHaveText(proofTabs);
-    await expect(deck.locator('.kw-deck__panel:not([hidden])')).toHaveCount(1);
-    await expect(deck.locator('#proof-race .kw-console__lines > li')).toHaveCount(7);
-    const race = deck.locator('[data-race]');
-    await race.getByRole('button', { name: 'Approve v1' }).first().click();
-    await expect(race.locator('[data-out="a"]')).toHaveText(win);
-    await race.getByRole('button', { name: 'Approve v1' }).last().click();
-    await expect(race.locator('[data-out="b"]')).toHaveText(conflict);
-    await tabs.nth(3).click();
-    await expect(deck.getByRole('tabpanel', { name: 'Stack parity' })).toBeVisible();
-    await expect(deck.locator('#proof-parity .kw-console__lines > li')).toHaveCount(5);
-    await expect(race).toBeHidden();
-    await expect(page.getByRole('link', { name: 'Open the source on GitHub' })).toBeVisible();
-    expect(errors).toEqual([]);
-});
 
 test('the Approach page lays the six practices out as a film strip', async ({ page }) => {
     const errors = collectErrors(page);
@@ -357,7 +329,7 @@ test('each of the six problems names the problem and how it is handled, with a d
         'Shipped is not finished',
         'The best code is the code I never had to write',
     ]);
-    await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/systems/');
+    await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/work/');
 });
 
 test('on a wide screen the reel of work is held and scrolling drives it sideways', async ({ page }) => {
@@ -416,7 +388,7 @@ test('the header stays on screen after scrolling down', async ({ page }) => {
         await expect(header).toHaveAttribute('data-scrolled', '');
         await expect(header).not.toHaveAttribute('data-hidden');
         await expect(bar).toBeInViewport({ ratio: 1 });
-        await expect(header.getByRole('link', { name: 'Proof', exact: true })).toBeVisible();
+        await expect(header.getByRole('link', { name: 'Approach', exact: true })).toBeVisible();
         // It takes clicks where it is drawn.
         const reachable = await bar.evaluate((el) => {
             const box = el.getBoundingClientRect();
@@ -524,7 +496,7 @@ test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
     await page.getByRole('link', { name: 'Scroll to explore Youssef' }).click();
     await expect(page).toHaveURL(/#thesis$/);
-    await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/systems/');
+    await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/work/');
 
     const contact = page.locator('.cine-contact');
     await expect(contact.getByRole('link', { name: 'Contact me' })).toHaveAttribute(
@@ -555,7 +527,7 @@ test('at 320px the Workbench preview remains usable in dark RTL', async ({ page 
     expect(Math.round(button.height)).toBeGreaterThanOrEqual(44);
     await compare.click();
     await expect(preview.getByRole('status')).toContainText('59.6%');
-    await preview.getByRole('button', { name: 'HR workflows' }).click();
+    await preview.getByRole('button', { name: 'Staff workflows' }).click();
     await preview.getByRole('button', { name: 'Morning only' }).click();
     await expect(preview.getByRole('status')).toContainText('8h');
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

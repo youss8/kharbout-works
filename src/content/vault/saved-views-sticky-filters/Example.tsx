@@ -47,10 +47,10 @@ export default function Example() {
                     <select
                         value={m.role}
                         onChange={(e) =>
-                            m.changeRole(e.target.value === 'Employee' ? 'Employee' : 'Regional HR')
+                            m.changeRole(e.target.value === 'Employee' ? 'Employee' : 'Regional Personnel')
                         }
                     >
-                        <option>Regional HR</option>
+                        <option>Regional Personnel</option>
                         <option>Employee</option>
                     </select>
                 </label>

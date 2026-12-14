@@ -18,7 +18,7 @@ return static function (array $snapshot): void {
             throw new RuntimeException("Saved views: $why");
         }
     };
-    $step(null, [], ['role' => 'Regional HR']);
+    $step(null, [], ['role' => 'Regional Personnel']);
     $step('applyRegion', ['North']);
     $step('applyFilters', [['Restricted']]);
     $html = $step('saveView', [], ['name' => 'Restricted work'])['html'];
@@ -27,9 +27,9 @@ return static function (array $snapshot): void {
     $assert(! str_contains($html, 'Restricted work') && str_contains($html, 'Removed filters'), 'cross-role view or stale filter visible');
     $step('applyRegion', ['East']);
     $step('saveView', [], ['name' => 'East view']);
-    $html = $step(null, [], ['role' => 'Regional HR'])['html'];
+    $html = $step(null, [], ['role' => 'Regional Personnel'])['html'];
     $assert(str_contains($html, 'Restricted work') && ! str_contains($html, 'East view'), 'role scope lost on return');
-    $id = hash('sha256', 'Regional HR|Restricted work');
+    $id = hash('sha256', 'Regional Personnel|Restricted work');
     $step('applyView', [$id]);
     $assert($snapshot['data']['region'] === 'North' && $snapshot['data']['status'][0] === ['Restricted'], 'restored filter state incorrect');
     $step('deleteView', [$id]);

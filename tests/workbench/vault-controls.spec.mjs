@@ -38,7 +38,7 @@ for (const engine of ['alpine', 'react']) {
             await expect(page.getByRole('status')).toContainText('Removed filters');
             await expect(page.locator('tbody tr')).toHaveCount(3);
             await expect(page.getByRole('button', { name: 'Delete view' })).toHaveCount(0);
-            await page.getByLabel('Active role').selectOption('Regional HR');
+            await page.getByLabel('Active role').selectOption('Regional Personnel');
             await page.getByRole('button', { name: 'Delete view' }).click();
             await expect(page.getByRole('button', { name: 'Apply', exact: true })).toHaveCount(0);
         });

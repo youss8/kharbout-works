@@ -23,7 +23,7 @@ run('saved-views-sticky-filters', async ({ page, role, status }) => {
     await expect(page.locator('tbody')).toContainText('Ending');
     await page.getByLabel('View name').fill('Ending this quarter');
     await role('Save view').click();
-    await expect(page.getByText(/Ending this quarter · Regional HR/)).toBeVisible();
+    await expect(page.getByText(/Ending this quarter · Regional Personnel/)).toBeVisible();
     await role('Delete view').click();
     await expect(role('Delete view')).toHaveCount(0);
 });
@@ -50,7 +50,7 @@ run('fail-closed-role-drawer', async ({ page, role, status }) => {
     await role('Staff 088').click();
     await expect(page.getByRole('alert')).toContainText('Record unavailable');
     await expect(page.getByText('Site coordination')).toHaveCount(0);
-    await page.getByLabel('Active role').selectOption('Regional HR');
+    await page.getByLabel('Active role').selectOption('Regional Personnel');
     await expect(page.getByText('Restricted contract review')).toBeVisible();
     await role('Open missing record').click();
     await expect(page.getByRole('alert')).toBeVisible();

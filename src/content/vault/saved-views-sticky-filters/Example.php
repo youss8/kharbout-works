@@ -31,19 +31,19 @@ class SavedRegisterViews extends Component
 
     public function allowed(): array
     {
-        return $this->role === 'Regional HR' && Gate::allows('vault.regional-hr') ? ['Current', 'Ending', 'Restricted'] : ['Current', 'Ending'];
+        return $this->role === 'Regional Personnel' && Gate::allows('vault.regional-hr') ? ['Current', 'Ending', 'Restricted'] : ['Current', 'Ending'];
     }
 
     public function mount(): void
     {
-        $this->role = Gate::allows('vault.regional-hr') ? 'Regional HR' : 'Employee';
+        $this->role = Gate::allows('vault.regional-hr') ? 'Regional Personnel' : 'Employee';
         $this->restoreTable(session('example.register.filters.'.$this->role, []));
     }
 
     public function updatedRole(): void
     {
-        $this->validate(['role' => 'in:Regional HR,Employee']);
-        if ($this->role === 'Regional HR' && ! Gate::allows('vault.regional-hr')) {
+        $this->validate(['role' => 'in:Regional Personnel,Employee']);
+        if ($this->role === 'Regional Personnel' && ! Gate::allows('vault.regional-hr')) {
             $this->role = 'Employee';
         }
         $current = $this->tableState();

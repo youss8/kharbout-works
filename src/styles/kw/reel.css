@@ -108,9 +108,9 @@
     pointer-events: none;
     user-select: none;
 }
-/* Where the page sits in the run of five: "02 / 05". */
+/* Where the page sits in the run of four: "02 / 04". */
 .kw-pagehead[data-reel-no]:not(.kw-pagehead--compact)::after {
-    content: attr(data-reel-no) ' / 05';
+    content: attr(data-reel-no) ' / 04';
     position: absolute;
     inset-block-end: clamp(2.5rem, 6vh, 4rem);
     inset-inline-end: 0;

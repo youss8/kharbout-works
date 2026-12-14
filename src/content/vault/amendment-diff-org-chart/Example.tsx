@@ -47,7 +47,7 @@ export default function Example() {
                             }}
                         >
                             <option>Coordinator</option>
-                            <option>HR manager</option>
+                            <option>Personnel manager</option>
                         </select>
                     </label>
                     <div className="kit-row">

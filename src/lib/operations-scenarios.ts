@@ -62,7 +62,7 @@ export const timesheetActions = [
     { key: 'confirm', label: 'Confirm as employee' },
     { key: 'self', label: 'Try approving your own timesheet' },
     { key: 'approve', label: 'Approve as a different manager' },
-    { key: 'lock', label: 'Lock the month as HR' },
+    { key: 'lock', label: 'Lock the month as Personnel' },
 ] as const;
 
 export function timesheetStep(search: string) {

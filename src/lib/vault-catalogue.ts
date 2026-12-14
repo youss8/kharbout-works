@@ -13,7 +13,7 @@ export const tierLabels: Record<Tier, string> = {
 /** The three extraction lists the kits cite (README, “Vault catalogue”). */
 export const systemNames: Record<System, string> = {
     'SYS-01': 'IT Helpdesk',
-    'SYS-02': 'pre-RMS HR',
+    'SYS-02': 'the staff platform',
     'SYS-03': 'Project Tracking',
     'Cross-System': 'Cross-system',
 };

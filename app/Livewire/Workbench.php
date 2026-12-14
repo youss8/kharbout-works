@@ -24,19 +24,19 @@ final class Workbench extends Component
             'reading' => 'pooled',
             'controls' => 'Rollup method',
             'links' => [
-                'Open KPI cockpit' => '/systems/03-portfolio-kpi-engine/#kpi-cockpit',
-                'Funding flow' => '/systems/03-portfolio-kpi-engine/#funding-flow',
+                'Open KPI cockpit' => '/work/03-portfolio-kpi-engine/#kpi-cockpit',
+                'Funding flow' => '/work/03-portfolio-kpi-engine/#funding-flow',
             ],
         ],
         'leave' => [
-            'label' => 'HR workflows',
+            'label' => 'Staff workflows',
             'title' => 'Leave quote by calendar day',
             'description' => 'Price a 23–26 December 2026 request using the site’s workweek and holiday calendar.',
             'reading' => 'full',
             'controls' => 'Part of day',
             'links' => [
-                'Open leave approval desk' => '/systems/02-hr-lifecycle-crm/#leave-engine',
-                'Attendance and contracts' => '/systems/02-hr-lifecycle-crm/#attendance-amend',
+                'Open leave approval desk' => '/work/02-hr-lifecycle-crm/#leave-engine',
+                'Attendance and contracts' => '/work/02-hr-lifecycle-crm/#attendance-amend',
             ],
         ],
         'telemetry' => [
@@ -46,8 +46,8 @@ final class Workbench extends Component
             'reading' => 'e1',
             'controls' => 'Device',
             'links' => [
-                'Estate monitor' => '/systems/01-it-ops-helpdesk/#estate-overview',
-                'Service desk' => '/systems/01-it-ops-helpdesk/#service-desk',
+                'Estate monitor' => '/work/01-it-ops-helpdesk/#estate-overview',
+                'Service desk' => '/work/01-it-ops-helpdesk/#service-desk',
             ],
         ],
     ];

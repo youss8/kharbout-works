@@ -18,7 +18,7 @@
         @endforeach
     </div>
     @if($tab==='Contract')
-        <label>Demo viewer<select wire:model.live="viewer"><option>Coordinator</option><option>HR manager</option></select></label>
+        <label>Demo viewer<select wire:model.live="viewer"><option>Coordinator</option><option>Personnel manager</option></select></label>
         <div class="kit-row">
             <button wire:click="switchTerms" @disabled(!$signed)>Live terms</button>
             <button wire:click="switchTerms" @disabled($signed)>asSigned() original</button>

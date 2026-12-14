@@ -2,12 +2,12 @@
     <label
         >Active role<select :value="role" @change="switchRole($event.target.value)">
             <option>Platform Admin</option>
-            <option>HR Manager</option>
+            <option>Personnel Manager</option>
         </select></label
     >
     <form class="kit-panel" @submit.prevent="save">
         <label>Job title<input required x-model="form.title" /></label>
-        <template x-if="role==='HR Manager'"
+        <template x-if="role==='Personnel Manager'"
             ><label
                 >Monthly pay<input
                     required
@@ -16,7 +16,7 @@
                     step=".01"
                     x-model.number="form.pay" /></label
         ></template>
-        <template x-if="role!=='HR Manager'"
+        <template x-if="role!=='Personnel Manager'"
             ><p class="kit-cell">
                 🔒 Pay is withheld for this role. Saving preserves the stored amount.
             </p></template

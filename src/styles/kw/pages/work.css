@@ -1,0 +1,1350 @@
+/*
+ * The Work page (src/pages/work/index.astro). Four scenes, in order:
+ *
+ *   1. .wk-run    the posters: the title, then one full-screen poster per project. The next
+ *                 poster waits as a small card in the corner of the one on stage, and scrolling
+ *                 opens it until it fills the screen (M29).
+ *   2. .wk-cut    the breakdown: one project at a time, its hardest problems and what was built.
+ *   3. .wk-tally  the tally: his own commits per codebase, each name set as large as its count.
+ *   4. .wk-play   the screening: three problems, each with the real screens of its two demos.
+ *
+ * The page's own script marks the poster on stage (.is-on), the one opening (.is-next) and how
+ * far it has opened (--g, 0 to 1), and sets data-step on .wk-run (0 the title, 1 to 10).
+ * Every rule outside `.kw-scrub` is the resting layout: with scripts off, with reduced motion, on
+ * a phone or on a short screen the posters are ten scenes in the page, top to bottom.
+ */
+
+/* ---------- 0. Shared by the scenes ---------- */
+.wk-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.wk-eyebrow::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+.wk-eyebrow span {
+    color: var(--kw-ink-3);
+}
+.wk-label {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+/* The head of a scene under the posters: the title on the leading side, its sentence beside it. */
+.wk-head {
+    display: grid;
+    gap: var(--kw-s5);
+}
+.wk-head > div {
+    display: grid;
+    gap: var(--kw-s3);
+    align-content: end;
+}
+.wk-head h2 {
+    max-inline-size: 18ch;
+    font: 700 clamp(2.25rem, 1.2rem + 4.2vw, 5rem) / 0.96 var(--kw-font-display);
+    font-stretch: 82%;
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.wk-head p:not(.wk-eyebrow) {
+    max-inline-size: 60ch;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-lg);
+    line-height: 1.45;
+}
+@media (min-width: 1024px) {
+    .wk-head {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        column-gap: var(--kw-s8);
+        align-items: end;
+    }
+}
+
+/* ---------- 1. The posters ---------- */
+.wk-run {
+    /* The waiting card's size, as a share of the stage. */
+    --wk-s0: 0.2;
+    position: relative;
+}
+.wk-poster {
+    position: relative;
+    overflow: clip;
+    background: var(--kw-paper);
+    color: var(--kw-ink);
+}
+/* A poster on the ink floor borrows the band's tokens and nothing else of it. */
+.wk-poster.kw-band {
+    padding-block: 0;
+}
+.wk-poster__in {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kw-s7);
+    padding: clamp(3.5rem, 9vw, 6rem) var(--kw-edge);
+}
+.wk-poster--title .wk-poster__in {
+    padding-block-start: clamp(2rem, 5vw, 4rem);
+}
+
+/* The title poster: the page's h1, and the ten projects as an index. */
+.wk-title {
+    display: grid;
+    gap: var(--kw-s5);
+    align-content: center;
+    justify-items: start;
+}
+.wk-title h1 {
+    font: 800 clamp(3rem, 1rem + 8.4vw, 9.5rem) / 0.9 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+}
+@media (min-width: 640px) {
+    .wk-title h1 .kw-mark,
+    .wk-title__end {
+        white-space: nowrap;
+    }
+}
+.wk-title__lead {
+    max-inline-size: 52ch;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-lg);
+    line-height: 1.45;
+}
+.wk-title__cue {
+    display: none;
+}
+.wk-index ol {
+    display: grid;
+    border-block-start: 1px solid var(--kw-line-strong);
+}
+.wk-index a {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    gap: var(--kw-s3);
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: var(--kw-s2);
+    border-block-end: 1px solid var(--kw-line);
+    color: var(--kw-ink);
+    font-weight: 600;
+    line-height: 1.25;
+    text-decoration: none;
+}
+.wk-index b,
+.wk-index i {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+}
+.wk-index__key {
+    display: none;
+}
+/* Which of the four TALL layers he built in a project: T, A, L, L. */
+.wk-tall {
+    display: flex;
+    gap: 0.4em;
+    font-style: normal;
+}
+.wk-tall em {
+    color: var(--kw-line-strong);
+    font-style: normal;
+}
+.wk-tall em.is-on {
+    color: var(--kw-ink);
+    font-weight: 600;
+}
+.wk-index span {
+    transition: transform var(--kw-base) var(--kw-ease);
+}
+.wk-index a:hover span,
+.wk-index a:focus-visible span {
+    transform: translateX(0.5rem);
+}
+.wk-index a:hover b,
+.wk-index a:focus-visible b {
+    color: var(--kw-signal-strong);
+}
+@media (min-width: 640px) {
+    .wk-index__key {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--kw-s4);
+        padding-block-end: var(--kw-s2);
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+    }
+}
+
+.wk-poster__copy,
+.wk-poster__show {
+    position: relative;
+    display: grid;
+    gap: var(--kw-s5);
+    align-content: center;
+    min-inline-size: 0;
+}
+.wk-poster__copy {
+    justify-items: start;
+}
+.wk-poster__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s2) var(--kw-s4);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.wk-poster__meta span:first-child {
+    color: var(--kw-signal-strong);
+}
+.wk-poster h2 {
+    max-inline-size: 15em;
+    font: 700 clamp(2.25rem, 1.3rem + 4vw, 5.25rem) / 0.96 var(--kw-font-display);
+    font-stretch: 80%;
+    font-variation-settings: 'wdth' 80;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.wk-poster__line {
+    max-inline-size: 56ch;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-lg);
+    line-height: 1.4;
+}
+/* His part, the layers he built, and what it changed. */
+.wk-poster__part {
+    display: grid;
+    gap: var(--kw-s1);
+    max-inline-size: 60ch;
+}
+.wk-poster__part p:last-child {
+    font-weight: 600;
+    line-height: 1.4;
+}
+.wk-layers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s2);
+}
+.wk-layers li {
+    display: inline-flex;
+    gap: var(--kw-s2);
+    align-items: baseline;
+    min-height: 1.75rem;
+    padding: 0.2rem 0.65rem;
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-pill);
+    font-size: var(--kw-text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+}
+.wk-layers b {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.wk-layers li.is-tall {
+    border-color: var(--kw-ink);
+}
+.wk-layers li.is-tall b {
+    color: var(--kw-signal-strong);
+}
+.wk-poster__effect {
+    display: grid;
+    gap: var(--kw-s1);
+    max-inline-size: 60ch;
+    padding-inline-start: var(--kw-s4);
+    border-inline-start: 1px solid var(--kw-signal);
+}
+.wk-poster__before {
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+    line-height: 1.4;
+}
+.wk-poster__after {
+    font-weight: 700;
+    line-height: 1.35;
+}
+.wk-poster__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s3) var(--kw-s5);
+    align-items: center;
+}
+.wk-poster__foot {
+    display: none;
+}
+
+/* The project's real screen. */
+.wk-shot {
+    display: grid;
+    gap: var(--kw-s2);
+    inline-size: 100%;
+}
+.wk-shot__frame {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+    box-shadow: var(--kw-shadow-2);
+}
+.wk-shot__frame img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+.wk-shot--phone {
+    inline-size: min(100%, 15rem);
+}
+.wk-shot--phone .wk-shot__frame {
+    aspect-ratio: 600 / 1298;
+    border-radius: 1.75rem;
+}
+.wk-shot figcaption {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s2);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+}
+.wk-shot figcaption::before {
+    content: '';
+    flex: none;
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: var(--kw-signal);
+}
+
+/* The counted figures: a strip under a screen, or the poster's picture where there is no screen. */
+.wk-figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--kw-s4);
+}
+.wk-figs > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--kw-s1);
+    justify-content: flex-end;
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line-strong);
+}
+.wk-figs dt {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.wk-figs dd {
+    font: 700 var(--kw-text-xl) / 1 var(--kw-font-display);
+    font-stretch: 80%;
+    font-variation-settings: 'wdth' 80;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+}
+.wk-figs small {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0;
+}
+.wk-run__next {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .wk-poster__in {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+        column-gap: clamp(2rem, 4vw, 5rem);
+        align-items: center;
+    }
+    .wk-poster--title .wk-poster__in {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+}
+
+/* The stage: from 1024px wide and 640px tall, with motion allowed. */
+@media (min-width: 1024px) and (min-height: 640px) {
+    .kw-scrub .wk-run {
+        --wk-step: 90svh;
+        height: calc((var(--n) + 0.6) * var(--wk-step) + 100svh);
+        /* The stage runs under the floating header, so a poster is the whole screen. */
+        margin-block-start: -5.5rem;
+    }
+    .kw-scrub .wk-run__stage {
+        position: sticky;
+        inset-block-start: 0;
+        height: 100svh;
+        overflow: clip;
+        background: var(--kw-sunken);
+    }
+    .kw-scrub .wk-poster {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+    /* Before the script's first frame the title stands, so the stage is never empty. */
+    .kw-scrub .wk-run:not([data-step]) .wk-poster--title {
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .kw-scrub .wk-poster__in {
+        grid-template-rows: minmax(0, 1fr);
+        height: 100%;
+        padding: 6.25rem var(--kw-edge) 1.75rem;
+    }
+    /* The poster on stage. As the next one opens (--r) it sinks back a little. */
+    .kw-scrub .wk-poster.is-on {
+        opacity: 1;
+        pointer-events: auto;
+        transform-origin: 50% 45%;
+        transform: scale(calc(1 - 0.06 * var(--r, 0)));
+        border-radius: calc(1.75rem * var(--r, 0));
+    }
+    /* The waiting card: the whole next poster at a fifth of its size, standing in the corner.
+       --g opens it: it grows from that corner until it is the stage. */
+    .kw-scrub .wk-poster.is-next {
+        --k: calc(1 - var(--g, 0));
+        --s: calc(var(--wk-s0) + (1 - var(--wk-s0)) * var(--g, 0));
+        z-index: 2;
+        opacity: 1;
+        transform-origin: 100% 100%;
+        transform: translate(calc(var(--kw-edge) * -1 * var(--k)), calc(-1.75rem * var(--k)))
+            scale(var(--s));
+        border-radius: calc(var(--kw-r-lg) * var(--k) / var(--s));
+        box-shadow:
+            0 calc(1.5rem / var(--s)) calc(3.75rem / var(--s)) calc(-0.75rem / var(--s))
+                color-mix(in srgb, var(--kw0-ink) 38%, transparent),
+            0 0 0 calc(1px / var(--s)) color-mix(in srgb, var(--kw0-ink) 22%, transparent);
+    }
+    /* On arrival the first card slides into its corner. */
+    .kw-scrub .wk-run:not(.is-live) .wk-poster.is-next {
+        opacity: 0;
+    }
+    .kw-scrub .wk-run.is-live[data-step='0'] .wk-poster.is-next {
+        animation: wk-dock 900ms var(--kw-ease-out) 500ms backwards;
+    }
+    /* One control over the waiting card. */
+    .kw-scrub .wk-run__next {
+        position: absolute;
+        z-index: 3;
+        inset-block-end: 1.75rem;
+        inset-inline-end: var(--kw-edge);
+        display: block;
+        inline-size: calc(var(--wk-s0) * 100%);
+        block-size: calc(var(--wk-s0) * 100svh);
+        border: 0;
+        border-radius: var(--kw-r-lg);
+        background: none;
+        cursor: pointer;
+    }
+    .kw-scrub .wk-run[data-step='10'] .wk-run__next {
+        display: none;
+    }
+
+    /* Sizes follow the screen's width and height together, so a poster fills one screen exactly. */
+    .kw-scrub .wk-title {
+        gap: clamp(1rem, 2.6svh, 1.75rem);
+    }
+    .kw-scrub .wk-title h1 {
+        font-size: clamp(3rem, min(7.4vw, 14.5svh), 9rem);
+    }
+    .kw-scrub .wk-title__cue {
+        display: flex;
+        align-items: center;
+        gap: var(--kw-s3);
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .kw-scrub .wk-title__cue i {
+        width: 1px;
+        height: 2.25rem;
+        background: var(--kw-signal);
+        transform-origin: 50% 0;
+        animation: wk-cue 2.2s var(--kw-ease) infinite;
+    }
+    .kw-scrub .wk-index,
+    .kw-scrub .wk-poster__show {
+        /* Room for the waiting card under the column. */
+        padding-block-end: calc(var(--wk-s0) * 100svh + 1.5rem);
+    }
+    .kw-scrub .wk-poster--last .wk-poster__show {
+        padding-block-end: 2.5rem;
+    }
+    .kw-scrub .wk-index {
+        align-self: center;
+    }
+    .kw-scrub .wk-index a {
+        min-height: max(2.75rem, min(3.25rem, 5.2svh));
+    }
+    .kw-scrub .wk-poster__copy {
+        gap: clamp(0.75rem, 2.3svh, 1.5rem);
+        padding-block-end: 2.5rem;
+    }
+    .kw-scrub .wk-poster__show {
+        gap: clamp(0.75rem, 2.3svh, 1.5rem);
+    }
+    .kw-scrub .wk-poster h2 {
+        font-size: clamp(2.25rem, min(4.7vw, 8.4svh), 5.5rem);
+    }
+    .kw-scrub .wk-poster__line {
+        font-size: clamp(1.0625rem, 2.2svh, 1.25rem);
+    }
+    .kw-scrub .wk-poster__part p:last-child,
+    .kw-scrub .wk-poster__after {
+        font-size: clamp(0.9375rem, 1.9svh, 1.0625rem);
+    }
+    .kw-scrub .wk-layers li {
+        font-size: clamp(0.75rem, 1.6svh, 0.875rem);
+    }
+    /* The screen stands behind and above the code, which overlaps its lower part. */
+    .kw-scrub .wk-collage .wk-shot {
+        inline-size: 72%;
+        justify-self: end;
+    }
+    .kw-scrub .wk-collage .wk-shot figcaption {
+        display: none;
+    }
+    .kw-scrub .wk-collage .wk-shot + .wk-code {
+        margin-block-start: -30%;
+    }
+    .kw-scrub .wk-collage .wk-shot--phone {
+        inline-size: 27%;
+    }
+    .kw-scrub .wk-collage .wk-shot--phone + .wk-code {
+        margin-block-start: -40%;
+    }
+    .kw-scrub .wk-poster .wk-code pre {
+        max-block-size: calc(13 * 1.6em + 2 * var(--kw-s3));
+        padding-block: var(--kw-s3);
+        overflow: hidden;
+        font-size: clamp(0.66rem, 1.5svh, 0.78rem);
+    }
+    /* While its poster holds, a tall capture is read from the top down. */
+    .kw-scrub .wk-shot:not(.wk-shot--phone, .wk-shot--still) img {
+        transform: translateY(calc(var(--h, 0) * -28%));
+    }
+    /* A poster's foot: where it is in the run, and what waits in the corner. */
+    .kw-scrub .wk-poster__foot {
+        position: absolute;
+        inset-block-end: 1.75rem;
+        inset-inline: var(--kw-edge) calc(var(--kw-edge) + var(--wk-s0) * 100% + var(--kw-s5));
+        display: flex;
+        gap: var(--kw-s5);
+        align-items: center;
+        justify-content: space-between;
+        color: var(--kw-ink-3);
+        font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+    .kw-scrub .wk-poster--last .wk-poster__foot {
+        inset-inline-end: var(--kw-edge);
+    }
+    .kw-scrub .wk-poster__ticks {
+        display: flex;
+        gap: var(--kw-s1);
+    }
+    .kw-scrub .wk-poster__ticks i {
+        width: 1.5rem;
+        height: 1px;
+        background: var(--kw-line-strong);
+    }
+    .kw-scrub .wk-poster__ticks i.is-done {
+        background: var(--kw-ink);
+    }
+    .kw-scrub .wk-poster__ticks i.is-at {
+        height: 3px;
+        background: var(--kw-signal);
+    }
+    .kw-scrub .wk-poster__next {
+        margin-inline-start: auto;
+        text-align: end;
+    }
+    .kw-scrub .wk-poster__next b {
+        color: var(--kw-signal-strong);
+        font-weight: 500;
+    }
+}
+/* On a short stage the index stands in two columns. */
+@media (min-width: 1024px) and (min-height: 640px) and (max-height: 859px) {
+    .kw-scrub .wk-index ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: var(--kw-s5);
+    }
+    .kw-scrub .wk-index__key,
+    .kw-scrub .wk-poster__line,
+    .kw-scrub .wk-poster__before,
+    .kw-scrub .wk-collage .wk-shot,
+    .kw-scrub .wk-poster .wk-code__file {
+        display: none;
+    }
+    .kw-scrub .wk-collage .wk-shot + .wk-code {
+        margin-block-start: 0;
+    }
+    .kw-scrub .wk-poster .wk-code pre {
+        max-block-size: calc(10 * 1.6em + 2 * var(--kw-s3));
+    }
+}
+@keyframes wk-dock {
+    from {
+        opacity: 0;
+        translate: 0 3rem;
+    }
+}
+@keyframes wk-cue {
+    0% {
+        transform: scaleY(0);
+    }
+    45%,
+    60% {
+        transform: scaleY(1);
+        transform-origin: 50% 0;
+    }
+    61% {
+        transform-origin: 50% 100%;
+    }
+    100% {
+        transform: scaleY(0);
+        transform-origin: 50% 100%;
+    }
+}
+
+/* The poster's picture: his code, with the project's screen behind it where there is one. */
+.wk-collage {
+    display: grid;
+    gap: var(--kw-s4);
+    min-inline-size: 0;
+}
+.wk-collage .wk-code {
+    position: relative;
+}
+/* A window of his own code. Always dark, on either floor and in either theme. */
+.wk-code {
+    display: grid;
+    min-inline-size: 0;
+    overflow: hidden;
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-sunken);
+    color: var(--kw-ink);
+    box-shadow: var(--kw-shadow-2);
+}
+.wk-code__bar {
+    display: flex;
+    gap: var(--kw-s3);
+    align-items: baseline;
+    min-inline-size: 0;
+    padding: var(--kw-s3) var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line);
+    font-size: var(--kw-text-sm);
+    line-height: 1.3;
+}
+.wk-code__bar b {
+    flex: none;
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.wk-code__bar span {
+    min-inline-size: 0;
+    font-weight: 600;
+}
+.wk-code pre {
+    margin: 0;
+    padding: var(--kw-s4);
+    overflow-x: auto;
+    font: 400 0.8125rem / 1.6 var(--kw-font-mono);
+    tab-size: 2;
+}
+.wk-code__file {
+    padding: var(--kw-s2) var(--kw-s4);
+    border-block-start: 1px solid var(--kw-line);
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    overflow-wrap: anywhere;
+}
+.wk-code__note {
+    padding: 0 var(--kw-s4) var(--kw-s4);
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+    line-height: 1.5;
+}
+.wk-code--full {
+    align-content: start;
+    box-shadow: var(--kw-shadow-1);
+}
+
+/* ---------- 2. The stack map ---------- */
+.wk-map > .kw-wrap {
+    display: grid;
+    gap: var(--kw-s7);
+}
+/* Positioned, so the hidden labels of empty cells scroll with the table and never widen the page. */
+.wk-map__scroll {
+    position: relative;
+}
+.wk-map__table {
+    inline-size: 100%;
+    min-inline-size: 66rem;
+    border-collapse: separate;
+    border-spacing: 0.25rem;
+    table-layout: fixed;
+    font-size: var(--kw-text-xs);
+    line-height: 1.25;
+}
+.wk-map__table th {
+    padding: var(--kw-s2);
+    font-weight: 500;
+    text-align: start;
+    vertical-align: bottom;
+}
+.wk-map__table thead th {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.3 var(--kw-font-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+.wk-map__table thead th.is-tall {
+    color: var(--kw-ink);
+}
+.wk-map__corner {
+    inline-size: 17rem;
+}
+.wk-map__table .wk-map__group {
+    border-block-end: 1px solid var(--kw-line-strong);
+}
+.wk-map__table .wk-map__group--tall {
+    border-block-end-color: var(--kw-signal);
+    color: var(--kw-signal-strong);
+}
+.wk-map__table tbody th {
+    padding-inline-start: 0;
+    vertical-align: middle;
+}
+.wk-map__table tbody a {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr);
+    gap: var(--kw-s2);
+    align-items: baseline;
+    min-height: 2.75rem;
+    align-content: center;
+    color: var(--kw-ink);
+    font-size: var(--kw-text-sm);
+    font-weight: 600;
+    text-decoration: none;
+}
+.wk-map__table tbody a b {
+    color: var(--kw-ink-3);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+}
+.wk-map__table tbody a:hover span,
+.wk-map__table tbody a:focus-visible span {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+.wk-map__table tbody td {
+    block-size: 3.5rem;
+    padding: var(--kw-s2);
+    border-radius: var(--kw-r-sm);
+    box-shadow: inset 0 0 0 1px var(--kw-line);
+    vertical-align: middle;
+}
+.wk-map__table tbody td.is-on {
+    background: var(--kw-sunken);
+    box-shadow: none;
+    color: var(--kw-ink);
+    font-weight: 600;
+}
+.wk-map__table tbody td.is-on.is-tall {
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+}
+.wk-map__table tbody tr:hover td.is-on:not(.is-tall) {
+    box-shadow: inset 0 0 0 1px var(--kw-ink);
+}
+.wk-map__table tfoot th,
+.wk-map__table tfoot td {
+    padding: var(--kw-s3) var(--kw-s2) 0;
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    vertical-align: baseline;
+}
+.wk-map__table tfoot b {
+    color: var(--kw-ink);
+    font: 800 var(--kw-text-xl) / 1 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+}
+
+/* ---------- 3. The project file ---------- */
+.wk-cut {
+    padding-block: var(--kw-section);
+    background: var(--kw-sunken);
+}
+.wk-cut > .kw-wrap {
+    display: grid;
+    gap: var(--kw-s7);
+}
+/* The ten projects as ten numbered keys. Without scripts every project is listed, so no keys. */
+.wk-cut__tabs {
+    display: none;
+}
+.kw-js .wk-cut__tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--kw-s2);
+}
+.wk-cut__tabs [role='tab'] {
+    position: relative;
+    display: grid;
+    gap: var(--kw-s1);
+    align-content: start;
+    justify-items: start;
+    min-height: 3.5rem;
+    padding: var(--kw-s3);
+    border: 1px solid var(--kw-control);
+    border-radius: var(--kw-r-md);
+    background: none;
+    color: var(--kw-ink-2);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+    transition:
+        background-color var(--kw-base) var(--kw-ease),
+        color var(--kw-base) var(--kw-ease),
+        border-color var(--kw-base) var(--kw-ease);
+}
+.wk-cut__tabs b {
+    font: 800 var(--kw-text-xl) / 1 var(--kw-font-display);
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-variant-numeric: tabular-nums;
+}
+.wk-cut__tabs span {
+    display: none;
+    font-size: var(--kw-text-xs);
+    font-weight: 600;
+    line-height: 1.25;
+}
+.wk-cut__tabs [role='tab']:hover {
+    border-color: var(--kw-ink);
+    color: var(--kw-ink);
+}
+.wk-cut__tabs [role='tab'][aria-selected='true'] {
+    border-color: var(--kw-action);
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+}
+.wk-cut__tabs [role='tab'][aria-selected='true']::after {
+    content: '';
+    position: absolute;
+    inset-inline: var(--kw-s3);
+    inset-block-end: 0.375rem;
+    height: 3px;
+    background: var(--kw-signal-on-action);
+}
+.wk-cut__panels {
+    display: grid;
+    gap: var(--kw-s8);
+}
+.wk-cut__panel {
+    display: grid;
+    gap: var(--kw-s6);
+    scroll-margin-block-start: 6.5rem;
+}
+.kw-js .wk-cut__panel:not([hidden]) {
+    animation: wk-cut-in 600ms var(--kw-ease-out) both;
+}
+.wk-cut__who {
+    display: grid;
+    gap: var(--kw-s5);
+    align-items: end;
+}
+.wk-cut__no {
+    color: var(--kw-sunken);
+    font: 800 clamp(5rem, 2rem + 11vw, 11rem) / 0.8 var(--kw-font-display);
+    font-stretch: 76%;
+    font-variation-settings: 'wdth' 76;
+    font-variant-numeric: tabular-nums;
+    -webkit-text-stroke: 2px var(--kw-signal-strong);
+    paint-order: stroke fill;
+}
+.wk-cut__name {
+    display: grid;
+    gap: var(--kw-s3);
+}
+.wk-cut__name h3 {
+    max-inline-size: 20ch;
+    font: 700 var(--kw-text-2xl) / 1.02 var(--kw-font-display);
+    font-stretch: 82%;
+    font-variation-settings: 'wdth' 82;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+.wk-cut__role {
+    max-inline-size: 60ch;
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+}
+.wk-cut__role strong {
+    color: var(--kw-ink);
+}
+.wk-cut__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s2);
+}
+.wk-cut__tags .kw-tag {
+    background: var(--kw-surface);
+}
+.wk-cut__figures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--kw-s4) var(--kw-s5);
+}
+.wk-cut__figures > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: var(--kw-s1);
+    justify-content: flex-end;
+    padding-block-start: var(--kw-s3);
+    border-block-start: 1px solid var(--kw-line-strong);
+}
+.wk-cut__figures dt {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.wk-cut__figures dd {
+    font: 500 var(--kw-text-md) / 1.2 var(--kw-font-mono);
+    font-variant-numeric: tabular-nums;
+}
+.wk-cut__part {
+    max-inline-size: 56ch;
+    font-size: var(--kw-text-lg);
+    font-weight: 600;
+    line-height: 1.4;
+}
+.wk-cut__sec {
+    display: grid;
+    gap: var(--kw-s4);
+}
+.wk-cut__h {
+    display: flex;
+    align-items: center;
+    gap: var(--kw-s3);
+    color: var(--kw-signal-strong);
+    font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.wk-cut__h::before {
+    content: '';
+    flex: none;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+}
+/* What he built, one ruled row per layer. */
+.wk-did {
+    display: grid;
+    border-block-start: 1px solid var(--kw-ink);
+}
+.wk-did li {
+    display: grid;
+    gap: var(--kw-s1) var(--kw-s6);
+    padding-block: var(--kw-s4);
+    border-block-end: 1px solid var(--kw-line-strong);
+}
+.wk-did b {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-xs) / 1.6 var(--kw-font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+.wk-did li.is-tall b {
+    color: var(--kw-signal-strong);
+}
+.wk-did strong {
+    font: 700 var(--kw-text-lg) / 1.2 var(--kw-font-display);
+    font-stretch: 84%;
+    font-variation-settings: 'wdth' 84;
+}
+.wk-did span {
+    max-inline-size: 68ch;
+    line-height: 1.5;
+}
+/* Before and after. */
+.wk-effect {
+    display: grid;
+    gap: var(--kw-s3);
+}
+.wk-effect li {
+    display: grid;
+    gap: var(--kw-s3);
+    align-items: center;
+    padding: var(--kw-s5);
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+}
+.wk-effect p {
+    display: grid;
+    gap: var(--kw-s1);
+    line-height: 1.45;
+}
+.wk-effect__before {
+    color: var(--kw-ink-2);
+}
+.wk-effect__after {
+    font-weight: 700;
+}
+.wk-effect .kw-arrow {
+    color: var(--kw-signal-strong);
+    font-size: var(--kw-text-lg);
+}
+.wk-codes {
+    display: grid;
+    gap: var(--kw-s5);
+}
+.wk-cut__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s3);
+}
+/* The pieces: ruled rows, the title, the problem, then what was built. */
+.wk-cut__pieces {
+    display: grid;
+    border-block-start: 1px solid var(--kw-ink);
+}
+.wk-cut__pieces > li {
+    display: grid;
+    gap: var(--kw-s4);
+    padding-block: var(--kw-s6);
+    border-block-end: 1px solid var(--kw-line-strong);
+}
+.wk-cut__pieces h5 {
+    max-inline-size: 22ch;
+    font: 700 var(--kw-text-xl) / 1.12 var(--kw-font-display);
+    font-stretch: 84%;
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+.wk-cut__problem,
+.wk-cut__move {
+    display: grid;
+    gap: var(--kw-s2);
+    align-content: start;
+    max-inline-size: 68ch;
+}
+.wk-cut__problem .wk-label,
+.wk-cut__move .wk-label {
+    color: var(--kw-ink-2);
+}
+.wk-cut__problem p:last-child {
+    color: var(--kw-ink-2);
+}
+.wk-cut__move p:last-child {
+    color: var(--kw-ink);
+}
+@keyframes wk-cut-in {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+}
+@media (min-width: 640px) {
+    .wk-cut__figures {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    .kw-js .wk-cut__tabs {
+        grid-template-columns: repeat(10, minmax(0, 1fr));
+    }
+    .wk-cut__tabs [role='tab'] {
+        min-height: 6.75rem;
+    }
+    .wk-cut__tabs span {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+    }
+    .wk-cut__who {
+        grid-template-columns: auto minmax(0, 5fr) minmax(0, 6fr);
+        column-gap: var(--kw-s7);
+    }
+    .wk-cut__pieces > li {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 3fr) minmax(0, 5fr);
+        column-gap: var(--kw-s7);
+    }
+    .wk-did li {
+        grid-template-columns: 10rem minmax(0, 3fr) minmax(0, 7fr);
+        align-items: baseline;
+    }
+    .wk-effect li {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        column-gap: var(--kw-s6);
+        padding: var(--kw-s5) var(--kw-s6);
+    }
+}
+
+/* ---------- 4. The tally ---------- */
+.wk-tally > .kw-wrap {
+    display: grid;
+    gap: var(--kw-s7);
+}
+.wk-tally .wk-head h2 {
+    max-inline-size: none;
+}
+.wk-tally .wk-head h2 b {
+    display: block;
+    font-size: clamp(5rem, 1rem + 17vw, 17rem);
+    font-stretch: 76%;
+    font-variation-settings: 'wdth' 76;
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.04em;
+}
+.wk-tally .wk-head h2 span {
+    display: block;
+    margin-block-start: var(--kw-s3);
+    font-size: var(--kw-text-2xl);
+    letter-spacing: -0.02em;
+}
+.wk-tally__rows {
+    /* How much a name grows from the smallest count to the largest. */
+    --wk-grow: clamp(0.75rem, 3.4vw, 3.5rem);
+    display: grid;
+    border-block-start: 1px solid var(--kw-line-strong);
+}
+.wk-tally__rows > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s1) var(--kw-s5);
+    align-items: baseline;
+    justify-content: space-between;
+    padding-block: var(--kw-s3);
+    border-block-end: 1px solid var(--kw-line);
+}
+.wk-tally__name {
+    font-family: var(--kw-font-display);
+    font-size: calc(1.0625rem + var(--z) * var(--wk-grow));
+    font-stretch: 78%;
+    font-variation-settings: 'wdth' 78;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.wk-tally__n {
+    color: var(--kw-ink-2);
+    font: 500 var(--kw-text-sm) / 1.4 var(--kw-font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.wk-tally__n b {
+    color: var(--kw-ink);
+    font-size: var(--kw-text-lg);
+    font-weight: 500;
+}
+/* The rows are set down one after another as the band crosses the screen. */
+.kw-scrub .wk-tally__rows > li {
+    --o: clamp(0, (var(--p, 1) - 0.16 - var(--k) * 0.035) * 9, 1);
+    opacity: var(--o);
+    transform: translateY(calc((1 - var(--o)) * 2rem));
+}
+
+/* ---------- 5. The screening ---------- */
+.wk-play > .kw-wrap {
+    display: grid;
+    gap: var(--kw-s7);
+}
+.wk-play__rows {
+    display: grid;
+    gap: var(--kw-s8);
+}
+.wk-play__row {
+    display: grid;
+    gap: var(--kw-s5);
+    padding-block-start: var(--kw-s5);
+    border-block-start: 1px solid var(--kw-line-strong);
+    scroll-margin-block-start: 6.5rem;
+}
+.wk-play__from {
+    display: grid;
+    gap: var(--kw-s3);
+    align-content: start;
+    justify-items: start;
+}
+.wk-play__from h3 {
+    max-inline-size: 14ch;
+    font: 700 var(--kw-text-3xl) / 0.98 var(--kw-font-display);
+    font-stretch: 80%;
+    font-variation-settings: 'wdth' 80;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+}
+.wk-play__sys {
+    color: var(--kw-ink-2);
+}
+.wk-play__to {
+    display: grid;
+    gap: var(--kw-s5);
+}
+.wk-play__to a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--kw-s3) var(--kw-s4);
+    align-items: start;
+    color: var(--kw-ink);
+    text-decoration: none;
+}
+.wk-play__screen {
+    grid-column: 1 / -1;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: var(--kw-r-lg);
+    background: var(--kw-surface);
+    box-shadow: var(--kw-shadow-1);
+    transition:
+        box-shadow var(--kw-slow) var(--kw-ease),
+        transform var(--kw-slow) var(--kw-ease);
+}
+.wk-play__screen img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+}
+.wk-play__text {
+    display: grid;
+    gap: var(--kw-s1);
+}
+.wk-play__text strong {
+    font: 700 var(--kw-text-xl) / 1.15 var(--kw-font-display);
+    font-stretch: 84%;
+    font-variation-settings: 'wdth' 84;
+    letter-spacing: -0.01em;
+}
+.wk-play__text small {
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+    line-height: 1.45;
+}
+.wk-play__to .kw-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--kw-control);
+    border-radius: 50%;
+    transition:
+        background-color var(--kw-base) var(--kw-ease),
+        color var(--kw-base) var(--kw-ease),
+        border-color var(--kw-base) var(--kw-ease);
+}
+.wk-play__to a:hover .wk-play__screen,
+.wk-play__to a:focus-visible .wk-play__screen {
+    box-shadow: var(--kw-shadow-2);
+    transform: translateY(-0.375rem);
+}
+.wk-play__to a:hover .kw-arrow,
+.wk-play__to a:focus-visible .kw-arrow {
+    border-color: var(--kw-action);
+    background: var(--kw-action);
+    color: var(--kw-on-action);
+}
+/* As a row crosses the screen its two captures are read from the top down. */
+.kw-scrub .wk-play__screen img {
+    transform: translateY(calc(clamp(0, (var(--p, 0) - 0.3) * 1.6, 1) * -26%));
+}
+.wk-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s3) var(--kw-s4);
+    align-items: baseline;
+    padding-block-start: var(--kw-s5);
+    border-block-start: 1px solid var(--kw-line);
+    color: var(--kw-ink-2);
+    font-size: var(--kw-text-sm);
+}
+.wk-note > span {
+    flex: 1 1 24rem;
+    max-inline-size: 68ch;
+}
+.wk-note strong {
+    color: var(--kw-ink);
+}
+@media (min-width: 640px) {
+    .wk-play__to {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (min-width: 1024px) {
+    .wk-play__row {
+        grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        column-gap: var(--kw-s7);
+        padding-block-start: var(--kw-s6);
+    }
+    .wk-play__from {
+        position: sticky;
+        inset-block-start: 7rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .wk-index span,
+    .wk-play__screen {
+        transition: none;
+    }
+    .kw-js .wk-cut__panel:not([hidden]) {
+        animation: none;
+    }
+}
+
+.wk-codes {
+    grid-template-columns: minmax(0, 1fr);
+}
+/* A wide table or a long line of code scrolls inside its own box and never widens its column. */
+.wk-map > .kw-wrap,
+.wk-cut > .kw-wrap,
+.wk-cut__panels,
+.wk-cut__panel,
+.wk-cut__sec,
+.wk-collage,
+.wk-poster__show {
+    grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+    .wk-codes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

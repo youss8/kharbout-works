@@ -11,7 +11,7 @@ final class LeaveDesk
 {
     public const TODAY = '2026-11-23';
 
-    public const ROLES = ['Employee', 'Direct Manager', 'Regional HR'];
+    public const ROLES = ['Employee', 'Direct Manager', 'Regional Personnel'];
 
     public const DEFAULT_FORM = [
         'type' => 'annual',
@@ -120,7 +120,7 @@ final class LeaveDesk
             return 'The quote exceeds the available balance.';
         }
         if ($this->fixture['employee']['onProbation'] && $form['type'] === 'annual') {
-            return 'HR must confirm the probation allowance before this request can be reserved.';
+            return 'Personnel must confirm the probation allowance before this request can be reserved.';
         }
 
         foreach ($state['requests'] as $request) {
@@ -145,7 +145,7 @@ final class LeaveDesk
         return array_values(array_filter($state['requests'], fn (array $request): bool => match ($state['role']) {
             'Employee' => $request['employeeId'] === $this->fixture['employee']['id'],
             'Direct Manager' => $state['history'] || $request['status'] === 'pending',
-            'Regional HR' => $state['history'] || ($request['status'] === 'accepted' && ! $request['hrReview']),
+            'Regional Personnel' => $state['history'] || ($request['status'] === 'accepted' && ! $request['hrReview']),
             default => false,
         }));
     }
@@ -208,7 +208,7 @@ final class LeaveDesk
 
         return match (true) {
             $role === 'Direct Manager' && $request['status'] === 'pending' => ['approve', 'reject'],
-            $role === 'Regional HR' && $request['status'] === 'accepted' && ! $request['hrReview'] => ['review', 'send-back'],
+            $role === 'Regional Personnel' && $request['status'] === 'accepted' && ! $request['hrReview'] => ['review', 'send-back'],
             default => [],
         };
     }
@@ -275,17 +275,17 @@ final class LeaveDesk
             }
             $request['status'] = $action === 'approve' ? 'accepted' : 'rejected';
             $request['managerDecision'] = $action === 'approve' ? 'approved' : 'rejected';
-            $event = $action === 'approve' ? 'Manager approved · HR review requested' : 'Manager rejected';
+            $event = $action === 'approve' ? 'Manager approved · Personnel review requested' : 'Manager rejected';
         } elseif ($action === 'send-back') {
             abort_if($balance['usedHours'] < $hours, 409);
             $balance['usedHours'] -= $hours;
             $balance['pendingHours'] += $hours;
             $request['status'] = 'pending';
             $request['managerDecision'] = null;
-            $event = 'HR sent back · reservation restored';
+            $event = 'Personnel sent back · reservation restored';
         } else {
             $request['hrReview'] = 'seen';
-            $event = 'HR review completed';
+            $event = 'Personnel review completed';
         }
 
         $request['timeline'][] = $this->event($state['requests'], $event, $state['role'], $note);

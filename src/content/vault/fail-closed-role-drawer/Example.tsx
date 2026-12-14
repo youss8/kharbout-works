@@ -12,7 +12,7 @@ export default function Example() {
             <label>
                 Active role{' '}
                 <select value={m.role} onChange={(e) => m.change(e.target.value as typeof m.role)}>
-                    <option>Regional HR</option>
+                    <option>Regional Personnel</option>
                     <option>Manager</option>
                     <option>Employee</option>
                 </select>

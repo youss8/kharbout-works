@@ -17,7 +17,6 @@ class ShowcaseTest extends TestCase
         $dist = $this->fixture.'/dist';
         $files = [
             'developer/sql/index.html' => '<h1>SQL worksheet</h1>',
-            'proof/index.html' => '<h1>Proof</h1>',
             'approach/index.html' => '<h1>Approach</h1>',
             'developer/approval-api.zip' => 'archive fixture',
             '_astro/demo.js' => 'export {}',
@@ -60,7 +59,7 @@ class ShowcaseTest extends TestCase
     {
         // A page keeps its address across deploys, so a saved copy must never be reused unasked:
         // it would point at stylesheets whose fingerprinted names no longer exist.
-        $page = $this->get('/proof/')->assertOk();
+        $page = $this->get('/approach/')->assertOk();
         $this->assertSame('no-cache, public', $this->cacheControl($page));
         $this->assertSame('no-cache, public', $this->cacheControl($this->head('/developer/approval-api.zip')));
 
@@ -68,7 +67,7 @@ class ShowcaseTest extends TestCase
         $this->assertSame('immutable, max-age=31536000, public', $this->cacheControl($asset));
 
         // An unchanged page is answered without its body.
-        $this->get('/proof/', ['If-Modified-Since' => $page->headers->get('Last-Modified')])->assertStatus(304);
+        $this->get('/approach/', ['If-Modified-Since' => $page->headers->get('Last-Modified')])->assertStatus(304);
     }
 
     private function cacheControl(\Illuminate\Testing\TestResponse $response): string
@@ -81,12 +80,18 @@ class ShowcaseTest extends TestCase
 
     public function test_showcase_serves_every_destination_in_the_header(): void
     {
-        // Work and CV are served from their folders above; Proof and Approach are single pages.
-        foreach (['/proof/' => 'Proof', '/approach/' => 'Approach'] as $url => $heading) {
+        // Work and CV are served from their folders above; Approach is a single page.
+        foreach (['/approach/' => 'Approach'] as $url => $heading) {
             $page = $this->get($url);
             $page->assertOk()->assertHeader('Content-Type', 'text/html; charset=UTF-8');
             $this->assertSame('<h1>'.$heading.'</h1>', $page->baseResponse->getFile()->getContent());
         }
+    }
+
+    public function test_the_old_work_addresses_redirect_to_work(): void
+    {
+        $this->get('/systems/')->assertRedirect('/work/')->assertStatus(301);
+        $this->get('/systems/02-hr-lifecycle-crm/')->assertRedirect('/work/02-hr-lifecycle-crm/')->assertStatus(301);
     }
 
     public function test_showcase_preserves_sandbox_and_browser_module_headers(): void

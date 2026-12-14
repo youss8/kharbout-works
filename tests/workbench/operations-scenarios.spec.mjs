@@ -110,7 +110,7 @@ test('the timesheet scenario replays the self-approval guard and one final credi
         ['Confirm as employee', 'Employee confirmed the timesheet.'],
         ['Try approving your own timesheet', 'Self-approval blocked'],
         ['Approve as a different manager', 'Manager approved the timesheet.'],
-        ['Lock the month as HR', '4 overtime hours credited'],
+        ['Lock the month as Personnel', '4 overtime hours credited'],
     ]) {
         const action = page.getByRole('button', { name: label });
         await expect(action).toBeEnabled();
@@ -118,7 +118,7 @@ test('the timesheet scenario replays the self-approval guard and one final credi
         await expect(page.locator('.scenario-board').getByRole('status')).toContainText(message);
     }
     await expect(page.getByRole('region', { name: 'Decision record' })).toContainText(
-        'HR credited 4 overtime hours',
+        'Personnel credited 4 overtime hours',
     );
     expect(
         await page.locator('.scenario-page').evaluate((element) => element.scrollWidth),
@@ -131,8 +131,8 @@ test('the timesheet scenario replays the self-approval guard and one final credi
 test('the CV has exact work links and both public A4 downloads', async ({ page }, testInfo) => {
     await page.goto('/cv/#hiring-brief');
     const brief = page.getByRole('region', { name: 'Hiring brief' });
-    await expect(brief.locator('a[href^="/systems/03-portfolio-kpi-engine/"]')).not.toHaveCount(0);
-    await expect(brief.locator('a[href^="/systems/02-hr-lifecycle-crm/"]')).not.toHaveCount(0);
+    await expect(brief.locator('a[href^="/work/03-portfolio-kpi-engine/"]')).not.toHaveCount(0);
+    await expect(brief.locator('a[href^="/work/02-hr-lifecycle-crm/"]')).not.toHaveCount(0);
     await expect(brief.getByRole('link', { name: 'Download the PDFs' })).toHaveAttribute('href', '#downloads');
     const downloads = page.getByRole('region', { name: 'Download the CV' });
     await expect(downloads).toHaveAttribute('id', 'downloads');
@@ -165,7 +165,7 @@ test('the CV has exact work links and both public A4 downloads', async ({ page }
         expect(fonts).not.toMatch(/PlusJakartaSans|Type 3/);
         const links = execFileSync('pdfinfo', ['-url', file], { encoding: 'utf8' });
         expect(links).toContain('https://kharbout-works.vercel.app/');
-        expect(links).toContain('https://kharbout-works.vercel.app/systems/03-portfolio-kpi-engine/');
-        expect(links).toContain('https://kharbout-works.vercel.app/systems/02-hr-lifecycle-crm/');
+        expect(links).toContain('https://kharbout-works.vercel.app/work/03-portfolio-kpi-engine/');
+        expect(links).toContain('https://kharbout-works.vercel.app/work/02-hr-lifecycle-crm/');
     }
 });

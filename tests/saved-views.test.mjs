@@ -56,7 +56,7 @@ test('saved table state merges scopes, strips unexpected fields and ignores malf
     );
     m.remove(stored[1]);
     assert.equal(m.views.length, 2);
-    m.changeRole('Regional HR');
+    m.changeRole('Regional Personnel');
     assert.deepEqual(m.active, ['Restricted']);
     assert.equal(m.region, 'North');
 });

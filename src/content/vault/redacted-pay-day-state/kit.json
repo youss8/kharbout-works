@@ -16,7 +16,7 @@
     "Resolve a missing or single punch using an explicit human decision."
   ],
   "sourceIds": [
-    "HR-04",
-    "HR-05"
+    "ST-04",
+    "ST-05"
   ]
 }

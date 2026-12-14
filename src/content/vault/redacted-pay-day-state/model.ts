@@ -11,9 +11,9 @@ export const days = [
     ['decided_present', 'Decided present', '●'],
 ] as const;
 export type Contract = { title: string; pay: number };
-export type Role = 'Platform Admin' | 'HR Manager';
+export type Role = 'Platform Admin' | 'Personnel Manager';
 export function project(contract: Contract, role: Role): { title: string; pay?: number } {
-    return role === 'HR Manager' ? { ...contract } : { title: contract.title };
+    return role === 'Personnel Manager' ? { ...contract } : { title: contract.title };
 }
 export default function employeeContract() {
     let stored: Contract = { title: 'Operations Analyst', pay: 4200 };
@@ -30,7 +30,7 @@ export default function employeeContract() {
         },
         save() {
             const patch =
-                this.role === 'HR Manager'
+                this.role === 'Personnel Manager'
                     ? { title: this.form.title, pay: Number(this.form.pay) }
                     : { title: this.form.title };
             stored = { ...stored, ...patch };

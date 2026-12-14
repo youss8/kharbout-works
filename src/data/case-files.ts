@@ -1,7 +1,6 @@
 /*
- * The case-file copy of the Work index and the case-study pages, following
- * docs/design/redesign/work.html. Every figure comes from src/content/systems/*.mdx; this file only
- * words it outcome first, in sentence case.
+ * The copy of the Work page and the case-study pages. Every figure comes from
+ * src/content/systems/*.mdx; this file only words it outcome first, in sentence case.
  */
 
 export interface CaseScreen {
@@ -18,13 +17,13 @@ export interface CaseFileCopy {
     /** dt, dd */
     facts: [string, string][];
     tags: string[];
-    /** The demo buttons on the case file. */
+    /** The demo links beside the system on the Work page. */
     demos: { id: string; label: string }[];
-    /** The problem the Work index picker offers. */
+    /** The problem this system answers, as the Work page's wiring names it. */
     problem: string;
     /** Workflow copy for demos the mdx presentation does not describe. */
     workflows: Record<string, { title?: string; task?: string }>;
-    /** The screen on the Work index case file. */
+    /** The screen on the Work page: a face of the board and the system's own figure. */
     indexScreen: CaseScreen;
     /** The screen on the case study. */
     studyScreen: CaseScreen & { caption: string };
@@ -33,7 +32,7 @@ export interface CaseFileCopy {
 export const caseFiles: Record<string, CaseFileCopy> = {
     'SYS-03': {
         title: 'Project, donor and funding tracking',
-        eyebrow: 'SYS-03 · Hope Center',
+        eyebrow: 'SYS-03 · Team build',
         outcome:
             'Replaced spreadsheets, email and verbal handoffs for nearly 20 people across five teams.',
         facts: [
@@ -68,12 +67,12 @@ export const caseFiles: Record<string, CaseFileCopy> = {
         },
     },
     'SYS-02': {
-        title: 'HR lifecycle platform',
-        eyebrow: 'SYS-02 · Hope Center',
+        title: 'Staff records and contracts platform',
+        eyebrow: 'SYS-02 · Team build',
         outcome:
-            'Moved contracts, employee records and leave off paper for 5 HR staff and about 50 team members.',
+            'Moved contracts, employee records and leave off paper for 5 personnel staff and about 50 team members.',
         facts: [
-            ['My role', 'HR core and UX contributor'],
+            ['My role', 'Core workflows and UX contributor'],
             ['Ownership', 'Core pre-RMS contributor, co-architect'],
             ['Team', '3 developers'],
             [

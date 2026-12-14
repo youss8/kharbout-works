@@ -1,4 +1,4 @@
-type Role = 'Regional HR' | 'Manager' | 'Employee';
+type Role = 'Regional Personnel' | 'Manager' | 'Employee';
 type Profile = { id: number; label: string; assignment: string };
 export const colleagues = [
     { id: 42, label: 'Staff 042' },
@@ -7,7 +7,7 @@ export const colleagues = [
 ];
 function permittedProfile(id: number, role: Role): Profile | null {
     const row = colleagues.find((p) => p.id === id);
-    if (!row || (id === 88 && role !== 'Regional HR') || (id === 91 && role === 'Employee'))
+    if (!row || (id === 88 && role !== 'Regional Personnel') || (id === 91 && role === 'Employee'))
         return null;
     return {
         ...row,
@@ -23,7 +23,7 @@ export default function createDrawer() {
     let sequence = 0;
     return {
         colleagues,
-        role: 'Regional HR' as Role,
+        role: 'Regional Personnel' as Role,
         requestedId: null as number | null,
         loadedId: null as number | null,
         profile: null as Profile | null,

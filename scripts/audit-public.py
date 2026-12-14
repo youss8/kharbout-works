@@ -112,7 +112,7 @@ class Page(HTMLParser):
 
 def audit_share_metadata(page, origin, failures):
     # Vault preview documents use their own isolated layout.
-    if not page.canonicals and origin not in ("index.html", "systems/03-portfolio-kpi-engine/index.html"):
+    if not page.canonicals and origin not in ("index.html", "work/03-portfolio-kpi-engine/index.html"):
         return
     canonical = urljoin(PUBLIC_SITE, "/" + origin.removesuffix("index.html"))
     if page.canonicals != [canonical] or page.social.get("og:url") != canonical:
@@ -136,12 +136,12 @@ def approved_contact(url):
     if url.netloc == "cert.efset.org":
         return path == "/en/sdshxV" and not url.fragment
     if url.netloc == "kharbout-works.vercel.app":
-        return path in ("", "/systems/03-portfolio-kpi-engine", "/systems/02-hr-lifecycle-crm")
+        return path in ("", "/work/03-portfolio-kpi-engine", "/work/02-hr-lifecycle-crm")
     if url.netloc != "github.com":
         return False
     if path in ("/youss8", REPO, REPO + "/blob/main/LICENSE"):
         return True
-    # The Approach page cites the contributing guide and the Proof page links the approval module's folder.
+    # The Approach page cites the contributing guide, and the approval module's folder may be linked.
     if path == REPO + "/blob/main/CONTRIBUTING.md":
         return (ROOT / "CONTRIBUTING.md").is_file()
     if path == REPO + "/tree/main/kit/modules/approval-api":
@@ -162,7 +162,7 @@ def audit_references(files, failures):
         "claude-code-skills/index.html": {
             "https://code.claude.com/docs/en/skills", "https://developers.openai.com/codex/skills",
         },
-        "systems/03-portfolio-kpi-engine/index.html": {
+        "work/03-portfolio-kpi-engine/index.html": {
             "https://github.com/HopeITs/hc_tracking/commit/fbe7b7d244a42eca6fe71cdf4f94bc516e5b2b94",
             "https://github.com/HopeITs/hc_tracking/pull/14",
         },

@@ -34,7 +34,7 @@ trait HasSavedViews
     public function saveView(): void
     {
         $this->name = trim($this->name);
-        $this->validate(['name' => 'required|string|max:60', 'query' => 'nullable|string|max:100', 'sort' => 'in:Ascending,Descending', 'region' => 'nullable|in:North,East', 'role' => 'in:Regional HR,Employee']);
+        $this->validate(['name' => 'required|string|max:60', 'query' => 'nullable|string|max:100', 'sort' => 'in:Ascending,Descending', 'region' => 'nullable|in:North,East', 'role' => 'in:Regional Personnel,Employee']);
         $views = session('example.register.views', []);
         $views[hash('sha256', $this->role.'|'.$this->name)] = ['name' => $this->name, 'role' => $this->role, ...$this->tableState()];
         session(['example.register.views' => array_slice($views, -40, null, true)]);

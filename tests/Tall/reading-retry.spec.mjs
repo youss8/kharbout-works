@@ -22,7 +22,7 @@ test('the Toolbox preserves the last reading and retries the failed selection', 
     await panel.getByRole('button', { name: 'Retry' }).click();
     await expect(reading).toHaveText('59.6%');
     await expect(panel.getByRole('alert')).toBeHidden();
-    await panel.getByRole('button', { name: 'HR workflows' }).click();
+    await panel.getByRole('button', { name: 'Staff workflows' }).click();
     await expect(panel.getByRole('heading', { name: 'Leave quote by calendar day' })).toBeVisible();
     await panel.getByRole('button', { name: 'Portfolio tracking' }).click();
     await expect(reading).toHaveText('59.6%');

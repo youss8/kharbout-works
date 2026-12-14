@@ -1,5 +1,5 @@
 /*
- * Case-study family (src/pages/systems/[slug].astro, FlagshipCaseStudy.astro).
+ * Case-study family (src/pages/work/[slug].astro, FlagshipCaseStudy.astro).
  * Section 1 is the case-study layout in kw- classes.
  * Section 2 gives the demo controls inside every .sandbox their look: the demos in
  * src/components/demos rely on these selectors (and their specificity), so they keep the

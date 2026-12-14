@@ -5,7 +5,7 @@
 import { chromium } from '@playwright/test';
 
 const base = process.argv[2] ?? 'http://127.0.0.1:4340';
-const pages = ['/', '/proof/', '/systems/'];
+const pages = ['/', '/approach/', '/work/'];
 const runs = 5;
 
 const median = (values) => [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)];
@@ -65,11 +65,11 @@ for (let run = 0; run < runs; run++) {
     const context = await fresh();
     const page = await context.newPage();
     await page.goto(base + '/', { waitUntil: 'load' });
-    const link = page.locator('.kw-nav a[href="/proof/"]').first();
+    const link = page.locator('.kw-nav a[href="/approach/"]').first();
     await link.hover();
     await page.waitForTimeout(2500);
     const clicked = Date.now();
-    await Promise.all([page.waitForURL('**/proof/'), link.click()]);
+    await Promise.all([page.waitForURL('**/approach/'), link.click()]);
     const timing = await page.evaluate(read);
     // A prerendered page painted before the click, so it is on screen from the moment it is activated.
     const painted = timing.origin + Math.max(timing.fcp, timing.activation);
@@ -81,4 +81,4 @@ await browser.close();
 console.log('| Page | First byte (ms) | First paint (ms) | Largest paint (ms) | Requests | Transferred (KB) |');
 console.log('| --- | ---: | ---: | ---: | ---: | ---: |');
 console.log(rows.join('\n'));
-console.log(`\nHover the Proof link on \`/\`, then click: new page painted **${median(clicks).toFixed(0)} ms** after the click.`);
+console.log(`\nHover the Approach link on \`/\`, then click: new page painted **${median(clicks).toFixed(0)} ms** after the click.`);

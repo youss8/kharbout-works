@@ -1,5 +1,5 @@
 {{--
-    The closing card of every inner page: the next of the five destinations. The layout places it at
+    The closing card of every inner page: the next of the four destinations. The layout places it at
     the foot of main. src/components/kw/NextReel.astro renders the same markup for the static pages,
     and src/lib/kw/reel.ts holds the same lookup.
 --}}
@@ -11,5 +11,5 @@
     $no = $index === false ? null : str_pad((string) (($index + 1) % count($navigation['primary']) + 1), 2, '0', STR_PAD_LEFT);
 @endphp
 @if ($next)
-    <a class="kw-next no-print" href="{{ $next['href'] }}" data-next-reel><span class="kw-next__kicker">Next · {{ $no }} / 05</span><span class="kw-next__title">{{ $next['label'] }}<span class="kw-next__arrow" aria-hidden="true">→</span></span><span class="kw-next__line">{{ $next['line'] }}</span></a>
+    <a class="kw-next no-print" href="{{ $next['href'] }}" data-next-reel><span class="kw-next__kicker">Next · {{ $no }} / 04</span><span class="kw-next__title">{{ $next['label'] }}<span class="kw-next__arrow" aria-hidden="true">→</span></span><span class="kw-next__line">{{ $next['line'] }}</span></a>
 @endif

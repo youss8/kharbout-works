@@ -15,7 +15,7 @@ export function isLivewireOwned(el: Element): boolean {
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 
 const REVEAL =
-    '.kw-footer__name, .kw-screen, .kw-sechead, .kw-cards > *, .kw-door, .kw-facts > div, .kw-principles > li, .kw-callout, .kw-contact, .kw-values > li, .kw-deck, .kw-playbook, .kw-pick, .kw-comparewrap, .kw-split, .kw-race, .kw-table, .kw-reader, .kw-doc > section';
+    '.kw-footer__name, .kw-screen, .kw-sechead, .kw-cards > *, .kw-door, .kw-facts > div, .kw-principles > li, .kw-callout, .kw-contact, .kw-values > li, .kw-playbook, .kw-pick, .kw-comparewrap, .kw-split, .kw-race, .kw-table, .kw-reader, .kw-doc > section';
 const REVEAL_EXCLUDE =
     '.kw-stack-cards, .kw-pin, .kw-palette, .kw-notes, .kw-header, .kw-hero2, .kw-intro, .kw-reel, [data-no-reveal]';
 

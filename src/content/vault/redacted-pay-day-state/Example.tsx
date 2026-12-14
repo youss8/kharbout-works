@@ -22,7 +22,7 @@ export default function ContractDay() {
                     }}
                 >
                     <option>Platform Admin</option>
-                    <option>HR Manager</option>
+                    <option>Personnel Manager</option>
                 </select>
             </label>
             <form
@@ -30,7 +30,7 @@ export default function ContractDay() {
                 onSubmit={(e) => {
                     e.preventDefault();
                     const patch =
-                        role === 'HR Manager'
+                        role === 'Personnel Manager'
                             ? { title: form.title, pay: Number(form.pay) }
                             : { title: form.title };
                     stored.current = { ...stored.current, ...patch };
@@ -45,7 +45,7 @@ export default function ContractDay() {
                         onChange={(e) => setForm({ ...form, title: e.target.value })}
                     />
                 </label>
-                {role === 'HR Manager' ? (
+                {role === 'Personnel Manager' ? (
                     <label>
                         Monthly pay
                         <input

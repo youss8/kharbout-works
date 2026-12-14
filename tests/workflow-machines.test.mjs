@@ -68,11 +68,11 @@ test('timesheet requires human decisions and independent approval, and reverses 
     assert.equal(reduceMonth(signed, 'Approve', 'Manager', true).month, signed);
     assert.equal(reduceMonth(signed, 'Approve', 'Employee', false).month, signed);
     const approved = reduceMonth(signed, 'Approve', 'Manager', false).month;
-    const locked = reduceMonth(approved, 'Lock', 'HR', false).month;
+    const locked = reduceMonth(approved, 'Lock', 'Personnel', false).month;
     assert.equal(locked.credit, 4);
-    assert.equal(reduceMonth(locked, 'Lock', 'HR', false).month, locked);
-    assert.equal(reduceMonth({ ...locked, consumed: true }, 'Reopen', 'HR', false).month.credit, 4);
-    assert.equal(reduceMonth(locked, 'Reopen', 'HR', false).month.credit, 0);
+    assert.equal(reduceMonth(locked, 'Lock', 'Personnel', false).month, locked);
+    assert.equal(reduceMonth({ ...locked, consumed: true }, 'Reopen', 'Personnel', false).month.credit, 4);
+    assert.equal(reduceMonth(locked, 'Reopen', 'Personnel', false).month.credit, 0);
 });
 test('receipts replay the full change set atomically and reject stale or unrelated rows', () => {
     const receipt = editReceipt(tasks, 'r1', 2);

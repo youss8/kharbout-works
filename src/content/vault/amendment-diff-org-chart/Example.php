@@ -70,7 +70,7 @@ class AmendmentDiffOrgChart extends Component
     {
         [$positions,$edges,$height] = $this->chart();
 
-        $contract = ContractDescriber::describe($this->signed, $this->viewer === 'HR manager');
+        $contract = ContractDescriber::describe($this->signed, $this->viewer === 'Personnel manager');
 
         return view('livewire.amendment-diff-org-chart', [...$contract, ...compact('positions', 'edges', 'height')]);
     }

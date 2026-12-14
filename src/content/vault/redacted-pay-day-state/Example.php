@@ -25,7 +25,7 @@ class RedactedPayDayState extends Component
 
     public function canViewPay(): bool
     {
-        return $this->role === 'HR Manager' && Gate::allows('view-contract-pay');
+        return $this->role === 'Personnel Manager' && Gate::allows('view-contract-pay');
     }
 
     public function mount(): void

@@ -87,8 +87,7 @@ const pageAliases: Record<string, string[]> = {
         'مساحة العمل',
         'الأدوات والموارد',
     ],
-    '/systems/': ['الأنظمة', 'دراسات الحالة', 'مقارنة الأنظمة'],
-    '/proof/': ['engineering evidence', 'إثبات', 'أدلة عملية'],
+    '/work/': ['الأنظمة', 'دراسات الحالة', 'مقارنة الأنظمة'],
     '/approach/': ['how I work', 'منهجية العمل', 'طريقة العمل'],
     '/vault/': ['مكتبة المكونات', 'خزنة المكونات', 'أمثلة تفاعلية'],
     '/ai-kit/': ['الذكاء الاصطناعي', 'أدوات هندسية', 'قوالب الأوامر'],
@@ -116,8 +115,8 @@ const pageAliases: Record<string, string[]> = {
 };
 const sourceAliases: Record<string, string[]> = {
     'SYS-01': ['IT', 'helpdesk', 'الدعم الفني', 'إدارة الأصول'],
-    'SYS-02': ['HR', 'pre-RMS', 'الموارد البشرية', 'شؤون الموظفين'],
-    'SYS-03': ['PT', 'project tracking', 'تتبع المشاريع', 'مؤشرات الأداء'],
+    'SYS-02': ['personnel', 'staff records', 'pre-RMS', 'الموارد البشرية', 'شؤون الموظفين'],
+    'SYS-03': ['project tracking', 'تتبع المشاريع', 'مؤشرات الأداء'],
     'Cross-System': ['cross-system', 'مشترك بين الأنظمة'],
 };
 const sandboxKeywords: Record<string, string[]> = {
@@ -143,7 +142,7 @@ const sandboxKeywords: Record<string, string[]> = {
         'leave',
         'refund',
         'approval',
-        'HR',
+        'Personnel',
         'Laravel',
         'Alpine',
         'تسعير الإجازات',
@@ -228,7 +227,7 @@ export const GET: APIRoute = async () => {
         });
     }
     for (const { id, data } of systems.sort((a, b) => a.data.order - b.data.order)) {
-        const href = '/systems/' + id + '/';
+        const href = '/work/' + id + '/';
         byCode.set(data.code, href);
         entries.push({
             group: 'pages',
@@ -381,7 +380,7 @@ export const GET: APIRoute = async () => {
             },
             {
                 terms: ['laravel', 'livewire', 'php', 'لارافيل', 'لايف واير'],
-                title: 'Explore the Laravel HR case study',
+                title: 'Explore the Laravel staff platform case study',
                 summary: 'Three-developer team. Youssef co-architected the pre-RMS core.',
                 href: byCode.get('SYS-02'),
             },

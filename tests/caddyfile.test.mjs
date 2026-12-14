@@ -80,10 +80,9 @@ const served = (path, files) => picked(fileMatcher, path, files) ?? picked(pageM
 const dist = [
     '/developer/sql/index.html',
     '/developer/sql/index.html.br',
-    '/proof/index.html',
-    '/proof/index.html.br',
-    '/proof/index.html.gz',
     '/approach/index.html',
+    '/approach/index.html.br',
+    '/approach/index.html.gz',
     '/developer/approval-api.zip',
     '/_astro/demo.js',
     '/_astro/demo.js.br',
@@ -98,7 +97,7 @@ const dist = [
 
 test('both matchers list every folder the controller publishes, and nothing else', () => {
     const expected = roots.flatMap((root) => (root.includes('.') ? [`/${root}`] : [`/${root}`, `/${root}/*`])).sort();
-    assert.ok(roots.length >= 14, 'the roots were read from the controller');
+    assert.ok(roots.length >= 13, 'the roots were read from the controller');
     for (const found of [fileMatcher, pageMatcher]) {
         assert.deepEqual([...found.paths].sort(), expected);
         assert.equal(found.root, '/app/dist');
@@ -122,8 +121,8 @@ test('each file type is sent with the content type the controller sends', () => 
 });
 
 test('Caddy picks the files the controller serves', () => {
-    assert.equal(served('/proof/', dist), '/proof/index.html');
-    assert.equal(served('/proof/index.html', dist), '/proof/index.html');
+    assert.equal(served('/approach/', dist), '/approach/index.html');
+    assert.equal(served('/approach/index.html', dist), '/approach/index.html');
     assert.equal(served('/developer/sql/', dist), '/developer/sql/index.html');
     assert.equal(served('/developer/approval-api.zip', dist), '/developer/approval-api.zip');
     assert.equal(served('/_astro/demo.js', dist), '/_astro/demo.js');
@@ -133,9 +132,9 @@ test('Caddy picks the files the controller serves', () => {
 });
 
 test('a folder asked for without its closing slash gets its index page, with no redirect', () => {
-    assert.equal(served('/proof', dist), '/proof/index.html');
+    assert.equal(served('/approach', dist), '/approach/index.html');
     assert.equal(served('/developer/sql', dist), '/developer/sql/index.html');
-    // file_server alone would redirect /proof to /proof/. Rewriting to the file it found stops that.
+    // file_server alone would redirect /approach to /approach/. Rewriting to the file it found stops that.
     assert.ok(block('handle @showcasePage').includes('rewrite * {http.matchers.file.relative}'));
 });
 
@@ -151,8 +150,8 @@ test('Caddy leaves to Laravel everything the controller refuses', () => {
         '/developer/.hidden/index.html',
         '/developer/unknown/', // no such file
         '/developer/sql/missing.html',
-        '/proof/index.html.br', // compressed copies are not pages
-        '/proof/index.html.gz',
+        '/approach/index.html.br', // compressed copies are not pages
+        '/approach/index.html.gz',
         '/_astro/demo.js.br',
         '/developer/approval api.zip', // a name with a character the controller refuses
         '/vault/livewire/status-gate-lifecycle', // a Livewire page under a published folder

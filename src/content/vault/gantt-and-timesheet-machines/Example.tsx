@@ -331,7 +331,7 @@ export default function Example() {
                             Approving my own month
                         </label>
                     )}
-                    {desk.month.status === 'Locked' && desk.role === 'HR' && (
+                    {desk.month.status === 'Locked' && desk.role === 'Personnel' && (
                         <label>
                             <input
                                 type="checkbox"

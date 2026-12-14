@@ -1,6 +1,6 @@
 import { expect, test as base } from '@playwright/test';
 
-const route = '/systems/03-portfolio-kpi-engine/';
+const route = '/work/03-portfolio-kpi-engine/';
 const test = base.extend({
     cleanConsole: [async ({ page }, use) => {
         const errors = [];

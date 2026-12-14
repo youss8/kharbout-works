@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-const route = '/systems/02-hr-lifecycle-crm/';
+const route = '/work/02-hr-lifecycle-crm/';
 test.beforeEach(async ({ page }) => {
   await page.goto(route);
 });
 
-test('leave pricing, manager deduction, HR send-back, final review and reset', async ({ page }) => {
+test('leave pricing, manager deduction, Personnel send-back, final review and reset', async ({ page }) => {
   const desk = page.locator('#leave-engine');
   const annual = desk.locator('[aria-label="annual balance"]');
   const value = (label) => annual.locator('dl div').filter({ has: page.locator('dt', { hasText: label }) }).locator('dd');
@@ -26,18 +26,18 @@ test('leave pricing, manager deduction, HR send-back, final review and reset', a
   await actions('Manager approve').click();
   await expect(value('Pending')).toHaveText('24h');
   await expect(value('Used')).toHaveText('48h');
-  await actions('Regional HR').click();
-  await expect(actions('HR send-back')).toBeDisabled();
+  await actions('Regional Personnel').click();
+  await expect(actions('Personnel send-back')).toBeDisabled();
   await desk.getByLabel('Decision note').fill('Check coverage for this shift');
-  await actions('HR send-back').click();
+  await actions('Personnel send-back').click();
   await expect(value('Pending')).toHaveText('32h');
   await expect(value('Used')).toHaveText('40h');
   await expect(desk.locator('ol')).toContainText('Check coverage for this shift');
   await actions('Direct Manager').click();
   await actions('Manager approve').click();
-  await actions('Regional HR').click();
-  await actions('Complete HR review').click();
-  await expect(desk.getByRole('status').last()).toContainText('HR review completed');
+  await actions('Regional Personnel').click();
+  await actions('Complete Personnel review').click();
+  await expect(desk.getByRole('status').last()).toContainText('Personnel review completed');
   await actions('Reset Demo State').click();
   await expect(value('Pending')).toHaveText('24h');
   await expect(value('Used')).toHaveText('40h');
@@ -71,12 +71,12 @@ test('timesheet gates, self-approval guard, one-time credit and revocation', asy
   await desk.getByLabel('Approving manager is the employee').check();
   await action('Manager approve').click();
   await expect(desk.getByRole('status')).toContainText('Self-approval blocked');
-  await expect(action('HR lock')).toBeDisabled();
+  await expect(action('Personnel lock')).toBeDisabled();
   await desk.getByLabel('Approving manager is the employee').uncheck();
   await action('Manager approve').click();
-  await action('HR lock').click();
+  await action('Personnel lock').click();
   await expect(desk.locator('[data-credit]')).toHaveText('4h');
-  await expect(action('HR lock')).toBeDisabled();
+  await expect(action('Personnel lock')).toBeDisabled();
   await desk.getByLabel('Credit already consumed').check();
   await action('Reopen').click();
   await expect(desk.getByRole('status')).toContainText('Reopen blocked');
@@ -103,7 +103,7 @@ test('asSigned reads the original snapshot and masks both pay tiers for the plat
   await desk.getByRole('button', { name: 'Platform Admin' }).click();
   await expect(panel.getByText('🔒 Pay withheld for this role', { exact: true })).toHaveCount(2);
   await expect(panel).not.toContainText('$2,');
-  await desk.getByRole('button', { name: 'HR Manager' }).click();
+  await desk.getByRole('button', { name: 'Personnel Manager' }).click();
   await expect(panel).toContainText('$2,450 / mo');
   await desk.getByRole('button', { name: 'Reset Demo State' }).click();
   await expect(desk.getByRole('tab', { name: 'Attendance month' })).toHaveAttribute('aria-selected', 'true');
@@ -114,7 +114,7 @@ test('the case study closes with outcomes from the case data and fits a 320px sc
   await page.reload();
   const outcomes = page.locator('#outcomes');
   await expect(outcomes.getByRole('heading', { name: 'Outcomes', level: 2 })).toBeVisible();
-  await expect(outcomes.locator('.kw-outcome')).toContainText('Five HR staff and about 50 team members');
+  await expect(outcomes.locator('.kw-outcome')).toContainText('Five personnel staff and about 50 team members');
   await expect(outcomes.locator('.kw-screen img')).toHaveAttribute('src', '/screens/leave-engine.jpg');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });

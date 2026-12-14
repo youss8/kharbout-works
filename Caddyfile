@@ -49,7 +49,7 @@ http://:{$PORT:80} {
 	# A published file asked for by its own name, such as /_astro/site.css.
 	@showcaseFile {
 		method GET HEAD
-		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /proof /proof/* /raw /raw/* /scenarios /scenarios/* /search-index.json /systems /systems/* /templates /templates/* /vault /vault/*
+		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /raw /raw/* /scenarios /scenarios/* /search-index.json /work /work/* /templates /templates/* /vault /vault/*
 		path_regexp ^(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+\.(?i:css|docx|html|js|json|md|pdf|png|svg|wasm|webp|woff|woff2|xlsx|zip)$
 		not path */.* /vault/livewire/*
 		file {
@@ -100,11 +100,11 @@ http://:{$PORT:80} {
 		import showcase_file
 	}
 
-	# A published folder, with or without the closing slash, such as /proof or /proof/. Caddy
+	# A published folder, with or without the closing slash, such as /approach or /approach/. Caddy
 	# sends the folder's index.html under the address that was asked for, as the controller does.
 	@showcasePage {
 		method GET HEAD
-		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /proof /proof/* /raw /raw/* /scenarios /scenarios/* /search-index.json /systems /systems/* /templates /templates/* /vault /vault/*
+		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /raw /raw/* /scenarios /scenarios/* /search-index.json /work /work/* /templates /templates/* /vault /vault/*
 		path_regexp ^(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+/?$
 		not path */.* /vault/livewire/*
 		file {

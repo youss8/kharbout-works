@@ -35,19 +35,15 @@ final class HomeTest extends TestCase
             ->assertDontSee('cine-cut', false)
             ->assertSee('The data model comes before the code')
             ->assertSee('The best code is the code I never had to write')
-            // The work reel no longer retells the case studies, and the proof scene is gone.
+            // The work reel no longer retells the case studies.
             ->assertDontSee('The double-click that can’t double-approve')
-            ->assertDontSee('Run the code before you read the CV')
-            ->assertDontSee('cine-proof', false)
-            ->assertDontSee('data-race', false)
             ->assertDontSee('wire:click', false)
             ->assertSee('What changes on a team when I join it')
             ->assertSee('Hiring a TALL stack developer for 2027?')
             ->assertSee('Youssef Kharbout is a TALL stack developer who modernizes legacy systems into scalable web solutions with Tailwind CSS, Alpine.js, Laravel and Livewire.')
-            // The page before the film: its intro, work stage, proof deck and accordion are gone.
+            // The page before the film: its intro, work stage and accordion are gone.
             ->assertDontSee('kw-intro', false)
             ->assertDontSee('kw-stage', false)
-            ->assertDontSee('kw-deck', false)
             ->assertDontSee('kw-playbook', false)
             ->assertDontSee('kw-brief', false)
             ->assertDontSee('kw-casefile', false);
@@ -108,7 +104,7 @@ final class HomeTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSeeInOrder(['>Work</a>', '>Proof</a>', '>Approach</a>', '>Toolbox</a>', '>CV</a>'], false)
+            ->assertSeeInOrder(['>Work</a>', '>Approach</a>', '>Toolbox</a>', '>CV</a>'], false)
             ->assertSee('<button class="kw-themeswitch" type="button" aria-label="Dark mode" aria-pressed="false" data-theme-toggle>', false)
             ->assertDontSee('kw-search', false)
             ->assertSee('class="kw-footer__email" href="mailto:youssefkharbout3@gmail.com"', false)
@@ -121,7 +117,7 @@ final class HomeTest extends TestCase
             ->assertSee('TALL stack developer who modernizes legacy systems.');
     }
 
-    public function test_the_proof_deck_reads_the_real_approval_source(): void
+    public function test_source_lines_are_read_from_the_real_approval_source(): void
     {
         $lines = SourceExcerpt::lines(base_path('kit/modules/approval-api/app/ApproveRequest.php'), 13, 80);
 

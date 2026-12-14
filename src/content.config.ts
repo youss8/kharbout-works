@@ -44,8 +44,8 @@ const systems = defineCollection({
                         problem: z.string(),
                         fix: z.string(),
                         verification: z.string(),
-                        changeUrl: z.url().startsWith('https://'),
-                        mergeUrl: z.url().startsWith('https://'),
+                        changeUrl: z.url().startsWith('https://').optional(),
+                        mergeUrl: z.url().startsWith('https://').optional(),
                     })
                     .optional(),
             })
@@ -72,7 +72,7 @@ const vault = defineCollection({
                 'Navigation & Shell',
             ]),
             tier: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]),
-            sourceIds: z.array(z.string().regex(/^(PT|IT|HR)-[0-9]{2}$/)).nonempty(),
+            sourceIds: z.array(z.string().regex(/^(TR|IT|ST)-[0-9]{2}$/)).nonempty(),
             sourceSystems: z
                 .array(z.enum(['SYS-01', 'SYS-02', 'SYS-03', 'Cross-System']))
                 .nonempty(),

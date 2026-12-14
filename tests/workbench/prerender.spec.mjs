@@ -266,8 +266,8 @@ test.afterEach(async () => {
 test('a prerendered page holds its headline rise until it is shown', async ({ baseURL }) => {
     tab = await openTab();
     await tab.goto(new URL('/', baseURL).href);
-    await tab.press('.kw-nav a[href="/proof/"]');
-    await tab.untilWaitingPage('/proof/');
+    await tab.press('.kw-nav a[href="/approach/"]');
+    await tab.untilWaitingPage('/approach/');
     await pause(HOLD);
 
     const before = await tab.evaluateWaiting(STATE);
@@ -285,7 +285,7 @@ test('a prerendered page holds its headline rise until it is shown', async ({ ba
         `addEventListener('pagereveal', (event) => { window.__kwWipe = Boolean(event.viewTransition); })`,
     );
     await tab.release();
-    await tab.untilTrue(`location.pathname === '/proof/' && document.prerendering === false`);
+    await tab.untilTrue(`location.pathname === '/approach/' && document.prerendering === false`);
     // Wait for the first frame after activation: only then does an animation have a start time.
     await tab.untilTrue(
         `document.getAnimations().some((a) => a.animationName === 'kw-rise' && a.startTime !== null)`,
@@ -315,7 +315,7 @@ test('the home ink waits for activation and never covers the poster', async ({
     // Longer than the ink animation, so it would already be over if it played out of sight.
     const hold = 4500;
     tab = await openTab();
-    await tab.goto(new URL('/proof/', baseURL).href);
+    await tab.goto(new URL('/approach/', baseURL).href);
     await tab.press('[data-kw-head] a.kw-brand');
     await tab.untilWaitingPage('/');
     await pause(hold);
@@ -354,11 +354,11 @@ test('with reduced motion a prerendered page shows its final state at once', asy
     tab = await openTab({ reducedMotion: true });
     await tab.goto(new URL('/', baseURL).href);
     expect(await tab.evaluate(`matchMedia('(prefers-reduced-motion: reduce)').matches`)).toBe(true);
-    await tab.press('.kw-nav a[href="/proof/"]');
-    await tab.untilWaitingPage('/proof/');
+    await tab.press('.kw-nav a[href="/approach/"]');
+    await tab.untilWaitingPage('/approach/');
     await pause(500);
     await tab.release();
-    await tab.untilTrue(`location.pathname === '/proof/' && document.prerendering === false`);
+    await tab.untilTrue(`location.pathname === '/approach/' && document.prerendering === false`);
     await tab.untilTrue(`document.documentElement.classList.contains('kw-js')`);
     await pause(100);
 
@@ -400,10 +400,10 @@ test('a browser without prerendering opens the page and starts its motion as bef
         expect(
             await page.evaluate(() => document.documentElement.hasAttribute('data-kw-wait')),
         ).toBe(false);
-        const link = page.locator('.kw-nav a[href="/proof/"]');
+        const link = page.locator('.kw-nav a[href="/approach/"]');
         await link.hover();
         await link.click();
-        await expect(page).toHaveURL(/\/proof\/$/);
+        await expect(page).toHaveURL(/\/approach\/$/);
         await expect(page.locator('html')).toHaveClass(/\bkw-js\b/);
         await expect(page.locator('html')).not.toHaveAttribute('data-kw-wait');
         await expect(page.locator('main h1 .kw-w').first()).toBeVisible();

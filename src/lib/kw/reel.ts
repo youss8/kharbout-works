@@ -1,7 +1,7 @@
 import navigation from '../../data/navigation.json';
 
 /**
- * Where a path sits in the run of five destinations (Work, Proof, Approach, Toolbox, CV), and the
+ * Where a path sits in the run of four destinations (Work, Approach, Toolbox, CV), and the
  * destination that follows it. The title card and the closing card of every inner page read this;
  * resources/views/components/kw/next.blade.php works the same out for the Laravel pages.
  */

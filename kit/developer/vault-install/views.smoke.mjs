@@ -28,7 +28,7 @@ test('a saved view is visible in its role and persists filters without row data'
         );
         view.changeRole('Employee');
         assert.ok(view.scopedViews.every(({ name }) => name !== 'North review'));
-        view.changeRole('Regional HR');
+        view.changeRole('Regional Personnel');
         assert.ok(view.scopedViews.some(({ name }) => name === 'North review'));
     } finally {
         view.destroy();

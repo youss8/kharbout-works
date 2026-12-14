@@ -1,6 +1,6 @@
 ---
 import './hr-demos.css';
-const roles = ['Employee', 'Direct Manager', 'Regional HR'];
+const roles = ['Employee', 'Direct Manager', 'Regional Personnel'];
 ---
 <div class="hr-desk" x-data="leaveDesk">
   <div class="hr-heading"><div class="hr-choices" role="group" aria-label="Leave desk role">
@@ -37,7 +37,7 @@ const roles = ['Employee', 'Direct Manager', 'Regional HR'];
       </form>
     </section>
     <aside class="hr-panel hr-inbox" aria-label="Leave decision drawer">
-      <h4 x-text="role === 'Direct Manager' ? 'To decide' : role === 'Regional HR' ? 'HR review' : 'My requests'"></h4>
+      <h4 x-text="role === 'Direct Manager' ? 'To decide' : role === 'Regional Personnel' ? 'Personnel review' : 'My requests'"></h4>
       <button type="button" x-show="role !== 'Employee'" x-bind:aria-pressed="history" x-on:click="toggleHistory()">Include decision history</button>
       <div class="hr-choices"><template x-for="item in inbox" x-bind:key="item.id"><button type="button" x-bind:aria-pressed="selected === item.id" x-on:click="select(item.id)"><bdi x-text="item.id"></bdi></button></template></div>
       <p x-show="!inbox.length">The decision queue is clear.</p>
@@ -49,10 +49,10 @@ const roles = ['Employee', 'Direct Manager', 'Regional HR'];
           <p><bdi x-text="request.hours + 'h'"></bdi> · <span x-text="request.partOfDay"></span></p>
           <p x-show="request.standIn" x-text="'Stand-in · ' + (team.find(m => m.id === request.standIn)?.name ?? '')"></p>
           <p x-show="overlapsWith(request).length" x-text="'Team overlap · ' + overlapsWith(request).join(', ')"></p>
-          <div class="hr-fields" x-show="(role === 'Direct Manager' && request.status === 'pending') || (role === 'Regional HR' && request.status === 'accepted' && !request.hrReview)">
+          <div class="hr-fields" x-show="(role === 'Direct Manager' && request.status === 'pending') || (role === 'Regional Personnel' && request.status === 'accepted' && !request.hrReview)">
             <label>Decision note<textarea x-model="note" rows="2"></textarea></label>
             <div class="hr-choices" x-show="role === 'Direct Manager'"><button type="button" x-on:click="decide('approve')">Manager approve</button><button type="button" x-bind:disabled="!note.trim()" x-on:click="decide('reject')">Reject with note</button></div>
-            <div class="hr-choices" x-show="role === 'Regional HR'"><button type="button" x-on:click="decide('review')">Complete HR review</button><button type="button" x-bind:disabled="!note.trim()" x-on:click="decide('send-back')">HR send-back</button></div>
+            <div class="hr-choices" x-show="role === 'Regional Personnel'"><button type="button" x-on:click="decide('review')">Complete Personnel review</button><button type="button" x-bind:disabled="!note.trim()" x-on:click="decide('send-back')">Personnel send-back</button></div>
           </div>
           <h5>Decision timeline</h5>
           <ol class="hr-timeline"><template x-for="(event, i) in request.timeline" x-bind:key="i"><li><time x-bind:datetime="event.at"><bdi x-text="event.at.replace('T', ' ')"></bdi></time><strong x-text="event.actor"></strong><span x-text="event.event"></span><span x-show="event.note" x-text="event.note"></span></li></template></ol>
@@ -61,5 +61,5 @@ const roles = ['Employee', 'Direct Manager', 'Regional HR'];
     </aside>
   </div>
   <p class="hr-notice" role="status" x-text="notice"></p>
-  <details><summary>What engineering invariant is running here?</summary><p>Weekends and holidays price at zero. Approval moves the frozen quote from pending to used. HR send-back restores the same reservation and appends the objection. The opening snapshot lists 16 pending annual hours against a 24-hour open request. The desk reconciles that reservation to its recorded 24 hours on reset.</p></details>
+  <details><summary>What engineering invariant is running here?</summary><p>Weekends and holidays price at zero. Approval moves the frozen quote from pending to used. Personnel send-back restores the same reservation and appends the objection. The opening snapshot lists 16 pending annual hours against a 24-hour open request. The desk reconciles that reservation to its recorded 24 hours on reset.</p></details>
 </div>

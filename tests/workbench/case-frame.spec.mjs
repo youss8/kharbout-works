@@ -5,7 +5,7 @@ for (const slug of ['01-it-ops-helpdesk', '02-hr-lifecycle-crm', '03-portfolio-k
         for (const reducedMotion of ['reduce', 'no-preference']) {
             await page.emulateMedia({ reducedMotion });
             await page.setViewportSize({ width: 3840, height: 2160 });
-            await page.goto('/systems/' + slug + '/');
+            await page.goto('/work/' + slug + '/');
             await page.evaluate(() => document.fonts.ready);
             const cut = page.locator('.cs-cut');
             const image = cut.locator('.cs-cut__screen img');

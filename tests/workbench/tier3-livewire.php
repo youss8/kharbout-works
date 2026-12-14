@@ -87,7 +87,7 @@ return static function (string $slug, array $snapshot): void {
     if ($slug === 'amendment-diff-org-chart') {
         $html = $step('switchTerms')['html'];
         $check(str_contains($html, 'East Annex') && ! str_contains($html, 'EUR 2,800'), 'Restricted original terms leaked pay');
-        $check(str_contains($step(null, [], ['viewer' => 'HR manager'])['html'], 'EUR 2,800'), 'Authorized signed pay missing');
+        $check(str_contains($step(null, [], ['viewer' => 'Personnel manager'])['html'], 'EUR 2,800'), 'Authorized signed pay missing');
         $check(! str_contains($step(null, [], ['viewer' => 'Coordinator'])['html'], 'EUR 2,800'), 'Role change did not redact pay');
         $html = $step(null, [], ['tab' => 'Org chart', 'hide' => true])['html'];
         $check(substr_count($html, 'data-position=') === 4 && str_contains($html, 'stroke-dasharray="5 4"') && str_contains($html, '@keydown.enter.prevent'), 'Visible chart nodes or technical edge missing');

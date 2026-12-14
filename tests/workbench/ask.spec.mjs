@@ -36,7 +36,7 @@ test('primary navigation labels open their own pages from command search', async
         .getByRole('navigation', { name: 'Primary navigation' })
         .getByRole('link')
         .evaluateAll((anchors) => anchors.map((a) => [a.innerText.trim(), a.href]));
-    expect(links).toHaveLength(5);
+    expect(links).toHaveLength(4);
     for (const [label, href] of links) {
         await page.keyboard.press('Control+k');
         await search(page).fill(label);
@@ -79,7 +79,6 @@ test('command index covers each public collection and resolves internal anchors'
     const count = (kind) => entries.filter((entry) => entry.kind === kind).length;
     const builderEnabled = entries.some(entry => entry.href === '/ai-kit/prompt-builder/');
     const additions = [
-        '/proof/',
         '/approach/',
         '/workbench/',
         '/scenarios/sponsor-report/',
@@ -162,7 +161,7 @@ test('command palette resolves every intent, navigates options and restores focu
         ['contact', 'Email Youssef'],
         ['solo', 'Which system was built solo?'],
         ['react', 'Explore the React service desk'],
-        ['laravel', 'Explore the Laravel HR case study'],
+        ['laravel', 'Explore the Laravel staff platform case study'],
         ['rls', 'How are IT records scoped?'],
         ['pooled', 'Inspect the pooled KPI ratio'],
         ['sankey', 'Trace funding through the Sankey'],
@@ -212,7 +211,7 @@ test('command palette resolves every intent, navigates options and restores focu
 
 test('command actions persist the theme and navigate to live indexed assets', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 820 });
-    await page.goto('/systems/');
+    await page.goto('/work/');
     const dialog = page.getByRole('dialog', { name: 'Search Kharbout Works' });
     await page.keyboard.press('Control+k');
     await search(page).fill('dark');

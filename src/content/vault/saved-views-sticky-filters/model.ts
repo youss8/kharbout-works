@@ -1,7 +1,7 @@
 import { mountHeaderPicker } from './header-picker.ts';
 import { demoStorage } from '../../../lib/kernels/demoStorage.ts';
 
-type Role = 'Regional HR' | 'Employee';
+type Role = 'Regional Personnel' | 'Employee';
 type Region = '' | 'North' | 'East';
 type Sort = 'Ascending' | 'Descending';
 type Filters = { status: string[]; region: Region; query: string; sort: Sort };
@@ -14,10 +14,10 @@ const records = [
     { label: 'Contract C', status: 'Restricted', region: 'North' },
     { label: 'Contract D', status: 'Ending', region: 'East' },
 ];
-const roles: Role[] = ['Regional HR', 'Employee'];
+const roles: Role[] = ['Regional Personnel', 'Employee'];
 const statuses = ['Current', 'Ending', 'Restricted'];
 const allowed = (role: Role) =>
-    statuses.filter((s) => role === 'Regional HR' || s !== 'Restricted');
+    statuses.filter((s) => role === 'Regional Personnel' || s !== 'Restricted');
 function sanitize(raw: Partial<Filters>, role: Role): Filters {
     return {
         status: allowed(role).filter((s) => Array.isArray(raw.status) && raw.status.includes(s)),
@@ -68,7 +68,7 @@ export default function createViews() {
     const cleanups: (() => void)[] = [];
     const headers = new Set<HTMLElement>();
     return {
-        role: 'Regional HR' as Role,
+        role: 'Regional Personnel' as Role,
         search: '',
         query: '',
         sort: 'Ascending' as Sort,

@@ -99,7 +99,7 @@ for (const engine of ['react', 'alpine']) {
                 page.getByRole('definition').filter({ hasText: 'East Annex' }),
             ).toBeVisible();
             await expect(page.getByText('EUR 2,800 / month', { exact: true })).toHaveCount(0);
-            await page.getByLabel('Demo viewer').selectOption('HR manager');
+            await page.getByLabel('Demo viewer').selectOption('Personnel manager');
             await expect(
                 page.getByRole('definition').filter({ hasText: 'EUR 2,800 / month' }).first(),
             ).toBeVisible();

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const path of ['/systems/', '/proof/', '/workbench/']) {
+for (const path of ['/work/', '/approach/', '/workbench/']) {
     test(path + ' reserves the first screen and keeps the footer reachable', async ({ page }) => {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.emulateMedia({ reducedMotion: 'no-preference' });

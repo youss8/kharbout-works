@@ -52,7 +52,7 @@ class GanttAndTimesheetMachines extends Component
 
     public function consumption(bool $consumed): void
     {
-        abort_unless($this->status === 'Locked' && $this->role === 'HR', 403);
+        abort_unless($this->status === 'Locked' && $this->role === 'Personnel', 403);
         $this->consumed = $consumed;
     }
 
@@ -150,10 +150,10 @@ class GanttAndTimesheetMachines extends Component
             $this->status = 'Confirmed';
         } elseif ($this->status === 'Confirmed' && $this->role === 'Manager' && ! $this->self) {
             $this->status = 'Approved';
-        } elseif ($this->status === 'Approved' && $this->role === 'HR') {
+        } elseif ($this->status === 'Approved' && $this->role === 'Personnel') {
             $this->status = 'Locked';
             $this->credit = 4;
-        } elseif ($this->status === 'Locked' && $this->role === 'HR' && ! $this->consumed) {
+        } elseif ($this->status === 'Locked' && $this->role === 'Personnel' && ! $this->consumed) {
             $this->status = 'Open';
             $this->credit = 0;
         } else {

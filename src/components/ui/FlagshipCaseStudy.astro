@@ -53,7 +53,7 @@ const contribution: [string, string[]][] = [
         <PageHead
             class="kw-wrap kw-casehead"
             data-slate={data.code}
-            crumbs={[{ label: 'Work', href: '/systems/' }, { label: copy.title }]}
+            crumbs={[{ label: 'Work', href: '/work/' }, { label: copy.title }]}
             eyebrow={copy.eyebrow}
         >
             <Fragment slot="title">{copy.title}</Fragment>
@@ -206,10 +206,16 @@ const contribution: [string, string[]][] = [
                                 <dd>{maintenance.verification}</dd>
                             </div>
                         </dl>
-                        <nav class="kw-case__links" aria-label="Maintenance evidence">
-                            <a href={maintenance.changeUrl}>Read the team’s fix</a>
-                            <a href={maintenance.mergeUrl}>Open the merged pull request</a>
-                        </nav>
+                        {(maintenance.changeUrl || maintenance.mergeUrl) && (
+                            <nav class="kw-case__links" aria-label="Maintenance evidence">
+                                {maintenance.changeUrl && (
+                                    <a href={maintenance.changeUrl}>Read the team’s fix</a>
+                                )}
+                                {maintenance.mergeUrl && (
+                                    <a href={maintenance.mergeUrl}>Open the merged pull request</a>
+                                )}
+                            </nav>
+                        )}
                     </section>
                 )}
 

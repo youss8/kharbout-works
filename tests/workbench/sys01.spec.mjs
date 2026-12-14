@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-const path = "/systems/01-it-ops-helpdesk/";
+const path = "/work/01-it-ops-helpdesk/";
 
 test("service desk filters, bulk actions, ticket lifecycle, comments, time and reset", async ({ page }) => {
   const errors = [];

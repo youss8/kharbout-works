@@ -1,7 +1,7 @@
 ---
 import './hr-demos.css';
 const tabs = ['Attendance month', 'Contract asSigned() diff'];
-const viewers = ['HR Manager', 'Platform Admin'];
+const viewers = ['Personnel Manager', 'Platform Admin'];
 ---
 
 <div class="hr-desk" x-data="attendanceDesk">
@@ -164,7 +164,7 @@ const viewers = ['HR Manager', 'Platform Admin'];
                     x-bind:disabled="month.state !== 'approved'"
                     x-on:click="transition('lock')"
                 >
-                    HR lock
+                    Personnel lock
                 </button>
                 <button
                     type="button"
@@ -279,7 +279,7 @@ const viewers = ['HR Manager', 'Platform Admin'];
     <details>
         <summary>What engineering invariant is running here?</summary>
         <p>
-            Every missing punch needs a human decision. The employee, manager and HR each advance
+            Every missing punch needs a human decision. The employee, manager and Personnel each advance
             one stage. Lock grants overtime credit once. Reopen revokes it only while it remains
             unused. The contract inspector reads original terms from the first amendment’s before
             snapshot and applies the viewer’s pay-tier visibility to both views.

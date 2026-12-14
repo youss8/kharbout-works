@@ -104,12 +104,12 @@ for (const engine of ['alpine', 'react']) {
 }
 test('an original extraction ID opens its curated example in either implementation', async ({page}) => {
     await page.goto('/vault/');
-    await page.getByRole('searchbox').fill('PT-25');
+    await page.getByRole('searchbox').fill('TR-25');
     const nav = page.getByRole('navigation', {name:'Component patterns'});
     await expect(nav.getByRole('link')).toHaveCount(1);
     await nav.getByRole('link').click();
     const card = page.locator('#office-pdf-preview');
-    await expect(card.getByText('Source entries · PT-25')).toBeVisible();
+    await expect(card.getByText('Source entries · TR-25')).toBeVisible();
     await card.getByRole('button', {name:'Dark',exact:true}).click();
     await card.getByRole('button', {name:'RTL',exact:true}).click();
     for (const engine of ['react','alpine']) {

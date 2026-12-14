@@ -84,10 +84,10 @@ export default function createModel() {
         roleVersion: 0,
         async switchViewer(role: string) {
             const token = ++this.roleVersion;
-            this.viewer = role === 'HR manager' ? role : 'Coordinator';
+            this.viewer = role === 'Personnel manager' ? role : 'Coordinator';
             this.pay = null;
             this.payState = 'ready';
-            if (this.viewer !== 'HR manager') return;
+            if (this.viewer !== 'Personnel manager') return;
             this.payState = 'loading';
             try {
                 const { pay } = await import('./pay-fixture');

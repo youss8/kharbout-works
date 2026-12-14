@@ -134,7 +134,7 @@ for (const engine of ['react', 'alpine']) {
             await expect(page.getByRole('status').last()).toContainText('Self-approval');
             await page.getByLabel('Approving my own month').uncheck();
             await page.getByRole('button', { name: 'Approve', exact: true }).click();
-            await page.getByLabel('Acting role').selectOption('HR');
+            await page.getByLabel('Acting role').selectOption('Personnel');
             await page.getByRole('button', { name: 'Lock', exact: true }).click();
             await expect(page.getByText(/Punches resolved/)).toContainText('Leave credit 4h');
             await page.getByRole('button', { name: 'Reopen', exact: true }).click();

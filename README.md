@@ -40,7 +40,7 @@ npm run dev
 
 For instant hot reload while you work on one Astro page, also run `npm run dev:resources` and open it on port 4321. `npm run build` produces the production assets.
 
-Open the [local workbench](http://127.0.0.1:8000). Browse the [systems](http://127.0.0.1:8000/systems/), [vault](http://127.0.0.1:8000/vault/), [AI toolkit](http://127.0.0.1:8000/ai-kit/), [templates](http://127.0.0.1:8000/templates/), [lab](http://127.0.0.1:8000/lab/) and [CV](http://127.0.0.1:8000/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
+Open the [local workbench](http://127.0.0.1:8000). Browse the [work](http://127.0.0.1:8000/work/), [vault](http://127.0.0.1:8000/vault/), [AI toolkit](http://127.0.0.1:8000/ai-kit/), [templates](http://127.0.0.1:8000/templates/), [lab](http://127.0.0.1:8000/lab/) and [CV](http://127.0.0.1:8000/cv/). Press Ctrl+K or Cmd+K to search. The CV lets you choose a print format and substitute an employer name for the current browser visit.
 
 | Case study | Youssef’s direct ownership | Live demonstrations |
 | --- | --- | --- |

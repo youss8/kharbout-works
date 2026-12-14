@@ -2,13 +2,13 @@
 {
   "order": 2,
   "code": "SYS-02",
-  "title": "HR Lifecycle Platform",
+  "title": "Staff Records and Contracts Platform",
   "subtitle": "From employment terms to leave decisions and attendance",
-  "ownershipBadge": "3 developers · HR core and UX contributor",
+  "ownershipBadge": "3 developers · Core workflows and UX contributor",
   "ownershipPercent": "Core pre-RMS contributor",
   "teamSize": "3 developers",
-  "scopeNote": "Youssef co-designed the HR platform and developed workflows for contracts, leave and attendance with Laravel and Livewire.",
-  "realWorldScale": "Five HR staff and about 50 team members used the platform as these workflows moved online.",
+  "scopeNote": "Youssef co-designed the platform and developed workflows for contracts, leave and attendance with Laravel and Livewire.",
+  "realWorldScale": "Five personnel staff and about 50 team members used the platform as these workflows moved online.",
   "stack": [
     "PHP 8.5",
     "Laravel 13",
@@ -22,15 +22,15 @@
   ],
   "toughestProblemSummary": "Signed contract terms remain reconstructible while working hours, pay tiers and leave balances change.",
   "presentation": {
-    "headline": "HR Lifecycle Platform",
-    "introduction": "Hope Center managed contracts, employee records and leave requests on paper. This platform brought those records and requests online.",
+    "headline": "Staff Records and Contracts Platform",
+    "introduction": "The organisation managed contracts, employee records and leave requests on paper. This platform brought those records and requests online.",
     "workflows": [
-      { "id": "leave-engine", "title": "Leave approval", "task": "Price a request, then act as the manager or HR." },
+      { "id": "leave-engine", "title": "Leave approval", "task": "Price a request, then act as the manager or Personnel." },
       { "id": "attendance-amend", "title": "Attendance & signed contracts", "task": "Resolve missing punches and compare current terms with signed terms." }
     ],
     "designed": [
       "Co-designed the employee lifecycle and the branch and reporting-line rules that determine who can see records and act on them.",
-      "Defined how leave moves from a quote to manager approval and HR review, and how attendance moves from exceptions to a locked month."
+      "Defined how leave moves from a quote to manager approval and Personnel review, and how attendance moves from exceptions to a locked month."
     ],
     "built": [
       "Worked on employee profiles, organizational structure and contract amendments that preserve the terms originally signed.",
@@ -38,8 +38,8 @@
     ],
     "decisions": [
       { "title": "Use one quote from preview to approval", "rationale": "Site calendars, holidays and working hours affect the charge. One pricing service supplies the preview and the reservation. Approval uses the quoted hours, so a visible balance can be reconciled with the request.", "workflow": "leave-engine", "action": "Try the leave quote" },
-      { "title": "Preserve signed terms through amendments", "rationale": "Hours and terms change over time. Recording the original values when an amendment is applied lets HR reconstruct what was signed and compare it with the current contract.", "workflow": "attendance-amend", "action": "Open attendance and contracts" },
-      { "title": "Require a decision on missing punches", "rationale": "A partial punch record leaves attendance unresolved. The month stays in draft until someone reviews the exceptions. Confirmation, manager approval and HR lock happen before overtime becomes leave credit.", "workflow": "attendance-amend", "action": "Try the attendance review" }
+      { "title": "Preserve signed terms through amendments", "rationale": "Hours and terms change over time. Recording the original values when an amendment is applied lets Personnel reconstruct what was signed and compare it with the current contract.", "workflow": "attendance-amend", "action": "Open attendance and contracts" },
+      { "title": "Require a decision on missing punches", "rationale": "A partial punch record leaves attendance unresolved. The month stays in draft until someone reviews the exceptions. Confirmation, manager approval and Personnel lock happen before overtime becomes leave credit.", "workflow": "attendance-amend", "action": "Try the attendance review" }
     ]
   },
   "ecosystem": "PHP 8.5 / Laravel 13 / MySQL",
@@ -175,15 +175,15 @@ Single stateless service powers preview, validation, pending reservations, appro
 
 <h2 id="diagram">Entity relationships</h2>
 
-<MermaidDiagram source={diagram} label="HR Lifecycle Platform entity relationships" />
+<MermaidDiagram source={diagram} label="Staff records and contracts platform entity relationships" />
 
 <h2 id="permissions">Roles and enforcement</h2>
 
 | Role | Scope |
 | --- | --- |
 | Platform Admin | Administers the system. An explicit deny-list blocks salary access. |
-| Head-Office HR | Handles organization-wide HR operations. |
-| Regional HR | Access follows position, site and branch across five regional branches. |
+| Head-Office Personnel | Handles organization-wide personnel operations. |
+| Regional Personnel | Access follows position, site and branch across five regional branches. |
 | Executive / General Manager | Reads across the organization and decides requests in their own reporting line. |
 | Manager | Acts on direct reports. |
 | Employee | Manages their own records and requests. |
@@ -196,7 +196,7 @@ Single stateless service powers preview, validation, pending reservations, appro
 - 29 record policies with branch/line scopes
 - single shared scope for dropdowns & validation
 - dedicated encryption key for pay tiers (cast refuses to overwrite undecryptable values + key-health CLI check)
-- Spatie audit log on 29 models + delivery ledger + HR-seen tracking
+- Spatie audit log on 29 models + delivery ledger + personnel-seen tracking
 - ~133 `lockForUpdate` sites
 - SHA-256 device agent keys + registered serial-only biometric ingest.
 
@@ -204,4 +204,4 @@ Single stateless service powers preview, validation, pending reservations, appro
 
 **Profile change requests.** **[observed]** An employee submits `proposed` field values for review. **[spec]** A clean-room side-by-side comparison pairs each proposed value with the current profile value. Contract amendments use a separate, observed before-snapshot for the signed terms.
 
-Employees (completeness, self-proposed profile changes, onboarding/renewal/offboarding journeys, probation reviews, critical-position alerts, dual-line org chart); Contracts (row-locked capacity guard, T-30/21/14/7 atomic expiry alerts, chunked auto-renewal, future-dated amendments, headless-Chrome file-based PDF rendering); Leave Management (pure `quote()`, eligibility rules, two-tier Manager → HR review with transactional send-back refund, team overlap warnings, stand-in nomination); Attendance (legacy Excel 5 binary parser, idempotent punch storage on `device_no + minute`, explicit human decision on 0/1-punch days with `DRAFT` watermark, `Confirm → Approve → Lock → Overtime-to-Leave Credit → Reopen`); Cross-Cutting (Unified Work Inbox, draggable 12-col lazy-mounted dashboard grid, notification outbox, Reverb chat).
+Employees (completeness, self-proposed profile changes, onboarding/renewal/offboarding journeys, probation reviews, critical-position alerts, dual-line org chart); Contracts (row-locked capacity guard, T-30/21/14/7 atomic expiry alerts, chunked auto-renewal, future-dated amendments, headless-Chrome file-based PDF rendering); Leave Management (pure `quote()`, eligibility rules, two-tier Manager → Personnel review with transactional send-back refund, team overlap warnings, stand-in nomination); Attendance (legacy Excel 5 binary parser, idempotent punch storage on `device_no + minute`, explicit human decision on 0/1-punch days with `DRAFT` watermark, `Confirm → Approve → Lock → Overtime-to-Leave Credit → Reopen`); Cross-Cutting (Unified Work Inbox, draggable 12-col lazy-mounted dashboard grid, notification outbox, Reverb chat).

@@ -319,7 +319,7 @@ function CloseTimesheet({ search, evidence }: { search: string | null; evidence:
             )}
             {!next && (
                 <DecisionRecord
-                    summary={`November timesheet locked. ${unresolved} unresolved days. Self-approval was denied; a different manager approved the month. HR credited ${credit} overtime hours to annual leave.`}
+                    summary={`November timesheet locked. ${unresolved} unresolved days. Self-approval was denied; a different manager approved the month. Personnel credited ${credit} overtime hours to annual leave.`}
                     evidence={evidence}
                 >
                     <a href="/templates/workflow-tester/">

@@ -18,10 +18,10 @@
     "Save and reapply a view, then switch roles."
   ],
   "sourceIds": [
-    "PT-15",
-    "PT-16",
-    "PT-17",
+    "TR-15",
+    "TR-16",
+    "TR-17",
     "IT-08",
-    "HR-11"
+    "ST-11"
   ]
 }

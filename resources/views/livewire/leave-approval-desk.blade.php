@@ -95,7 +95,7 @@
         @endif
 
         <aside class="hr-panel hr-inbox" aria-label="Leave decision drawer">
-            <h4>{{ match ($role) { 'Direct Manager' => 'To decide', 'Regional HR' => 'HR review', default => 'My requests' } }}</h4>
+            <h4>{{ match ($role) { 'Direct Manager' => 'To decide', 'Regional Personnel' => 'Personnel review', default => 'My requests' } }}</h4>
             @if ($role !== 'Employee')
                 <button type="button" aria-pressed="{{ $state['history'] ? 'true' : 'false' }}"
                     wire:click="toggleHistory">Include decision history</button>
@@ -139,8 +139,8 @@
                                     <button type="button" wire:click="decide('approve')">Manager approve</button>
                                     <button type="button" x-bind:disabled="!$wire.note.trim()" wire:click="decide('reject')" disabled>Reject with note</button>
                                 @else
-                                    <button type="button" wire:click="decide('review')">Complete HR review</button>
-                                    <button type="button" x-bind:disabled="!$wire.note.trim()" wire:click="decide('send-back')" disabled>HR send-back</button>
+                                    <button type="button" wire:click="decide('review')">Complete Personnel review</button>
+                                    <button type="button" x-bind:disabled="!$wire.note.trim()" wire:click="decide('send-back')" disabled>Personnel send-back</button>
                                 @endif
                             </fieldset>
                         </div>
@@ -166,6 +166,6 @@
     <p class="hr-notice" role="status">{{ $state['notice'] }}</p>
     <details>
         <summary>What engineering invariant is running here?</summary>
-        <p>Weekends and holidays price at zero. Approval moves the frozen quote from pending to used. HR send-back restores the same reservation and appends the objection. The opening snapshot lists 16 pending annual hours against a 24-hour open request. The desk reconciles that reservation to its recorded 24 hours on reset.</p>
+        <p>Weekends and holidays price at zero. Approval moves the frozen quote from pending to used. Personnel send-back restores the same reservation and appends the objection. The opening snapshot lists 16 pending annual hours against a 24-hour open request. The desk reconciles that reservation to its recorded 24 hours on reset.</p>
     </details>
 </div>

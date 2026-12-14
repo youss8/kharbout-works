@@ -795,7 +795,7 @@ erDiagram
       "timeline": [
         { "at": "2026-11-09T18:02", "actor": "Mira Castell", "event": "submitted" },
         { "at": "2026-11-10T08:30", "actor": "Sam Ridley", "event": "approved" },
-        { "at": "2026-11-10T11:00", "actor": "HR · North Branch", "event": "reviewed" }
+        { "at": "2026-11-10T11:00", "actor": "Personnel · North Branch", "event": "reviewed" }
       ]
     }
   ]

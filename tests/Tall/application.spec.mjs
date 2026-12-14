@@ -25,7 +25,7 @@ test('the homepage is served by Livewire and the film builds on it', async ({
     await expect(title).toHaveAccessibleName('Youssef Kharbout');
     await expect(title).toHaveCount(1);
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
-    await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
+    await expect(nav.getByRole('link')).toHaveText(['Work', 'Approach', 'Toolbox', 'CV']);
 
     // src/lib/kw/film-scenes.ts pins the reel of work, splits
     // the headings into lines, and adds its cursor to <body>. All of that changes the DOM inside
@@ -55,8 +55,8 @@ test('the homepage is served by Livewire and the film builds on it', async ({
         reels: 1,
     });
 
-    // Nothing on the page is live any more: the proof scene and its race moved off the home page.
-    await expect(page.locator('[data-race], .cine-proof, main [wire\\:click]')).toHaveCount(0);
+    // Nothing on the page is live any more.
+    await expect(page.locator('main [wire\\:click]')).toHaveCount(0);
     await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
         'aria-label',
         'Have a system that needs a future?',

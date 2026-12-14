@@ -50,8 +50,8 @@ export const profile = {
             period: 'Nov 2024 – present (scheduled end Jan 2027)',
             location: 'Aleppo, Syria',
             highlights: [
-                'Tracking: built the Laravel backend, routes, tabbed interface and automated tests for a shared system that replaced spreadsheets, email and verbal handoffs for nearly 20 colleagues in management, finance, MEAL, PR and project teams.',
-                'HR lifecycle: co-built the core structure and interface for the first digital contracts, employee records and leave workflows before the RMS implementation. Five HR colleagues and about 50 staff used the system.',
+                'Tracking: built the Laravel backend, routes, tabbed interface and automated tests for a shared system that replaced spreadsheets, email and verbal handoffs for nearly 20 colleagues in management, finance, monitoring, PR and project teams.',
+                'Staff platform: co-built the core structure and interface for the first digital contracts, employee records and leave workflows before the RMS implementation. Five personnel colleagues and about 50 staff used the system.',
             ],
         },
     ],

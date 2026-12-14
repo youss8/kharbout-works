@@ -1,6 +1,6 @@
 <section class="kit-panel">
     <div class="kit-row">
-        <label>Active role<select wire:model.live="role"><option>Employee</option>@can('vault.regional-hr')<option>Regional HR</option>@endcan</select></label>
+        <label>Active role<select wire:model.live="role"><option>Employee</option>@can('vault.regional-hr')<option>Regional Personnel</option>@endcan</select></label>
         <label>Search register<input type="search" maxlength="100" wire:model.live.debounce.300ms="query"></label>
         <label>Contract order<select wire:model.live="sort"><option>Ascending</option><option>Descending</option></select></label>
     </div>

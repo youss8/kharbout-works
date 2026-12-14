@@ -1,6 +1,6 @@
 /**
- * Behaviour for the home page and its companions (Proof, Approach): the fitted name, rising
- * headings, the compare slider, the tab sets of the work stage and the proof deck, and the playbook rows.
+ * Behaviour for the home page and its companion (Approach): the fitted name, rising
+ * headings, the compare slider, the tab sets of the work stage, and the playbook rows.
  * Each part does nothing on pages that do not carry its markup.
  */
 
@@ -133,17 +133,12 @@ function initAccordion(doc: Document): void {
     });
 }
 
-/** Number the parts that arrive in sequence: figure nodes (--n) and console lines (--l). */
+/** Number the parts that arrive in sequence: figure nodes (--n). */
 function initSequences(doc: Document): void {
     doc.querySelectorAll<HTMLElement>('.kw-fig').forEach((fig) =>
         fig
             .querySelectorAll<HTMLElement>('.kw-fig__row > *')
             .forEach((node, n) => node.style.setProperty('--n', String(n))),
-    );
-    doc.querySelectorAll<HTMLElement>('.kw-console__lines').forEach((list) =>
-        [...list.children].forEach((line, l) =>
-            (line as HTMLElement).style.setProperty('--l', String(l)),
-        ),
     );
 }
 

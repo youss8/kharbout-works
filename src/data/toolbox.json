@@ -11,22 +11,22 @@
         {
             "title": "KPI cockpit",
             "text": "Compare portfolio rollups",
-            "href": "/systems/03-portfolio-kpi-engine/#kpi-cockpit"
+            "href": "/work/03-portfolio-kpi-engine/#kpi-cockpit"
         },
         {
             "title": "Leave approval desk",
             "text": "Price and approve a request",
-            "href": "/systems/02-hr-lifecycle-crm/#leave-engine"
+            "href": "/work/02-hr-lifecycle-crm/#leave-engine"
         },
         {
             "title": "Funding flow",
             "text": "Trace funding by currency",
-            "href": "/systems/03-portfolio-kpi-engine/#funding-flow"
+            "href": "/work/03-portfolio-kpi-engine/#funding-flow"
         },
         {
             "title": "Attendance & contracts",
             "text": "Review timesheets and signed terms",
-            "href": "/systems/02-hr-lifecycle-crm/#attendance-amend"
+            "href": "/work/02-hr-lifecycle-crm/#attendance-amend"
         }
     ],
     "scenarios": [
@@ -73,7 +73,7 @@
                     "evidence": "tested",
                     "title": "Vault kits",
                     "href": "/vault/",
-                    "text": "Twenty kits curated from 97 extraction entries. Filter by tier, source system or original ID such as PT-25."
+                    "text": "Twenty kits curated from 97 extraction entries. Filter by tier, source system or original ID such as TR-25."
                 },
                 {
                     "eyebrow": "React recipe",

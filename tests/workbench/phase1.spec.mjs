@@ -83,7 +83,7 @@ test('the reel names six engineering problems and ends on the case studies', asy
     // The end card takes focus and Enter follows it to the case studies.
     await reel.locator('.cine-card--end').focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/systems\/$/);
+    await expect(page).toHaveURL(/\/work\/$/);
 });
 
 test('at 320px the header keeps the theme switch and the menu, and Ctrl K still searches', async ({ page }) => {
@@ -110,7 +110,7 @@ test('mobile navigation works with scripts turned off', async ({ browser }, info
         const links = page.getByRole('navigation', { name: 'Mobile navigation' });
         await expect(links.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute(
             'href',
-            '/systems/',
+            '/work/',
         );
         await expect(links.getByRole('link', { name: 'CV', exact: true })).toBeVisible();
         await expect(links.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
@@ -272,7 +272,7 @@ for (const format of ['international', 'dach']) {
         const text = pdfText.replace(/\s+/g, ' ');
         const terms = format === 'dach'
             ? ['Lebenslauf', 'Berufserfahrung', 'Universität Aleppo', 'Deutschland', 'Februar 2027', 'Fallstudie zur Personalverwaltung']
-            : ['Curriculum vitae', 'Professional experience', 'University of Aleppo', 'Germany', 'February 2027', 'HR case study'];
+            : ['Curriculum vitae', 'Professional experience', 'University of Aleppo', 'Germany', 'February 2027', 'Staff platform case study'];
         for (const term of ['Youssef Kharbout', 'TALL Stack Developer', 'Fictional Works Group', 'Computer Science Engineer', 'September 2025', 'C1 (EF SET)', 'A1.2', ...terms]) {
             expect(text.toLowerCase()).toContain(term.toLowerCase());
         }
@@ -286,8 +286,8 @@ for (const format of ['international', 'dach']) {
         const urls = execFileSync('pdfinfo', ['-url', filename], { encoding: 'utf8' });
         for (const url of [
             'https://kharbout-works.vercel.app/',
-            'https://kharbout-works.vercel.app/systems/03-portfolio-kpi-engine/',
-            'https://kharbout-works.vercel.app/systems/02-hr-lifecycle-crm/',
+            'https://kharbout-works.vercel.app/work/03-portfolio-kpi-engine/',
+            'https://kharbout-works.vercel.app/work/02-hr-lifecycle-crm/',
             'https://cert.efset.org/en/sdshxV',
         ]) {
             expect(urls).toContain(url);

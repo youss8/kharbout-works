@@ -150,7 +150,7 @@
         </div>
         <label x-show="role==='Manager'"
             ><input type="checkbox" x-model="self" /> Approving my own month</label
-        ><label x-show="month.status==='Locked'&&role==='HR'"
+        ><label x-show="month.status==='Locked'&&role==='Personnel'"
             ><input type="checkbox" :checked="month.consumed" @change="consumption($el.checked)" />
             Credit consumed</label
         >

@@ -86,7 +86,7 @@ export default function FeaturedWorkflows({ tracking, hr }: Props) {
                         onClick={() => setWorkflow('hr')}
                         className="inline-flex items-center gap-2"
                     >
-                        <CalendarDays size={16} aria-hidden="true" /> HR workflows
+                        <CalendarDays size={16} aria-hidden="true" /> Staff workflows
                     </button>
                 </div>
             </div>

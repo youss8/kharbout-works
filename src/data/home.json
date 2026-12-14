@@ -71,7 +71,7 @@
             "problem": "A dashboard in PHP and an export in SQL showed different percentages for the same sites, because one averaged averages.",
             "move": "I defined the pooled ratio once, Σn ÷ Σd, and implemented it identically in PHP and in a MySQL derived table, with sites missing a denominator excluded and counted. The same tests run against both.",
             "tags": ["Laravel", "MySQL", "Query design"],
-            "href": "/systems/03-portfolio-kpi-engine/#kpi-cockpit",
+            "href": "/work/03-portfolio-kpi-engine/#kpi-cockpit",
             "cta": "Open the KPI demo",
             "fig": {
                 "caption": "Same formula, same answer",
@@ -123,7 +123,7 @@
             "problem": "A live record keeps changing, but the business must always be able to show exactly what was signed.",
             "move": "Each amendment stores an allow-listed before and after snapshot. asSigned() rebuilds the original terms from the first one, applying refuses if the live row has drifted, and a weekly job checks the chain is unbroken.",
             "tags": ["Laravel", "Eloquent", "Encryption"],
-            "href": "/systems/02-hr-lifecycle-crm/#attendance-amend",
+            "href": "/work/02-hr-lifecycle-crm/#attendance-amend",
             "cta": "Compare signed and current",
             "fig": {
                 "caption": "History you can rebuild",
@@ -179,7 +179,7 @@
             "problem": "People filed requests without knowing what they would cost, then argued with the result.",
             "move": "One stateless quote() service prices a request day by day and powers the live preview, validation, reservation and final deduction, so the screen and the server can never disagree. Excluded dates come back as chips the user can check.",
             "tags": ["Livewire", "Alpine.js", "Service design"],
-            "href": "/systems/02-hr-lifecycle-crm/#leave-engine",
+            "href": "/work/02-hr-lifecycle-crm/#leave-engine",
             "cta": "Try the live quote",
             "fig": {
                 "caption": "One engine behind every step",
@@ -331,191 +331,6 @@
         {
             "title": "I leave the codebase easier than I found it",
             "text": "Reusable components, written decisions and a readable history, so the next feature is cheaper for whoever builds it."
-        }
-    ],
-    "proofs": [
-        {
-            "id": "race",
-            "tab": "Race-safe approval",
-            "title": "Two reviewers press Approve at the same second",
-            "text": "Try the browser simulation. Press Approve in either order, then compare the simulated responses with the recorded Laravel test.",
-            "stageText": "In the recorded Laravel test, two reviewers submit the same request at once. One approval succeeds and the other returns a conflict. Try the browser simulation below.",
-            "checks": [
-                "One row updated, never two",
-                "Exactly one audit event",
-                "A retry replays the stored answer"
-            ],
-            "live": "race",
-            "links": [
-                {
-                    "label": "Replay the recorded run",
-                    "href": "/developer/request-trace/",
-                    "kind": "primary"
-                },
-                {
-                    "label": "Download the app and tests",
-                    "href": "/developer/kharbout-approval-api.zip",
-                    "kind": "download"
-                }
-            ],
-            "run": [
-                {
-                    "k": "cmd",
-                    "t": "composer test"
-                },
-                {
-                    "k": "step",
-                    "t": "Reviewer A sends Approve for version 1"
-                },
-                {
-                    "k": "step",
-                    "t": "Reviewer B sends Approve for version 1"
-                },
-                {
-                    "k": "ok",
-                    "t": "One update matches, and the version moves from 1 to 2"
-                },
-                {
-                    "k": "ok",
-                    "t": "One audit event is written"
-                },
-                {
-                    "k": "warn",
-                    "t": "The second request finds no row: 409 stale_version"
-                },
-                {
-                    "k": "done",
-                    "t": "Try both buttons in the browser simulation"
-                }
-            ]
-        },
-        {
-            "id": "regression",
-            "tab": "Workflow regression",
-            "title": "Change a policy without breaking the old promises",
-            "text": "The same acceptance tests run against two versions of an approval policy, side by side, so a rule change shows exactly which behaviours moved.",
-            "checks": [
-                "Roles and permissions compared per case",
-                "Differences listed, not guessed",
-                "Runs in the browser"
-            ],
-            "links": [
-                {
-                    "label": "Open the regression lab",
-                    "href": "/developer/workflow-regression/",
-                    "kind": "primary"
-                }
-            ],
-            "run": [
-                {
-                    "k": "cmd",
-                    "t": "open /developer/workflow-regression/"
-                },
-                {
-                    "k": "step",
-                    "t": "Load approval policy v1 and policy v2"
-                },
-                {
-                    "k": "step",
-                    "t": "Run the same acceptance cases against both"
-                },
-                {
-                    "k": "ok",
-                    "t": "Cases that agree are marked unchanged"
-                },
-                {
-                    "k": "warn",
-                    "t": "Cases that differ are listed with both outcomes"
-                },
-                {
-                    "k": "done",
-                    "t": "You decide whether each change was intended"
-                }
-            ]
-        },
-        {
-            "id": "sql",
-            "tab": "SQL you can trust",
-            "title": "Find the join that inflated the total",
-            "text": "Two queries run side by side on a real SQLite database in your browser, and the lab traces an inflated total back to the joined rows that caused it.",
-            "checks": [
-                "Wrong and right query compared",
-                "Duplicated rows shown",
-                "Nothing leaves your browser"
-            ],
-            "links": [
-                {
-                    "label": "Open the SQL lab",
-                    "href": "/developer/sql/",
-                    "kind": "primary"
-                }
-            ],
-            "run": [
-                {
-                    "k": "cmd",
-                    "t": "open /developer/sql/"
-                },
-                {
-                    "k": "step",
-                    "t": "Load a SQLite database in the browser"
-                },
-                {
-                    "k": "step",
-                    "t": "Run the query that joins before it sums"
-                },
-                {
-                    "k": "warn",
-                    "t": "The total is inflated by duplicated rows"
-                },
-                {
-                    "k": "step",
-                    "t": "Run the query that sums before it joins"
-                },
-                {
-                    "k": "ok",
-                    "t": "The total is correct, and the extra rows are shown"
-                }
-            ]
-        },
-        {
-            "id": "parity",
-            "tab": "Stack parity",
-            "title": "The same workflow test in React and Livewire",
-            "text": "Run the workflow in React and compare each step with the recorded Livewire test.",
-            "checks": [
-                "Identical expectations for both stacks",
-                "Server actions verified, not mocked",
-                "Source included"
-            ],
-            "links": [
-                {
-                    "label": "Open the parity lab",
-                    "href": "/developer/stack-parity/",
-                    "kind": "primary"
-                }
-            ],
-            "run": [
-                {
-                    "k": "cmd",
-                    "t": "open /developer/stack-parity/"
-                },
-                {
-                    "k": "step",
-                    "t": "Take one workflow and one set of expectations"
-                },
-                {
-                    "k": "step",
-                    "t": "Load the recorded Livewire result"
-                },
-                {
-                    "k": "step",
-                    "t": "Run it through the React component"
-                },
-                {
-                    "k": "ok",
-                    "t": "Compare what each returned, case by case"
-                }
-            ]
         }
     ],
     "playbook": [
@@ -677,7 +492,7 @@
             "move": "How I handle it",
             "endKicker": "Next reel",
             "endTitle": "Read the full case studies",
-            "endHref": "/systems/",
+            "endHref": "/work/",
             "items": [
                 {
                     "id": "architecture",
@@ -999,15 +814,15 @@
             "items": [
                 {
                     "n": 20,
-                    "text": "people across five teams on Hope Center’s first shared system for projects, donors and funding",
+                    "text": "people across five teams on the first shared system for projects, donors and funding",
                     "cta": "Read the case study",
-                    "href": "/systems/03-portfolio-kpi-engine/"
+                    "href": "/work/03-portfolio-kpi-engine/"
                 },
                 {
                     "n": 50,
-                    "text": "staff, with five HR colleagues, on the first digital contracts, records and leave workflows",
+                    "text": "staff, with five personnel colleagues, on the first digital contracts, records and leave workflows",
                     "cta": "Read the case study",
-                    "href": "/systems/02-hr-lifecycle-crm/"
+                    "href": "/work/02-hr-lifecycle-crm/"
                 },
                 {
                     "n": 20,

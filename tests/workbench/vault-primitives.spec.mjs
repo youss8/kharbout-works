@@ -45,13 +45,13 @@ for (const engine of ['alpine', 'react']) {
         await expect(page.getByRole('listitem')).toHaveCount(12);
         await open('redacted-pay-day-state');
         await expect(page.getByLabel('Monthly pay')).toHaveCount(0);
-        await page.getByLabel('Active role').selectOption('HR Manager');
+        await page.getByLabel('Active role').selectOption('Personnel Manager');
         await page.getByLabel('Monthly pay').fill('3500');
         await page.getByRole('button', { name: 'Save contract' }).click();
         await page.getByLabel('Active role').selectOption('Platform Admin');
         await page.getByRole('button', { name: 'Save contract' }).click();
         await expect(page.getByLabel('Save payload')).not.toContainText('pay');
-        await page.getByLabel('Active role').selectOption('HR Manager');
+        await page.getByLabel('Active role').selectOption('Personnel Manager');
         await expect(page.getByLabel('Monthly pay')).toHaveValue('3500');
         await page.getByRole('button', { name: 'Mark present' }).click();
         await expect(page.getByRole('combobox', { name: /Attendance day/ })).toHaveValue(

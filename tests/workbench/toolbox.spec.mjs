@@ -133,7 +133,7 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await average.press('Enter');
     await expect(result).toContainText('59.6%');
     await expect(average).toBeFocused();
-    await choices.getByRole('button', { name: 'HR workflows' }).press('Space');
+    await choices.getByRole('button', { name: 'Staff workflows' }).press('Space');
     await expect(result).toContainText('16h');
     const days = preview.getByRole('list', { name: 'Day-by-day quote' });
     await expect(days).toContainText('Holiday');
@@ -151,7 +151,7 @@ test('the two Workbench previews match their full workflow results', async ({ pa
     await expect(inspector.locator('.result-value')).toHaveText('59.6%');
 
     await page.goto('/workbench/');
-    await choices.getByRole('button', { name: 'HR workflows' }).click();
+    await choices.getByRole('button', { name: 'Staff workflows' }).click();
     await preview.getByRole('link', { name: 'Open leave approval desk' }).click();
     const leave = page.locator('#leave-engine');
     await expect(leave.locator('.hr-total')).toHaveText('Quoted hours · 16h');

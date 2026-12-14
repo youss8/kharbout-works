@@ -8,7 +8,7 @@ class ShowcaseController
 {
     public const ROOTS = [
         '_astro', 'ai-kit', 'approach', 'claude-code-skills', 'cv', 'developer', 'lab',
-        'proof', 'raw', 'scenarios', 'search-index.json', 'systems', 'templates', 'vault',
+        'raw', 'scenarios', 'search-index.json', 'templates', 'vault', 'work',
     ];
 
     public const TYPES = [

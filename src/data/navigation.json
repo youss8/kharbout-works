@@ -3,14 +3,8 @@
         {
             "key": "work",
             "label": "Work",
-            "href": "/systems/",
-            "line": "Three systems, what I owned in each, and demos you can run."
-        },
-        {
-            "key": "proof",
-            "label": "Proof",
-            "href": "/proof/",
-            "line": "Check four claims about my work with browser demos and recorded tests."
+            "href": "/work/",
+            "line": "Ten projects, the best work in each, and demos you can run."
         },
         {
             "key": "approach",
@@ -37,7 +31,7 @@
     },
     "sections": {
         "": "home",
-        "systems": "work",
+        "work": "work",
         "workbench": "toolbox",
         "vault": "toolbox",
         "ai-kit": "toolbox",
@@ -47,7 +41,6 @@
         "developer": "toolbox",
         "scenarios": "toolbox",
         "cv": "cv",
-        "proof": "proof",
         "approach": "approach"
     }
 }

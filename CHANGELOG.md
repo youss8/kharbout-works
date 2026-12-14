@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+- The Work page and its three case studies moved from `/systems/` to `/work/`. The old addresses redirect to the new ones.
+- Rebuilt the Work page around what was built in each of ten projects. Each project is a full-screen poster with my part, the layers I built, one before and after, and a real excerpt of the code; the next poster opens out of the corner as you scroll. A stack map sets every project against Tailwind CSS, Alpine.js, Laravel, Livewire and the layers around them, and a project file per project lists the work layer by layer, what it changed, code from the front end and the back end, and the hardest problems.
+- Removed the Proof page (`/proof/`) and its link in the header. The site has four destinations: Work, Approach, Toolbox and CV. The developer tools it linked to are still in the Toolbox.
 - The footer is simpler on every page: the question and the email, two short link groups (LinkedIn and GitHub, the CV as PDF in English and German) and one base line. It no longer repeats the header's five links.
 - The home page ends on a short closing band with two buttons, "Read my CV" and "Contact me"; the scrolling strip, the paragraph and the extra links are gone. The three numbered statements were removed from "How I work".
-- The home page's six cards now explain how Youssef engineers (data modeling, debugging, security, AI agents, operations and product judgment) instead of retelling six projects. The Proof scene with the live approval race left the home page; the race is still on the Proof page. The home page has six scenes.
+- The home page's six cards now explain how Youssef engineers (data modeling, debugging, security, AI agents, operations and product judgment) instead of retelling six projects. The Proof scene with the live approval race left the home page. The home page has six scenes.
 - Removed the cutover scene and the scene counter in the bottom corner from the home page, which now has seven scenes. The three numbered statements moved from the thesis band into "How I work". The portrait no longer shows a thin orange edge under it in dark mode.
 - The theme switch is one round button that swaps between the sun and the moon.
 - On the home title card, "See the work" and "Open the CV" are two buttons of the same shape, the cue reads "Scroll to explore Youssef", and the line beside the tower is one unbroken colour. The thesis sentence is fully inked by the time it is on screen.

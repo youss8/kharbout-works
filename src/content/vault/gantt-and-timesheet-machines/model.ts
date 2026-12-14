@@ -222,7 +222,7 @@ export function replayReceipt(rows: Task[], receipt: ScheduleReceipt, reverse = 
     );
 }
 export type MonthStatus = 'Open' | 'Confirmed' | 'Approved' | 'Locked';
-export type Role = 'Employee' | 'Manager' | 'HR';
+export type Role = 'Employee' | 'Manager' | 'Personnel';
 export type Decision = '' | 'Worked' | 'Absent' | 'Leave';
 export interface Month {
     status: MonthStatus;
@@ -252,12 +252,12 @@ export function reduceMonth(
         if (self) return fail('Self-approval is blocked. Choose a different manager.');
         return { month: { ...month, status: 'Approved' }, message: 'Manager approved the month.' };
     }
-    if (action === 'Lock' && month.status === 'Approved' && role === 'HR')
+    if (action === 'Lock' && month.status === 'Approved' && role === 'Personnel')
         return {
             month: { ...month, status: 'Locked', credit: month.overtime },
             message: 'Overtime posted to leave credit.',
         };
-    if (action === 'Reopen' && month.status === 'Locked' && role === 'HR') {
+    if (action === 'Reopen' && month.status === 'Locked' && role === 'Personnel') {
         if (month.consumed) return fail('Reopen blocked. The posted credit has been consumed.');
         return {
             month: { ...month, status: 'Open', credit: 0 },
@@ -384,7 +384,7 @@ export default function schedule() {
         self: false,
         notice: '',
         decisions: ['Worked', 'Absent', 'Leave'] as Decision[],
-        roles: ['Employee', 'Manager', 'HR'] as Role[],
+        roles: ['Employee', 'Manager', 'Personnel'] as Role[],
         zooms,
         timescale,
         get days() {
@@ -420,7 +420,7 @@ export default function schedule() {
         },
         get responsible() {
             return (
-                { Open: 'Employee', Confirmed: 'Manager', Approved: 'HR', Locked: 'HR' } as const
+                { Open: 'Employee', Confirmed: 'Manager', Approved: 'Personnel', Locked: 'Personnel' } as const
             )[this.month.status];
         },
         select(id: string) {
@@ -490,7 +490,7 @@ export default function schedule() {
                 this.month.answers[index] = value;
         },
         consumption(value: boolean) {
-            if (this.month.status === 'Locked' && this.role === 'HR') this.month.consumed = value;
+            if (this.month.status === 'Locked' && this.role === 'Personnel') this.month.consumed = value;
         },
         advance(action: string) {
             const result = reduceMonth(this.month, action, this.role, this.self);

@@ -44,12 +44,12 @@ test('small files and files that are not text are left alone', async (t) => {
 test('files in nested folders are found', async (t) => {
     const dir = await folder(t);
     const { mkdir } = await import('node:fs/promises');
-    await mkdir(join(dir, 'proof', 'case'), { recursive: true });
-    await writeFile(join(dir, 'proof', 'case', 'index.html'), `<p>${'proof '.repeat(400)}</p>`);
+    await mkdir(join(dir, 'approach', 'case'), { recursive: true });
+    await writeFile(join(dir, 'approach', 'case', 'index.html'), `<p>${'approach '.repeat(400)}</p>`);
 
     await precompress(dir);
 
-    assert.deepEqual((await readdir(join(dir, 'proof', 'case'))).sort(), [
+    assert.deepEqual((await readdir(join(dir, 'approach', 'case'))).sort(), [
         'index.html',
         'index.html.br',
         'index.html.gz',

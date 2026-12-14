@@ -46,14 +46,14 @@
     <ol aria-label="Task funding routes">@foreach($details as $id=>$detail)<li class="border-s-2 ps-2" :class="route==='all'||(route==='selected'&&{{ isset($trace[$id])?'true':'false' }})?'font-bold':'opacity-50'" data-traced="{{ isset($trace[$id])?'true':'false' }}"><bdi>{{ $detail['wbs'] }}</bdi> → <bdi>{{ $detail['proposal'] }}</bdi> → <bdi>{{ $detail['agreement'] }}</bdi> · {{ isset($trace[$id])?'On route':'Off route' }}</li>@endforeach</ol>
   </div>
   <div x-show="tab==='Timesheet'"><strong>{{ $status }}</strong> · Overtime 4h · Leave credit {{ $credit }}h
-    <label>Acting role <select wire:model.live="role">@foreach(['Employee','Manager','HR'] as $r)<option>{{ $r }}</option>@endforeach</select></label>
+    <label>Acting role <select wire:model.live="role">@foreach(['Employee','Manager','Personnel'] as $r)<option>{{ $r }}</option>@endforeach</select></label>
     @foreach(['March 3 · one punch','March 9 · zero punches'] as $i=>$label)
       <label>{{ $label }} <select @disabled($status!=='Open'||$role!=='Employee') wire:change="answer({{ $i }},$event.target.value)">
         <option disabled @selected(!$answers[$i])>Resolve day</option>@foreach(['Worked','Absent','Leave'] as $a)<option @selected($answers[$i]===$a)>{{ $a }}</option>@endforeach</select></label>
     @endforeach
     @if($role==='Manager')<label><input type="checkbox" wire:model="self"> Approving my own month</label>@endif
-    @if($status==='Locked' && $role==='HR')<label><input type="checkbox" @checked($consumed) wire:change="consumption($event.target.checked)"> Credit consumed</label>@endif
-    @php($responsible=['Open'=>'Employee','Confirmed'=>'Manager','Approved'=>'HR','Locked'=>'HR'][$status])
+    @if($status==='Locked' && $role==='Personnel')<label><input type="checkbox" @checked($consumed) wire:change="consumption($event.target.checked)"> Credit consumed</label>@endif
+    @php($responsible=['Open'=>'Employee','Confirmed'=>'Manager','Approved'=>'Personnel','Locked'=>'Personnel'][$status])
     <p>Next decision · {{ $responsible }}</p>
     <button wire:click="advance" @disabled($role!==$responsible)>{{ ['Open'=>'Confirm','Confirmed'=>'Approve','Approved'=>'Lock','Locked'=>'Reopen'][$status] }}</button>
     <button wire:click="exportMonth" @disabled(in_array('',$answers,true))>Export timesheet</button>

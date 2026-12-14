@@ -30,7 +30,7 @@ return static function (string $slug, array $snapshot): void {
     }
     if ($slug === 'fail-closed-role-drawer') {
         Gate::define('vault.regional-hr', fn (?object $user = null) => true);
-        $expect($call('switchRole', ['Regional HR']), 'Regional HR');
+        $expect($call('switchRole', ['Regional Personnel']), 'Regional Personnel');
         $expect($call('inspectProfile', [88])['id'], 88);
         $expect($call('switchRole', ['Employee']), 'Employee');
         foreach ([88, 404] as $unavailable) {

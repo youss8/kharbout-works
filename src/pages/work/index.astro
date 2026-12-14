@@ -1,0 +1,906 @@
+---
+/*
+ * Work: what Youssef built in ten projects, as ten posters and ten project files.
+ *
+ *   1. .wk-run    the posters: the title, then one full-screen poster per project: his part, the
+ *                 layers he built, what it changed, and a real excerpt of his code. The next
+ *                 poster waits as a small card in the corner, and scrolling opens it (M29).
+ *   2. .wk-map    the stack map: every project against every layer of the stack, TALL first.
+ *   3. .wk-cut    the project file: one project at a time. What he built layer by layer, what it
+ *                 changed, his code on both sides of the stack, and the hardest problems.
+ *   4. .wk-tally  the tally: his own commits per codebase, each name set as large as its count.
+ *   5. .wk-play   the screening: three problems, each with the two demos that answer it.
+ *
+ * The projects are in src/data/work.ts and src/data/work-detail.ts. The page names no employer,
+ * client or colleague.
+ */
+import { getCollection } from 'astro:content';
+import { Code } from 'astro:components';
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Evidence from '../../components/kw/Evidence.astro';
+import { caseFiles } from '../../data/case-files';
+import navigation from '../../data/navigation.json';
+import { sandboxTitles } from '../../data/sandbox-directory';
+import { workCommits, workProjects } from '../../data/work';
+import { workDetail, workLayers } from '../../data/work-detail';
+import { reelOf } from '../../lib/kw/reel';
+import { sponsorScenario, timesheetScenario } from '../../lib/operations-scenarios';
+import '../../styles/kw/pages/work.css';
+
+const pad = (n: number) => String(n).padStart(2, '0');
+const count = (n: number) => n.toLocaleString('en-US');
+const total = workProjects.length;
+const themes = { light: 'github-light-high-contrast', dark: 'github-dark-high-contrast' } as const;
+const projects = workProjects.map((project, index) => {
+    const detail = workDetail(project.slug);
+    const order = workLayers.map((layer) => layer.key);
+    const did = [...(detail?.did ?? [])].sort(
+        (x, y) => order.indexOf(x.layer) - order.indexOf(y.layer),
+    );
+    const layerOf = (key: string) => workLayers.find((layer) => layer.key === key)!;
+    return {
+        ...project,
+        index,
+        no: pad(index + 1),
+        anchor: `p-${project.slug}`,
+        // Posters alternate floors, so the waiting card always stands out from the poster under it.
+        ink: index % 2 === 0,
+        next: workProjects[index + 1],
+        part: detail?.part || `${project.role}.`,
+        did: did.map((item) => ({ ...item, ...layerOf(item.layer) })),
+        effect: detail?.effect ?? [],
+        code: detail?.code ?? [],
+        // The layers of the stack, each with what he built there (or nothing).
+        layers: workLayers.map((layer) => ({
+            ...layer,
+            work: did.find((item) => item.layer === layer.key),
+        })),
+        // The excerpt that stands on the poster: the front end where there is one.
+        hero: detail?.code.find((item) => item.side === 'front') ?? detail?.code[0],
+    };
+});
+const sideLabel = { front: 'Front end', back: 'Back end' } as const;
+/** "about 250" and "136 of 264": the number is set large, the words around it small. */
+function figure(value: string): { before: string; main: string; after: string } {
+    const [, before = '', main = value, after = ''] =
+        value.match(/^(about )?(.+?)( of .+)?$/) ?? [];
+    return { before: before.trim(), main, after: after.trim() };
+}
+// How many of the ten projects he built each layer in.
+const layerCounts = workLayers.map(
+    (layer) =>
+        projects.filter((project) => project.did.some((item) => item.layer === layer.key)).length,
+);
+// The real capture of each runnable demo (docs/design/redesign/capture-screens.mjs).
+const demoScreens: Record<string, string> = {
+    'service-desk': 'service-desk',
+    'estate-overview': 'estate',
+    'leave-engine': 'leave-engine',
+    'attendance-amend': 'attendance',
+    'kpi-cockpit': 'kpi-cockpit',
+    'funding-flow': 'funding-flow',
+};
+// The three systems with runnable demos, in the order the posters show them.
+const systems = (await getCollection('systems'))
+    .map(({ id, data }) => {
+        const href = `/work/${id}/`;
+        const project = projects.find((item) => item.study === href);
+        const copy = caseFiles[data.code];
+        const workflows = data.demoIds.map((demoId) => {
+            const told = data.presentation?.workflows.find((item) => item.id === demoId);
+            const extra = copy.workflows[demoId];
+            return {
+                id: demoId,
+                title: told?.title ?? extra?.title ?? sandboxTitles[demoId],
+                task: told?.task ?? extra?.task,
+                screen: demoScreens[demoId],
+            };
+        });
+        return { id, href, project, copy, workflows };
+    })
+    .flatMap((system) => (system.project ? [{ ...system, project: system.project }] : []))
+    .sort((a, b) => Number(a.project.no) - Number(b.project.no));
+const mine = workCommits.reduce((sum, project) => sum + project.commits.mine, 0);
+const most = Math.max(...workCommits.map((project) => project.commits.mine));
+const reel = reelOf(Astro.url.pathname);
+const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp` : undefined);
+---
+
+<BaseLayout
+    title="Work"
+    description="What Youssef Kharbout built in ten projects: Laravel and Livewire platforms, Alpine and Tailwind front ends, a TypeScript operations console, offline Android apps and hand-built websites, with his code and demos you can run."
+>
+    {/* The posters. Everything outside .kw-scrub is the resting layout: the title, then the ten
+        projects as ten full-width scenes, top to bottom. */}
+    <section class="wk-run" data-scrub="pin" aria-label="The ten projects" style={`--n: ${total}`}>
+        <div class="wk-run__stage">
+            <header class="wk-poster wk-poster--title" data-poster="0">
+                <div class="wk-poster__in">
+                    <div class="wk-title">
+                        <p class="wk-eyebrow">
+                            Work
+                            {reel && (
+                                <span>{`${reel.no} / ${pad(navigation.primary.length)}`}</span>
+                            )}
+                        </p>
+                        <h1>
+                            Ten projects and{' '}
+                            <span class="kw-mark" data-draw>
+                                the best work
+                            </span>{' '}
+                            <span class="wk-title__end">in each</span>
+                        </h1>
+                        <p class="wk-title__lead" data-enter style="--d: 300">
+                            Laravel and Livewire platforms, Alpine and Tailwind front ends, and
+                            products of my own. For each one: exactly what I built, layer by layer,
+                            what it changed, and the code.
+                        </p>
+                        <p class="wk-title__cue" data-enter style="--d: 420" aria-hidden="true">
+                            <i></i>
+                            Scroll, and each project opens out of the last
+                        </p>
+                    </div>
+                    <nav class="wk-index" aria-label="The ten projects" data-enter style="--d: 200">
+                        <p class="wk-index__key" aria-hidden="true">
+                            <span>Project</span>
+                            <span>Tailwind · Alpine · Laravel · Livewire</span>
+                        </p>
+                        <ol role="list">
+                            {projects.map((project) => (
+                                <li>
+                                    <a href={'#' + project.anchor} data-go={project.index + 1}>
+                                        <b>{project.no}</b>
+                                        <span>{project.name}</span>
+                                        <i class="wk-tall" aria-hidden="true">
+                                            {project.layers
+                                                .filter((layer) => layer.tall)
+                                                .map((layer) => (
+                                                    <em class:list={[layer.work && 'is-on']}>
+                                                        {layer.label[0]}
+                                                    </em>
+                                                ))}
+                                        </i>
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </nav>
+                    <p class="wk-poster__foot" aria-hidden="true">
+                        <span class="wk-poster__next">
+                            First <b>01</b> {projects[0].name}
+                        </span>
+                    </p>
+                </div>
+            </header>
+
+            {projects.map((project) => (
+                <article
+                    class:list={[
+                        'wk-poster',
+                        project.ink && 'kw-band',
+                        !project.screen && 'wk-poster--plate',
+                        project.screen?.phone && 'wk-poster--phone',
+                        !project.next && 'wk-poster--last',
+                    ]}
+                    data-poster={project.index + 1}
+                    aria-labelledby={project.anchor}
+                >
+                    <div class="wk-poster__in">
+                        <div class="wk-poster__copy">
+                            <p class="wk-poster__meta">
+                                <span>{`${project.no} / ${pad(total)}`}</span>
+                                <span>{project.period}</span>
+                                <span>{project.made}</span>
+                            </p>
+                            <h2 id={project.anchor}>{project.name}</h2>
+                            <p class="wk-poster__line">{project.line}</p>
+                            <div class="wk-poster__part">
+                                <p class="wk-label">My part</p>
+                                <p>{project.part}</p>
+                            </div>
+                            {project.did.length > 0 && (
+                                <ul
+                                    class="wk-layers"
+                                    role="list"
+                                    aria-label={'Layers I built in ' + project.name}
+                                >
+                                    {project.did.slice(0, 6).map((item) => (
+                                        <li class:list={[item.tall && 'is-tall']}>
+                                            <b>{item.short}</b>
+                                            <span>{item.tag}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                            {project.effect[0] && (
+                                <div class="wk-poster__effect">
+                                    <p class="wk-label">What it changed</p>
+                                    <p class="wk-poster__before">{project.effect[0].before}</p>
+                                    <p class="wk-poster__after">{project.effect[0].after}</p>
+                                </div>
+                            )}
+                            <div class="wk-poster__go">
+                                <a
+                                    class="kw-btn kw-btn--primary"
+                                    href={`#best-${project.slug}`}
+                                    data-cut={project.slug}
+                                >
+                                    Open the project file{' '}
+                                    <span class="kw-arrow" aria-hidden="true">
+                                        ↓
+                                    </span>
+                                </a>
+                                {project.study && (
+                                    <a class="kw-runlink" href={project.study}>
+                                        Read the case study{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            →
+                                        </span>
+                                    </a>
+                                )}
+                                {!project.study && project.live && (
+                                    <a class="kw-runlink" href={project.live.href} rel="noopener">
+                                        {project.live.label}{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            ↗
+                                        </span>
+                                    </a>
+                                )}
+                            </div>
+                        </div>
+                        <div class="wk-poster__show">
+                            <div class:list={['wk-collage', !project.hero && 'wk-collage--bare']}>
+                                {project.screen && (
+                                    <figure
+                                        class:list={[
+                                            'wk-shot',
+                                            project.screen.phone && 'wk-shot--phone',
+                                            project.screen.still && 'wk-shot--still',
+                                        ]}
+                                    >
+                                        <div class="wk-shot__frame">
+                                            <picture>
+                                                {webp(project.screen.src) && (
+                                                    <source
+                                                        type="image/webp"
+                                                        srcset={webp(project.screen.src)}
+                                                    />
+                                                )}
+                                                <img
+                                                    src={project.screen.src}
+                                                    alt={project.screen.alt}
+                                                    loading={
+                                                        project.index === 0 ? undefined : 'lazy'
+                                                    }
+                                                    fetchpriority={
+                                                        project.index === 0 ? 'high' : undefined
+                                                    }
+                                                    decoding="async"
+                                                />
+                                            </picture>
+                                        </div>
+                                        <figcaption>{project.screen.url}</figcaption>
+                                    </figure>
+                                )}
+                                {project.hero && (
+                                    <figure class="wk-code" data-theme="dark">
+                                        <figcaption class="wk-code__bar">
+                                            <b>{sideLabel[project.hero.side]}</b>
+                                            <span>{project.hero.title}</span>
+                                        </figcaption>
+                                        <Code
+                                            code={project.hero.source}
+                                            lang={project.hero.lang as 'php'}
+                                            themes={themes}
+                                        />
+                                        <p class="wk-code__file">{project.hero.file}</p>
+                                    </figure>
+                                )}
+                            </div>
+                            <dl class="wk-figs">
+                                {project.figures.map(([value, label]) => {
+                                    const { before, main, after } = figure(value);
+                                    return (
+                                        <div>
+                                            <dt>{label}</dt>
+                                            <dd>
+                                                {before && <small>{before} </small>}
+                                                {main}
+                                                {after && <small> {after}</small>}
+                                            </dd>
+                                        </div>
+                                    );
+                                })}
+                            </dl>
+                        </div>
+                        <p class="wk-poster__foot" aria-hidden="true">
+                            <span class="wk-poster__ticks">
+                                {projects.map((_, i) => (
+                                    <i
+                                        class:list={[
+                                            i < project.index && 'is-done',
+                                            i === project.index && 'is-at',
+                                        ]}
+                                    />
+                                ))}
+                            </span>
+                            <span class="wk-poster__next">
+                                {project.next ? (
+                                    <Fragment>
+                                        Next <b>{pad(project.index + 2)}</b> {project.next.name}
+                                    </Fragment>
+                                ) : (
+                                    <Fragment>Next: the stack, project by project</Fragment>
+                                )}
+                            </span>
+                        </p>
+                    </div>
+                </article>
+            ))}
+
+            {/* Over the waiting card while the stage is pinned: one press opens the next poster. */}
+            <button type="button" class="wk-run__next" data-next>
+                <span class="kw-sr">Open the next project</span>
+            </button>
+        </div>
+    </section>
+
+    {/* The stack map: every project against every layer. A real table, so it reads in any order. */}
+    <section class="kw-section wk-map" aria-labelledby="map-h">
+        <div class="kw-wrap">
+            <header class="wk-head">
+                <div>
+                    <p class="wk-eyebrow">Where the work sits</p>
+                    <h2 id="map-h">The stack, project by project</h2>
+                </div>
+                <div>
+                    <p>
+                        TALL is Tailwind CSS, Alpine.js, Laravel and Livewire. A filled cell is a
+                        layer I built in that project, and its words name the most notable piece.
+                        Choose a project to open its file.
+                    </p>
+                </div>
+            </header>
+            <div
+                class="kw-scroll wk-map__scroll"
+                tabindex="0"
+                role="region"
+                aria-label="The stack map"
+            >
+                <table class="wk-map__table">
+                    <thead>
+                        <tr>
+                            <th scope="col" rowspan="2" class="wk-map__corner">
+                                Project
+                            </th>
+                            <th
+                                scope="colgroup"
+                                colspan="4"
+                                class="wk-map__group wk-map__group--tall"
+                            >
+                                TALL stack
+                            </th>
+                            <th scope="colgroup" colspan="5" class="wk-map__group">
+                                Around it
+                            </th>
+                        </tr>
+                        <tr>
+                            {workLayers.map((layer) => (
+                                <th scope="col" class:list={[layer.tall && 'is-tall']}>
+                                    {layer.label}
+                                </th>
+                            ))}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {projects.map((project) => (
+                            <tr>
+                                <th scope="row">
+                                    <a href={`#best-${project.slug}`} data-cut={project.slug}>
+                                        <b>{project.no}</b>
+                                        <span>{project.name}</span>
+                                    </a>
+                                </th>
+                                {project.layers.map((layer) => (
+                                    <td
+                                        class:list={[
+                                            layer.work && 'is-on',
+                                            layer.tall && 'is-tall',
+                                        ]}
+                                    >
+                                        {layer.work ? (
+                                            <span>{layer.work.tag}</span>
+                                        ) : (
+                                            <span class="kw-sr">Not in this project</span>
+                                        )}
+                                    </td>
+                                ))}
+                            </tr>
+                        ))}
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <th scope="row">Projects with this layer</th>
+                            {workLayers.map((layer, index) => (
+                                <td class:list={[layer.tall && 'is-tall']}>
+                                    <b>{layerCounts[index]}</b>
+                                    {` of ${total}`}
+                                </td>
+                            ))}
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    {/* The project file: one project at a time. Without scripts every project is listed. */}
+    <section class="wk-cut" aria-labelledby="best-h" data-tabs id="breakdown">
+        <div class="kw-wrap">
+            <header class="wk-head">
+                <div>
+                    <p class="wk-eyebrow">The project file</p>
+                    <h2 id="best-h">What I built, what it changed, and the code</h2>
+                </div>
+                <div>
+                    <p>
+                        One project at a time: my part layer by layer, the before and after, my own
+                        code from both sides of the stack, and the hardest problems in it. Every
+                        figure was counted in the repository it describes.
+                    </p>
+                </div>
+            </header>
+            <div class="wk-cut__tabs" role="tablist" aria-label="Choose a project">
+                {projects.map((project) => (
+                    <button
+                        type="button"
+                        role="tab"
+                        id={`tab-${project.slug}`}
+                        aria-controls={`best-${project.slug}`}
+                        aria-selected={project.index === 0 ? 'true' : 'false'}
+                    >
+                        <b>{project.no}</b>
+                        <span>{project.name}</span>
+                    </button>
+                ))}
+            </div>
+            <div class="wk-cut__panels">
+                {projects.map((project) => (
+                    <article
+                        class="wk-cut__panel"
+                        role="tabpanel"
+                        id={`best-${project.slug}`}
+                        aria-labelledby={`tab-${project.slug}`}
+                        tabindex="0"
+                    >
+                        <header class="wk-cut__who">
+                            <b class="wk-cut__no" aria-hidden="true">
+                                {project.no}
+                            </b>
+                            <div class="wk-cut__name">
+                                <h3>{project.name}</h3>
+                                <p class="wk-cut__part">{project.part}</p>
+                                <p class="wk-cut__role">
+                                    {project.made}. {project.period}.
+                                </p>
+                                <ul
+                                    class="wk-cut__tags"
+                                    role="list"
+                                    aria-label={'Stack of ' + project.name}
+                                >
+                                    {project.stack.map((tag) => (
+                                        <li class="kw-tag">{tag}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <dl class="wk-cut__figures">
+                                {project.commits && (
+                                    <div>
+                                        <dt>my commits</dt>
+                                        <dd>
+                                            {`${count(project.commits.mine)} of ${count(project.commits.total)}`}
+                                        </dd>
+                                    </div>
+                                )}
+                                {project.figures.map(([value, label]) => (
+                                    <div>
+                                        <dt>{label}</dt>
+                                        <dd>{value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                        </header>
+
+                        {project.did.length > 0 && (
+                            <section class="wk-cut__sec">
+                                <h4 class="wk-cut__h">What I built, layer by layer</h4>
+                                <ul class="wk-did" role="list">
+                                    {project.did.map((item) => (
+                                        <li class:list={[item.tall && 'is-tall']}>
+                                            <b>{item.label}</b>
+                                            <strong>{item.tag}</strong>
+                                            <span>{item.what}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {project.effect.length > 0 && (
+                            <section class="wk-cut__sec">
+                                <h4 class="wk-cut__h">What it changed</h4>
+                                <ul class="wk-effect" role="list">
+                                    {project.effect.map((pair) => (
+                                        <li>
+                                            <p class="wk-effect__before">
+                                                <span class="wk-label">Before</span>
+                                                {pair.before}
+                                            </p>
+                                            <span class="kw-arrow" aria-hidden="true">
+                                                →
+                                            </span>
+                                            <p class="wk-effect__after">
+                                                <span class="wk-label">After</span>
+                                                {pair.after}
+                                            </p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {project.code.length > 0 && (
+                            <section class="wk-cut__sec">
+                                <h4 class="wk-cut__h">In the code</h4>
+                                <div class="wk-codes">
+                                    {project.code.map((excerpt) => (
+                                        <figure class="wk-code wk-code--full" data-theme="dark">
+                                            <figcaption class="wk-code__bar">
+                                                <b>{sideLabel[excerpt.side]}</b>
+                                                <span>{excerpt.title}</span>
+                                            </figcaption>
+                                            <Code
+                                                code={excerpt.source}
+                                                lang={excerpt.lang as 'php'}
+                                                themes={themes}
+                                            />
+                                            <p class="wk-code__file">{excerpt.file}</p>
+                                            <p class="wk-code__note">{excerpt.note}</p>
+                                        </figure>
+                                    ))}
+                                </div>
+                            </section>
+                        )}
+
+                        <section class="wk-cut__sec">
+                            <h4 class="wk-cut__h">
+                                The hardest problems, and what I built for them
+                            </h4>
+                            <ol class="wk-cut__pieces" role="list">
+                                {project.best.map((piece) => (
+                                    <li>
+                                        <h5>{piece.title}</h5>
+                                        <div class="wk-cut__problem">
+                                            <p class="wk-label">The problem</p>
+                                            <p>{piece.problem}</p>
+                                        </div>
+                                        <div class="wk-cut__move">
+                                            <p class="wk-label">What I built</p>
+                                            <p>{piece.move}</p>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ol>
+                        </section>
+
+                        {(project.study || project.live) && (
+                            <p class="wk-cut__go">
+                                {project.study && (
+                                    <a class="kw-btn kw-btn--secondary" href={project.study}>
+                                        Read the case study and run its demos{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            →
+                                        </span>
+                                    </a>
+                                )}
+                                {project.live && (
+                                    <a
+                                        class="kw-btn kw-btn--secondary"
+                                        href={project.live.href}
+                                        rel="noopener"
+                                    >
+                                        {project.live.label}{' '}
+                                        <span class="kw-arrow" aria-hidden="true">
+                                            ↗
+                                        </span>
+                                    </a>
+                                )}
+                            </p>
+                        )}
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    {/* The tally: his own commits in each codebase, from the git history. */}
+    <section class="kw-band wk-tally" aria-labelledby="count-h" data-scrub="view">
+        <div class="kw-wrap">
+            <header class="wk-head">
+                <div>
+                    <p class="wk-eyebrow">From the git history</p>
+                    <h2 id="count-h">
+                        <b data-count={mine}>{mine}</b> <span>commits of mine</span>
+                    </h2>
+                </div>
+                <div>
+                    <p>
+                        {`Across ${workCommits.length} of these codebases, counted from each repository’s history on every branch. Each name is set as large as its count. The two apps built mostly by AI coding agents under my direction are left out.`}
+                    </p>
+                </div>
+            </header>
+            <ol class="wk-tally__rows" role="list">
+                {workCommits.map((project, index) => (
+                    <li
+                        style={`--z: ${Math.sqrt(project.commits.mine / most).toFixed(4)}; --k: ${index}`}
+                    >
+                        <span class="wk-tally__name">{project.name}</span>
+                        <span class="wk-tally__n">
+                            <b>{count(project.commits.mine)}</b>
+                            {` of ${count(project.commits.total)}`}
+                        </span>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </section>
+
+    {/* The screening: each problem with the two demos that answer it, as real screens. */}
+    <section class="kw-section wk-play" aria-labelledby="problems-h">
+        <div class="kw-wrap">
+            <header class="wk-head">
+                <div>
+                    <p class="wk-eyebrow">Run it yourself</p>
+                    <h2 id="problems-h">Start from the problem you have</h2>
+                </div>
+                <div>
+                    <p>
+                        Three of the projects have demos you can run here. Each problem opens onto
+                        its two demos, and each one runs on synthetic data.
+                    </p>
+                    <p>
+                        Or replay a whole scenario:{' '}
+                        <a href={sponsorScenario}>Decide what to report</a> ·{' '}
+                        <a href={timesheetScenario}>Close a timesheet</a>.
+                    </p>
+                </div>
+            </header>
+            <ol class="wk-play__rows" role="list">
+                {systems.map(({ id, href, project, copy, workflows }) => (
+                    <li class="wk-play__row" id={id} data-scrub="view">
+                        <div class="wk-play__from">
+                            <p class="wk-eyebrow">{`Project ${project.no}`}</p>
+                            <h3 id={id + '-problem'}>{copy.problem}</h3>
+                            <p class="wk-play__sys">{project.name}</p>
+                            <a class="kw-runlink" href={href}>
+                                Read the case study{' '}
+                                <span class="kw-arrow" aria-hidden="true">
+                                    →
+                                </span>
+                            </a>
+                        </div>
+                        <nav aria-label={'Workflows for ' + project.name}>
+                            <ul class="wk-play__to" role="list">
+                                {workflows.map((workflow) => (
+                                    <li>
+                                        <a href={href + '#' + workflow.id}>
+                                            {workflow.screen && (
+                                                <span class="wk-play__screen" aria-hidden="true">
+                                                    <picture>
+                                                        <source
+                                                            type="image/webp"
+                                                            srcset={`/screens/${workflow.screen}.webp`}
+                                                        />
+                                                        <img
+                                                            src={`/screens/${workflow.screen}.jpg`}
+                                                            alt=""
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        />
+                                                    </picture>
+                                                </span>
+                                            )}
+                                            <span class="wk-play__text">
+                                                <strong>{workflow.title}</strong>
+                                                {workflow.task && <small>{workflow.task}</small>}
+                                            </span>
+                                            <span class="kw-arrow" aria-hidden="true">
+                                                →
+                                            </span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    </li>
+                ))}
+            </ol>
+            <aside class="wk-note" aria-labelledby="synthetic-h">
+                <Evidence kind="synthetic">Synthetic data</Evidence>
+                <span>
+                    <strong id="synthetic-h">All demo data is synthetic</strong> The demos reproduce
+                    each system's rules with fictional records. The systems themselves are
+                    described, not exposed. <a href="/cv/">Read the CV</a> for the full work
+                    history.
+                </span>
+            </aside>
+        </div>
+    </section>
+</BaseLayout>
+
+<script>
+    /*
+     * The posters' stage. While it is pinned, scroll decides which poster stands and how far the
+     * next one has opened: each poster holds for half of its stretch, then the waiting card grows
+     * out of the corner until it fills the stage. This script turns scroll into that position
+     * (eased a little, so a mouse wheel's steps become one move), marks the poster on stage
+     * (.is-on), the one opening (.is-next, --g) and sets data-step on .wk-run. It also turns an
+     * index link, a link from another page and a poster reached with the keyboard into the scroll
+     * position that shows it, and opens the right project in the breakdown.
+     * Without the pinned stage (a phone, a short screen, reduced motion) the posters are ten
+     * scenes in the page and the links are plain anchors.
+     */
+    import { whenShown } from '../../lib/kw/shown';
+
+    const run = document.querySelector<HTMLElement>('.wk-run');
+    const stage = run?.querySelector<HTMLElement>('.wk-run__stage');
+    const posters = [...(run?.querySelectorAll<HTMLElement>('[data-poster]') ?? [])];
+    const nextButton = run?.querySelector<HTMLButtonElement>('[data-next]');
+    const last = posters.length - 1;
+    const pinned = matchMedia('(min-width: 1024px) and (min-height: 640px)');
+    // The share of a poster's stretch it holds still before the next one starts to open.
+    const HOLD = 0.5;
+    // How long the last poster holds before the stage lets go, in stretches.
+    const TAIL = 0.6;
+
+    const isPinned = () =>
+        Boolean(run && stage) &&
+        pinned.matches &&
+        document.documentElement.classList.contains('kw-scrub');
+    const clamp = (x: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, x));
+    const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+
+    /** Where the scroll is, in posters: 0 is the title, 3.5 is poster 3 as poster 4 starts to open. */
+    function target(): number {
+        if (!run) return 0;
+        const span = run.offsetHeight - innerHeight;
+        return clamp(-run.getBoundingClientRect().top / Math.max(1, span)) * (last + TAIL);
+    }
+
+    let shown = -1;
+    let on = -1;
+    function clear(): void {
+        if (!run || shown < 0) return;
+        shown = -1;
+        on = -1;
+        delete run.dataset.step;
+        stage?.style.removeProperty('--r');
+        for (const poster of posters) {
+            poster.classList.remove('is-on', 'is-next');
+            poster.style.removeProperty('--g');
+            poster.style.removeProperty('--h');
+        }
+    }
+    function draw(u: number): void {
+        if (!run || !stage) return;
+        const index = Math.min(last, Math.floor(u));
+        const part = u - index;
+        const grow = index < last ? ease(clamp((part - HOLD) / (1 - HOLD))) : 0;
+        stage.style.setProperty('--r', grow.toFixed(4));
+        posters[index]?.style.setProperty('--h', clamp(part / HOLD).toFixed(3));
+        posters[index + 1]?.style.setProperty('--g', grow.toFixed(4));
+        if (index === on) return;
+        on = index;
+        run.dataset.step = String(index);
+        posters.forEach((poster, i) => {
+            poster.classList.toggle('is-on', i === index);
+            poster.classList.toggle('is-next', i === index + 1);
+            if (i > index + 1) poster.style.removeProperty('--g');
+        });
+    }
+
+    let ticking = false;
+    function tick(): void {
+        ticking = false;
+        if (!isPinned()) return clear();
+        const goal = target();
+        // The first frame, and a jump (a link, the keyboard), land at once; scrolling is eased.
+        const next = shown < 0 || jump ? goal : shown + (goal - shown) * 0.16;
+        jump = false;
+        shown = Math.abs(goal - next) < 0.0005 ? goal : next;
+        draw(shown);
+        if (shown !== goal) queue();
+    }
+    function queue(): void {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(tick);
+    }
+
+    let jump = false;
+    function turnTo(index: number, behavior: ScrollBehavior): boolean {
+        if (!run || !isPinned()) return false;
+        const top = run.getBoundingClientRect().top + scrollY;
+        const span = run.offsetHeight - innerHeight;
+        // A fifth into the poster's hold: it stands, and the next card has not started to open.
+        jump = behavior === 'instant';
+        scrollTo({ top: top + (span * (index + HOLD * 0.2)) / (last + TAIL), behavior });
+        return true;
+    }
+    const posterOf = (hash: string) =>
+        hash.length > 1
+            ? posters.findIndex((poster) =>
+                  poster.querySelector(`[id="${CSS.escape(hash.slice(1))}"]`),
+              )
+            : -1;
+
+    /** Open a project in the breakdown and bring it into view. */
+    function openCut(slug: string, behavior: ScrollBehavior): boolean {
+        const tab = document.getElementById(`tab-${slug}`);
+        const section = document.getElementById('breakdown');
+        if (!tab || !section) return false;
+        // Without the tab script every project is listed, so the panel itself is the place to go.
+        const panel = document.getElementById(`best-${slug}`);
+        tab.click();
+        const place = document.documentElement.classList.contains('kw-js') ? section : panel;
+        place?.scrollIntoView({ behavior, block: 'start' });
+        return true;
+    }
+
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue, { passive: true });
+    pinned.addEventListener('change', queue);
+    // The shared script adds kw-scrub when it starts; follow it whichever of us runs first.
+    new MutationObserver(queue).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['class'],
+    });
+
+    document.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const from = event.target as Element;
+        const cut = from.closest<HTMLAnchorElement>('[data-cut]');
+        if (cut?.dataset.cut && openCut(cut.dataset.cut, 'smooth')) {
+            event.preventDefault();
+            history.replaceState(null, '', cut.hash);
+            return;
+        }
+        const go = from.closest<HTMLAnchorElement>('[data-go]');
+        if (go && turnTo(Number(go.dataset.go), 'smooth')) {
+            event.preventDefault();
+            history.replaceState(null, '', go.hash);
+        }
+    });
+    nextButton?.addEventListener('click', () => {
+        if (on >= 0 && on < last) turnTo(on + 1, 'smooth');
+    });
+    run?.addEventListener('focusin', (event) => {
+        const poster = (event.target as Element).closest<HTMLElement>('[data-poster]');
+        if (!poster || poster.classList.contains('is-on')) return;
+        if (turnTo(Number(poster.dataset.poster), 'instant')) tick();
+    });
+    function follow(hash: string, behavior: ScrollBehavior): void {
+        if (hash.startsWith('#best-')) openCut(hash.slice(6), behavior);
+        const index = posterOf(hash);
+        if (index > 0) turnTo(index, behavior);
+    }
+    addEventListener('hashchange', () => follow(location.hash, 'smooth'));
+    // Start once the reader sees the page and the shared script has decided whether motion is on.
+    whenShown(() => {
+        requestAnimationFrame(() => {
+            tick();
+            follow(location.hash, 'instant');
+            run?.classList.add('is-live');
+        });
+    });
+</script>

@@ -98,7 +98,7 @@ export function leaveDesk() {
             if (!balance || this.priced.hours > remaining(balance))
                 return 'The quote exceeds the available balance.';
             if (this.employee.onProbation && this.form.type === 'annual')
-                return 'HR must confirm the probation allowance before this request can be reserved.';
+                return 'Personnel must confirm the probation allowance before this request can be reserved.';
             const duplicate = this.requests.some(
                 (r) =>
                     r.employeeId === this.employee.id &&
@@ -215,7 +215,7 @@ export function leaveDesk() {
             const note = this.note.trim();
             const manager = this.role === 'Direct Manager' && request.status === 'pending';
             const hr =
-                this.role === 'Regional HR' && request.status === 'accepted' && !request.hrReview;
+                this.role === 'Regional Personnel' && request.status === 'accepted' && !request.hrReview;
             if (!balance || (!manager && !hr)) return;
             if ((action === 'reject' || action === 'send-back') && !note) {
                 this.notice = 'Enter a decision note first.';
@@ -231,7 +231,7 @@ export function leaveDesk() {
                 request.hrReview = null;
                 event =
                     action === 'approve'
-                        ? 'Manager approved · HR review requested'
+                        ? 'Manager approved · Personnel review requested'
                         : 'Manager rejected';
             } else if (hr && action === 'send-back') {
                 if (balance.usedHours < request.hours) return;
@@ -240,10 +240,10 @@ export function leaveDesk() {
                 request.status = 'pending';
                 request.managerDecision = null;
                 request.hrReview = null;
-                event = 'HR sent back · reservation restored';
+                event = 'Personnel sent back · reservation restored';
             } else if (hr && action === 'review') {
                 request.hrReview = 'seen';
-                event = 'HR review completed';
+                event = 'Personnel review completed';
             } else return;
             request.timeline.push(this.event(event, this.role, note));
             this.note = '';
@@ -276,8 +276,8 @@ function initialAttendance() {
     return {
         month: structuredClone(attendanceFixture.month),
         tab: 'Attendance month',
-        viewer: 'HR Manager',
-        contract: contractFor('HR Manager'),
+        viewer: 'Personnel Manager',
+        contract: contractFor('Personnel Manager'),
         decisionDate: '',
         selfApproval: false,
         notice: '',
@@ -330,7 +330,7 @@ export function attendanceDesk() {
             } else if (action === 'lock' && month.state === 'approved') {
                 month.state = 'locked';
                 month.overtimeCreditGrantedHours = this.overtime;
-                this.notice = `HR locked the month. ${this.overtime} overtime hours credited to annual leave.`;
+                this.notice = `Personnel locked the month. ${this.overtime} overtime hours credited to annual leave.`;
             } else if (action === 'reopen' && month.state === 'locked') {
                 if (month.overtimeCreditConsumed) {
                     this.notice =
