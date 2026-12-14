@@ -39,7 +39,7 @@
         </div>
         <div class="kw-footer__base">
             <a class="kw-brand" href="/">
-                <svg class="kw-brand__mark" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+                <svg class="kw-brand__mark" width="42" height="42" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
                     <rect class="kw-brand__tile" width="120" height="120" rx="22"></rect>
                     <polygon class="kw-brand__fold" points="45.45,60 62.55,60 87.75,96 70.65,96"></polygon>
                     <rect class="kw-brand__cursor" x="38" y="24" width="14" height="72"></rect>

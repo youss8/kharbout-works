@@ -61,6 +61,11 @@
         <script type="speculationrules">
             {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/developer/*"}},{"not":{"href_matches":"/lab/*"}},{"not":{"href_matches":"/vault/preview/*"}},{"not":{"href_matches":"/raw/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.zip"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":["/developer/*","/lab/*","/vault/preview/*"]},{"not":{"href_matches":"/raw/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.zip"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}
         </script>
+        @if (\Illuminate\Support\Facades\Vite::isRunningHot())
+            {{-- In development the script brings the stylesheets, after the page has already painted
+                 unstyled. Link them as well, so the first paint is styled. A build links them itself. --}}
+            @vite(['src/styles/kw/fonts.css', 'resources/css/workbench.css'])
+        @endif
         @vite('resources/js/workbench.ts', 'build')
         {{-- What one page needs and the others don't (the home film's stylesheet). It follows the shared stylesheet. --}}
         @stack('head')
