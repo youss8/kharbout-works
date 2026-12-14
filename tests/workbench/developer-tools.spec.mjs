@@ -4,29 +4,22 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import JSZip from 'jszip';
 
-test('the homepage links directly to the Laravel replay and runnable sample, and Proof to the source', async ({
+test('the Proof page links to the source, the runnable sample and the Laravel replay', async ({
     page,
     request,
 }) => {
-    // The source link moved from the home page to the Proof page with the redesign.
+    // The home page no longer carries a proof scene; the Proof page holds every one of these links.
+    await page.goto('/');
+    await expect(page.locator('#proof, .cine-proof')).toHaveCount(0);
     await page.goto('/proof/');
     await expect(page.getByRole('link', { name: 'Open the source on GitHub' })).toHaveAttribute(
         'href',
         /\/kit\/modules\/approval-api$/,
     );
-    await page.goto('/');
-    // The home page runs one proof live, in its own scene, with the log of what the server did.
-    const sample = page.locator('#proof');
-    await expect(sample.getByRole('heading', { level: 2 })).toHaveText('Run the code before you read the CV');
-    await expect(sample).toContainText('one approval is saved and the other reviewer is told the truth');
-    const run = sample.locator('.cine-term > li');
-    await expect(run).toHaveCount(4);
-    await expect(run.first()).toHaveText('two reviewers loaded request #41 at version 1');
-    await expect(run.filter({ hasText: 'stale_version' })).toHaveAttribute('data-k', 'warn');
-    const runnable = sample.getByRole('link', { name: 'Download the app and tests' });
+    const runnable = page.getByRole('link', { name: 'Download the app and tests' }).first();
     await expect(runnable).toHaveAttribute('href', '/developer/kharbout-approval-api.zip');
     await expect(runnable).toHaveAttribute('download', '');
-    await sample.getByRole('link', { name: 'Replay the recorded run' }).click();
+    await page.getByRole('link', { name: 'Replay the recorded run' }).first().click();
 
     await expect(page.getByRole('heading', { name: 'Request Debugger' })).toBeVisible();
     await expect(page.locator('.kw-pagehead--compact h1')).toHaveText('Request Debugger');

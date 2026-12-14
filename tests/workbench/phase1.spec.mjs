@@ -63,28 +63,27 @@ test('theme is established in the head and the user choice survives reload', asy
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the reel of work names each problem and links to the matching demo', async ({ page }) => {
+test('the reel names six engineering problems and ends on the case studies', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const reel = page.locator('#work .cine-work__track');
     const cases = [
-        { id: 'race', demo: '/developer/request-trace/', move: /idempotency key is reserved inside the transaction/i },
-        { id: 'ratio', demo: /^\/systems\/03-portfolio-kpi-engine\//, move: /pooled ratio once/i },
-        { id: 'snapshot', demo: /^\/systems\/02-hr-lifecycle-crm\//, move: /asSigned\(\) rebuilds the original terms/i },
+        { id: 'architecture', move: /I design the schema first/i },
+        { id: 'security', move: /I model the threats before code ships/i },
+        { id: 'judgment', move: /boring, proven technology/i },
     ];
     await expect(reel.locator('.cine-card:not(.cine-card--end)')).toHaveCount(6);
-    for (const { id, demo, move } of cases) {
-        const card = reel.locator(`#craft-${id}`);
+    for (const { id, move } of cases) {
+        const card = reel.locator('#craft-' + id);
         await card.scrollIntoViewIfNeeded();
         await expect(card).toBeVisible();
         await expect(card.locator('.cine-card__kind')).not.toBeEmpty();
-        await expect(card.getByRole('link')).toHaveAttribute('href', demo);
         await expect(card.locator('.cine-card__body')).toContainText(move);
     }
-    // The piece's link takes focus and Enter follows it.
-    await reel.locator('#craft-snapshot').getByRole('link').focus();
+    // The end card takes focus and Enter follows it to the case studies.
+    await reel.locator('.cine-card--end').focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/systems\/02-hr-lifecycle-crm\//);
+    await expect(page).toHaveURL(/\/systems\/$/);
 });
 
 test('at 320px the header keeps the theme switch and the menu, and Ctrl K still searches', async ({ page }) => {
