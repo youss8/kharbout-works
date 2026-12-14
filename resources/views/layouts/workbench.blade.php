@@ -11,7 +11,14 @@
                 document.documentElement.setAttribute('data-kw-wait', '');
                 document.addEventListener(
                     'prerenderingchange',
-                    () => document.documentElement.removeAttribute('data-kw-wait'),
+                    () => {
+                        // The reader may have changed the theme after this page was rendered.
+                        try {
+                            document.documentElement.dataset.theme =
+                                localStorage.getItem('yok-theme') === 'dark' ? 'dark' : 'light';
+                        } catch {}
+                        document.documentElement.removeAttribute('data-kw-wait');
+                    },
                     { once: true },
                 );
             }

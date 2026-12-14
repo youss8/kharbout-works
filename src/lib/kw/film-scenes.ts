@@ -28,7 +28,18 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
     const $$ = <T extends HTMLElement = HTMLElement>(selector: string, el: ParentNode = root) => [
         ...el.querySelectorAll<T>(selector),
     ];
-    const cover = $('.cine-pre');
+    let cover = $('.cine-pre');
+    // A page prerendered while the opening title was still playing kept its cover. If the title has
+    // been seen since, drop it as the inline script would have.
+    try {
+        if (cover && sessionStorage.getItem(SEEN)) {
+            cover.remove();
+            cover = null;
+            doc.documentElement.classList.remove(OPENING);
+        }
+    } catch {
+        /* Without session storage the title plays on every visit. */
+    }
 
     gsap.registerPlugin(ScrollTrigger, SplitText);
     // A page prerendered on hover loads this script long before it is shown, and GSAP's clock does
