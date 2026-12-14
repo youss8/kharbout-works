@@ -6,6 +6,19 @@ WORKDIR /app
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
     && install-php-extensions intl zip opcache
 
+# The files in the image never change while it runs, so PHP compiles each one once and never
+# looks at the disk again to see whether it changed. The larger sizes leave room for the whole
+# of Laravel and Livewire. The name starts with zz so it is read after the extension's own file.
+RUN { \
+        echo 'opcache.enable=1'; \
+        echo 'opcache.validate_timestamps=0'; \
+        echo 'opcache.memory_consumption=192'; \
+        echo 'opcache.interned_strings_buffer=16'; \
+        echo 'opcache.max_accelerated_files=20000'; \
+        echo 'realpath_cache_size=4096K'; \
+        echo 'realpath_cache_ttl=600'; \
+    } > "$PHP_INI_DIR/conf.d/zz-speed.ini"
+
 FROM base AS build
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
@@ -28,6 +41,14 @@ ARG PROMPT_BUILDER_ENABLED
 ARG PUBLIC_SUPABASE_URL
 ARG PUBLIC_SUPABASE_PUBLISHABLE_KEY
 RUN npm run build
+
+# Compile the Blade views and the event list once here instead of on a visitor's request. They
+# land in storage/framework/views and bootstrap/cache, which the runtime stage copies below.
+# Two caches are left out on purpose, because both would freeze APP_KEY, which only exists when
+# the container runs: config:cache stores the key itself, and route:cache stores Livewire's
+# update address, which Livewire derives from the key. A page would then post its updates to an
+# address the cached route table does not have.
+RUN php artisan view:cache && php artisan event:cache
 
 FROM base AS runtime
 COPY --from=build /app/artisan ./artisan
