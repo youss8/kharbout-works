@@ -83,9 +83,9 @@ const collectErrors = (page) => {
     return errors;
 };
 
-const scenes = ['Intro', 'Thesis', 'The cutover', 'Selected work', 'Proof', 'Reach', 'Approach', 'Contact'];
+const scenes = ['Intro', 'Thesis', 'Six problems', 'Reach', 'Approach', 'Contact'];
 
-test('the home page plays the film in eight scenes', async ({ page }) => {
+test('the home page plays the film in six scenes', async ({ page }) => {
     const errors = collectErrors(page);
     await page.goto('/');
     // The German switch is retired: no page carries its hooks any more.
@@ -100,19 +100,17 @@ test('the home page plays the film in eight scenes', async ({ page }) => {
     expect(
         await page.locator('main [data-scene]').evaluateAll((all) => all.map((scene) => scene.dataset.scene)),
     ).toEqual(scenes);
-    // The cover lifts, and the script adds its counter. On the title card the slate names the
-    // scene, so the counter stays out of sight until scene two.
+    // The cover lifts. The film carries no slate, no scene counter and no cutover scene.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
-    const counter = page.locator('.cine-scene');
-    await expect(counter).toContainText('/ 08');
-    await expect(counter).toHaveClass(/is-intro/);
-    await expect(page.locator('.cine-hero__slate')).toContainText('Scene 01 / 08 — Intro');
+    await expect(page.locator('.cine-scene, .cine-cut, [data-cine-stage]')).toHaveCount(0);
+    await expect(page.locator('.cine-hero__slate, [data-cine-timecode]')).toHaveCount(0);
     // The script builds the title card and then hands it to the reader.
     const card = page.locator('.cine-hero');
     await expect(card).toHaveClass(/is-live/);
     await expect(page.locator('html')).not.toHaveClass(/cine-arming/);
     await expect(card.locator('.cine-hero__name')).not.toHaveClass(/is-drafting/);
-    await expect(card.locator('[data-cine-timecode]')).not.toHaveText('00:00:00:00');
+    await expect(card.locator('.cine-hero__dim')).toHaveText('TALL stack');
+    await expect(page.locator('.kw-skip')).toHaveCount(0);
     await expect(card.locator('.cine-hero__claim')).toHaveText(
         'is a TALL Stack Developer who specializes in modernizing legacy systems into scalable web solutions',
     );
@@ -151,18 +149,17 @@ test('the home page plays the film in eight scenes', async ({ page }) => {
 
     await expect(page.locator('#work .cine-card:not(.cine-card--end)')).toHaveCount(6);
     await expect(page.locator('#work .kw-fig')).toHaveCount(6);
-    // The values sit inside the thesis band, after the passage, and nowhere else.
+    // The thesis band holds the passage alone, and the three numbered statements are off the page.
     const band = page.locator('section.cine-thesis.cine-band');
     await expect(band).toHaveCount(1);
     await expect(band.locator('.cine-key')).toHaveCount(2);
-    await expect(band.locator('.cine-thesis__text ~ .cine-values > li')).toHaveCount(3);
-    await expect(page.locator('.cine-values')).toHaveCount(1);
-    // One proof is live on the page; the other three and the full list are one click away.
-    await expect(page.locator('#proof [data-race]')).toHaveCount(1);
-    await expect(page.locator('#proof .cine-proof__more a')).toContainText([...proofTabs.slice(1), 'All the proof']);
+    await expect(page.locator('.cine-values')).toHaveCount(0);
+    await expect(page.locator('#approach .cine-approach__head + .cine-approach__stack')).toHaveCount(1);
+    // The proof scene and its live race are gone from the home page; they live on /proof/.
+    await expect(page.locator('#proof, .cine-proof, [data-race]')).toHaveCount(0);
     await expect(page.locator('.cine-reach__grid > li')).toHaveCount(4);
     await expect(page.locator('#approach .cine-habit')).toHaveCount(6);
-    await expect(page.locator('#contact').getByRole('link', { name: 'Email Youssef' })).toHaveAttribute(
+    await expect(page.locator('#contact').getByRole('link', { name: 'Contact me' })).toHaveAttribute(
         'href',
         /^mailto:/,
     );
@@ -205,7 +202,7 @@ test('the header carries five links, the theme switch and Contact, and nothing e
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 
-test('the footer asks its question, offers the email and three link rows', async ({ page }) => {
+test('the footer asks its question, offers the email and two short link groups', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('.kw-footer');
     // The question is split into rising words and keeps its accessible name.
@@ -220,22 +217,21 @@ test('the footer asks its question, offers the email and three link rows', async
     await question.scrollIntoViewIfNeeded();
     await expect(question).toContainClass('is-in');
     await expect(question).toBeVisible();
-    await expect(footer.locator('.kw-footer__lead .kw-eyebrow')).toHaveText('Start a conversation');
+    await expect(footer.locator('.kw-eyebrow')).toHaveCount(0);
 
     const email = footer.locator('.kw-footer__email');
     await expect(email).toHaveAttribute('href', /^mailto:.+@.+/);
     await expect(email.locator('span').first()).toHaveText(/.+@.+/);
     await expect(email.locator('.kw-arrow')).toHaveAttribute('aria-hidden', 'true');
     await expect(footer.locator('[data-copy-text]')).toHaveText('Copy email');
-    await expect(footer.locator('.kw-footer__rows .kw-footer__row')).toHaveCount(3);
-    await expect(footer.locator('.kw-footer__rows').getByRole('heading', { level: 3 })).toHaveText([
-        'Explore',
-        'Connect',
-        'Take away',
-    ]);
-    await expect(footer.getByRole('navigation', { name: 'Explore' }).getByRole('link')).toHaveText(
-        navLinks.map(([label]) => label),
-    );
+    // Two groups, and nothing the header already offers: no list of the five destinations.
+    const rows = footer.locator('.kw-footer__main > .kw-footer__rows');
+    await expect(rows.locator('.kw-footer__row')).toHaveCount(2);
+    await expect(rows.getByRole('heading', { level: 3 })).toHaveText(['Elsewhere', 'CV as PDF']);
+    await expect(rows.getByRole('link')).toHaveText([/^LinkedIn/, /^GitHub/, /^English/, /^German/]);
+    await expect(rows.locator('a[download]')).toHaveCount(2);
+    await expect(footer.getByRole('navigation')).toHaveCount(0);
+    await expect(footer.locator('.kw-footer__base .kw-footer__legal')).toHaveText('MIT licence');
     await expect(footer.locator('.kw-footer__base > .kw-brand')).toHaveAttribute('href', '/');
     await expect(footer.locator('.kw-footer__base .kw-brand__mark')).toBeVisible();
     await expect(footer.locator('.kw-footer__top')).toHaveAttribute('href', '#page-top');
@@ -339,7 +335,7 @@ for (const height of [640, 420]) {
     });
 }
 
-test('each piece of work names a problem, shows its move and links to something runnable', async ({ page }) => {
+test('each of the six problems names the problem and how it is handled, with a diagram', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
     const cards = page.locator('#work .cine-card:not(.cine-card--end)');
@@ -348,11 +344,20 @@ test('each piece of work names a problem, shows its move and links to something 
     for (const card of await cards.all()) {
         await expect(card.locator('.cine-card__kind')).not.toBeEmpty();
         await expect(card.getByRole('heading', { level: 3 })).not.toBeEmpty();
-        await expect(card.locator('dt')).toHaveText(['Problem', 'My move']);
+        await expect(card.locator('dt')).toHaveText(['The problem', 'How I handle it']);
         for (const answer of await card.locator('dd').all()) await expect(answer).not.toBeEmpty();
         await expect(card.locator('.kw-fig figcaption')).not.toBeEmpty();
-        await expect(card.getByRole('link')).toHaveAttribute('href', /^\/(developer|systems|vault)\//);
+        // The cards explain a way of working; they are not links to single projects.
+        await expect(card.getByRole('link')).toHaveCount(0);
     }
+    await expect(cards.getByRole('heading', { level: 3 })).toHaveText([
+        'The data model comes before the code',
+        'I find the cause before I write the fix',
+        'Security is designed in, not added later',
+        'AI agents work inside rules I set',
+        'Shipped is not finished',
+        'The best code is the code I never had to write',
+    ]);
     await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/systems/');
 });
 
@@ -382,23 +387,19 @@ test('on a wide screen the reel of work is held and scrolling drives it sideways
     expect(errors).toEqual([]);
 });
 
-test('with reduced motion nothing is pinned, split or covered, and the scene counter still follows', async ({ page }) => {
+test('with reduced motion nothing is pinned, split, covered or added to the page', async ({ page }) => {
     const errors = collectErrors(page);
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
-    await expect(page.locator('.cine-scene')).toContainText('01');
     await expect(page.locator('.cine-pre')).toHaveCount(0);
+    await expect(page.locator('.cine-scene')).toHaveCount(0);
     await expect(page.locator('.pin-spacer')).toHaveCount(0);
     await expect(page.locator('.cine-work')).not.toHaveClass(/is-driven/);
     await expect(page.locator('.cine-cursor')).toHaveCount(0);
     expect(await page.locator('#work-h').evaluate((heading) => heading.childElementCount)).toBe(0);
-    await expect(page.locator('[data-cine-pct]')).toHaveText('50');
     await expect(page.locator('.cine-reach__grid b')).toHaveText(['20', '50', '20', '123']);
 
-    await page.locator('#proof').evaluate((scene) => scene.scrollIntoView({ block: 'start', behavior: 'instant' }));
-    await expect(page.locator('.cine-scene')).toContainText('05');
-    await expect(page.locator('.cine-scene')).toContainText('Proof');
     expect(errors).toEqual([]);
 });
 
@@ -489,80 +490,6 @@ const pinnedSpan = (page, selector) =>
     });
 const jumpTo = (page, top) => page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), top);
 
-test('scrolling through the cutover migrates the sheet and counts the unknowns down', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.setViewportSize({ width: 1280, height: 800 });
-    await page.goto('/');
-    await expect(page.locator('.cine-pre')).toHaveCount(0);
-    const stage = page.locator('[data-cine-stage]');
-    await expect(stage).toHaveAttribute('data-unknowns', '6');
-    const wipe = () => stage.evaluate((el) => Number(el.style.getPropertyValue('--p')));
-
-    const span = await pinnedSpan(page, '.cine-cut');
-    await jumpTo(page, span.top + 2);
-    await expect(page.locator('[data-cine-pct]')).toHaveText('0');
-    await expect(page.locator('[data-cine-left]')).toHaveText('6');
-    await jumpTo(page, (span.top + span.end) / 2);
-    await expect.poll(wipe).toBeGreaterThan(0.3);
-    expect(await wipe()).toBeLessThan(0.8);
-    // The scene is held in place while it plays.
-    expect(await page.locator('.cine-cut').evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(0);
-    await jumpTo(page, span.end - 2);
-    await expect(page.locator('[data-cine-pct]')).toHaveText('100');
-    await expect(page.locator('[data-cine-left]')).toHaveText('0');
-    await expect.poll(wipe).toBe(1);
-    expect(errors).toEqual([]);
-});
-
-test('the approval race answers 200, then 409, logs what the server did, and resets', async ({ page }) => {
-    const errors = collectErrors(page);
-    await page.goto('/');
-    await expect(page.locator('.cine-pre')).toHaveCount(0);
-    const race = page.locator('[data-race]');
-    const out = (lane) => race.locator(`[data-out="${lane}"]`);
-    const approve = (reviewer) =>
-        race.locator('.cine-lane').filter({ hasText: reviewer }).getByRole('button', { name: 'Approve' });
-    const log = race.locator('.cine-term li:visible');
-    const reset = race.getByRole('button', { name: 'Reset the race' });
-
-    await expect(out('a')).toHaveText('Waiting');
-    await expect(out('b')).toHaveText('Waiting');
-    await expect(log).toHaveCount(1);
-    await expect(reset).toBeHidden();
-    await expect(race.locator('.cine-pill')).toHaveText('In review');
-
-    await approve('Reviewer A').click();
-    await expect(out('a')).toHaveText(win);
-    await expect(out('a')).toHaveAttribute('data-status', '200');
-    await expect(approve('Reviewer A')).toBeDisabled();
-    await expect(out('b')).toHaveText('Waiting');
-    await expect(approve('Reviewer B')).toBeEnabled();
-    await expect(race.locator('.cine-pill')).toHaveText('Approved');
-    await expect(race.locator('[data-version]')).toHaveText('2');
-    await expect(log).toHaveCount(3);
-
-    await approve('Reviewer B').click();
-    await expect(out('b')).toHaveText(conflict);
-    await expect(out('b')).toHaveAttribute('data-status', '409');
-    await expect(approve('Reviewer B')).toBeDisabled();
-    await expect(log).toHaveCount(4);
-    await expect(log.last()).toContainText('stale_version');
-
-    await reset.click();
-    await expect(out('a')).toHaveText('Waiting');
-    await expect(out('a')).not.toHaveAttribute('data-status', /./);
-    await expect(approve('Reviewer A')).toBeEnabled();
-    await expect(log).toHaveCount(1);
-    await expect(reset).toBeHidden();
-
-    // Whoever approves first after a reset wins.
-    await approve('Reviewer B').click();
-    await expect(out('b')).toHaveText(win);
-    await approve('Reviewer A').click();
-    await expect(out('a')).toHaveText(conflict);
-    expect(errors).toEqual([]);
-});
-
 for (const width of [320, 375]) {
     test(`the home page fits ${width}px without sideways scrolling`, async ({ page }) => {
         await page.setViewportSize({ width, height: 740 });
@@ -597,19 +524,19 @@ test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     await page.evaluate(() => document.fonts.ready);
 
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport();
-    await page.getByRole('link', { name: 'Scroll to roll the film' }).click();
+    await page.getByRole('link', { name: 'Scroll to explore Youssef' }).click();
     await expect(page).toHaveURL(/#thesis$/);
-    await expect(page.locator('#work .cine-card').first().getByRole('link')).toHaveAttribute(
-        'href',
-        '/developer/request-trace/',
-    );
+    await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/systems/');
 
     const contact = page.locator('.cine-contact');
-    await expect(contact.getByRole('link', { name: 'Email Youssef' })).toHaveAttribute(
+    await expect(contact.getByRole('link', { name: 'Contact me' })).toHaveAttribute(
         'href',
         /^mailto:/,
     );
     await expect(contact.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
+    // The closing band is the question and two ways on: no marquee, no paragraph, no other links.
+    await expect(contact.getByRole('link')).toHaveCount(2);
+    await expect(contact.locator('.cine-marquee, .cine-contact__lead')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await page.getByRole('link', { name: 'The full approach' }).click();
     await expect(page).toHaveURL('/approach/');
@@ -655,11 +582,7 @@ test.describe('home without JavaScript', () => {
         );
         await expect(thesis.locator('.cine-key')).toHaveCount(2);
         await expect(thesis).toHaveCSS('opacity', '1');
-        await expect(page.locator('.cine-thesis .cine-values > li')).toHaveCount(3);
 
-        // The cutover rests half and half: both the legacy sheet and the application can be seen.
-        await expect(page.locator('[data-cine-pct]')).toHaveText('50');
-        await expect(page.locator('.cine-pane--modern')).toBeVisible();
         await expect(page.locator('.pin-spacer')).toHaveCount(0);
 
         const cards = page.locator('#work .cine-card:not(.cine-card--end)');
@@ -669,7 +592,6 @@ test.describe('home without JavaScript', () => {
             await expect(card.getByRole('heading', { level: 3 })).toBeVisible();
             await expect(card.locator('dd')).toHaveCount(2);
             await expect(card.locator('.kw-fig')).toBeVisible();
-            await expect(card.getByRole('link')).toBeVisible();
         }
         const habits = page.locator('#approach .cine-habit');
         await expect(habits).toHaveCount(6);
@@ -681,13 +603,10 @@ test.describe('home without JavaScript', () => {
         }
         await expect(page.locator('.cine-reach__grid b')).toHaveText(['20', '50', '20', '123']);
 
-        // The rising headings are plain text, and the race shows its starting state.
+        // The rising headings are plain text.
         const work = page.getByRole('heading', { level: 2, name: 'Six problems worth solving properly' });
         await expect(work).toBeVisible();
         expect(await work.evaluate((heading) => heading.childElementCount)).toBe(0);
-        await expect(page.locator('[data-out="a"]')).toHaveText('Waiting');
-        await expect(page.locator('.cine-term li:visible')).toHaveCount(1);
-        await expect(page.locator('[data-race-reset]')).toBeHidden();
         const question = page.locator('.kw-footer').getByRole('heading', { level: 2 });
         await expect(question).toHaveText('Have a system that needs a future?');
     });

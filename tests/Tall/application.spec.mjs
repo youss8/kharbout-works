@@ -12,7 +12,7 @@ const collectErrors = (page) => {
     return errors;
 };
 
-test('the homepage runs the approval race through Livewire and keeps what the film built', async ({
+test('the homepage is served by Livewire and the film builds on it', async ({
     page,
 }) => {
     const errors = collectErrors(page);
@@ -27,9 +27,9 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
     const nav = page.getByRole('navigation', { name: 'Primary navigation' });
     await expect(nav.getByRole('link')).toHaveText(['Work', 'Proof', 'Approach', 'Toolbox', 'CV']);
 
-    // src/lib/kw/film-scenes.ts lifts the cover, takes over the title card, pins two scenes, splits
-    // the headings into lines, and adds its layers to <body>. All of that changes the DOM inside
-    // or around a Livewire component, so it is measured before and after each round trip.
+    // src/lib/kw/film-scenes.ts lifts the cover, takes over the title card, pins the reel of work, splits
+    // the headings into lines, and adds its cursor to <body>. All of that changes the DOM inside
+    // or around a Livewire component, so it is measured here.
     await expect(page.locator('.cine-pre')).toHaveCount(0);
     const built = () =>
         page.evaluate(() => ({
@@ -40,75 +40,27 @@ test('the homepage runs the approval race through Livewire and keeps what the fi
                 (heading) => heading.childElementCount > 0,
             ),
             thesisWords: document.querySelector('[data-cine-fill]').childElementCount > 2,
-            layers: document.querySelectorAll('body > .cine-scene').length,
+            layers: document.querySelectorAll('body > .cine-cursor').length,
             reels: document.querySelectorAll('.cine > .cine__reel').length,
         }));
-    await expect.poll(async () => (await built()).pinned).toEqual(['cutover', 'work']);
+    await expect.poll(async () => (await built()).pinned).toEqual(['work']);
     const before = await built();
     expect(before).toEqual({
-        pinned: ['cutover', 'work'],
+        pinned: ['work'],
         driven: true,
         card: true,
-        headings: [true, true, true, true, true],
+        headings: [true, true, true],
         thesisWords: true,
         layers: 1,
-        reels: 2,
+        reels: 1,
     });
 
-    const race = page.locator('[data-race]');
-    const approve = (reviewer) =>
-        race.locator('.cine-lane').filter({ hasText: reviewer }).getByRole('button', { name: 'Approve' });
-    const log = race.locator('.cine-term li:visible');
-    await expect(log).toHaveCount(1);
-
-    const first = page.waitForResponse(isLivewireUpdate);
-    await approve('Reviewer A').click();
-    expect((await first).ok()).toBe(true);
-    await expect(race.locator('[data-out="a"]')).toHaveText(
-        '200 OK · approved, version 2 · 1 audit event',
-    );
-    await expect(approve('Reviewer A')).toBeDisabled();
-    await expect(race.locator('.cine-pill')).toHaveText('Approved');
-    await expect(race.locator('[data-version]')).toHaveText('2');
-    await expect(log).toHaveCount(3);
-    // Livewire morphed the rig; everything the film built is exactly as it was.
-    expect(await built()).toEqual(before);
-
-    const second = page.waitForResponse(isLivewireUpdate);
-    await approve('Reviewer B').click();
-    expect((await second).ok()).toBe(true);
-    await expect(race.locator('[data-out="b"]')).toHaveText(
-        '409 Conflict · stale_version · state approved',
-    );
-    await expect(approve('Reviewer B')).toBeDisabled();
-    await expect(log).toHaveCount(4);
-    expect(await built()).toEqual(before);
+    // Nothing on the page is live any more: the proof scene and its race moved off the home page.
+    await expect(page.locator('[data-race], .cine-proof, main [wire\\:click]')).toHaveCount(0);
     await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
         'aria-label',
         'Have a system that needs a future?',
     );
-
-    // Reset is another round trip.
-    const reset = page.waitForResponse(isLivewireUpdate);
-    await race.getByRole('button', { name: 'Reset the race' }).click();
-    expect((await reset).ok()).toBe(true);
-    await expect(race.locator('[data-out="a"]')).toHaveText('Waiting');
-    await expect(race.locator('[data-out="b"]')).toHaveText('Waiting');
-    await expect(approve('Reviewer A')).toBeEnabled();
-    await expect(log).toHaveCount(1);
-    await expect(race.getByRole('button', { name: 'Reset the race' })).toBeHidden();
-    expect(await built()).toEqual(before);
-
-    // The pinned scenes still play after three round trips: the cutover finishes its migration.
-    await page.locator('.cine-cut').evaluate((scene) => {
-        const spacer = scene.closest('.pin-spacer');
-        scrollTo({
-            top: spacer.getBoundingClientRect().top + scrollY + spacer.offsetHeight - innerHeight - 2,
-            behavior: 'instant',
-        });
-    });
-    await expect(page.locator('[data-cine-pct]')).toHaveText('100');
-    await expect(page.locator('[data-cine-left]')).toHaveText('0');
     expect(errors).toEqual([]);
 });
 
@@ -156,7 +108,7 @@ test('Laravel and static pages share one header and footer', async ({ page, requ
         const pick = (pattern) =>
             html.match(pattern)?.[0].replace(/>\s*\n\s*</g, '><').replace(/\s+/g, ' ');
         return {
-            header: pick(/<a class="kw-skip[\s\S]*?<\/header>/),
+            header: pick(/<header class="kw-header[\s\S]*?<\/header>/),
             footer: pick(/<footer class="kw-footer[\s\S]*?<\/footer>/),
         };
     };

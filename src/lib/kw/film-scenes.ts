@@ -6,11 +6,11 @@ import Lenis from 'lenis';
 /**
  * Directs the home page film. Lenis smooths the scroll, ScrollTrigger ties each scene to it and
  * SplitText cuts headings into letters, words and lines. film.css is the resting state, so this
- * file only ever adds motion: with reduced motion it keeps the scene counter and nothing else.
+ * file only ever adds motion: with reduced motion it does nothing.
  *
  * The page is a Livewire component on Laravel. Everything animated here sits inside a wire:ignore
- * block, and the layers this script creates (cursor, scene counter) go on <body>, so a
- * round trip from the approval race never undoes them.
+ * block, and the layer this script creates (the cursor) goes on <body>, so a
+ * Livewire round trip would never undo them.
  *
  * Two effects were tried and removed for cost: a full-page film grain and a blend-mode counter.
  * Together they cut WebKit from 60 to about 23 frames a second on this page.
@@ -35,7 +35,6 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
     if (reduced) {
         cover?.remove();
         doc.documentElement.classList.remove(OPENING, ARMING);
-        sceneCounter();
         return;
     }
 
@@ -62,12 +61,10 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
     cursor();
     magnets();
     scenes();
-    sceneCounter(); // after the pinned scenes, so it measures the page with their spacers in place
     ScrollTrigger.refresh();
     intro();
-    sway();
 
-    // The approval race changes the height of its scene; every trigger below it must be measured again.
+    // When the page changes height (fonts, images, a resized window), every trigger must be measured again.
     let height = root.offsetHeight;
     let timer = 0;
     new ResizeObserver(() => {
@@ -237,23 +234,11 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         gsap.set(bust, { yPercent: 101 });
         gsap.set(slabs, { y: -56, opacity: 0 });
 
-        film.from(
-            '.cine-hero__slate > *',
-            { y: -10, opacity: 0, stagger: 0.1, duration: 0.7 },
-            'card',
-        )
-            .fromTo(
-                '.cine-hero__slate',
-                { '--cine-rule': 0 },
-                { '--cine-rule': 1, duration: 1.2, ease: 'expo.inOut' },
-                'card',
-            )
-            .from('.cine-hero__ground', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 'card')
+        film.from('.cine-hero__ground', { scaleX: 0, duration: 1.2, ease: 'expo.inOut' }, 'card')
             // The name is drafted first: an outline, waiting for ink.
             .from(lines, { opacity: 0, duration: 0.5, stagger: 0.1, ease: 'power2.out' }, 'card')
-            // The cursor stands up at the start of the name and inks it in. The clock starts.
+            // The cursor stands up at the start of the name and inks it in.
             .to(tile, { scaleY: title.height / seat.height, duration: 0.45 }, 'card+=0.1')
-            .add(() => clock(), 'card+=0.4')
             .to(
                 pass,
                 { x: title.right + caret, duration: 1.1, ease: 'power2.inOut', onUpdate: ink },
@@ -338,91 +323,13 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         });
     }
 
-    /** The slate's clock: time since "action", in film frames (24 a second), while the card is on screen. */
-    function clock(): void {
-        const hero = $('.cine-hero');
-        const readout = $('[data-cine-timecode]');
-        if (!hero || !readout) return;
-        const two = (value: number) => String(value).padStart(2, '0');
-        const started = performance.now();
-        let shown = -1;
-        const tick = () => {
-            const frames = Math.floor(((performance.now() - started) / 1000) * 24);
-            if (frames === shown) return;
-            shown = frames;
-            const seconds = Math.floor(frames / 24);
-            readout.textContent = [
-                Math.floor(seconds / 3600),
-                Math.floor(seconds / 60) % 60,
-                seconds % 60,
-                frames % 24,
-            ]
-                .map(two)
-                .join(':');
-        };
-        ScrollTrigger.create({
-            trigger: hero,
-            start: 'top bottom',
-            end: 'bottom top',
-            onToggle: ({ isActive }) =>
-                isActive ? gsap.ticker.add(tick) : gsap.ticker.remove(tick),
-        });
-        if (ScrollTrigger.isInViewport(hero)) gsap.ticker.add(tick);
-    }
-
-    /**
-     * The tower sways after the pointer, as a tall stack does: each part follows a little later
-     * and a little further than the one below it, and the name drifts the other way. quickTo
-     * reuses one tween for each part instead of making a new one on every pointer event.
-     */
-    function sway(): void {
-        const hero = $('.cine-hero');
-        const star = $('.cine-hero__star');
-        if (!hero || !star || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-        const parts = [star, ...$$('.cine-hero__stack li')];
-        const reach = [30, 19, 12, 6, 2];
-        gsap.set(star, { transformOrigin: '50% 100%' });
-        const follow = parts.map((part, i) =>
-            gsap.quickTo(part, 'x', { duration: 1.15 - i * 0.14, ease: 'power3.out' }),
-        );
-        const lean = gsap.quickTo(star, 'rotation', { duration: 1.2, ease: 'power3.out' });
-        const face = gsap.quickTo('.cine-hero__bust img', 'x', {
-            duration: 1.4,
-            ease: 'power3.out',
-        });
-        const drift = gsap.quickTo('.cine-hero__name', 'x', { duration: 1.3, ease: 'power3.out' });
-        const move = (side: number) => {
-            follow.forEach((to, i) => to(side * (reach[i] ?? 0)));
-            lean(side * 2.4);
-            face(side * 7);
-            drift(side * -9);
-        };
-        hero.addEventListener('pointermove', (event) => {
-            // The card is built first; it answers the pointer once it stands.
-            if (hero.classList.contains('is-live')) move((event.clientX / innerWidth - 0.5) * 2);
-        });
-        hero.addEventListener('pointerleave', () => move(0));
-        // Pointed at, the portrait leans in a little further out of its tile.
-        const leanIn = (scale: number) =>
-            gsap.to('.cine-hero__bust img', {
-                scale,
-                transformOrigin: '50% 100%',
-                duration: 0.6,
-                ease: 'power3.out',
-                overwrite: 'auto',
-            });
-        star.addEventListener('pointerenter', () => {
-            if (hero.classList.contains('is-live')) leanIn(1.045);
-        });
-        star.addEventListener('pointerleave', () => leanIn(1));
-    }
-
     function scenes(): void {
         const media = gsap.matchMedia();
 
         // 01 · The title card is built by intro(), and comes apart as the reader leaves (leaving()).
 
-        // 02 · The thesis inks itself in as it is read.
+        // 02 · The thesis inks itself in as it comes into view: by the time the whole sentence is on
+        // screen, all of it is inked.
         $$('[data-cine-fill]').forEach((el) => {
             const { words } = SplitText.create(el, { type: 'words' });
             gsap.fromTo(
@@ -434,8 +341,8 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
                     ease: 'none',
                     scrollTrigger: {
                         trigger: el,
-                        start: 'top 78%',
-                        end: 'bottom 48%',
+                        start: 'top bottom',
+                        end: 'bottom 92%',
                         scrub: true,
                     },
                 },
@@ -458,7 +365,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
                     }),
             });
         });
-        $$('.cine-values li, .cine-reach__grid li').forEach((el, i) =>
+        $$('.cine-reach__grid li').forEach((el, i) =>
             gsap.from(el, {
                 y: 60,
                 opacity: 0,
@@ -469,32 +376,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             }),
         );
 
-        // 03 · Scroll performs the migration: the wipe follows progress and the unknowns count down.
-        const stage = $('[data-cine-stage]');
-        if (stage) {
-            const unknowns = Number(stage.dataset.unknowns ?? 0);
-            const percent = $('[data-cine-pct]');
-            const left = $('[data-cine-left]');
-            ScrollTrigger.create({
-                trigger: '.cine-cut',
-                start: 'top top',
-                end: '+=170%',
-                pin: true,
-                scrub: 0.4,
-                onUpdate: ({ progress }) => {
-                    const done = gsap.utils.clamp(
-                        0,
-                        1,
-                        gsap.utils.mapRange(0.05, 0.9, 0, 1, progress),
-                    );
-                    stage.style.setProperty('--p', String(0.04 + done * 0.96));
-                    if (percent) percent.textContent = String(Math.round(done * 100));
-                    if (left) left.textContent = String(Math.round(unknowns * (1 - done)));
-                },
-            });
-        }
-
-        // 04 · On wide screens the reel runs sideways while the page is held. Small screens swipe it.
+        // 03 · On wide screens the reel runs sideways while the page is held. Small screens swipe it.
         media.add('(min-width: 901px)', () => {
             const work = $('.cine-work');
             const track = $('.cine-work__track');
@@ -539,7 +421,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             return () => work.classList.remove('is-driven');
         });
 
-        // 06 · Numbers count up once.
+        // 04 · Numbers count up once.
         $$('[data-cine-count]').forEach((el) => {
             const end = Number(el.textContent);
             const counter = { value: 0 };
@@ -554,7 +436,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             });
         });
 
-        // 07 · Each habit settles back as the next one lands on it.
+        // 05 · Each habit settles back as the next one lands on it.
         media.add('(min-width: 901px)', () => {
             const habits = $$('.cine-habit');
             habits.forEach((card, i) => {
@@ -578,7 +460,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             });
         });
 
-        // 08 · The round button springs into place.
+        // 06 · The round button springs into place.
         gsap.from('.cine-bigbtn', {
             scale: 0,
             rotate: -90,
@@ -586,43 +468,6 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             ease: 'back.out(1.6)',
             scrollTrigger: { trigger: '.cine-contact__cta', start: 'top 90%', once: true },
         });
-    }
-
-    /**
-     * "03 / 08 The cutover", bottom left. The current scene is the last one whose top edge has
-     * passed mid-screen; reading live rectangles keeps that right while a scene is pinned.
-     */
-    function sceneCounter(): void {
-        const sections = $$('[data-scene]');
-        if (!sections.length) return;
-        const hud = doc.createElement('div');
-        hud.className = 'cine-scene';
-        hud.setAttribute('aria-hidden', 'true');
-        const number = doc.createElement('b');
-        const total = doc.createElement('span');
-        const name = doc.createElement('em');
-        total.textContent = '/ ' + String(sections.length).padStart(2, '0');
-        hud.append(number, total, name);
-        doc.body.append(hud);
-
-        let current = -1;
-        const update = () => {
-            let at = 0;
-            sections.forEach((section, i) => {
-                if (section.getBoundingClientRect().top <= innerHeight * 0.55) at = i;
-            });
-            // The film ends where the footer begins.
-            hud.hidden = root.getBoundingClientRect().bottom < innerHeight * 0.5;
-            if (at === current) return;
-            current = at;
-            // The title card names its scene on the slate, so the counter shows from scene two.
-            hud.classList.toggle('is-intro', at === 0);
-            number.textContent = String(at + 1).padStart(2, '0');
-            name.textContent = sections[at].dataset.scene ?? '';
-        };
-        update();
-        addEventListener('scroll', update, { passive: true });
-        addEventListener('resize', update, { passive: true });
     }
 
     /** The logo's cursor, loose on the page: a dot that grows a verb over anything actionable in the film. */

@@ -1,12 +1,7 @@
-/* Marked Up shell: skip link, header, navigation drawer and footer (kw.css sections 6 and 17).
+/* Marked Up shell: header, navigation drawer and footer (kw.css sections 6 and 17).
    Both stacks render the same markup: src/components/kw/Header.astro and Footer.astro, and
    resources/views/components/kw/header.blade.php and footer.blade.php.
    The compact layout (no desktop links, an "Open navigation" button) applies below 1024px. */
-
-.kw-skip {
-    font-weight: 700;
-    text-decoration: none;
-}
 
 /* ---------- Header: a floating bar ---------- */
 .kw-header {
@@ -155,60 +150,41 @@
     border-radius: var(--kw-r-pill);
 }
 
-/* Theme switch: a track with the sun and the moon, and a thumb that rests under the active one. */
+/* Theme switch: one round button. It shows the icon of the theme that is on (sun in light, moon in
+   dark); pressing it turns one icon out and the other in. */
 .kw-themeswitch {
     position: relative;
     display: inline-grid;
     flex: none;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    justify-items: center;
-    inline-size: 80px;
+    place-items: center;
+    inline-size: 44px;
     block-size: 44px;
     padding: 0;
     border: 1px solid var(--kw-control);
     border-radius: var(--kw-r-pill);
-    background: var(--kw-sunken);
-    color: var(--kw-ink-3);
+    background: var(--kw-surface);
+    color: var(--kw-ink);
     cursor: pointer;
     transition: border-color var(--kw-fast) var(--kw-ease);
 }
 .kw-themeswitch:hover {
     border-color: var(--kw-ink);
 }
-.kw-themeswitch__thumb {
-    position: absolute;
-    inset-block: 3px;
-    inset-inline-start: 3px;
-    inline-size: calc(50% - 3px);
-    border: 1px solid var(--kw-line-strong);
-    border-radius: var(--kw-r-pill);
-    background: var(--kw-surface);
-    transition: transform var(--kw-slow) var(--kw-ease-out);
-}
-html[data-theme='dark'] .kw-themeswitch__thumb {
-    transform: translateX(100%);
-}
-html[data-theme='dark'] .kw-themeswitch__thumb:dir(rtl) {
-    transform: translateX(-100%);
-}
 .kw-themeswitch .kw-icon {
-    position: relative;
-    inline-size: 18px;
-    block-size: 18px;
+    grid-area: 1 / 1;
+    inline-size: 20px;
+    block-size: 20px;
     transition:
-        color var(--kw-base) var(--kw-ease),
+        opacity var(--kw-base) var(--kw-ease),
         transform var(--kw-slow) var(--kw-ease-out);
 }
-html:not([data-theme='dark']) .kw-themeswitch__sun,
-html[data-theme='dark'] .kw-themeswitch__moon {
-    color: var(--kw-ink);
-}
 html:not([data-theme='dark']) .kw-themeswitch__moon {
-    transform: rotate(-24deg) scale(0.9);
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.4);
 }
 html[data-theme='dark'] .kw-themeswitch__sun {
-    transform: rotate(60deg) scale(0.9);
+    opacity: 0;
+    transform: rotate(90deg) scale(0.4);
 }
 
 /* Scripts turned off: links stay reachable through a disclosure under the bar. */
@@ -335,6 +311,11 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     background: var(--kw-paper);
     color: var(--kw-ink);
 }
+/* The question and the address on the leading side; two short link groups at the other end. */
+.kw-footer__main {
+    display: grid;
+    gap: var(--kw-s8) var(--kw-s8);
+}
 .kw-footer__lead {
     display: grid;
     gap: var(--kw-s5);
@@ -394,15 +375,14 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     text-transform: uppercase;
 }
 .kw-footer__rows {
-    margin-block-start: var(--kw-s8);
-    border-block-start: 1px solid var(--kw-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kw-s5) var(--kw-s8);
 }
 .kw-footer__row {
     display: grid;
-    align-items: center;
-    gap: 0 var(--kw-s6);
-    padding-block: var(--kw-s3);
-    border-block-end: 1px solid var(--kw-line);
+    align-content: start;
+    gap: var(--kw-s1);
 }
 .kw-footer ul {
     display: flex;
@@ -413,6 +393,7 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     list-style: none;
 }
 .kw-footer li a,
+.kw-footer__legal,
 .kw-footer__top {
     position: relative;
     display: inline-flex;
@@ -424,6 +405,7 @@ html[data-theme='dark'] .kw-themeswitch__sun {
 }
 /* A line grows under a footer link from its leading edge. */
 .kw-footer li a::after,
+.kw-footer__legal::after,
 .kw-footer__top::after {
     content: '';
     position: absolute;
@@ -436,6 +418,7 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     transition: transform var(--kw-slow) var(--kw-ease-out);
 }
 .kw-footer li a:hover::after,
+.kw-footer__legal:hover::after,
 .kw-footer__top:hover::after {
     transform: scaleX(1);
 }
@@ -447,8 +430,10 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--kw-s2) var(--kw-s4);
-    padding-block-start: var(--kw-s3);
+    gap: var(--kw-s2) var(--kw-s5);
+    margin-block-start: var(--kw-s8);
+    padding-block-start: var(--kw-s4);
+    border-block-start: 1px solid var(--kw-line);
     color: var(--kw-ink-2);
     font-size: var(--kw-text-sm);
 }
@@ -460,14 +445,14 @@ html[data-theme='dark'] .kw-themeswitch__sun {
 .kw-footer__name {
     font-size: min(6.25rem, 11vw);
 }
-@media (min-width: 640px) {
-    .kw-footer__row {
-        grid-template-columns: 10rem minmax(0, 1fr);
-    }
-}
+/* From 1024px the two link groups stand beside the question, level with the address. */
 @media (min-width: 1024px) {
-    .kw-footer__row li a {
-        font-size: var(--kw-text-lg);
+    .kw-footer__main {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
+    .kw-footer__rows {
+        padding-block-end: var(--kw-s2);
     }
 }
 

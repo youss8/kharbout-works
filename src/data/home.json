@@ -5,77 +5,7 @@
         "claimMark": "modernizing legacy systems",
         "claimAfter": "into scalable web solutions",
         "lead": "I take the spreadsheets, paper trails and ageing codebases a business has outgrown and rebuild them as fast, tested Laravel and Livewire applications. I own the work from data model to interface, document it so the next developer can move quickly, and bring the team along with clear plans, clean Git history and practical AI tooling.",
-        "stack": [
-            "Tailwind CSS",
-            "Alpine.js",
-            "Laravel",
-            "Livewire"
-        ]
-    },
-    "compare": {
-        "label": "Drag to modernize the legacy sheet",
-        "before": "Before · a shared spreadsheet",
-        "after": "After · a Livewire application",
-        "legacyFile": "requests_FINAL_v7 (2).xlsx",
-        "legacyRows": [
-            [
-                "Supplier renewal",
-                "sara??",
-                "pending (see email)",
-                "12/3"
-            ],
-            [
-                "Vendor onboarding",
-                "",
-                "DONE - ask Omar",
-                "#REF!"
-            ],
-            [
-                "Budget transfer",
-                "M.K.",
-                "approved?",
-                "3/12"
-            ],
-            [
-                "Travel booking",
-                "sara",
-                "waiting 2nd sig.",
-                "#VALUE!"
-            ]
-        ],
-        "modernTitle": "Requests",
-        "modernRows": [
-            {
-                "name": "Supplier renewal",
-                "owner": "Sara H.",
-                "status": "In review",
-                "tone": "wait",
-                "due": "12 Mar"
-            },
-            {
-                "name": "Vendor onboarding",
-                "owner": "Omar T.",
-                "status": "Approved",
-                "tone": "pass",
-                "due": "14 Mar"
-            },
-            {
-                "name": "Budget transfer",
-                "owner": "Maya K.",
-                "status": "Approved",
-                "tone": "pass",
-                "due": "3 Dec"
-            },
-            {
-                "name": "Travel booking",
-                "owner": "Sara H.",
-                "status": "Needs approver",
-                "tone": "info",
-                "due": "18 Mar"
-            }
-        ],
-        "legacyNote": "who changed row 4?? do not sort!!",
-        "modernNote": "Every change is recorded with who made it and when"
+        "stack": ["Tailwind CSS", "Alpine.js", "Laravel", "Livewire"]
     },
     "craft": [
         {
@@ -84,11 +14,7 @@
             "title": "The double-click that can’t double-approve",
             "problem": "Two reviewers press Approve in the same second, or one browser retries a lost response.",
             "move": "An idempotency key is reserved inside the transaction, and the update only matches the version the reviewer saw. One approval is saved, one audit event is written, and the loser gets a clear 409.",
-            "tags": [
-                "Laravel",
-                "Transactions",
-                "Pest"
-            ],
+            "tags": ["Laravel", "Transactions", "Pest"],
             "href": "/developer/request-trace/",
             "cta": "Replay the race",
             "fig": {
@@ -144,11 +70,7 @@
             "title": "One number, two engines",
             "problem": "A dashboard in PHP and an export in SQL showed different percentages for the same sites, because one averaged averages.",
             "move": "I defined the pooled ratio once, Σn ÷ Σd, and implemented it identically in PHP and in a MySQL derived table, with sites missing a denominator excluded and counted. The same tests run against both.",
-            "tags": [
-                "Laravel",
-                "MySQL",
-                "Query design"
-            ],
+            "tags": ["Laravel", "MySQL", "Query design"],
             "href": "/systems/03-portfolio-kpi-engine/#kpi-cockpit",
             "cta": "Open the KPI demo",
             "fig": {
@@ -200,11 +122,7 @@
             "title": "Terms frozen at signature",
             "problem": "A live record keeps changing, but the business must always be able to show exactly what was signed.",
             "move": "Each amendment stores an allow-listed before and after snapshot. asSigned() rebuilds the original terms from the first one, applying refuses if the live row has drifted, and a weekly job checks the chain is unbroken.",
-            "tags": [
-                "Laravel",
-                "Eloquent",
-                "Encryption"
-            ],
+            "tags": ["Laravel", "Eloquent", "Encryption"],
             "href": "/systems/02-hr-lifecycle-crm/#attendance-amend",
             "cta": "Compare signed and current",
             "fig": {
@@ -260,11 +178,7 @@
             "title": "The answer before you submit",
             "problem": "People filed requests without knowing what they would cost, then argued with the result.",
             "move": "One stateless quote() service prices a request day by day and powers the live preview, validation, reservation and final deduction, so the screen and the server can never disagree. Excluded dates come back as chips the user can check.",
-            "tags": [
-                "Livewire",
-                "Alpine.js",
-                "Service design"
-            ],
+            "tags": ["Livewire", "Alpine.js", "Service design"],
             "href": "/systems/02-hr-lifecycle-crm/#leave-engine",
             "cta": "Try the live quote",
             "fig": {
@@ -316,11 +230,7 @@
             "title": "A workflow that refuses illegal moves",
             "problem": "Status dropdowns let anyone jump a record to any state, and the audit trail paid for it.",
             "move": "A lifecycle stepper shows only the transitions the current role may take, explains why the others are locked, and is enforced again on the server. It ships as a kit for Alpine, React and Livewire.",
-            "tags": [
-                "Livewire",
-                "Alpine.js",
-                "Tailwind CSS"
-            ],
+            "tags": ["Livewire", "Alpine.js", "Tailwind CSS"],
             "href": "/vault/#status-gate-lifecycle",
             "cta": "Open the kit",
             "fig": {
@@ -366,11 +276,7 @@
             "title": "Filters that remember you",
             "problem": "Every visit to a long table started with rebuilding the same five filters.",
             "move": "Saved views keep filters, sort and columns per person, survive a reload and travel in the URL, so a link opens the exact table a colleague was looking at.",
-            "tags": [
-                "Alpine.js",
-                "Tailwind CSS",
-                "URL state"
-            ],
+            "tags": ["Alpine.js", "Tailwind CSS", "URL state"],
             "href": "/vault/#saved-views-sticky-filters",
             "cta": "Open the kit",
             "fig": {
@@ -739,17 +645,14 @@
         }
     ],
     "footer": {
-        "eyebrow": "Start a conversation",
         "line": "Have a system that needs a future?"
     },
     "film": {
-        "cue": "Scroll to roll the film",
+        "cue": "Scroll to explore Youssef",
         "claimJoin": "is a",
         "stackLabel": "The TALL stack",
         "slate": {
-            "rec": "Rec",
-            "scene": "Scene",
-            "tall": "TALL",
+            "tall": "TALL stack",
             "layers": ["Styling", "Interaction", "Application", "Live UI"]
         },
         "heroActions": [
@@ -765,46 +668,329 @@
             }
         ],
         "thesisEyebrow": "What I add to a team",
-        "cutover": {
-            "eyebrow": "The cutover",
-            "title": "Keep scrolling. You are migrating a spreadsheet.",
-            "lead": "This is the job in one move: the shared sheet a business has outgrown becomes a Livewire application with owners, states and an audit trail.",
-            "migrated": "Migrated",
-            "left": "Unknowns left",
-            "handle": "cutover",
-            "legacyMeta": "last saved by ??",
-            "newRequest": "New request"
-        },
         "work": {
-            "eyebrow": "Selected work · how I solved it",
+            "eyebrow": "Engineering judgment · on every project",
             "title": "Six problems worth solving properly",
-            "problem": "Problem",
-            "move": "My move",
+            "problem": "The problem",
+            "move": "How I handle it",
             "endKicker": "Next reel",
             "endTitle": "Read the full case studies",
-            "endHref": "/systems/"
-        },
-        "proof": {
-            "eyebrow": "Proof you can run",
-            "title": "Run the code before you read the CV",
-            "record": "request #41",
-            "version": "version",
-            "open": "In review",
-            "done": "Approved",
-            "approve": "Approve",
-            "waiting": "Waiting",
-            "reset": "Reset the race",
-            "log": [
-                "two reviewers loaded request #41 at version 1",
-                "UPDATE … WHERE version = 1 matched 1 row, version is now 2",
-                "1 audit event written",
-                "UPDATE … WHERE version = 1 matched 0 rows, stale_version returned"
-            ],
-            "more": "Three more you can run",
-            "all": "All the proof",
-            "allHref": "/proof/",
-            "loaded": "loaded version 1",
-            "reviewer": "Reviewer"
+            "endHref": "/systems/",
+            "items": [
+                {
+                    "id": "architecture",
+                    "kind": "Architecture · data modeling",
+                    "title": "The data model comes before the code",
+                    "problem": "A feature can work on its own and still tangle a large codebase: slow queries, tight coupling, and a system that falls over under real traffic.",
+                    "move": "I design the schema first: normalized tables, the indexes the queries need, and eager loading so no page hides an N+1. Around it I plan caching, queues and rate limits, and decide where eventual consistency is acceptable.",
+                    "tags": ["Schema design", "Indexes", "Caching", "Queues"],
+                    "fig": {
+                        "caption": "Model first, logic second",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Schema",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Indexes",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Queries",
+                                    "k": "hit"
+                                }
+                            ],
+                            [
+                                {
+                                    "k": "arrow-down"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "1 query, not N+1",
+                                    "k": "pass"
+                                },
+                                {
+                                    "t": "Cache · queue · rate limit",
+                                    "k": "muted"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "debugging",
+                    "kind": "Debugging · root cause",
+                    "title": "I find the cause before I write the fix",
+                    "problem": "An error message is a symptom. A patch written without knowing why it happened leaves the real fault in place.",
+                    "move": "I read the stack trace and the logs, and follow the request across the network, the background workers and the database locks. Then I reproduce the fault, whether a race condition, a memory leak or corrupted state, with a step debugger and a profiler. Only then do I change code.",
+                    "tags": ["Stack traces", "Logs", "Step debugger", "Profiling"],
+                    "fig": {
+                        "caption": "From symptom to cause",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Error",
+                                    "k": "fail"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Trace + logs",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Reproduce",
+                                    "k": "hit"
+                                }
+                            ],
+                            [
+                                {
+                                    "k": "arrow-down"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "Root cause",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "One fix, with a test",
+                                    "k": "pass"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "security",
+                    "kind": "Security · privacy",
+                    "title": "Security is designed in, not added later",
+                    "problem": "Code that simply works can ship with open doors: permissive defaults, unchecked record IDs and secrets in the wrong place.",
+                    "move": "I model the threats before code ships: broken access control (IDOR), SQL injection, XSS and exposed secrets. Authentication, row-level security and encryption are built to the standard the data requires, and never skipped to make a feature pass.",
+                    "tags": [
+                        "Threat modeling",
+                        "Access control",
+                        "Row-level security",
+                        "Encryption"
+                    ],
+                    "fig": {
+                        "caption": "Every request is checked",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Request",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Signed in?",
+                                    "k": "lock"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Owns the row?",
+                                    "k": "lock"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "200",
+                                    "k": "pass"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "Anyone else",
+                                    "k": "muted"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "403",
+                                    "k": "fail"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "agents",
+                    "kind": "AI · agent orchestration",
+                    "title": "AI agents work inside rules I set",
+                    "problem": "A coding agent without exact context guesses, and its guesses become bugs.",
+                    "move": "I structure the codebase, the documentation and the local rules (CLAUDE.md, AGENTS.md) so an agent gets exact context for few tokens. Tests, linters and type checks run automatically, so the agent corrects itself before I review the diff.",
+                    "tags": ["Context engineering", "CLAUDE.md", "Automated verification"],
+                    "fig": {
+                        "caption": "A loop that checks itself",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Rules + context",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Agent",
+                                    "k": "hit"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Tests · lint · types",
+                                    "k": "node"
+                                }
+                            ],
+                            [
+                                {
+                                    "k": "arrow-down"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "Self-corrected",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Diff I review",
+                                    "k": "pass"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "operations",
+                    "kind": "DevOps · observability",
+                    "title": "Shipped is not finished",
+                    "problem": "Software fails in production at the worst hour, and without signals nobody knows why.",
+                    "move": "I automate the deployment pipeline, containerize the application and run database migrations with zero downtime. Structured logs, metrics and distributed tracing (OpenTelemetry) show why production broke before a user reports it.",
+                    "tags": ["CI/CD", "Containers", "Zero-downtime migrations", "OpenTelemetry"],
+                    "fig": {
+                        "caption": "Know before the users do",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Commit",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Pipeline",
+                                    "k": "hit"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Deploy",
+                                    "k": "pass"
+                                }
+                            ],
+                            [
+                                {
+                                    "k": "arrow-down"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "Logs",
+                                    "k": "node"
+                                },
+                                {
+                                    "t": "Metrics",
+                                    "k": "node"
+                                },
+                                {
+                                    "t": "Traces",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Alert",
+                                    "k": "hit"
+                                }
+                            ]
+                        ]
+                    }
+                },
+                {
+                    "id": "judgment",
+                    "kind": "Product · business judgment",
+                    "title": "The best code is the code I never had to write",
+                    "problem": "Code is a liability. The asset is the business problem it solves.",
+                    "move": "I push back on over-engineered features and choose boring, proven technology when speed and stability matter. I weigh what compute, database reads and third-party API or LLM tokens cost against the value the feature brings to its user.",
+                    "tags": ["Scope", "Proven technology", "Cost", "Latency"],
+                    "fig": {
+                        "caption": "Worth building?",
+                        "rows": [
+                            [
+                                {
+                                    "t": "Feature idea",
+                                    "k": "node"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Value vs cost",
+                                    "k": "hit"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Build it",
+                                    "k": "pass"
+                                }
+                            ],
+                            [
+                                {
+                                    "t": "Cost outweighs value",
+                                    "k": "muted"
+                                },
+                                {
+                                    "k": "arrow"
+                                },
+                                {
+                                    "t": "Leave it out",
+                                    "k": "node"
+                                }
+                            ]
+                        ]
+                    }
+                }
+            ]
         },
         "reach": {
             "eyebrow": "Where the work landed",
@@ -845,19 +1031,9 @@
         "contact": {
             "eyebrow": "Hiring for 2027",
             "title": "Hiring a TALL stack developer for 2027?",
-            "text": "The CV has my full work history, education and languages, in English and German. Or write to me directly and tell me what you are building.",
-            "email": "Email Youssef",
+            "email": "Contact me",
             "cv": "Read my CV"
         },
-        "scenes": [
-            "Intro",
-            "Thesis",
-            "The cutover",
-            "Selected work",
-            "Proof",
-            "Reach",
-            "Approach",
-            "Contact"
-        ]
+        "scenes": ["Intro", "Thesis", "Six problems", "Reach", "Approach", "Contact"]
     }
 }

@@ -16,9 +16,6 @@ const { current = sections[Astro.url.pathname.split('/')[1] ?? ''] } = Astro.pro
 const { primary, contact } = navigation;
 ---
 
-<a class="kw-skip no-print" href="#main-content">
-    Skip to content
-</a>
 <header class="kw-header no-print" data-kw-head>
     <div class="kw-wrap">
         <div class="kw-header__bar">
@@ -68,7 +65,6 @@ const { primary, contact } = navigation;
                     aria-pressed="false"
                     data-theme-toggle
                 >
-                    <span class="kw-themeswitch__thumb" aria-hidden="true"></span>
                     <svg
                         class="kw-icon kw-themeswitch__sun"
                         viewBox="0 0 24 24"
