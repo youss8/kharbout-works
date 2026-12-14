@@ -65,6 +65,17 @@ class ShowcaseController
         }
 
         $response = response()->file($file, $headers);
+        // Files under _astro carry a fingerprint of their content in their name, so a browser may
+        // keep them for good. Everything else (the pages above all) keeps its address from one
+        // deploy to the next, so a browser must ask before it reuses a copy. Without this rule a
+        // browser guessed how long a page stays fresh and showed an old page whose stylesheet,
+        // named by an old fingerprint, was gone.
+        $response->headers->set(
+            'Cache-Control',
+            $root === '_astro' ? 'public, max-age=31536000, immutable' : 'public, no-cache',
+        );
+        // An unchanged file is answered with 304 and no body.
+        $response->isNotModified(request());
         if ($extension === 'zip' || str_starts_with($path, 'claude-code-skills/download/')) {
             $response->setContentDisposition('attachment', basename($path));
         }
