@@ -56,6 +56,29 @@ class ShowcaseTest extends TestCase
             ->assertDownload('approval-api.zip');
     }
 
+    public function test_pages_are_checked_again_on_every_visit_and_fingerprinted_assets_are_kept(): void
+    {
+        // A page keeps its address across deploys, so a saved copy must never be reused unasked:
+        // it would point at stylesheets whose fingerprinted names no longer exist.
+        $page = $this->get('/proof/')->assertOk();
+        $this->assertSame('no-cache, public', $this->cacheControl($page));
+        $this->assertSame('no-cache, public', $this->cacheControl($this->head('/developer/approval-api.zip')));
+
+        $asset = $this->get('/_astro/demo.js')->assertOk();
+        $this->assertSame('immutable, max-age=31536000, public', $this->cacheControl($asset));
+
+        // An unchanged page is answered without its body.
+        $this->get('/proof/', ['If-Modified-Since' => $page->headers->get('Last-Modified')])->assertStatus(304);
+    }
+
+    private function cacheControl(\Illuminate\Testing\TestResponse $response): string
+    {
+        $parts = array_map('trim', explode(',', (string) $response->headers->get('Cache-Control')));
+        sort($parts);
+
+        return implode(', ', $parts);
+    }
+
     public function test_showcase_serves_every_destination_in_the_header(): void
     {
         // Work and CV are served from their folders above; Proof and Approach are single pages.
