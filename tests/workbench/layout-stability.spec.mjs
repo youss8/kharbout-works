@@ -5,7 +5,6 @@ for (const path of ['/systems/', '/proof/', '/workbench/']) {
         await page.setViewportSize({ width: 1440, height: 900 });
         await page.emulateMedia({ reducedMotion: 'no-preference' });
         await page.goto(path);
-        await expect(page.locator('link[rel="preload"][as="font"][crossorigin]')).toHaveCount(2);
         await page.evaluate(() => document.fonts.ready);
         const footer = page.locator('.kw-footer');
         await expect(footer).not.toHaveCSS('position', 'sticky');

@@ -6,10 +6,6 @@ import NextReel from '../kw/NextReel.astro';
 import CommandAskBar from './CommandAskBar.astro';
 import { siteName } from '../../data/brand';
 import { profile } from '../../data/profile';
-// The two fonts every first screen is set in. `?url` gives the same fingerprinted address the
-// stylesheet's @font-face rules use (kw/fonts.css), so the preload below does not download them twice.
-import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
-import bodyFont from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 interface Props {
     title: string;
     description?: string;
@@ -99,10 +95,6 @@ const socialImageAlt =
             }
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        {/* Without these the browser only learns it needs the fonts once the stylesheet has arrived.
-            Fonts are always fetched in CORS mode, hence crossorigin. */}
-        <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
-        <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />

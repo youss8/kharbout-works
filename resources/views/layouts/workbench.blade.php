@@ -61,12 +61,6 @@
         <script type="speculationrules">
             {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/developer/*"}},{"not":{"href_matches":"/lab/*"}},{"not":{"href_matches":"/vault/preview/*"}},{"not":{"href_matches":"/raw/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.zip"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"and":[{"href_matches":["/developer/*","/lab/*","/vault/preview/*"]},{"not":{"href_matches":"/raw/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"href_matches":"/*.zip"}},{"not":{"href_matches":"/*.json"}},{"not":{"href_matches":"/*.md"}},{"not":{"selector_matches":"[download], [target=_blank]"}}]},"eagerness":"moderate"}]}
         </script>
-        {{-- The two fonts every first screen is set in: the display face and the body's regular weight.
-             Without these the browser only learns it needs them once the stylesheet has arrived.
-             The addresses come from the same Vite manifest the stylesheet's @font-face rules use, so
-             each font is still downloaded once. Fonts are always fetched in CORS mode, hence crossorigin. --}}
-        <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2', 'build') }}" crossorigin>
-        <link rel="preload" as="font" type="font/woff2" href="{{ Vite::asset('node_modules/@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2', 'build') }}" crossorigin>
         @vite('resources/js/workbench.ts', 'build')
         {{-- What one page needs and the others don't (the home film's stylesheet). It follows the shared stylesheet. --}}
         @stack('head')
