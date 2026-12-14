@@ -56,6 +56,9 @@ async function openTab({ reducedMotion = false } = {}) {
             '--remote-debugging-port=0',
             `--user-data-dir=${profile}`,
             '--no-first-run',
+            // Playwright starts its own Chromium this way too. A CI runner does not let Chromium
+            // build its sandbox, and it only ever opens this site's own pages here.
+            '--no-sandbox',
             '--window-size=1280,800',
             ...(reducedMotion ? ['--force-prefers-reduced-motion'] : []),
             'about:blank',
