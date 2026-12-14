@@ -2,6 +2,27 @@
 	admin off
 }
 
+# How long a browser may keep a file from dist/. Files under /_astro carry a fingerprint of
+# their content in their name, so they may be kept for good. Everything else keeps its address
+# from one deploy to the next, so the browser must ask before it reuses a copy. The two matchers
+# never overlap, so the result does not depend on the order Caddy runs them in.
+(showcase_cache) {
+	@fingerprinted path /_astro/*
+	header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
+	@checkedAgain not path /_astro/*
+	header @checkedAgain Cache-Control "public, no-cache"
+}
+
+# Sends the file the matcher found in dist/, or its .br or .gz copy when the browser accepts
+# one (scripts/precompress.mjs writes them). A browser that sends no Accept-Encoding gets the
+# plain file.
+(showcase_file) {
+	file_server {
+		root /app/dist
+		precompressed br gzip
+	}
+}
+
 http://:{$PORT:80} {
 	root * /app/public
 	encode zstd gzip
@@ -17,8 +38,120 @@ http://:{$PORT:80} {
 	@astroAsset path /_astro/*
 	header @astroAsset >Access-Control-Allow-Origin *
 
-	@apacheConfig path /.htaccess
-	respond @apacheConfig 404
+	# Astro's pages and files live in dist/, outside the folder Caddy exposes. Laravel used to
+	# answer every one of them, which started PHP five to ten times for one page view. The two
+	# matchers below let Caddy answer them itself, under the same rules as
+	# App\Http\Controllers\ShowcaseController (tests/caddyfile.test.mjs keeps the two lists equal):
+	# only the published folders, only the published file types, only plain names with no
+	# segment that starts with a dot, and only files that exist. A request that fails any rule
+	# is not matched, so it goes on to Laravel, which answers it (with its 404 page if need be).
+
+	# A published file asked for by its own name, such as /_astro/site.css.
+	@showcaseFile {
+		method GET HEAD
+		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /proof /proof/* /raw /raw/* /scenarios /scenarios/* /search-index.json /systems /systems/* /templates /templates/* /vault /vault/*
+		path_regexp ^(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+\.(?i:css|docx|html|js|json|md|pdf|png|svg|wasm|webp|woff|woff2|xlsx|zip)$
+		not path */.* /vault/livewire/*
+		file {
+			root /app/dist
+			try_files {path}
+		}
+	}
+	handle @showcaseFile {
+		import showcase_cache
+
+		# The same content types the controller sends. Caddy would guess some of these from
+		# the server's own list, and that list has no entry for fonts or Office files.
+		@css path *.css
+		header @css >Content-Type "text/css; charset=UTF-8"
+		@docx path *.docx
+		header @docx >Content-Type application/vnd.openxmlformats-officedocument.wordprocessingml.document
+		@html path *.html
+		header @html >Content-Type "text/html; charset=UTF-8"
+		@js path *.js
+		header @js >Content-Type "text/javascript; charset=UTF-8"
+		@json path *.json
+		header @json >Content-Type application/json
+		@md path *.md
+		header @md >Content-Type "text/markdown; charset=UTF-8"
+		@pdf path *.pdf
+		header @pdf >Content-Type application/pdf
+		@png path *.png
+		header @png >Content-Type image/png
+		@svg path *.svg
+		header @svg >Content-Type image/svg+xml
+		@wasm path *.wasm
+		header @wasm >Content-Type application/wasm
+		@webp path *.webp
+		header @webp >Content-Type image/webp
+		@woff path *.woff
+		header @woff >Content-Type font/woff
+		@woff2 path *.woff2
+		header @woff2 >Content-Type font/woff2
+		@xlsx path *.xlsx
+		header @xlsx >Content-Type application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+		@zip path *.zip
+		header @zip >Content-Type application/zip
+
+		# Archives and skill files are saved under their own name instead of opening in the tab.
+		@download path *.zip /claude-code-skills/download/*
+		header @download Content-Disposition "attachment; filename={http.request.uri.path.file}"
+
+		import showcase_file
+	}
+
+	# A published folder, with or without the closing slash, such as /proof or /proof/. Caddy
+	# sends the folder's index.html under the address that was asked for, as the controller does.
+	@showcasePage {
+		method GET HEAD
+		path /_astro /_astro/* /ai-kit /ai-kit/* /approach /approach/* /claude-code-skills /claude-code-skills/* /cv /cv/* /developer /developer/* /lab /lab/* /proof /proof/* /raw /raw/* /scenarios /scenarios/* /search-index.json /systems /systems/* /templates /templates/* /vault /vault/*
+		path_regexp ^(/[A-Za-z0-9_-][A-Za-z0-9_.-]*)+/?$
+		not path */.* /vault/livewire/*
+		file {
+			root /app/dist
+			try_files {path}/index.html
+		}
+	}
+	handle @showcasePage {
+		import showcase_cache
+		header >Content-Type "text/html; charset=UTF-8"
+		@download path /claude-code-skills/download/*
+		header @download Content-Disposition attachment
+
+		# The matcher above found <folder>/index.html. Point the request at it for file_server.
+		rewrite * {http.matchers.file.relative}
+		import showcase_file
+	}
+
+	# Files in public/ that never change under one address, or change rarely. Vite puts a
+	# fingerprint in every name under /build/assets, so those are kept for good and are sent from
+	# their .br or .gz copy. The portrait, screens, icons and CVs keep their address, so a browser
+	# keeps them for a day and may show the old one once more while it fetches the new one.
+	@publicAsset {
+		method GET HEAD
+		path /build/assets/* *.webp *.jpg *.jpeg *.png *.svg *.ico *.pdf
+		not path */.* */ *.php *.br *.gz
+		file {
+			root /app/public
+			try_files {path}
+		}
+	}
+	handle @publicAsset {
+		@build path /build/assets/*
+		header @build Cache-Control "public, max-age=31536000, immutable"
+		@media not path /build/assets/*
+		header @media Cache-Control "public, max-age=86400, stale-while-revalidate=604800"
+
+		file_server {
+			root /app/public
+			precompressed br gzip
+		}
+	}
+
+	# The Apache file means nothing here, and the .br and .gz copies are for Caddy to pick, not
+	# addresses of their own.
+	@notForVisitors path /.htaccess *.br *.gz
+	respond @notForVisitors 404
 	php_server {
 		try_files {path} index.php
 	}

@@ -23,6 +23,8 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         ...el.querySelectorAll<T>(selector),
     ];
     gsap.registerPlugin(ScrollTrigger, SplitText);
+    // A prerender may have loaded GSAP long before activation. Start scenes on its current frame.
+    gsap.ticker.tick();
     await doc.fonts?.ready;
 
     const lenis = new Lenis({

@@ -6,12 +6,12 @@ use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class ShowcaseController
 {
-    private const ROOTS = [
+    public const ROOTS = [
         '_astro', 'ai-kit', 'approach', 'claude-code-skills', 'cv', 'developer', 'lab',
         'proof', 'raw', 'scenarios', 'search-index.json', 'systems', 'templates', 'vault',
     ];
 
-    private const TYPES = [
+    public const TYPES = [
         'css' => 'text/css; charset=UTF-8',
         'docx' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         'html' => 'text/html; charset=UTF-8',

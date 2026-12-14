@@ -1,9 +1,9 @@
+/* Shared by every Livewire page. The home film's styles (kw/film.css) are in home.css, which only the home view loads. */
 @import 'tailwindcss' source(none);
 @import '../../src/styles/theme.css';
 @import '../../src/styles/kw/components.css';
 @import '../../src/styles/kw/shell.css';
 @import '../../src/styles/kw/home.css';
-@import '../../src/styles/kw/film.css';
 @import '../../src/styles/kw/reel.css';
 @import '../../src/styles/kw/scenes.css';
 @import '../../src/styles/kw/motion.css';
