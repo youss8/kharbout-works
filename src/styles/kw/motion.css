@@ -698,6 +698,19 @@ html[data-reviewing] main ::selection {
     }
 }
 
+/* ---------- Held until shown ----------
+   A page the browser prerenders on hover (M1) loads out of sight, perhaps minutes before the reader
+   opens it. While that lasts, the inline script at the top of each layout's <head> marks <html> with
+   data-kw-wait, and every animation is held on its first frame: a paused animation with a delay or a
+   `both` fill shows exactly what it shows at 0ms, so nothing flashes finished and then starts over.
+   The attribute is lifted the moment the page is shown (src/lib/kw/shown.ts) and each animation runs
+   from its start. Transitions need no rule: no script runs while the page waits, so no state changes. */
+html[data-kw-wait] *,
+html[data-kw-wait] *::before,
+html[data-kw-wait] *::after {
+    animation-play-state: paused !important;
+}
+
 /* ---------- Print ---------- */
 @media (prefers-reduced-motion: reduce) {
     *,

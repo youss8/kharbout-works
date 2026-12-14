@@ -1,0 +1,11 @@
+/*
+    The home page's own styles: the film (.cine). Only the home view loads this file (see
+    @push('head') in resources/views/livewire/home.blade.php), so the other Livewire pages stop
+    downloading rules they have no markup for.
+
+    It loads after workbench.css. film.css used to sit in the middle of that file, between home.css
+    and reel.css, so it now follows reel.css, scenes.css and motion.css instead of leading them.
+    That is safe only while those files style no element of the film: keep `cine-` classes out of
+    them, and keep anything another page needs out of this file. tests/tall-styles.test.mjs checks both.
+*/
+@import '../../src/styles/kw/film.css';

@@ -6,6 +6,10 @@ import NextReel from '../kw/NextReel.astro';
 import CommandAskBar from './CommandAskBar.astro';
 import { siteName } from '../../data/brand';
 import { profile } from '../../data/profile';
+// The two fonts every first screen is set in. `?url` gives the same fingerprinted address the
+// stylesheet's @font-face rules use (kw/fonts.css), so the preload below does not download them twice.
+import displayFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2?url';
+import bodyFont from '@fontsource/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-400-normal.woff2?url';
 interface Props {
     title: string;
     description?: string;
@@ -17,18 +21,32 @@ const canonicalUrl = new URL(
 ).href;
 const socialDescription = description;
 const socialImage = new URL('/portfolio-share.png', canonicalUrl).href;
+// Never fetched ahead: downloads, raw files and links that open a new tab.
+const notAhead = [
+    ...['/raw/*', '/*.pdf', '/*.zip', '/*.json', '/*.md'].map((pattern) => ({
+        not: { href_matches: pattern },
+    })),
+    { not: { selector_matches: '[download], [target=_blank]' } },
+];
+// Tool pages that start a large script or an embedded preview: their HTML is fetched, never rendered ahead.
+const heavy = ['/developer/*', '/lab/*', '/vault/preview/*'];
+// resources/views/layouts/workbench.blade.php carries the same rules as one line of JSON.
 const speculationRules = {
-    prefetch: [
+    prerender: [
         {
             where: {
                 and: [
                     { href_matches: '/*' },
-                    ...['/raw/*', '/*.pdf', '/*.zip', '/*.json', '/*.md'].map((pattern) => ({
-                        not: { href_matches: pattern },
-                    })),
-                    { not: { selector_matches: '[download], [target=_blank]' } },
+                    ...heavy.map((pattern) => ({ not: { href_matches: pattern } })),
+                    ...notAhead,
                 ],
             },
+            eagerness: 'moderate',
+        },
+    ],
+    prefetch: [
+        {
+            where: { and: [{ href_matches: heavy }, ...notAhead] },
             eagerness: 'moderate',
         },
     ],
@@ -41,6 +59,27 @@ const socialImageAlt =
 <html lang="en" data-theme="light" prefix="og: https://ogp.me/ns#">
     <head>
         <meta charset="utf-8" />
+        {/* A page that is prerendered on hover loads out of sight. Until the reader opens it, this mark
+            holds every CSS animation on its first frame (kw/motion.css, "Held until shown"); scripts wait
+            through whenShown (src/lib/kw/shown.ts). It is lifted here too, so a page whose script fails
+            to load is never left frozen. First in <head>: it must be set before anything is styled. */}
+        <script is:inline>
+            if (document.prerendering) {
+                document.documentElement.setAttribute('data-kw-wait', '');
+                document.addEventListener(
+                    'prerenderingchange',
+                    () => {
+                        // The reader may have changed the theme after this page was rendered.
+                        try {
+                            document.documentElement.dataset.theme =
+                                localStorage.getItem('yok-theme') === 'dark' ? 'dark' : 'light';
+                        } catch {}
+                        document.documentElement.removeAttribute('data-kw-wait');
+                    },
+                    { once: true },
+                );
+            }
+        </script>
         {/* M1 opt-in, inline so it is active before the arriving page resolves its view transition.
             In an external stylesheet it can still be loading at that point, and Chromium then skips
             the wipe with "ViewTransition opt-in disabled". kw/motion.css keeps the same rule. */}
@@ -58,6 +97,10 @@ const socialImageAlt =
             }
         </script>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Without these the browser only learns it needs the fonts once the stylesheet has arrived.
+            Fonts are always fetched in CORS mode, hence crossorigin. */}
+        <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+        <link rel="preload" as="font" type="font/woff2" href={bodyFont} crossorigin />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonicalUrl} />
         <meta property="og:type" content="website" />
@@ -75,8 +118,9 @@ const socialImageAlt =
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        {/* Fetch a page's HTML when the reader hovers or presses its link, so the M1 wipe starts at once.
-            Prefetch only: a prerendered page would play its headline rise (M3) before anyone sees it.
+        {/* Render the next page out of sight when the reader hovers or presses its link, so it is
+            shown at once and the M1 wipe starts without a wait. Its motion is held until then (the
+            script at the top of this <head>). Heavy tool pages only have their HTML fetched.
             Downloads, raw files and new-tab links are left alone. Browsers without Speculation Rules skip this. */}
         <script type="speculationrules" is:inline set:html={JSON.stringify(speculationRules)} />
         <title>{title} — {siteName}</title>

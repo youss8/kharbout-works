@@ -1,17 +1,25 @@
 import Alpine from 'alpinejs';
 import home from './data/portfolio-home.json';
 import { initKw } from './lib/kw';
+import { preloadFilm } from './lib/kw/film';
+import { whenShown } from './lib/kw/shown';
 import registerAsk from './components/layout/ask-palette';
 
 async function start() {
     registerAsk(Alpine);
+    // A page prerendered on hover is not on screen yet. Its motion and its Alpine components start
+    // when the reader opens it (whenShown); an ordinary load starts them here, at once, as before.
+    // Only downloads happen ahead: the film's script and the feature modules below.
+    preloadFilm(document);
     // Before the feature imports, so the header controls respond as soon as the page loads.
-    try {
-        initKw({ email: home.email });
-    } catch (error) {
-        // Alpine must still start, so a broken behaviour module never takes every feature down.
-        console.error('[kw] initKw failed:', error);
-    }
+    whenShown(() => {
+        try {
+            initKw({ email: home.email });
+        } catch (error) {
+            // Alpine must still start, so a broken behaviour module never takes every feature down.
+            console.error('[kw] initKw failed:', error);
+        }
+    });
     const features = [
         [
             '[x-data="leaveDesk"], [x-data="attendanceDesk"]',
@@ -48,7 +56,8 @@ async function start() {
         }),
     );
     window.Alpine = Alpine;
-    Alpine.start();
+    // Asked for after initKw above, so on a prerendered page it still starts after it.
+    whenShown(() => Alpine.start());
 }
 
 void start();
