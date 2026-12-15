@@ -157,11 +157,12 @@ def approved_contact(url):
 def audit_references(files, failures):
     pages = {}
     links = []
-    # Each guide can link to the external sources named in its own catalogue record.
+    # Allow external sources only on the pages that cite them.
     declared_sources = {
         "claude-code-skills/index.html": {
             "https://code.claude.com/docs/en/skills", "https://developers.openai.com/codex/skills",
         },
+        "work/index.html": {"https://arpa-choir-orchestra.vercel.app/"},
         "work/03-portfolio-kpi-engine/index.html": {
             "https://github.com/HopeITs/hc_tracking/commit/fbe7b7d244a42eca6fe71cdf4f94bc516e5b2b94",
             "https://github.com/HopeITs/hc_tracking/pull/14",
