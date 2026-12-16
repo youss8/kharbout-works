@@ -19,6 +19,11 @@ import home from '../data/portfolio-home.json';
 const { hero, playbook, film } = content;
 const problems = film.work.items;
 const pad = (number: number) => String(number).padStart(2, '0');
+// M30: the Reach figures are set down in one run across the row, 80 ms a digit and 60 ms between
+// figures. Each figure starts where the one before it ended.
+const reachAt = film.reach.items.map((_, index) =>
+    film.reach.items.slice(0, index).reduce((at, item) => at + String(item.n).length * 80 + 60, 0),
+);
 // The claim names the role first. On the title card the role is set stronger than the words after it.
 const claimLink = hero.claimBefore.startsWith(hero.role)
     ? hero.claimBefore.slice(hero.role.length)
@@ -269,9 +274,9 @@ const claimLink = hero.claimBefore.startsWith(hero.role)
             >
                 <p class="cine-eyebrow">{film.reach.eyebrow}</p>
                 <ul class="cine-reach__grid" role="list">
-                    {film.reach.items.map((item) => (
-                        <li>
-                            <b data-cine-count>{item.n}</b>
+                    {film.reach.items.map((item, index) => (
+                        <li style={`--kw-pop-at: ${reachAt[index]}ms`}>
+                            <b data-pop>{item.n}</b>
                             <p>{item.text}</p>
                             <a class="cine-link" href={item.href}>
                                 {item.cta} <span aria-hidden="true">→</span>

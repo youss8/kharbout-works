@@ -368,6 +368,14 @@
     font: 500 var(--kw-text-xs) / 1.4 var(--kw-font-mono);
     letter-spacing: 0;
 }
+/* M30: the words round a figure ("about", "of 33") come in once the figure has landed. */
+.wk-figs small {
+    transition: opacity var(--kw-slow) var(--kw-ease) 520ms;
+}
+.kw-pop-ready .wk-figs dd:has([data-pop]:not(.is-in)) small {
+    opacity: 0;
+    transition: none;
+}
 .wk-run__next {
     display: none;
 }
@@ -1133,6 +1141,17 @@
     font-weight: 800;
     line-height: 0.8;
     letter-spacing: -0.04em;
+}
+/* M30: "commits of mine" rises once the four digits of the total have landed. */
+.wk-tally .wk-head h2 b + span {
+    transition:
+        opacity 520ms var(--kw-ease-out) 640ms,
+        transform 520ms var(--kw-ease-out) 640ms;
+}
+.kw-pop-ready .wk-tally .wk-head h2 b:not(.is-in) + span {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: none;
 }
 .wk-tally .wk-head h2 span {
     display: block;

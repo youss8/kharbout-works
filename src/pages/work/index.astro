@@ -298,14 +298,19 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
                                 )}
                             </div>
                             <dl class="wk-figs">
-                                {project.figures.map(([value, label]) => {
+                                {project.figures.map(([value, label], index) => {
                                     const { before, main, after } = figure(value);
                                     return (
                                         <div>
                                             <dt>{label}</dt>
                                             <dd>
                                                 {before && <small>{before} </small>}
-                                                {main}
+                                                <b
+                                                    data-pop="held"
+                                                    style={`--kw-pop-at: ${120 + index * 180}ms`}
+                                                >
+                                                    {main}
+                                                </b>
                                                 {after && <small> {after}</small>}
                                             </dd>
                                         </div>
@@ -497,7 +502,7 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
                                 {project.commits && (
                                     <div>
                                         <dt>my commits</dt>
-                                        <dd>
+                                        <dd data-pop="shown">
                                             {`${count(project.commits.mine)} of ${count(project.commits.total)}`}
                                         </dd>
                                     </div>
@@ -505,7 +510,7 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
                                 {project.figures.map(([value, label]) => (
                                     <div>
                                         <dt>{label}</dt>
-                                        <dd>{value}</dd>
+                                        <dd data-pop="shown">{value}</dd>
                                     </div>
                                 ))}
                             </dl>
@@ -630,7 +635,7 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
                 <div>
                     <p class="wk-eyebrow">From the git history</p>
                     <h2 id="count-h">
-                        <b data-count={mine}>{mine}</b> <span>commits of mine</span>
+                        <b data-pop="lg">{mine}</b> <span>commits of mine</span>
                     </h2>
                 </div>
                 <div>
@@ -646,7 +651,7 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
                     >
                         <span class="wk-tally__name">{project.name}</span>
                         <span class="wk-tally__n">
-                            <b>{count(project.commits.mine)}</b>
+                            <b data-pop="held">{count(project.commits.mine)}</b>
                             {` of ${count(project.commits.total)}`}
                         </span>
                     </li>
@@ -747,9 +752,12 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
      * (.is-on), the one opening (.is-next, --g) and sets data-step on .wk-run. It also turns an
      * index link, a link from another page and a poster reached with the keyboard into the scroll
      * position that shows it, and opens the right project in the breakdown.
+     * It also starts the figures the number pop-in holds for this page (M30): a poster's three
+     * counted figures when the poster takes the stage, and a tally row's count when the row is set down.
      * Without the pinned stage (a phone, a short screen, reduced motion) the posters are ten
      * scenes in the page and the links are plain anchors.
      */
+    import { pop, popWhenSeen } from '../../lib/kw/pop';
     import { whenShown } from '../../lib/kw/shown';
 
     const run = document.querySelector<HTMLElement>('.wk-run');
@@ -757,6 +765,12 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
     const posters = [...(run?.querySelectorAll<HTMLElement>('[data-poster]') ?? [])];
     const nextButton = run?.querySelector<HTMLButtonElement>('[data-next]');
     const last = posters.length - 1;
+    // The figures held for this script to start. pop() does nothing until the shared script has
+    // taken them, and nothing for a figure that has already landed, so both can be called freely.
+    const figures = posters.map((poster) => [
+        ...poster.querySelectorAll<HTMLElement>('[data-pop="held"]'),
+    ]);
+    const counts = [...document.querySelectorAll<HTMLElement>('.wk-tally__rows [data-pop="held"]')];
     const pinned = matchMedia('(min-width: 1024px) and (min-height: 640px)');
     // The share of a poster's stretch it holds still before the next one starts to open.
     const HOLD = 0.5;
@@ -791,7 +805,12 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
             poster.style.removeProperty('--h');
         }
     }
-    function draw(u: number): void {
+    /**
+     * `reading` is true when the reader is at this poster: the eased position has caught up with
+     * the scroll and the stage is on screen. A poster passed on the way to another, or one that
+     * stands while the stage has scrolled away, keeps its figures for when it is read.
+     */
+    function draw(u: number, reading: boolean): void {
         if (!run || !stage) return;
         const index = Math.min(last, Math.floor(u));
         const part = u - index;
@@ -799,6 +818,7 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
         stage.style.setProperty('--r', grow.toFixed(4));
         posters[index]?.style.setProperty('--h', clamp(part / HOLD).toFixed(3));
         posters[index + 1]?.style.setProperty('--g', grow.toFixed(4));
+        if (reading) figures[index]?.forEach((figure) => pop(figure));
         if (index === on) return;
         on = index;
         run.dataset.step = String(index);
@@ -809,16 +829,35 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
         });
     }
 
+    /** A tally row's count pops once the row has been set down on screen. */
+    function setCounts(): void {
+        for (const figure of counts) {
+            if (figure.classList.contains('is-in')) continue;
+            const row = figure.closest('li');
+            const box = figure.getBoundingClientRect();
+            if (!row || box.bottom < 0 || box.top > innerHeight * 0.95) continue;
+            if (Number(getComputedStyle(row).opacity) > 0.9) pop(figure);
+        }
+    }
+
     let ticking = false;
     function tick(): void {
         ticking = false;
-        if (!isPinned()) return clear();
+        setCounts();
+        if (!isPinned()) {
+            // At rest the posters are scenes in the page: each figure pops as it is reached.
+            figures.flat().forEach(popWhenSeen);
+            return clear();
+        }
         const goal = target();
         // The first frame, and a jump (a link, the keyboard), land at once; scrolling is eased.
         const next = shown < 0 || jump ? goal : shown + (goal - shown) * 0.16;
         jump = false;
         shown = Math.abs(goal - next) < 0.0005 ? goal : next;
-        draw(shown);
+        const box = stage?.getBoundingClientRect();
+        const onScreen =
+            Boolean(box) && box!.top < innerHeight * 0.4 && box!.bottom > innerHeight * 0.6;
+        draw(shown, onScreen && Math.abs(goal - shown) < 0.1);
         if (shown !== goal) queue();
     }
     function queue(): void {

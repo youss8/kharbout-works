@@ -359,6 +359,39 @@
     requestAnimationFrame(step);
   };
   const counters = [...document.querySelectorAll('[data-count]')];
+
+  /* M30 · Number pop-in: [data-pop] figures are set down digit by digit, then left as plain text.
+     The site's helper (src/lib/kw/pop.ts) also has the held, shown and change modes. */
+  const pop = (el) => {
+    const text = el.textContent;
+    el.classList.add('is-in');
+    let d = 0;
+    el.replaceChildren(...text.split(/(\d(?:[\d.,]*\d)?)/).map((part, n) => {
+      if (n % 2 === 0) return part;
+      const number = document.createElement('i');
+      number.className = 'kw-pop__n';
+      for (const ch of part) {
+        const digit = document.createElement('i');
+        digit.className = 'kw-pop__d';
+        digit.style.setProperty('--d', d++);
+        digit.textContent = ch;
+        number.append(digit);
+      }
+      return number;
+    }));
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => { el.textContent = text; });
+  };
+  const figures = reduce ? [] : [...document.querySelectorAll('[data-pop]')];
+  if (figures.length) {
+    document.documentElement.classList.add('kw-pop-ready');
+    const pio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      pio.unobserve(en.target);
+      pop(en.target);
+    }), { threshold: 0.6 });
+    figures.forEach((el) => pio.observe(el));
+    document.querySelectorAll('[data-pop-play]').forEach((btn) => btn.addEventListener('click', () => figures.forEach(pop)));
+  }
   if (reduce || !('IntersectionObserver' in window)) targets.forEach((el) => el.classList.add('is-in'));
   else {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {

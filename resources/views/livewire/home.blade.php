@@ -133,8 +133,11 @@
         <section class="cine-reach cine-band" data-scene="{{ $film['scenes'][3] }}" aria-label="{{ $film['reach']['eyebrow'] }}">
             <p class="cine-eyebrow">{{ $film['reach']['eyebrow'] }}</p>
             <ul class="cine-reach__grid" role="list">
+                {{-- M30: the figures are set down in one run across the row, 80 ms a digit and 60 ms between figures. --}}
+                @php $reachAt = 0; @endphp
                 @foreach ($film['reach']['items'] as $item)
-                    <li><b data-cine-count>{{ $item['n'] }}</b><p>{{ $item['text'] }}</p><a class="cine-link" href="{{ $item['href'] }}">{{ $item['cta'] }} <span aria-hidden="true">→</span></a></li>
+                    <li style="--kw-pop-at: {{ $reachAt }}ms"><b data-pop>{{ $item['n'] }}</b><p>{{ $item['text'] }}</p><a class="cine-link" href="{{ $item['href'] }}">{{ $item['cta'] }} <span aria-hidden="true">→</span></a></li>
+                    @php $reachAt += strlen((string) $item['n']) * 80 + 60; @endphp
                 @endforeach
             </ul>
         </section>
