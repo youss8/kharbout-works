@@ -4,11 +4,13 @@ import test from 'node:test';
 import {
     findNormalizedRange,
     fitFontSize,
+    hasJoinedScript,
     normalizePage,
     notesToText,
     parseLineRanges,
     progressThrough,
     runSafely,
+    sharedStart,
     shouldCaptureSelection,
     splitFigure,
 } from '../src/lib/kw/pure.ts';
@@ -71,7 +73,10 @@ test('shouldCaptureSelection accepts 2-400 characters outside editable areas', (
 
 test('findNormalizedRange matches across two chunks', () => {
     assert.deepEqual(findNormalizedRange(['Hello wor', 'ld again'], 'world'), {
-        startChunk: 0, startOffset: 6, endChunk: 1, endOffset: 2,
+        startChunk: 0,
+        startOffset: 6,
+        endChunk: 1,
+        endOffset: 2,
     });
 });
 
@@ -87,10 +92,16 @@ test('findNormalizedRange returns null without a match', () => {
 
 test('findNormalizedRange handles a needle at the very start and end', () => {
     assert.deepEqual(findNormalizedRange(['start middle end'], 'start'), {
-        startChunk: 0, startOffset: 0, endChunk: 0, endOffset: 5,
+        startChunk: 0,
+        startOffset: 0,
+        endChunk: 0,
+        endOffset: 5,
     });
     assert.deepEqual(findNormalizedRange(['start middle', ' end'], 'end'), {
-        startChunk: 1, startOffset: 1, endChunk: 1, endOffset: 4,
+        startChunk: 1,
+        startOffset: 1,
+        endChunk: 1,
+        endOffset: 4,
     });
 });
 
@@ -203,7 +214,10 @@ test('whenShown runs a start at once when it is asked for after the page was sho
 
 /** The two layouts are separate files, so their prerender set-up is pinned here against drift. */
 const layouts = {
-    astro: readFileSync(new URL('../src/components/layout/BaseLayout.astro', import.meta.url), 'utf8'),
+    astro: readFileSync(
+        new URL('../src/components/layout/BaseLayout.astro', import.meta.url),
+        'utf8',
+    ),
     blade: readFileSync(
         new URL('../resources/views/layouts/workbench.blade.php', import.meta.url),
         'utf8',
@@ -215,7 +229,10 @@ test('both layouts set the wait mark before any stylesheet and lift it themselve
         const head = source.slice(source.indexOf('<head>'));
         const mark = head.indexOf("setAttribute('data-kw-wait', '')");
         assert.ok(mark > 0, name + ' sets data-kw-wait');
-        assert.ok(head.includes('if (document.prerendering)'), name + ' only marks a prerendered page');
+        assert.ok(
+            head.includes('if (document.prerendering)'),
+            name + ' only marks a prerendered page',
+        );
         assert.ok(
             head.includes("removeAttribute('data-kw-wait')") && head.includes('prerenderingchange'),
             name + ' lifts the mark without waiting for a module',
@@ -255,7 +272,10 @@ test('the Laravel layout prerenders ordinary pages and only prefetches the heavy
 test('the Astro layout builds the same speculation rules', () => {
     const source = layouts.astro;
     assert.match(source, /prerender: \[/);
-    assert.match(source, /const heavy = \['\/developer\/\*', '\/lab\/\*', '\/vault\/preview\/\*'\];/);
+    assert.match(
+        source,
+        /const heavy = \['\/developer\/\*', '\/lab\/\*', '\/vault\/preview\/\*'\];/,
+    );
     assert.match(source, /\['\/raw\/\*', '\/\*\.pdf', '\/\*\.zip', '\/\*\.json', '\/\*\.md'\]/);
     assert.match(source, /where: \{ and: \[\{ href_matches: heavy \}, \.\.\.notAhead\] \}/);
     assert.doesNotMatch(source, /eagerness: '(?!moderate)/);
@@ -296,4 +316,29 @@ test('splitFigure keeps every character, and a closing full stop stays with the 
     }
     assert.deepEqual(splitFigure('12 of 20 kits.').at(-1), { text: ' kits.', number: false });
     assert.deepEqual(splitFigure('1.5 s')[0], { text: '1.5', number: true });
+});
+
+test('sharedStart keeps the letters two labels start with, from two letters up', () => {
+    assert.equal(sharedStart('Copy email', 'Copied'), 3);
+    assert.equal(sharedStart('Copied', 'Copy email'), 3);
+    assert.equal(sharedStart('Expand demo', 'Exit expanded view'), 2);
+    // One shared letter would read as a stutter, so nothing is held.
+    assert.equal(sharedStart('Read', 'Run'), 0);
+    assert.equal(sharedStart('flagship kits first', 'in catalogue order'), 0);
+    assert.equal(sharedStart('', 'Source copied.'), 0);
+});
+
+test('sharedStart keeps every shared leading digit of two numbers', () => {
+    assert.equal(sharedStart('01', '02'), 1);
+    assert.equal(sharedStart('09', '10'), 0);
+    assert.equal(sharedStart('120', '123'), 2);
+    assert.equal(sharedStart('07', '07'), 2);
+});
+
+test('sharedStart never cuts a script whose letters join', () => {
+    const copied = 'نُسخ إلى الحافظة.';
+    assert.ok(hasJoinedScript(copied));
+    assert.ok(!hasJoinedScript('Copied to clipboard.'));
+    assert.equal(sharedStart(copied, copied + ' 2'), 0);
+    assert.equal(sharedStart('نسخ', 'نسخة'), 0);
 });

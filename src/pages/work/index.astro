@@ -756,8 +756,11 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
      * counted figures when the poster takes the stage, and a tally row's count when the row is set down.
      * Without the pinned stage (a phone, a short screen, reduced motion) the posters are ten
      * scenes in the page and the links are plain anchors.
+     * Last, it keeps the head of the project file still when a key opens another project: the
+     * numeral, the name, his part and the period line are swapped from the project that was open (M31).
      */
     import { pop, popWhenSeen } from '../../lib/kw/pop';
+    import { swap } from '../../lib/kw/swap';
     import { whenShown } from '../../lib/kw/shown';
 
     const run = document.querySelector<HTMLElement>('.wk-run');
@@ -934,6 +937,39 @@ const webp = (src: string) => (src.endsWith('.jpg') ? `${src.slice(0, -4)}.webp`
         if (index > 0) turnTo(index, behavior);
     }
     addEventListener('hashchange', () => follow(location.hash, 'smooth'));
+
+    // The project file. The tab script only hides and shows the panels, so this watches which one
+    // is open and swaps the head's words from the panel that was: a later project comes up from
+    // below, an earlier one down from above.
+    const file = document.querySelector<HTMLElement>('.wk-cut');
+    const panels = [...(file?.querySelectorAll<HTMLElement>('.wk-cut__panel') ?? [])];
+    const head: Array<[selector: string, mode: 'label' | 'line']> = [
+        ['.wk-cut__no', 'label'],
+        ['.wk-cut__name h3', 'line'],
+        ['.wk-cut__part', 'line'],
+        ['.wk-cut__role', 'line'],
+    ];
+    const tidy = (text: string | null | undefined) => (text ?? '').replace(/\s+/g, ' ').trim();
+    const words = panels.map((panel) =>
+        head.map(([selector]) => tidy(panel.querySelector(selector)?.textContent)),
+    );
+    let open = panels.findIndex((panel) => !panel.hidden);
+    if (file && panels.length) {
+        new MutationObserver(() => {
+            const now = panels.findIndex((panel) => !panel.hidden);
+            // Before the tab script has run every panel is listed, and nothing has been opened yet.
+            if (now < 0 || now === open || panels.filter((panel) => !panel.hidden).length > 1)
+                return;
+            const was = open;
+            open = now;
+            if (was < 0) return;
+            head.forEach(([selector, mode], i) => {
+                const el = panels[now].querySelector<HTMLElement>(selector);
+                if (el)
+                    swap(el, words[now][i], { from: words[was][i], mode, dir: now > was ? 1 : -1 });
+            });
+        }).observe(file, { attributes: true, attributeFilter: ['hidden'], subtree: true });
+    }
     // Start once the reader sees the page and the shared script has decided whether motion is on.
     whenShown(() => {
         requestAnimationFrame(() => {

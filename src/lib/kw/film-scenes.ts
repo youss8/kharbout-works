@@ -2,6 +2,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
 import Lenis from 'lenis';
+import { swap } from './swap';
 
 /**
  * Directs the home page film. Lenis smooths the scroll, ScrollTrigger ties each scene to it and
@@ -411,7 +412,10 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
                             Math.floor(progress * cards.length * 1.08) + 1,
                         );
                         const label = String(at).padStart(2, '0');
-                        if (number && number.textContent !== label) number.textContent = label;
+                        const shown = number?.textContent ?? '';
+                        // Swapped (M31): up when the reel moves forward, down when it moves back.
+                        if (number && shown !== label)
+                            swap(number, label, { dir: label > shown ? 1 : -1 });
                     },
                 },
             });
@@ -489,7 +493,11 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
             const hit = target?.closest<HTMLElement>('[data-cine-cursor]');
             el.classList.toggle('is-label', Boolean(hit));
             el.classList.toggle('is-link', !hit && Boolean(target?.closest('a, button')));
-            label.textContent = hit?.dataset.cineCursor ?? '';
+            const word = hit?.dataset.cineCursor ?? '';
+            if (word === (label.textContent ?? '')) return;
+            // One label gives way to the next (M31). With no label the dot closes, and the word goes at once.
+            if (word) swap(label, word, { keep: false });
+            else label.textContent = '';
         });
     }
 

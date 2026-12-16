@@ -467,6 +467,8 @@ const pad = (order: number) => String(order).padStart(2, '0');
     </div>
 </BaseLayout>
 <script>
+    import { swap } from '../../lib/kw/swap';
+
     class ComponentVault extends HTMLElement {
         connectedCallback() {
             const gallery = this.querySelector<HTMLElement>('[data-gallery]')!;
@@ -566,8 +568,12 @@ const pad = (order: number) => String(order).padStart(2, '0');
                 resultCount.textContent = filtered
                     ? count + ' of ' + cards.length + ' kits'
                     : count + (count === 1 ? ' kit' : ' kits');
-                resultOrder.textContent =
-                    sort.value === 'catalogue' ? 'in catalogue order' : 'flagship kits first';
+                // The words that name the order are swapped when the order changes (M31).
+                swap(
+                    resultOrder,
+                    sort.value === 'catalogue' ? 'in catalogue order' : 'flagship kits first',
+                    { dir: sort.value === 'catalogue' ? 1 : -1 },
+                );
                 // The empty state carries its own Clear filters button.
                 clears.forEach((button) => {
                     if (!empty.contains(button)) button.hidden = !filtered || count === 0;

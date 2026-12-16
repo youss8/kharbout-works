@@ -2,6 +2,8 @@
  * The home page film (.cine). This entry is small on purpose: it runs on every page, finds nothing
  * on most of them and returns. Only the home page downloads GSAP, Lenis and the scene script.
  */
+import { swap } from './swap';
+
 /**
  * Download the scene script without playing it. A page prerendered on hover calls this while it
  * waits, so the opening title has no download left to do when the reader opens the page.
@@ -60,7 +62,7 @@ export function initFilm(doc: Document): void {
 function initCardControls(root: HTMLElement): void {
     const work = root.querySelector('.cine-work');
     const viewport = root.querySelector<HTMLElement>('.cine-work__viewport');
-    const number = root.querySelector('[data-cine-work-no]');
+    const number = root.querySelector<HTMLElement>('[data-cine-work-no]');
     const prev = root.querySelector<HTMLButtonElement>('[data-cine-prev]');
     const next = root.querySelector<HTMLButtonElement>('[data-cine-next]');
     if (!work || !viewport || !number || !prev || !next) return;
@@ -85,7 +87,9 @@ function initCardControls(root: HTMLElement): void {
         });
         // The final card is a link to the case studies, outside the six numbered problems.
         const label = String(Math.min(current + 1, last)).padStart(2, '0');
-        if (number.textContent !== label) number.textContent = label;
+        // The counter is swapped (M31): up when the reel moves forward, down when it moves back.
+        const shown = number.textContent ?? '';
+        if (shown !== label) swap(number, label, { dir: label > shown ? 1 : -1 });
         prev.setAttribute('aria-disabled', String(current === 0));
         next.setAttribute('aria-disabled', String(current === last));
     };

@@ -5,6 +5,8 @@
  * Listeners sit on the document, so the header keeps working when Livewire swaps the page body.
  */
 
+import { swap } from './swap';
+
 const THEME_KEY = 'yok-theme';
 const COMPACT = '(max-width: 1023px)';
 
@@ -51,14 +53,23 @@ function toggleTheme(doc: Document, origin: Element | null): void {
     }
 }
 
-/** Copy buttons ([data-copy-text]) put their value on the clipboard and confirm in place. */
+const copyTimers = new WeakMap<HTMLElement, number>();
+
+/**
+ * Copy buttons ([data-copy-text]) put their value on the clipboard and confirm in place: the label
+ * is swapped to the confirmation and back two seconds later (M31), in a box that keeps its width.
+ */
 function copyFrom(button: HTMLElement): void {
     const value = button.dataset.copyText ?? '';
-    const label = button.dataset.label ?? button.textContent ?? '';
+    const label = button.dataset.label ?? (button.textContent ?? '').trim();
     button.dataset.label = label;
     void navigator.clipboard?.writeText(value).then(() => {
-        button.textContent = button.dataset.copied ?? 'Copied';
-        setTimeout(() => (button.textContent = label), 2000);
+        swap(button, button.dataset.copied ?? 'Copied', { hold: true });
+        clearTimeout(copyTimers.get(button));
+        copyTimers.set(
+            button,
+            window.setTimeout(() => swap(button, label, { dir: -1, hold: true }), 2000),
+        );
     });
 }
 

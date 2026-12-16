@@ -117,6 +117,9 @@
     --kw-pop: 720ms;
     --kw-spring: linear(0, 0.281, 0.709, 0.983, 1.079, 1.072, 1.036, 1.008, 0.995, 0.993, 1);
     --kw-spring-soft: linear(0, 0.257, 0.624, 0.863, 0.975, 1.011, 1.015, 1.009, 1.004, 1.001, 1);
+    /* M31 text swap: how long the new text takes to arrive, and the old text to leave. */
+    --kw-swap: 300ms;
+    --kw-swap-out: 200ms;
 
     --motion-duration: 220ms;
     --motion-ease: cubic-bezier(0.25, 0.8, 0.25, 1);

@@ -130,3 +130,29 @@ export function splitFigure(text: string): FigurePart[] {
     if (at < text.length) parts.push({ text: text.slice(at), number: false });
     return parts;
 }
+
+/** Letters joined in writing (Hebrew, Arabic and their neighbours): a word of them is never cut. */
+const JOINED = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufefc]/;
+
+/** True when a text holds a script whose letters join, so the text swap (M31) moves it whole. */
+export function hasJoinedScript(text: string): boolean {
+    return JOINED.test(text);
+}
+
+/**
+ * How many leading characters two labels share, for the text swap (M31): "Copy email" and "Copied"
+ * share "Cop", so those letters hold still and only the rest is swapped. Two numbers keep every
+ * shared leading digit ("01" and "02" keep the 0). Other labels keep nothing unless they share at
+ * least two characters, since one held letter reads as a stutter. A joined script is never cut.
+ */
+export function sharedStart(from: string, to: string): number {
+    if (hasJoinedScript(from) || hasJoinedScript(to)) return 0;
+    const a = [...from];
+    const b = [...to];
+    let n = 0;
+    while (n < a.length && n < b.length && a[n] === b[n]) n++;
+    const numbers = /^\d+$/.test(from) && /^\d+$/.test(to);
+    if (!numbers && n < 2) return 0;
+    // Counted in UTF-16 units, so the caller can slice both labels with it.
+    return a.slice(0, n).join('').length;
+}

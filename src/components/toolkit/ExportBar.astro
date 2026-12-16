@@ -88,6 +88,8 @@ const builder = kind === 'builder';
     </label>
 </asset-export>
 <script>
+    import { swap } from '../../lib/kw/swap';
+
     type ExportPayload = {
         action: 'copy' | 'md' | 'txt' | 'json';
         text: unknown;
@@ -112,7 +114,11 @@ const builder = kind === 'builder';
                 try {
                     await navigator.clipboard.writeText(value);
                     if (current !== revision) return;
-                    feedback.textContent = messages?.copied ?? 'Copied to clipboard.';
+                    // The confirmation rises in (M31), each time something is copied.
+                    swap(feedback, messages?.copied ?? 'Copied to clipboard.', {
+                        from: '',
+                        mode: 'line',
+                    });
                 } catch {
                     if (current !== revision) return;
                     manual.hidden = false;

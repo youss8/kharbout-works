@@ -430,6 +430,87 @@
     }
 }
 
+/* M31 · Text swap. A label that changes in place (src/lib/kw/swap.ts): the part that changed lifts
+   off the line while its replacement rises into it, and the letters both labels start with hold.
+   The resting state is the plain label: these spans exist only while they move. */
+.kw-swap {
+    position: relative;
+    display: inline-block;
+    white-space: pre;
+}
+/* A heading or a sentence wraps as it did, and arrives word by word. */
+.kw-swap--line {
+    --kw-swap-rise: 0.38em;
+    --kw-swap-wait: 100ms;
+    display: block;
+    white-space: normal;
+}
+.kw-swap__keep,
+.kw-swap__in {
+    display: inline-block;
+    white-space: pre;
+}
+/* Words that rise in beside a figure that changed (pop.ts) are `i`, as its digits are. */
+i.kw-swap__in {
+    font-style: normal;
+}
+.kw-swap__in--whole {
+    display: block;
+    white-space: normal;
+}
+/* Kept letters slide only when a centred label changed width (--kw-swap-dx, set by the script). */
+.kw-swap__keep {
+    animation: kw-swap-keep var(--kw-swap) var(--kw-ease-out) both;
+}
+.kw-swap__in {
+    animation: kw-swap-in var(--kw-swap) var(--kw-ease-out)
+        calc(var(--kw-swap-wait, 60ms) + var(--i, 0) * var(--kw-swap-step, 0ms)) both;
+}
+/* The old part: drawn from data-text on a hidden span, so the element's text is the new label. */
+.kw-swap__out {
+    position: absolute;
+    white-space: pre;
+    pointer-events: none;
+    animation: kw-swap-out var(--kw-swap-out) cubic-bezier(0.4, 0, 1, 1) both;
+}
+.kw-swap__out::before {
+    content: attr(data-text);
+}
+.kw-swap--line .kw-swap__out {
+    inset-block-start: 0;
+    inset-inline: 0;
+    white-space: normal;
+    animation-duration: 150ms;
+}
+@keyframes kw-swap-in {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--kw-swap-dir, 1) * var(--kw-swap-rise, 0.55em)));
+        filter: blur(3px);
+    }
+}
+@keyframes kw-swap-out {
+    to {
+        opacity: 0;
+        transform: translateY(calc(var(--kw-swap-dir, 1) * -1 * var(--kw-swap-rise, 0.55em)));
+        filter: blur(3px);
+    }
+}
+@keyframes kw-swap-keep {
+    from {
+        transform: translateX(var(--kw-swap-dx, 0px));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-swap__keep,
+    .kw-swap__in {
+        animation: none;
+    }
+    .kw-swap__out {
+        display: none;
+    }
+}
+
 /* M11 · Reading progress and the quiet header. */
 .kw-progress {
     position: fixed;
