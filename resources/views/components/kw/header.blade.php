@@ -42,7 +42,7 @@
                     <x-kw.inkwell-drops />
                 </span>
                 <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
-                    <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+                    <span class="kw-iconswap"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
                 </button>
             </div>
         </div>
@@ -69,7 +69,7 @@
         <div class="kw-drawer__head">
             <h2 class="kw-drawer__title" id="mobile-nav-title">Navigation</h2>
             <button class="kw-btn kw-btn--ghost kw-btn--icon" type="button" aria-label="Close navigation" data-menu-close>
-                <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+                <span class="kw-iconswap"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
             </button>
         </div>
         <nav class="kw-mobile-nav" aria-label="Mobile navigation">

@@ -429,6 +429,25 @@
       timer = setTimeout(() => swap(btn, label, { dir: -1 }), 2000);
     });
   });
+  /* M33 · Icon swap: the CSS moves the icons; a script only says which of the two is on. */
+  document.querySelectorAll('[data-tick]').forEach((btn) => {
+    const pair = btn.querySelector('.kw-iconswap');
+    const label = btn.querySelector('[data-label]');
+    const rest = label.textContent;
+    let timer = 0;
+    btn.addEventListener('click', () => {
+      pair.dataset.icon = 'b';
+      swap(label, btn.dataset.tick, { hold: true });
+      clearTimeout(timer);
+      timer = setTimeout(() => { delete pair.dataset.icon; swap(label, rest, { dir: -1, hold: true }); }, 2000);
+    });
+  });
+  document.querySelectorAll('[data-icon-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+    const on = btn.getAttribute('aria-pressed') !== 'true';
+    btn.setAttribute('aria-pressed', String(on));
+    btn.querySelector('.kw-iconswap').toggleAttribute('data-icon', on);
+    if (on) btn.querySelector('.kw-iconswap').dataset.icon = 'b';
+  }));
   /* M32 · Ink well: the drops pour out of the button as one liquid shape and land as buttons. The
      site's helper (src/lib/kw/inkwell.ts) also moves a neighbour aside and handles Livewire pages. */
   const gooFilters = () => {

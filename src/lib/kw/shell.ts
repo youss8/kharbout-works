@@ -5,7 +5,7 @@
  * Listeners sit on the document, so the header keeps working when Livewire swaps the page body.
  */
 
-import { swap } from './swap';
+import { copied, setIcon } from './iconswap';
 
 const THEME_KEY = 'yok-theme';
 const COMPACT = '(max-width: 1023px)';
@@ -43,6 +43,8 @@ function toggleTheme(doc: Document, origin: Element | null): void {
     const box = origin.getBoundingClientRect();
     root.style.setProperty('--kw-sweep-x', `${box.left + box.width / 2}px`);
     root.style.setProperty('--kw-sweep-y', `${box.top + box.height / 2}px`);
+    // The sweep opens from the switch's rim, so the icon's own turn (M33) is seen whole.
+    root.style.setProperty('--kw-sweep-r', `${Math.max(box.width, box.height) / 2 + 3}px`);
     root.classList.add('kw-theming');
     const done = () => root.classList.remove('kw-theming');
     try {
@@ -53,24 +55,14 @@ function toggleTheme(doc: Document, origin: Element | null): void {
     }
 }
 
-const copyTimers = new WeakMap<HTMLElement, number>();
-
 /**
  * Copy buttons ([data-copy-text]) put their value on the clipboard and confirm in place: the label
- * is swapped to the confirmation and back two seconds later (M31), in a box that keeps its width.
+ * is swapped to the confirmation and back two seconds later (M31), in a box that keeps its width,
+ * and a button with an icon shows the tick for as long (M33).
  */
 function copyFrom(button: HTMLElement): void {
     const value = button.dataset.copyText ?? '';
-    const label = button.dataset.label ?? (button.textContent ?? '').trim();
-    button.dataset.label = label;
-    void navigator.clipboard?.writeText(value).then(() => {
-        swap(button, button.dataset.copied ?? 'Copied', { hold: true });
-        clearTimeout(copyTimers.get(button));
-        copyTimers.set(
-            button,
-            window.setTimeout(() => swap(button, label, { dir: -1, hold: true }), 2000),
-        );
-    });
+    void navigator.clipboard?.writeText(value).then(() => copied(button, button.dataset.copied));
 }
 
 /** Show the macOS shortcut where Cmd, not Ctrl, opens the search. */
@@ -109,6 +101,12 @@ export function initShell(doc: Document): void {
         if (opener && !menu.open) {
             menu.showModal();
             opener.setAttribute('aria-expanded', 'true');
+            // M33: the close button stands on the menu button's spot and opens showing its three
+            // lines, which give way to the close mark as the drawer arrives.
+            const close = menu.querySelector('[data-menu-close]');
+            close?.getBoundingClientRect();
+            setIcon(close, true);
+            setIcon(opener, true);
             return;
         }
         // A click on the backdrop targets the dialog itself; links and the close button also close it.
@@ -125,6 +123,9 @@ export function initShell(doc: Document): void {
             if (event.target !== drawer()) return;
             const button = menuButton();
             button?.setAttribute('aria-expanded', 'false');
+            // The close mark turns back into the three lines on the button under it.
+            setIcon(button, false);
+            setIcon(drawer()?.querySelector('[data-menu-close]'), false);
             if (compact.matches) button?.focus({ preventScroll: true });
         },
         true,

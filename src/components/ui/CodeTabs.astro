@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import PreviewFrame from './PreviewFrame.astro';
+import CopyIcon from '../kw/CopyIcon.astro';
 import '../../styles/kw/pages/vault.css';
 interface Props {
     item: CollectionEntry<'vault'>;
@@ -26,7 +27,8 @@ const labels = ['Live preview', 'Alpine', 'React', 'Livewire'];
     </div>
     <div class="kw-cluster kw-copybar" style="--space: var(--kw-s3)">
         <button type="button" class="copy-source kw-btn kw-btn--secondary kw-btn--sm">
-            Copy source
+            <CopyIcon />
+            <span data-label>Copy source</span>
         </button>
         <span class="feedback kw-small" role="status"></span>
     </div>
@@ -150,7 +152,7 @@ const labels = ['Live preview', 'Alpine', 'React', 'Livewire'];
                     select(i);
                     return;
                 }
-                await copy(source);
+                await copy(source, this.querySelector<HTMLElement>('.copy-source'));
             };
         }
     }

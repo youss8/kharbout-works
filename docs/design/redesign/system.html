@@ -468,6 +468,15 @@
             </div>
             <div class="kw-cluster"><span class="kw-small kw-mono">--kw-swap, --kw-swap-out</span></div>
           </div>
+          <h3>Icon swap (M33)</h3>
+          <p class="kw-rule">An icon that stands for a state changes with it: the old icon shrinks to half size, softens and fades while the new one grows into the same square, on the clock of the text swap. Use it for a copy button's tick, the theme switch, and a menu button that becomes its own close button. Never add an icon to a button so that it can swap, never on an icon that points somewhere, and never inside a tool. Marks that share their strokes (a plus and a minus) turn instead.</p>
+          <div class="kw-well">
+            <div class="kw-cluster" style="gap: var(--kw-s7)">
+              <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-tick="Copied"><span class="kw-iconswap" aria-hidden="true"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg></span><span data-label>Copy file</span></button>
+              <button class="kw-btn kw-btn--ghost kw-btn--icon" type="button" aria-label="Menu" aria-pressed="false" data-icon-toggle><span class="kw-iconswap" aria-hidden="true"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"></path></svg></span></button>
+            </div>
+            <div class="kw-cluster"><span class="kw-small kw-mono">.kw-iconswap, data-icon="b"</span></div>
+          </div>
           <h3>Ink well (M32)</h3>
           <p class="kw-rule">A button marked with a plus holds three to five ways on. Pressed, they pour out of it as one liquid shape, pinch off and land as buttons of their own, and the plus turns into a close mark. The liquid is a blur cut to a hard edge on a layer of flat shapes; it runs only while the drops move, and no text ever sits under it. Use it for Contact, in the header and on the home film's last scene. Never on a button with one action, for a panel of text, or inside a tool. Without scripts the button is a plain link.</p>
           <div class="kw-well" style="min-block-size: 20rem; align-content: start; justify-items: end">

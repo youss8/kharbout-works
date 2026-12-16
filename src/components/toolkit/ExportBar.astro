@@ -1,5 +1,5 @@
 ---
-import { Clipboard, Download, FileText } from 'lucide-react';
+import { Check, Clipboard, Download, FileText } from 'lucide-react';
 import GitHubMark from '../ui/GitHubMark.astro';
 import { profile } from '../../data/profile';
 
@@ -38,24 +38,36 @@ const builder = kind === 'builder';
                     type="button"
                     x-on:click="$dispatch('asset-export', {action:'copy', text:compiled})"
                 >
-                    <Clipboard size={15} aria-hidden="true" />
+                    <span class="kw-iconswap" aria-hidden="true">
+                        <Clipboard size={15} />
+                        <Check size={15} />
+                    </span>
                     Copy compiled prompt
                 </button>
             ) : (
                 <button type="button" data-copy-preview>
-                    <Clipboard size={15} aria-hidden="true" />
+                    <span class="kw-iconswap" aria-hidden="true">
+                        <Clipboard size={15} />
+                        <Check size={15} />
+                    </span>
                     Copy preview text
                 </button>
             )}
             <button type="button" x-on:click="$dispatch('asset-export', {action:'copy', text:raw})">
-                <Clipboard size={15} aria-hidden="true" />
+                <span class="kw-iconswap" aria-hidden="true">
+                    <Clipboard size={15} />
+                    <Check size={15} />
+                </span>
                 {prompt ? 'Copy raw template' : 'Copy raw Markdown'}
             </button>
             <button
                 type="button"
                 x-on:click="$dispatch('asset-export', {action:'md', text:compiled})"
             >
-                <Download size={15} aria-hidden="true" />
+                <span class="kw-iconswap" aria-hidden="true">
+                    <Download size={15} />
+                    <Check size={15} />
+                </span>
                 Download .md
             </button>
             {hasJson && (
@@ -63,7 +75,10 @@ const builder = kind === 'builder';
                     type="button"
                     x-on:click="$dispatch('asset-export', {action:'json', text:jsonDownload})"
                 >
-                    <Download size={15} aria-hidden="true" />
+                    <span class="kw-iconswap" aria-hidden="true">
+                        <Download size={15} />
+                        <Check size={15} />
+                    </span>
                     Download .json
                 </button>
             )}
@@ -88,6 +103,7 @@ const builder = kind === 'builder';
     </label>
 </asset-export>
 <script>
+    import { tick } from '../../lib/kw/iconswap';
     import { swap } from '../../lib/kw/swap';
 
     type ExportPayload = {
@@ -107,13 +123,21 @@ const builder = kind === 'builder';
                 field.value = '';
                 feedback.textContent = '';
             });
-            const copy = async (value: string, messages?: ExportPayload['messages']) => {
+            // The button that was pressed shows the tick for two seconds (M33) once its work is done.
+            const pressed = (event: Event) =>
+                event.target instanceof Element ? event.target.closest('button') : null;
+            const copy = async (
+                value: string,
+                messages?: ExportPayload['messages'],
+                button?: Element | null,
+            ) => {
                 const current = ++revision;
                 manual.hidden = true;
                 field.value = '';
                 try {
                     await navigator.clipboard.writeText(value);
                     if (current !== revision) return;
+                    tick(button);
                     // The confirmation rises in (M31), each time something is copied.
                     swap(feedback, messages?.copied ?? 'Copied to clipboard.', {
                         from: '',
@@ -129,7 +153,7 @@ const builder = kind === 'builder';
                         messages?.manual ?? 'Text selected. Press Ctrl+C or Cmd+C to copy.';
                 }
             };
-            this.querySelector('[data-copy-preview]')?.addEventListener('click', () => {
+            this.querySelector('[data-copy-preview]')?.addEventListener('click', (event) => {
                 const preview = this.closest('article')?.querySelector('[data-template-preview]');
                 if (!preview) return;
                 const blocks = preview.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,tr,pre,blockquote');
@@ -145,12 +169,12 @@ const builder = kind === 'builder';
                         return prefix + el.textContent?.trim();
                     })
                     .filter(Boolean);
-                void copy(lines.join('\n'));
+                void copy(lines.join('\n'), undefined, pressed(event));
             });
             this.addEventListener('asset-export', (event) => {
                 const { action, text, messages } = (event as CustomEvent<ExportPayload>).detail;
                 if (action === 'copy' && typeof text === 'string') {
-                    void copy(text, messages);
+                    void copy(text, messages, pressed(event));
                     return;
                 }
                 if (action !== 'md' && action !== 'json' && action !== 'txt') return;
@@ -188,6 +212,7 @@ const builder = kind === 'builder';
                 this.append(link);
                 link.click();
                 link.remove();
+                tick(pressed(event));
                 window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
                 feedback.textContent =
                     (messages?.downloaded ?? 'Download prepared:') + ' ' + link.download;
