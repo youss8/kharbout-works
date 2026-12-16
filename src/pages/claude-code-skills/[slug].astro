@@ -504,6 +504,8 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
     </div>
 </BaseLayout>
 <script>
+    import { swap } from '../../lib/kw/swap';
+
     if (document.referrer) {
         const from = new URL(document.referrer);
         if (
@@ -523,7 +525,8 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
     copy.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(prompt.textContent ?? '');
-            status.textContent = 'Example copied.';
+            // The confirmation rises in (M31), each time the example is copied.
+            swap(status, 'Example copied.', { from: '', mode: 'line' });
         } catch {
             const selection = window.getSelection();
             const range = document.createRange();

@@ -1,3 +1,5 @@
+import { swap } from '../../lib/kw/swap';
+
 export function bindSourceCopy(container: HTMLElement) {
     const feedback = container.querySelector<HTMLElement>('.feedback')!;
     const manual = container.querySelector<HTMLLabelElement>('.manual-copy')!;
@@ -5,7 +7,8 @@ export function bindSourceCopy(container: HTMLElement) {
         manual.hidden = true;
         try {
             await navigator.clipboard.writeText(source);
-            feedback.textContent = 'Source copied.';
+            // The confirmation rises in (M31), each time the source is copied.
+            swap(feedback, 'Source copied.', { from: '', mode: 'line' });
         } catch {
             const field = manual.querySelector('textarea')!;
             manual.hidden = false;

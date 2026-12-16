@@ -884,7 +884,8 @@
     gap: var(--kw-s6);
     scroll-margin-block-start: 6.5rem;
 }
-.kw-js .wk-cut__panel:not([hidden]) {
+/* The head of the file stands still and its words are swapped (M31); only the sections under it rise. */
+.kw-js .wk-cut__panel:not([hidden]) > :not(.wk-cut__who) {
     animation: wk-cut-in 600ms var(--kw-ease-out) both;
 }
 .wk-cut__who {
@@ -900,6 +901,8 @@
     font-variant-numeric: tabular-nums;
     -webkit-text-stroke: 2px var(--kw-signal-strong);
     paint-order: stroke fill;
+    /* At this size the swap (M31) travels a fifth of the numeral, not half of it. */
+    --kw-swap-rise: 0.2em;
 }
 .wk-cut__name {
     display: grid;
@@ -1344,7 +1347,7 @@
     .wk-play__screen {
         transition: none;
     }
-    .kw-js .wk-cut__panel:not([hidden]) {
+    .kw-js .wk-cut__panel:not([hidden]) > :not(.wk-cut__who) {
         animation: none;
     }
 }

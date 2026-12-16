@@ -392,6 +392,52 @@
     figures.forEach((el) => pio.observe(el));
     document.querySelectorAll('[data-pop-play]').forEach((btn) => btn.addEventListener('click', () => figures.forEach(pop)));
   }
+
+  /* M31 · Text swap: a label that changes in place. The part that changed lifts off the line while
+     its replacement rises into it; shared leading letters hold. The site's helper
+     (src/lib/kw/swap.ts) also has the line mode, set word by word. */
+  const swap = (el, to, { dir = 1, hold = false } = {}) => {
+    const from = el.textContent;
+    if (from === to) return;
+    if (hold) el.style.minInlineSize = Math.max(parseFloat(el.style.minInlineSize) || 0, el.getBoundingClientRect().width) + 'px';
+    if (reduce) { el.textContent = to; return; }
+    let keep = 0;
+    while (keep < from.length && keep < to.length && from[keep] === to[keep]) keep++;
+    if (!(/^\d+$/.test(from) && /^\d+$/.test(to)) && keep < 2) keep = 0;
+    const part = (name, text = '') => { const s = document.createElement('span'); s.className = name; s.textContent = text; return s; };
+    const wrap = part('kw-swap');
+    wrap.style.setProperty('--kw-swap-dir', dir);
+    const oldTail = part('kw-swap__keep', from.slice(keep));
+    wrap.append(part('kw-swap__keep', from.slice(0, keep)), oldTail);
+    el.replaceChildren(wrap);
+    const was = oldTail.getBoundingClientRect();
+    const ghost = part('kw-swap__out');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.dataset.text = from.slice(keep);
+    wrap.replaceChildren(part('kw-swap__keep', to.slice(0, keep)), part('kw-swap__in', to.slice(keep)), ghost);
+    const box = wrap.getBoundingClientRect();
+    ghost.style.left = (was.left - box.left) + 'px';
+    ghost.style.top = (was.top - box.top) + 'px';
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => { if (wrap.isConnected) el.textContent = to; });
+  };
+  document.querySelectorAll('[data-swap-to]').forEach((btn) => {
+    const label = btn.textContent;
+    let timer = 0;
+    btn.addEventListener('click', () => {
+      swap(btn, btn.dataset.swapTo, { hold: true });
+      clearTimeout(timer);
+      timer = setTimeout(() => swap(btn, label, { dir: -1 }), 2000);
+    });
+  });
+  document.querySelectorAll('[data-swap-count]').forEach((group) => {
+    const figure = group.querySelector('b');
+    const last = Number(group.dataset.swapCount);
+    group.querySelectorAll('[data-step]').forEach((btn) => btn.addEventListener('click', () => {
+      const dir = Number(btn.dataset.step);
+      const next = Math.min(last, Math.max(1, Number(figure.textContent) + dir));
+      swap(figure, String(next).padStart(2, '0'), { dir });
+    }));
+  });
   if (reduce || !('IntersectionObserver' in window)) targets.forEach((el) => el.classList.add('is-in'));
   else {
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {

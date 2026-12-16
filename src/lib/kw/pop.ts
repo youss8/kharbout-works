@@ -9,7 +9,8 @@ import { splitFigure } from './pure';
  * `data-pop="lg"`      the same on the softer spring, for a figure at poster size
  * `data-pop="held"`    waits for its page to call `pop()` (a poster taking the stage, a row set down)
  * `data-pop="shown"`   a short pop each time the tab panel it sits in is opened
- * `data-pop="change"`  a short pop for the numbers that changed, each time another script rewrites it
+ * `data-pop="change"`  a short pop for the numbers that changed, each time another script rewrites it;
+ *                      words that changed with them rise in beside them (M31)
  *
  * The digits are wrapped only while they move. Once the last one has settled the plain text is put
  * back, so the figure is one number again for a screen reader, for copy and paste and for a test.
@@ -26,13 +27,29 @@ const ready = (doc: Document) => doc.documentElement.classList.contains(READY);
  * that wrapper keeps the digits on one line and in their order on a right-to-left page.
  * Returns how many digits it wrapped.
  */
-function draw(el: HTMLElement, text: string, only?: (run: number) => boolean): number {
+function draw(
+    el: HTMLElement,
+    text: string,
+    only?: (run: number) => boolean,
+    fresh?: (words: number) => boolean,
+): number {
     const doc = el.ownerDocument;
     const frag = doc.createDocumentFragment();
     let digit = 0;
     let run = 0;
+    let words = 0;
     for (const part of splitFigure(text)) {
-        if (!part.number || (only && !only(run++))) {
+        if (!part.number) {
+            // Words that changed with the figure rise in beside it (M31); the rest stay still.
+            if (fresh?.(words++) && part.text.trim()) {
+                const risen = doc.createElement('i');
+                risen.className = 'kw-swap__in';
+                risen.textContent = part.text;
+                frag.append(risen);
+            } else frag.append(part.text);
+            continue;
+        }
+        if (only && !only(run++)) {
             frag.append(part.text);
             continue;
         }
@@ -97,11 +114,13 @@ export function popWhenSeen(el: HTMLElement): void {
 
 /** `data-pop="change"`: when another script rewrites the figure, pop the numbers that changed. */
 function watchChanges(el: HTMLElement): void {
-    const numbers = (text: string) =>
+    const runs = (text: string, number: boolean) =>
         splitFigure(text)
-            .filter((part) => part.number)
+            .filter((part) => part.number === number)
             .map((part) => part.text);
+    const numbers = (text: string) => runs(text, true);
     let before = numbers(el.textContent ?? '');
+    let wordsBefore = runs(el.textContent ?? '', false);
     const watch = { childList: true, characterData: true, subtree: true };
     const observer = new MutationObserver(() => {
         const text = el.textContent ?? '';
@@ -110,8 +129,11 @@ function watchChanges(el: HTMLElement): void {
         // Our own rewrite must not call us back. It happens in this same microtask, before the
         // browser reports the change, so a live region announces the new text once.
         observer.disconnect();
-        if (now.some((_, run) => changed(run))) draw(el, text, changed);
+        const wordsNow = runs(text, false);
+        if (now.some((_, run) => changed(run)))
+            draw(el, text, changed, (words) => wordsNow[words] !== wordsBefore[words]);
         before = now;
+        wordsBefore = wordsNow;
         observer.observe(el, watch);
     });
     observer.observe(el, watch);
