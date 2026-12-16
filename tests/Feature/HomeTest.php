@@ -51,7 +51,7 @@ final class HomeTest extends TestCase
         $this->assertSame(6, substr_count($html, '<article class="cine-card"'));
         $this->assertSame(6, substr_count($html, '<figure class="kw-fig">'));
         $this->assertSame(6, substr_count($html, '<article class="cine-habit"'));
-        $this->assertSame(4, substr_count($html, 'data-cine-count'));
+        $this->assertSame(4, substr_count($html, '<b data-pop>'));
     }
 
     public function test_nothing_on_the_page_is_left_for_livewire_to_update(): void

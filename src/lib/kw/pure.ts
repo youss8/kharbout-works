@@ -111,3 +111,22 @@ export function normalizePage(path: string): string {
         .replace(/\/+$/, '');
     return clean || '/';
 }
+
+export type FigurePart = { text: string; number: boolean };
+
+/**
+ * Cut a figure's text into its numbers and the words around them, for the number pop-in (M30):
+ * "about 27,600" becomes "about " and "27,600". A separator counts as part of a number only
+ * between two digits, so the full stop that ends a sentence stays with the words.
+ */
+export function splitFigure(text: string): FigurePart[] {
+    const parts: FigurePart[] = [];
+    let at = 0;
+    for (const match of text.matchAll(/\d(?:[\d.,]*\d)?/g)) {
+        if (match.index > at) parts.push({ text: text.slice(at, match.index), number: false });
+        parts.push({ text: match[0], number: true });
+        at = match.index + match[0].length;
+    }
+    if (at < text.length) parts.push({ text: text.slice(at), number: false });
+    return parts;
+}

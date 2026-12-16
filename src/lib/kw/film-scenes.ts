@@ -380,16 +380,8 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
                     }),
             });
         });
-        $$('.cine-reach__grid li').forEach((el, i) =>
-            gsap.from(el, {
-                y: 60,
-                opacity: 0,
-                duration: 1,
-                ease: 'expo.out',
-                delay: (i % 4) * 0.08,
-                scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-            }),
-        );
+        // 04 · The Reach figures are set down by the number pop-in (M30, src/lib/kw/pop.ts) and
+        // film.css lets each sentence follow its figure, so this script adds nothing to that scene.
 
         // 03 · On wide screens the reel runs sideways while the page is held. Small screens swipe it.
         media.add('(min-width: 901px)', () => {
@@ -437,21 +429,6 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
                 }),
             );
             return () => work.classList.remove('is-driven');
-        });
-
-        // 04 · Numbers count up once.
-        $$('[data-cine-count]').forEach((el) => {
-            const end = Number(el.textContent);
-            const counter = { value: 0 };
-            gsap.to(counter, {
-                value: end,
-                duration: 1.8,
-                ease: 'power3.out',
-                onUpdate: () => {
-                    el.textContent = String(Math.round(counter.value));
-                },
-                scrollTrigger: { trigger: el, start: 'top 88%', once: true },
-            });
         });
 
         // 05 · Each habit settles back as the next one lands on it.

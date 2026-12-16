@@ -365,6 +365,71 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* M30 · Number pop-in. A figure marked data-pop is set down digit by digit (src/lib/kw/pop.ts).
+   The resting state is the number itself: these rules only apply once the script has taken the
+   figures (html.kw-pop-ready), which it never does with reduced motion. */
+[data-pop] {
+    font-variant-numeric: tabular-nums;
+}
+/* Held unseen until it is set down. A figure that pops on change or with its panel is never hidden. */
+.kw-pop-ready [data-pop]:not([data-pop='change'], [data-pop='shown'], .is-in) {
+    opacity: 0;
+}
+/* The digits exist only while they move. A number's digits stay on one line and keep their order on
+   a right-to-left page, where separate inline blocks would otherwise be laid out last digit first. */
+.kw-pop__n {
+    direction: ltr;
+    font-style: normal;
+    unicode-bidi: isolate;
+    white-space: nowrap;
+}
+/* Each digit grows from its foot, so it stands up from the baseline. */
+.kw-pop__d {
+    display: inline-block;
+    font-style: normal;
+    transform-origin: 50% 88%;
+    animation: kw-pop var(--kw-pop-dur, var(--kw-pop)) var(--kw-pop-ease, var(--kw-spring))
+        calc(var(--kw-pop-at, 0ms) + var(--d, 0) * var(--kw-pop-step, 80ms)) both;
+}
+/* At poster size the 8% spring would push a digit into the line above it. */
+[data-pop='lg'] {
+    --kw-pop-dur: 760ms;
+    --kw-pop-ease: var(--kw-spring-soft);
+    --kw-pop-step: 110ms;
+}
+[data-pop='change'],
+[data-pop='shown'] {
+    --kw-pop-dur: 420ms;
+    --kw-pop-step: 40ms;
+}
+[data-pop='change'] .kw-pop__d,
+[data-pop='shown'] .kw-pop__d {
+    animation-name: kw-pop-sm;
+}
+@keyframes kw-pop {
+    from {
+        opacity: 0;
+        transform: translateY(0.3em) scale(0.2);
+    }
+    25% {
+        opacity: 1;
+    }
+}
+@keyframes kw-pop-sm {
+    from {
+        opacity: 0;
+        transform: translateY(0.15em) scale(0.6);
+    }
+    25% {
+        opacity: 1;
+    }
+}
+@media print {
+    .kw-pop-ready [data-pop] {
+        opacity: 1 !important;
+    }
+}
+
 /* M11 · Reading progress and the quiet header. */
 .kw-progress {
     position: fixed;

@@ -3,6 +3,7 @@ import { initFilm } from './film';
 import { initFooterCurtain, initFooterName } from './fit';
 import { initHome } from './home';
 import { initMotion } from './motion';
+import { initPop } from './pop';
 import { runSafely } from './pure';
 import { initScrub } from './scrub';
 import { initShell } from './shell';
@@ -24,6 +25,7 @@ export function initKw(opts?: { email: string }): void {
         [
             ['shell', () => initShell(document)],
             ['motion', () => initMotion(document)],
+            ['pop', () => initPop(document)],
             ['thesis', () => initThesis(document)],
             ['brief', () => initBrief(document)],
             ['home', () => initHome(document)],

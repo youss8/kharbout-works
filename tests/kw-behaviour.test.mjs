@@ -10,6 +10,7 @@ import {
     progressThrough,
     runSafely,
     shouldCaptureSelection,
+    splitFigure,
 } from '../src/lib/kw/pure.ts';
 import { WAIT_ATTRIBUTE, whenShown } from '../src/lib/kw/shown.ts';
 
@@ -266,4 +267,33 @@ test('motion.css holds every animation while the wait mark is set', () => {
         css,
         /html\[data-kw-wait\] \*,\s*html\[data-kw-wait\] \*::before,\s*html\[data-kw-wait\] \*::after \{\s*animation-play-state: paused !important;/,
     );
+});
+
+test('splitFigure separates the numbers of a figure from the words round them', () => {
+    assert.deepEqual(splitFigure('123'), [{ text: '123', number: true }]);
+    assert.deepEqual(splitFigure('about 27,600'), [
+        { text: 'about ', number: false },
+        { text: '27,600', number: true },
+    ]);
+    assert.deepEqual(
+        splitFigure('136 of 264').map((part) => part.text),
+        ['136', ' of ', '264'],
+    );
+    assert.deepEqual(splitFigure('Laravel 10'), [
+        { text: 'Laravel ', number: false },
+        { text: '10', number: true },
+    ]);
+});
+
+test('splitFigure keeps every character, and a closing full stop stays with the words', () => {
+    for (const text of ['12 of 20 kits.', 'Showing 3 of 5', '', 'no figure here', '0', '1.5 s']) {
+        assert.equal(
+            splitFigure(text)
+                .map((part) => part.text)
+                .join(''),
+            text,
+        );
+    }
+    assert.deepEqual(splitFigure('12 of 20 kits.').at(-1), { text: ' kits.', number: false });
+    assert.deepEqual(splitFigure('1.5 s')[0], { text: '1.5', number: true });
 });

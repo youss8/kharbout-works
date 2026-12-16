@@ -815,6 +815,23 @@ html.cine-arming .cine-hero > * {
     max-width: 24ch;
     color: var(--c-muted);
 }
+/* M30: each figure is set down digit by digit, and its sentence and link follow it in. The row is
+   one run, left to right: --kw-pop-at (set on the li) is where a figure starts in that run. */
+.kw-pop-ready .cine-reach__grid b:not(.is-in) ~ * {
+    opacity: 0;
+}
+.kw-pop-ready .cine-reach__grid b.is-in ~ * {
+    animation: cine-follow 520ms var(--kw-ease-out) calc(var(--kw-pop-at, 0ms) + 480ms) both;
+}
+.kw-pop-ready .cine-reach__grid b.is-in ~ a {
+    animation-delay: calc(var(--kw-pop-at, 0ms) + 570ms);
+}
+@keyframes cine-follow {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+}
 
 /* ---- 05 Approach ---- */
 .cine-approach {
@@ -1071,6 +1088,10 @@ html.cine-arming .cine-hero > * {
     }
     .cine-reach__grid {
         grid-template-columns: 1fr 1fr;
+    }
+    /* The figures no longer share a row, so each starts as it is reached. */
+    .cine-reach__grid li {
+        --kw-pop-at: 0ms !important;
     }
     .cine-reach__grid li,
     .cine-reach__grid li + li {

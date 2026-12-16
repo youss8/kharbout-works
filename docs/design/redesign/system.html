@@ -447,6 +447,15 @@
             </div>
             <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-motion-play>Play the durations</button><span class="kw-small kw-mono">cubic-bezier(0.2, 0.8, 0.2, 1)</span></div>
           </div>
+          <h3>Number pop-in (M30)</h3>
+          <p class="kw-rule">A counted figure is set down digit by digit: each digit grows from its foot, passes full size once and settles, 80ms after the one before. The number shown is the true one from its first digit. Use <code>data-pop</code> for a figure, <code>data-pop="lg"</code> at poster size. Ink only, and never in a table, a tool or running text.</p>
+          <div class="kw-well">
+            <div class="kw-cluster" style="align-items: baseline; gap: var(--kw-s7)">
+              <b data-pop style="font: 800 var(--kw-text-4xl) / 0.9 var(--kw-font-display); font-stretch: 78%">123</b>
+              <b data-pop="lg" style="font: 800 var(--kw-text-4xl) / 0.9 var(--kw-font-display); font-stretch: 78%">1204</b>
+            </div>
+            <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-pop-play>Set the figures down again</button><span class="kw-small kw-mono">--kw-spring, --kw-spring-soft</span></div>
+          </div>
         </section>
       </div>
     </div>

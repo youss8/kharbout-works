@@ -205,7 +205,9 @@ const pad = (order: number) => String(order).padStart(2, '0');
 
                 <div class="kw-results kw-vault__results">
                     <p role="status" data-results>
-                        <strong data-results-count>{items.length} kits</strong>{' '}
+                        <strong data-results-count data-pop="change">
+                            {items.length} kits
+                        </strong>{' '}
                         <span class="kw-small" data-results-order>
                             flagship kits first
                         </span>

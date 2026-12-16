@@ -72,6 +72,9 @@
   --kw-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --kw-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --kw-enter: 900ms; --kw-page: 650ms; --kw-stagger: 70ms;
+  --kw-pop: 720ms;
+  --kw-spring: linear(0, 0.281, 0.709, 0.983, 1.079, 1.072, 1.036, 1.008, 0.995, 0.993, 1);
+  --kw-spring-soft: linear(0, 0.257, 0.624, 0.863, 0.975, 1.011, 1.015, 1.009, 1.004, 1.001, 1);
 }
 
 [data-theme="dark"] {
@@ -671,6 +674,18 @@ fieldset.kw-stack legend { font-weight: 700; padding: 0; margin-block-end: var(-
 
 /* M10 · Count-up keeps width stable. */
 [data-count] { font-variant-numeric: tabular-nums; }
+
+/* M30 · Number pop-in. A figure is set down digit by digit; the resting state is the number. */
+[data-pop] { font-variant-numeric: tabular-nums; }
+.kw-pop-ready [data-pop]:not([data-pop='change'], [data-pop='shown'], .is-in) { opacity: 0; }
+.kw-pop__n { direction: ltr; font-style: normal; unicode-bidi: isolate; white-space: nowrap; }
+.kw-pop__d { display: inline-block; font-style: normal; transform-origin: 50% 88%; animation: kw-pop var(--kw-pop-dur, var(--kw-pop)) var(--kw-pop-ease, var(--kw-spring)) calc(var(--kw-pop-at, 0ms) + var(--d, 0) * var(--kw-pop-step, 80ms)) both; }
+[data-pop='lg'] { --kw-pop-dur: 760ms; --kw-pop-ease: var(--kw-spring-soft); --kw-pop-step: 110ms; }
+[data-pop='change'], [data-pop='shown'] { --kw-pop-dur: 420ms; --kw-pop-step: 40ms; }
+[data-pop='change'] .kw-pop__d, [data-pop='shown'] .kw-pop__d { animation-name: kw-pop-sm; }
+@keyframes kw-pop { from { opacity: 0; transform: translateY(0.3em) scale(0.2); } 25% { opacity: 1; } }
+@keyframes kw-pop-sm { from { opacity: 0; transform: translateY(0.15em) scale(0.6); } 25% { opacity: 1; } }
+@media print { .kw-pop-ready [data-pop] { opacity: 1 !important; } }
 
 /* M11 · Reading progress and the quiet header. */
 .kw-progress { position: fixed; inset-inline: 0; top: 0; block-size: 3px; z-index: 60; background: var(--kw-signal); transform-origin: 0 50%; transform: scaleX(var(--progress, 0)); pointer-events: none; }
