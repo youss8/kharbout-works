@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import CopyIcon from '../../components/kw/CopyIcon.astro';
 import { evidenceLabels, skillGuides, skillPath } from '../../data/claude-skills';
 import { adapterName } from '../../lib/claude-skill-exports';
 import '../../styles/kw/pages/catalogue.css';
@@ -145,7 +146,7 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                                 <span
                                     role="status"
                                     id="copy-status"
-                                    class="kw-skill__status"
+                                    class="kw-skill__status kw-sr"
                                 ></span>
                                 <button
                                     type="button"
@@ -153,7 +154,8 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
                                     id="copy"
                                     hidden
                                 >
-                                    Copy example
+                                    <CopyIcon />
+                                    <span data-label>Copy example</span>
                                 </button>
                             </span>
                         </div>
@@ -504,7 +506,7 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
     </div>
 </BaseLayout>
 <script>
-    import { swap } from '../../lib/kw/swap';
+    import { copied } from '../../lib/kw/iconswap';
 
     if (document.referrer) {
         const from = new URL(document.referrer);
@@ -525,8 +527,10 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
     copy.addEventListener('click', async () => {
         try {
             await navigator.clipboard.writeText(prompt.textContent ?? '');
-            // The confirmation rises in (M31), each time the example is copied.
-            swap(status, 'Example copied.', { from: '', mode: 'line' });
+            // The button answers in place (M33 with M31); the status line is the announcement.
+            status.classList.add('kw-sr');
+            status.textContent = 'Example copied.';
+            copied(copy);
         } catch {
             const selection = window.getSelection();
             const range = document.createRange();
@@ -534,6 +538,7 @@ const eyebrow = [guide.kind, guide.category, listing?.level].filter(Boolean).joi
             prompt.focus();
             selection?.removeAllRanges();
             selection?.addRange(range);
+            status.classList.remove('kw-sr');
             status.textContent = 'Example selected. Press Ctrl+C or Cmd+C to copy.';
         }
     });

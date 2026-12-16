@@ -996,7 +996,7 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
     }
 }
 
-/* ---------- M17 · Theme sweep: the new theme opens as a circle from the switch ---------- */
+/* ---------- M17 · Theme sweep: the new theme opens as a circle from the switch's rim ---------- */
 html.kw-theming [data-kw-head] {
     view-transition-name: none;
 }
@@ -1016,7 +1016,7 @@ html.kw-theming::view-transition-new(root) {
 }
 @keyframes kw-theme-sweep {
     from {
-        clip-path: circle(0 at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
+        clip-path: circle(var(--kw-sweep-r, 0px) at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));
     }
     to {
         clip-path: circle(150vmax at var(--kw-sweep-x, 50%) var(--kw-sweep-y, 0));

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Code } from 'astro:components';
 import BaseLayout from '../../../../components/layout/BaseLayout.astro';
+import CopyIcon from '../../../../components/kw/CopyIcon.astro';
 import { sourceFiles, type Stack } from '../../../../lib/vault-sources';
 import { evidenceFor, kitNumber, kitTests, tierLabels } from '../../../../lib/vault-catalogue';
 import '../../../../styles/kw/pages/vault.css';
@@ -151,7 +152,9 @@ const evidence = evidenceFor(proof);
                                 hidden
                                 data-copy-file
                             >
-                                Copy file<span class="kw-sr"> {file.path}</span>
+                                <CopyIcon />
+                                <span data-label>Copy file</span>
+                                <span class="kw-sr">{file.path}</span>
                             </button>
                         </div>
                         {stack === 'livewire' && laravelPath(file) && (
