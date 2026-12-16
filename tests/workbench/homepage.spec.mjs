@@ -153,7 +153,8 @@ test('the home page plays the film in six scenes', async ({ page }) => {
     await expect(page.locator('#approach .cine-approach__head + .cine-approach__stack')).toHaveCount(1);
     await expect(page.locator('.cine-reach__grid > li')).toHaveCount(4);
     await expect(page.locator('#approach .cine-habit')).toHaveCount(6);
-    await expect(page.locator('#contact').getByRole('link', { name: 'Contact me' })).toHaveAttribute(
+    // The round button is an ink well (M32): a button that keeps its mail link for a page without scripts.
+    await expect(page.locator('#contact').getByRole('button', { name: 'Contact me' })).toHaveAttribute(
         'href',
         /^mailto:/,
     );
@@ -177,10 +178,10 @@ test('the header carries four links, the theme switch and Contact, and nothing e
         await expect(nav.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
     }
     const header = page.locator('.kw-header');
-    await expect(header.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
-        'href',
-        '/cv/#contact',
-    );
+    // Contact is an ink well (M32): a button that keeps the link to the CV for a page without scripts.
+    const contact = header.getByRole('button', { name: 'Contact', exact: true });
+    await expect(contact).toHaveAttribute('href', '/cv/#contact');
+    await expect(contact).toHaveAttribute('aria-expanded', 'false');
     // The header search button and the EN/DE switch are retired.
     await expect(header.locator('.kw-search, [data-ask-open], .kw-lang, [data-lang]')).toHaveCount(0);
     await expect(page.locator('.kw-dock, .kw-pen, .kw-notes')).toHaveCount(0);
@@ -499,13 +500,21 @@ test('at 320px the home page remains usable in dark RTL', async ({ page }) => {
     await expect(page.locator('#work .cine-card--end')).toHaveAttribute('href', '/work/');
 
     const contact = page.locator('.cine-contact');
-    await expect(contact.getByRole('link', { name: 'Contact me' })).toHaveAttribute(
-        'href',
-        /^mailto:/,
-    );
+    const well = contact.getByRole('button', { name: 'Contact me' });
+    await expect(well).toHaveAttribute('href', /^mailto:/);
     await expect(contact.getByRole('link', { name: 'Read my CV' })).toHaveAttribute('href', '/cv/');
-    // The closing band is the question and two ways on: no marquee, no paragraph, no other links.
-    await expect(contact.getByRole('link')).toHaveCount(2);
+    // The closing band is the question and two ways on: no marquee, no paragraph, and no other
+    // link until the round button is pressed. Its drops then stay inside the 320px page.
+    await expect(contact.getByRole('link')).toHaveCount(1);
+    await well.click();
+    await expect(contact.locator('.kw-inkwell__drop')).toHaveCount(3);
+    for (const drop of await contact.locator('.kw-inkwell__drop').all()) {
+        await expect(drop).toBeVisible();
+        const box = await drop.boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(320);
+    }
+    await well.click();
     await expect(contact.locator('.cine-marquee, .cine-contact__lead')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     await page.getByRole('link', { name: 'The full approach' }).click();

@@ -1,0 +1,54 @@
+---
+/*
+ * The drops of an ink well (M32): the ways to reach Youssef, as a list of small buttons. The header
+ * shows all of them; the home film's round button (`round`) leaves out the ones marked `headerOnly`.
+ * The list comes from navigation.json and the addresses from portfolio-home.json.
+ * resources/views/components/kw/inkwell-drops.blade.php renders the same markup for the Laravel
+ * pages, and tests/Tall/application.spec.mjs compares the two headers.
+ */
+import home from '../../data/portfolio-home.json';
+import navigation from '../../data/navigation.json';
+
+interface Props {
+    round?: boolean;
+}
+type Way = {
+    key: string;
+    label: string;
+    copied?: string;
+    mark?: string;
+    href?: string;
+    download?: boolean;
+    headerOnly?: boolean;
+};
+
+const { round = false } = Astro.props;
+const { contact } = navigation;
+const places: Record<string, string> = { linkedin: home.linkedin, github: home.github };
+const ways = (contact.ways as Way[]).filter((way) => !(round && way.headerOnly));
+---
+
+<ul class="kw-inkwell__drops" aria-label={contact.waysLabel}>
+    {ways.map((way) => (
+        <li>
+            {way.key === 'email' ? (
+                <button
+                    class="kw-inkwell__drop"
+                    type="button"
+                    data-copy-text={home.email}
+                    data-copied={way.copied}
+                >
+                    {way.label}
+                </button>
+            ) : (
+                <a
+                    class="kw-inkwell__drop"
+                    href={way.href ?? places[way.key]}
+                    download={way.download}
+                >
+                    {way.label} <span aria-hidden="true">{way.mark}</span>
+                </a>
+            )}
+        </li>
+    ))}
+</ul>

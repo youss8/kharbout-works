@@ -13,6 +13,7 @@
  */
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import Fig from '../components/kw/Fig.astro';
+import InkwellDrops from '../components/kw/InkwellDrops.astro';
 import content from '../data/home.json';
 import home from '../data/portfolio-home.json';
 
@@ -353,17 +354,30 @@ const claimLink = hero.claimBefore.startsWith(hero.role)
                     </h2>
                 </div>
                 <div class="cine-contact__cta">
-                    <a class="cine-contact__cv" href="/cv/" data-cine-cursor="Read">
+                    <a
+                        class="cine-contact__cv"
+                        href="/cv/"
+                        data-cine-cursor="Read"
+                        data-inkwell-yield
+                    >
                         {film.contact.cv} <span aria-hidden="true">→</span>
                     </a>
-                    <a
-                        class="cine-bigbtn"
-                        href={'mailto:' + home.email}
-                        data-cine-magnetic
-                        data-cine-cursor="Write"
-                    >
-                        <span>{film.contact.email}</span> <i aria-hidden="true">↗</i>
-                    </a>
+                    {/* An ink well (M32): pressed, it lets out the ways to reach Youssef. */}
+                    <span class="kw-inkwell kw-inkwell--round">
+                        <a
+                            class="cine-bigbtn kw-inkwell__btn"
+                            href={'mailto:' + home.email}
+                            data-cine-magnetic
+                            data-cine-cursor="Write"
+                        >
+                            <span>{film.contact.email}</span>{' '}
+                            <i class="cine-bigbtn__go" aria-hidden="true">
+                                ↗
+                            </i>
+                            <i class="kw-inkwell__plus" aria-hidden="true" />
+                        </a>
+                        <InkwellDrops round />
+                    </span>
                 </div>
             </section>
         </div>

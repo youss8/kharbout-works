@@ -2,6 +2,7 @@ import { initBrief } from './brief';
 import { initFilm } from './film';
 import { initFooterCurtain, initFooterName } from './fit';
 import { initHome } from './home';
+import { initInkwell } from './inkwell';
 import { initMotion } from './motion';
 import { initPop } from './pop';
 import { runSafely } from './pure';
@@ -24,6 +25,7 @@ export function initKw(opts?: { email: string }): void {
     runSafely(
         [
             ['shell', () => initShell(document)],
+            ['ink well', () => initInkwell(document)],
             ['motion', () => initMotion(document)],
             ['pop', () => initPop(document)],
             ['thesis', () => initThesis(document)],
