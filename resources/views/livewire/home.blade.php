@@ -178,8 +178,12 @@
                 <h2 class="cine-contact__title" id="contact-h" data-cine-rise>{{ $film['contact']['title'] }}</h2>
             </div>
             <div class="cine-contact__cta">
-                <a class="cine-contact__cv" href="/cv/" data-cine-cursor="Read">{{ $film['contact']['cv'] }} <span aria-hidden="true">→</span></a>
-                <a class="cine-bigbtn" href="mailto:{{ $profile['email'] }}" data-cine-magnetic data-cine-cursor="Write"><span>{{ $film['contact']['email'] }}</span> <i aria-hidden="true">↗</i></a>
+                <a class="cine-contact__cv" href="/cv/" data-cine-cursor="Read" data-inkwell-yield>{{ $film['contact']['cv'] }} <span aria-hidden="true">→</span></a>
+                {{-- An ink well (M32): pressed, it lets out the ways to reach Youssef. --}}
+                <span class="kw-inkwell kw-inkwell--round">
+                    <a class="cine-bigbtn kw-inkwell__btn" href="mailto:{{ $profile['email'] }}" data-cine-magnetic data-cine-cursor="Write"><span>{{ $film['contact']['email'] }}</span> <i class="cine-bigbtn__go" aria-hidden="true">↗</i><i class="kw-inkwell__plus" aria-hidden="true"></i></a>
+                    <x-kw.inkwell-drops :round="true" />
+                </span>
             </div>
         </section>
     </div>

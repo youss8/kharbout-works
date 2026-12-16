@@ -2154,3 +2154,155 @@ fieldset.kw-stack legend {
 .kw-kit-stage [role='status']:not(:empty) {
     font-weight: 700;
 }
+
+/* ---------- 25. Ink well (M32) ----------
+   A button marked with a plus that holds a few ways on. The drops rest where these rules put them;
+   src/lib/kw/inkwell.ts pours them there from the button on a layer that carries the liquid filter,
+   then removes the layer. Without scripts the plus is not shown and the button is a plain link. */
+.kw-inkwell {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    isolation: isolate;
+}
+.kw-inkwell__btn {
+    position: relative;
+    z-index: 1;
+}
+.kw-inkwell__plus {
+    position: relative;
+    display: none;
+    flex: none;
+    inline-size: 14px;
+    block-size: 14px;
+    transition: transform 520ms var(--kw-spring);
+}
+.kw-js .kw-inkwell__plus {
+    display: inline-block;
+}
+.kw-inkwell__plus::before,
+.kw-inkwell__plus::after {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    block-size: 2px;
+    border-radius: var(--kw-r-pill);
+    background: currentColor;
+}
+.kw-inkwell__plus::after {
+    transform: rotate(90deg);
+}
+/* Open, the plus is a close mark. It turns back as the ink returns. */
+.kw-inkwell.is-on:not(.is-closing) .kw-inkwell__plus {
+    transform: rotate(135deg);
+}
+.kw-inkwell__defs {
+    position: absolute;
+}
+/* The ring the liquid carries, so a drop stands off a floor of its own colour. */
+#kw-goo-ring feFlood {
+    flood-color: var(--kw-paper);
+}
+.kw-inkwell__goo {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    filter: url('#kw-goo-ring');
+}
+.kw-inkwell__goo i {
+    position: absolute;
+    background: var(--kw-inkwell-ink, var(--kw-action));
+    will-change: transform;
+}
+.kw-inkwell__drops {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(100% + var(--kw-s5));
+    inset-inline-end: 0;
+    display: grid;
+    gap: var(--kw-s2);
+    justify-items: end;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    visibility: hidden;
+}
+.kw-inkwell.is-on .kw-inkwell__drops {
+    visibility: visible;
+}
+.kw-inkwell__drop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--kw-s2);
+    min-block-size: 44px;
+    margin: 0;
+    padding: 0 var(--kw-s5);
+    border: 0;
+    border-radius: var(--kw-r-pill);
+    background: transparent;
+    color: var(--kw-inkwell-on, var(--kw-on-action));
+    font: 700 var(--kw-text-md) / 1 var(--kw-font-body);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+.kw-inkwell__drop:hover {
+    color: var(--kw-inkwell-on, var(--kw-on-action));
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+}
+.kw-inkwell__drop > span[aria-hidden] {
+    opacity: 0.75;
+}
+/* Landed: the liquid layer is gone and each drop is a plain button with its own fill. */
+.kw-inkwell.is-set .kw-inkwell__drop {
+    background: var(--kw-inkwell-ink, var(--kw-action));
+    box-shadow: 0 0 0 2px var(--kw-inkwell-ring, var(--kw-paper));
+}
+.kw-inkwell.is-closing .kw-inkwell__drop {
+    pointer-events: none;
+}
+
+/* In the header: the Contact pill is the well, and fills with ink while it is open. */
+.kw-inkwell--head .kw-inkwell__btn {
+    gap: var(--kw-s3);
+}
+.kw-inkwell--head.is-on .kw-inkwell__btn {
+    background: var(--kw-action);
+    border-color: var(--kw-action);
+    color: var(--kw-on-action);
+}
+
+/* Round: the drops are circles in a row on the leading side of a round button. */
+.kw-inkwell--round .kw-inkwell__goo {
+    filter: url('#kw-goo');
+}
+.kw-inkwell--round .kw-inkwell__drops {
+    inset-block-start: 50%;
+    inset-inline-end: calc(100% + 14px);
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 14px;
+    transform: translateY(-50%);
+}
+.kw-inkwell--round .kw-inkwell__drop {
+    flex-direction: column;
+    gap: 0.2rem;
+    inline-size: 6.5rem;
+    block-size: 6.5rem;
+    padding: 0;
+    border-radius: 50%;
+    font: 700 0.95rem / 1.1 var(--kw-font-display);
+    text-align: center;
+}
+.kw-inkwell--round .kw-inkwell__plus {
+    inline-size: 18px;
+    block-size: 18px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-inkwell__plus {
+        transition: none;
+    }
+}

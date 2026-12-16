@@ -468,6 +468,26 @@ html[data-theme='dark'] .kw-themeswitch__sun {
     .kw-header__contact {
         display: none;
     }
+    /* With scripts the Contact pill stays, as a round ink button that shows the plus alone (M32). */
+    .kw-js .kw-inkwell--head .kw-header__contact {
+        display: inline-flex;
+        inline-size: 44px;
+        padding: 0;
+        border-color: var(--kw-action);
+        background: var(--kw-action);
+        color: var(--kw-on-action);
+    }
+    .kw-inkwell--head .kw-inkwell__label {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .kw-inkwell--head .kw-inkwell__drops {
+        inset-block-start: calc(100% + var(--kw-s4));
+    }
 }
 @media (min-width: 480px) {
     .kw-brand__name {

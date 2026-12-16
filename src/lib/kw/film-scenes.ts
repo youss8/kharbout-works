@@ -505,7 +505,14 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
         $$('[data-cine-magnetic]').forEach((el) => {
             const moveX = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
             const moveY = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+            // An open ink well (M32) stands still: its liquid is drawn from where the button rests.
+            const rest = () => {
+                moveX(0);
+                moveY(0);
+            };
+            el.addEventListener('click', rest);
             el.addEventListener('pointermove', (event) => {
+                if (el.getAttribute('aria-expanded') === 'true') return rest();
                 const box = el.getBoundingClientRect();
                 moveX((event.clientX - box.left - box.width / 2) * 0.35);
                 moveY((event.clientY - box.top - box.height / 2) * 0.35);

@@ -27,7 +27,14 @@
     ],
     "contact": {
         "label": "Contact",
-        "href": "/cv/#contact"
+        "href": "/cv/#contact",
+        "waysLabel": "Ways to reach Youssef",
+        "ways": [
+            { "key": "email", "label": "Copy email", "copied": "Copied" },
+            { "key": "linkedin", "label": "LinkedIn", "mark": "↗" },
+            { "key": "github", "label": "GitHub", "mark": "↗" },
+            { "key": "cv", "label": "CV as PDF", "mark": "↓", "href": "/cv-international.pdf", "download": true, "headerOnly": true }
+        ]
     },
     "sections": {
         "": "home",

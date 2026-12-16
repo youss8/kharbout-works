@@ -2,9 +2,12 @@
 /*
  * The Blueprint header: a floating bar with the brand, four links, the theme switch and Contact. resources/views/components/kw/header.blade.php renders the same markup
  * for the Laravel pages, and tests/Tall/application.spec.mjs compares the two.
- * Behaviour (theme switch, drawer) lives in src/lib/kw/shell.ts.
+ * Behaviour (theme switch, drawer) lives in src/lib/kw/shell.ts. Contact is an ink well (M32,
+ * src/lib/kw/inkwell.ts): with scripts it opens the ways to reach Youssef in place, and without
+ * them it is the link to the CV's contact block.
  */
 import navigation from '../../data/navigation.json';
+import InkwellDrops from './InkwellDrops.astro';
 
 type Section = 'work' | 'approach' | 'toolbox' | 'cv' | 'home';
 interface Props {
@@ -93,12 +96,16 @@ const { primary, contact } = navigation;
                         <path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path>
                     </svg>
                 </button>
-                <a
-                    class="kw-btn kw-btn--secondary kw-btn--sm kw-header__contact"
-                    href={contact.href}
-                >
-                    {contact.label}
-                </a>
+                <span class="kw-inkwell kw-inkwell--head">
+                    <a
+                        class="kw-btn kw-btn--secondary kw-btn--sm kw-header__contact kw-inkwell__btn"
+                        href={contact.href}
+                    >
+                        <span class="kw-inkwell__label">{contact.label}</span>
+                        <i class="kw-inkwell__plus" aria-hidden="true" />
+                    </a>
+                    <InkwellDrops />
+                </span>
                 <button
                     class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn"
                     type="button"

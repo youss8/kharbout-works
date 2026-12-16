@@ -2,7 +2,8 @@
     The Blueprint header: a floating bar with the brand, four links, the theme switch and Contact.
     src/components/kw/Header.astro renders the same markup for the static pages, and
     tests/Tall/application.spec.mjs compares the two. Behaviour (theme switch, drawer) lives in
-    src/lib/kw/shell.ts.
+    src/lib/kw/shell.ts. Contact is an ink well (M32, src/lib/kw/inkwell.ts): with scripts it opens the
+    ways to reach Youssef in place, and without them it is the link to the CV's contact block.
 --}}
 @props(['current' => null])
 @php
@@ -36,7 +37,10 @@
                     <svg class="kw-icon kw-themeswitch__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
                     <svg class="kw-icon kw-themeswitch__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"></path></svg>
                 </button>
-                <a class="kw-btn kw-btn--secondary kw-btn--sm kw-header__contact" href="{{ $contact['href'] }}">{{ $contact['label'] }}</a>
+                <span class="kw-inkwell kw-inkwell--head">
+                    <a class="kw-btn kw-btn--secondary kw-btn--sm kw-header__contact kw-inkwell__btn" href="{{ $contact['href'] }}"><span class="kw-inkwell__label">{{ $contact['label'] }}</span><i class="kw-inkwell__plus" aria-hidden="true"></i></a>
+                    <x-kw.inkwell-drops />
+                </span>
                 <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
                     <svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
                 </button>

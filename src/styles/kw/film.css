@@ -1003,15 +1003,51 @@ html.cine-arming .cine-hero > * {
     inset: -0.75rem;
     opacity: 1;
 }
-.cine-bigbtn:hover i,
-.cine-bigbtn:focus-visible i {
+.cine-bigbtn:hover i:not(.kw-inkwell__plus),
+.cine-bigbtn:focus-visible i:not(.kw-inkwell__plus) {
     transform: translate(4px, -4px);
+}
+/* The round button is an ink well (M32): its drops take the scene's own deep tone and need no ring
+   on this floor. With scripts the plus stands where the arrow stood. */
+.cine-contact .kw-inkwell {
+    --kw-inkwell-ink: var(--c-deep);
+    --kw-inkwell-on: white;
+    --kw-inkwell-ring: transparent;
+}
+.kw-js .cine-bigbtn__go {
+    display: none;
+}
+.cine-bigbtn .kw-inkwell__plus {
+    margin-block-start: 0.35rem;
+    transition: transform 520ms var(--kw-spring);
+}
+.kw-inkwell.is-on .cine-bigbtn::after {
+    opacity: 0;
+}
+.cine-contact .kw-inkwell__drop:focus-visible {
+    outline-color: var(--c-deep);
 }
 
 /* ---- Small screens: the same film, cut for portrait ---- */
 @media (max-width: 900px) {
     .cine-contact {
         grid-template-columns: 1fr;
+    }
+    /* The drops are three pills in a column beside the button, together as tall as it is. */
+    .cine-contact .kw-inkwell--round .kw-inkwell__drops {
+        inset-inline: calc(100% + var(--kw-s3)) auto;
+        flex-direction: column;
+        gap: 6px;
+        align-items: flex-start;
+    }
+    .cine-contact .kw-inkwell--round .kw-inkwell__drop {
+        flex-direction: row;
+        gap: var(--kw-s2);
+        inline-size: auto;
+        block-size: auto;
+        padding: 0 var(--kw-s4);
+        border-radius: var(--kw-r-pill);
+        font: 700 var(--kw-text-md) / 1 var(--kw-font-body);
     }
     /* The title card in one column: the name and claim, the two ways on, then the tower on the
        ground line. The section grows with its content. */

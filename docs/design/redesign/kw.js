@@ -429,6 +429,64 @@
       timer = setTimeout(() => swap(btn, label, { dir: -1 }), 2000);
     });
   });
+  /* M32 · Ink well: the drops pour out of the button as one liquid shape and land as buttons. The
+     site's helper (src/lib/kw/inkwell.ts) also moves a neighbour aside and handles Livewire pages. */
+  const gooFilters = () => {
+    if (document.getElementById('kw-goo')) return;
+    const goo = (id, blur, ring) => '<filter id="' + id + '" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="' + blur + '" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -12" result="g"/>' + (ring ? '<feMorphology in="g" operator="dilate" radius="2" result="d"/><feFlood result="f"/><feComposite in="f" in2="d" operator="in" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="g"/></feMerge>' : '') + '</filter>';
+    document.body.insertAdjacentHTML('beforeend', '<svg class="kw-inkwell__defs" width="0" height="0" aria-hidden="true" focusable="false">' + goo('kw-goo', 11, false) + goo('kw-goo-ring', 8, true) + '</svg>');
+  };
+  const SPRING = 'linear(0, 0.087, 0.281, 0.504, 0.709, 0.871, 0.983, 1.049, 1.079, 1.083, 1.072, 1.055, 1.036, 1.02, 1.008, 0.999, 0.995, 0.993, 0.993, 0.994, 1)';
+  const pour = (root, open) => {
+    const btn = root.querySelector('.kw-inkwell__btn');
+    const items = [...root.querySelectorAll('.kw-inkwell__drop')];
+    if (open === root.classList.contains('is-on')) return;
+    root.querySelector('.kw-inkwell__goo')?.remove();
+    btn.setAttribute('aria-expanded', String(open));
+    root.classList.remove('is-set');
+    if (reduce) { root.classList.toggle('is-on', open); root.classList.toggle('is-set', open); return; }
+    root.classList.add('is-on');
+    root.classList.toggle('is-closing', !open);
+    gooFilters();
+    const src = root.getBoundingClientRect();
+    const rects = items.map((el) => el.getBoundingClientRect());
+    const all = [src, ...rects];
+    const x0 = Math.min(...all.map((r) => r.left)) - 48, y0 = Math.min(...all.map((r) => r.top)) - 48;
+    const layer = document.createElement('span');
+    layer.className = 'kw-inkwell__goo';
+    layer.setAttribute('aria-hidden', 'true');
+    layer.style.cssText = 'left:' + (x0 - src.left) + 'px;top:' + (y0 - src.top) + 'px;width:' + (Math.max(...all.map((r) => r.right)) + 48 - x0) + 'px;height:' + (Math.max(...all.map((r) => r.bottom)) + 48 - y0) + 'px';
+    const shape = (r, radius) => { const el = document.createElement('i'); el.style.cssText = 'left:' + (r.left - x0) + 'px;top:' + (r.top - y0) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + radius; layer.append(el); return el; };
+    shape(src, getComputedStyle(btn).borderRadius);
+    const runs = [];
+    rects.forEach((r, i) => {
+      const el = shape(r, getComputedStyle(items[i]).borderRadius);
+      const from = 'translate(' + (src.left + src.width / 2 - r.left - r.width / 2) + 'px, ' + (src.top + src.height / 2 - r.top - r.height / 2) + 'px) scale(' + Math.min(1, src.width / r.width) * 0.82 + ', ' + Math.min(1, src.height / r.height) * 0.82 + ')';
+      runs.push(open
+        ? el.animate({ transform: [from, 'none'] }, { duration: 640, delay: i * 70, easing: SPRING, fill: 'both' })
+        : el.animate({ transform: ['none', from] }, { duration: 360, delay: (rects.length - 1 - i) * 45, easing: 'cubic-bezier(0.5, 0, 0.9, 0.4)', fill: 'both' }));
+      runs.push(open
+        ? items[i].animate({ opacity: [0, 1], transform: ['translateY(-6px)', 'none'] }, { duration: 240, delay: i * 70 + 300, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'backwards' })
+        : items[i].animate({ opacity: [1, 0] }, { duration: 110, fill: 'forwards' }));
+    });
+    root.prepend(layer);
+    Promise.allSettled(runs.map((a) => a.finished)).then(() => {
+      if (!layer.isConnected) return;
+      root.classList.toggle('is-set', open);
+      root.classList.toggle('is-on', open);
+      root.classList.remove('is-closing');
+      runs.forEach((a) => a.cancel());
+      layer.remove();
+    });
+  };
+  document.querySelectorAll('.kw-inkwell').forEach((root) => {
+    const btn = root.querySelector('.kw-inkwell__btn');
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (e) => { e.preventDefault(); pour(root, !root.classList.contains('is-on')); });
+    root.addEventListener('keydown', (e) => { if (e.key === 'Escape') { pour(root, false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!root.contains(e.target)) pour(root, false); });
+  });
   document.querySelectorAll('[data-swap-count]').forEach((group) => {
     const figure = group.querySelector('b');
     const last = Number(group.dataset.swapCount);
