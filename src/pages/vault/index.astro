@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import CodeTabs from '../../components/ui/CodeTabs.astro';
+import ClearButton from '../../components/kw/ClearButton.astro';
 import { SlidersHorizontal } from 'lucide-react';
 import { supersededBy } from '../../data/vault-legacy';
 import {
@@ -124,14 +125,17 @@ const pad = (order: number) => String(order).padStart(2, '0');
                     <div class="kw-vault__query">
                         <div class="kw-field">
                             <label for="vault-query">Search kits</label>
-                            <input
-                                class="kw-input"
-                                id="vault-query"
-                                type="search"
-                                placeholder="Try TR-25, leave or Sankey"
-                                autocomplete="off"
-                                aria-describedby="vault-query-help"
-                            />
+                            <span class="kw-clearable" data-clearable>
+                                <input
+                                    class="kw-input"
+                                    id="vault-query"
+                                    type="search"
+                                    placeholder="Try TR-25, leave or Sankey"
+                                    autocomplete="off"
+                                    aria-describedby="vault-query-help"
+                                />
+                                <ClearButton />
+                            </span>
                             <p class="kw-field__help" id="vault-query-help">
                                 Matches titles, summaries, categories and original IDs.
                             </p>
@@ -212,7 +216,13 @@ const pad = (order: number) => String(order).padStart(2, '0');
                             flagship kits first
                         </span>
                     </p>
-                    <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" data-clear hidden>
+                    <button
+                        class="kw-btn kw-btn--ghost kw-btn--sm"
+                        type="button"
+                        data-clear
+                        data-clears="vault-query"
+                        hidden
+                    >
                         Clear filters
                     </button>
                 </div>
@@ -313,7 +323,12 @@ const pad = (order: number) => String(order).padStart(2, '0');
                 <div class="kw-empty" hidden data-empty>
                     <strong>No kits match these filters</strong>
                     <p data-empty-text>Try another tier, source system or category.</p>
-                    <button class="kw-btn kw-btn--secondary" type="button" data-clear>
+                    <button
+                        class="kw-btn kw-btn--secondary"
+                        type="button"
+                        data-clear
+                        data-clears="vault-query"
+                    >
                         Clear filters
                     </button>
                 </div>

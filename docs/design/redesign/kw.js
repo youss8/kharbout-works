@@ -448,6 +448,42 @@
     btn.querySelector('.kw-iconswap').toggleAttribute('data-icon', on);
     if (on) btn.querySelector('.kw-iconswap').dataset.icon = 'b';
   }));
+  /* M34 · Clear dissolve: the field is emptied at once and a copy of its text leaves, last letter first. */
+  document.querySelectorAll('[data-clearable]').forEach((wrap) => {
+    const input = wrap.querySelector('input');
+    const btn = wrap.querySelector('.kw-clearable__btn');
+    const joined = /[\u0600-\u06FF]/;
+    let ghost = null;
+    const drop = () => { if (ghost) ghost.remove(); ghost = null; wrap.removeAttribute('data-clearing'); };
+    const clear = () => {
+      const text = input.value;
+      if (!text) return;
+      drop();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const cs = getComputedStyle(input);
+        const parts = joined.test(text) ? text.split(/(\s+)/).filter(Boolean) : Array.from(text);
+        ghost = document.createElement('span');
+        ghost.className = 'kw-clearable__ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.dir = cs.direction;
+        ghost.style.font = cs.font;
+        ghost.style.paddingInlineStart = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth) + 'px';
+        ghost.style.setProperty('--kw-dissolve-step', Math.min(22, 200 / parts.length) + 'ms');
+        parts.forEach((part, i) => { const s = document.createElement('span'); s.textContent = part; s.style.setProperty('--i', parts.length - 1 - i); ghost.append(s); });
+        wrap.setAttribute('data-clearing', '');
+        wrap.append(ghost);
+        const mine = ghost;
+        Promise.all(mine.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => { if (ghost === mine) drop(); }, () => {});
+      }
+      input.value = '';
+    };
+    wrap.setAttribute('data-ready', '');
+    btn.hidden = false;
+    input.addEventListener('input', drop);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape' && input.value) { e.preventDefault(); clear(); } });
+    btn.addEventListener('pointerdown', (e) => e.preventDefault());
+    btn.addEventListener('click', () => { clear(); input.focus(); });
+  });
   /* M32 · Ink well: the drops pour out of the button as one liquid shape and land as buttons. The
      site's helper (src/lib/kw/inkwell.ts) also moves a neighbour aside and handles Livewire pages. */
   const gooFilters = () => {

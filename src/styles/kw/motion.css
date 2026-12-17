@@ -550,6 +550,128 @@ i.kw-swap__in {
     }
 }
 
+/* M34 · Clear dissolve. A field that holds one short query carries one clear button at its end
+   (src/lib/kw/clearable.ts). The button shows while the field holds text, read from
+   :placeholder-shown, and comes and goes the way an icon does in M33. Pressed, the field is empty
+   at once; a copy of its text stays on it and leaves letter by letter, the last one first, each
+   drifting towards the button over --kw-dissolve. */
+.kw-clearable {
+    --kw-clear-w: 44px;
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+}
+.kw-clearable[data-ready] > input {
+    padding-inline-end: var(--kw-clear-w);
+}
+.kw-clearable[data-ready] > input::-webkit-search-cancel-button {
+    appearance: none;
+    display: none;
+}
+.kw-clearable[data-ready] > input::placeholder {
+    transition: opacity var(--kw-base) var(--kw-ease-out);
+}
+.kw-clearable[data-clearing] > input::placeholder {
+    opacity: 0;
+    transition: none;
+}
+.kw-clearable__btn {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: var(--kw-clear-w);
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kw-r-sm);
+    background: none;
+    color: var(--kw-ink);
+    cursor: pointer;
+    transition:
+        opacity var(--kw-swap) var(--kw-ease-out),
+        transform var(--kw-swap) var(--kw-ease-out),
+        filter var(--kw-swap) var(--kw-ease-out),
+        visibility 0s;
+}
+.kw-clearable__btn[hidden] {
+    display: none;
+}
+.kw-clearable__btn::before {
+    content: '';
+    grid-area: 1 / 1;
+    inline-size: var(--kw-s5);
+    block-size: var(--kw-s5);
+    border-radius: 50%;
+    background: var(--kw-sunken);
+    transition: background-color var(--kw-fast) var(--kw-ease);
+}
+.kw-clearable__btn svg {
+    grid-area: 1 / 1;
+    inline-size: 14px;
+    block-size: 14px;
+}
+.kw-clearable__btn:hover {
+    color: var(--kw-on-action);
+}
+.kw-clearable__btn:hover::before {
+    background: var(--kw-action);
+}
+.kw-clearable:has(> input:placeholder-shown) > .kw-clearable__btn {
+    opacity: 0;
+    transform: scale(0.5);
+    filter: blur(3px);
+    visibility: hidden;
+    transition:
+        opacity var(--kw-swap-out) cubic-bezier(0.4, 0, 1, 1),
+        transform var(--kw-swap-out) cubic-bezier(0.4, 0, 1, 1),
+        filter var(--kw-swap-out) cubic-bezier(0.4, 0, 1, 1),
+        visibility 0s var(--kw-swap-out);
+}
+.kw-clearable__ghost {
+    position: absolute;
+    inset-block: 0;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    white-space: pre;
+    color: var(--kw-ink);
+}
+/* Physical sides: the copy keeps its place if the emptied field turns back to left-to-right. */
+.kw-clearable__ghost[dir='ltr'] {
+    --kw-dissolve-dir: 1;
+    left: 0;
+    right: var(--kw-clear-w);
+}
+.kw-clearable__ghost[dir='rtl'] {
+    --kw-dissolve-dir: -1;
+    left: var(--kw-clear-w);
+    right: 0;
+}
+.kw-clearable__ghost > span {
+    display: inline-block;
+    animation: kw-dissolve var(--kw-dissolve) cubic-bezier(0.4, 0, 1, 1)
+        calc(var(--i, 0) * var(--kw-dissolve-step, 22ms)) both;
+}
+@keyframes kw-dissolve {
+    to {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translate(calc(0.4em * var(--kw-dissolve-dir, 1)), -0.25em) scale(0.92);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-clearable__btn,
+    .kw-clearable:has(> input:placeholder-shown) > .kw-clearable__btn,
+    .kw-clearable[data-ready] > input::placeholder {
+        transition: none;
+    }
+    .kw-clearable__ghost {
+        display: none;
+    }
+}
+
 /* M11 · Reading progress and the quiet header. */
 .kw-progress {
     position: fixed;

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import ClearButton from '../../components/kw/ClearButton.astro';
 import PromptCompiler from '../../components/toolkit/PromptCompiler.astro';
 import ResourceIndex from '../../components/resources/ResourceIndex.astro';
 import { skillGuides } from '../../data/claude-skills';
@@ -214,16 +215,19 @@ const specimenParts = specimenLine
             <section class="kw-filterbar" aria-label="Filter prompts" x-cloak>
                 <div class="kw-field">
                     <label for="kit-query">Search toolkit</label>
-                    <input
-                        class="kw-input"
-                        id="kit-query"
-                        type="search"
-                        placeholder="Name, variable or technology"
-                        autocomplete="off"
-                        x-ref="query"
-                        x-model="query"
-                        x-on:input="filter()"
-                    />
+                    <span class="kw-clearable" data-clearable>
+                        <input
+                            class="kw-input"
+                            id="kit-query"
+                            type="search"
+                            placeholder="Name, variable or technology"
+                            autocomplete="off"
+                            x-ref="query"
+                            x-model="query"
+                            x-on:input="filter()"
+                        />
+                        <ClearButton />
+                    </span>
                 </div>
                 <div class="kw-filterbar__row">
                     <div class="kw-filterbar__group" role="group" aria-labelledby="kit-kind">
@@ -319,6 +323,7 @@ const specimenParts = specimenLine
                         <button
                             class="kw-btn kw-btn--secondary"
                             type="button"
+                            data-clears="kit-query"
                             x-on:click="resetFilters(); filter(); $refs.query.focus()"
                         >
                             Clear filters

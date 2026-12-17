@@ -1,0 +1,26 @@
+---
+/*
+ * The clear button of a `.kw-clearable` field (M34). It stays `hidden` until
+ * src/lib/kw/clearable.ts starts, so without scripts the field is the browser's own.
+ * Lucide's close mark at 14px in a 24px disc; the button itself is a 44px target.
+ */
+interface Props {
+    label?: string;
+}
+const { label = 'Clear search' } = Astro.props;
+---
+
+<button class="kw-clearable__btn" type="button" aria-label={label} hidden>
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+    >
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+    </svg>
+</button>

@@ -26,26 +26,29 @@
             </header>
             <div class="ask-input">
                 <span aria-hidden="true">⌕</span>
-                <input
-                    id="ask-query"
-                    type="text"
-                    role="combobox"
-                    aria-label="Search pages, assets and quick actions"
-                    aria-describedby="ask-help"
-                    aria-controls="ask-results"
-                    aria-autocomplete="list"
-                    x-bind:aria-expanded="opened"
-                    x-bind:aria-activedescendant="activeId"
-                    dir="auto"
-                    placeholder="Search in English or Arabic"
-                    maxlength="200"
-                    autocomplete="off"
-                    spellcheck="false"
-                    autofocus
-                    x-bind:value="query"
-                    x-on:input="filter($event.target.value)"
-                    x-on:keydown="navigate($event)"
-                />
+                <span class="kw-clearable" data-clearable>
+                    <input
+                        id="ask-query"
+                        type="text"
+                        role="combobox"
+                        aria-label="Search pages, assets and quick actions"
+                        aria-describedby="ask-help"
+                        aria-controls="ask-results"
+                        aria-autocomplete="list"
+                        x-bind:aria-expanded="opened"
+                        x-bind:aria-activedescendant="activeId"
+                        dir="auto"
+                        placeholder="Search in English or Arabic"
+                        maxlength="200"
+                        autocomplete="off"
+                        spellcheck="false"
+                        autofocus
+                        x-bind:value="query"
+                        x-on:input="filter($event.target.value)"
+                        x-on:keydown="navigate($event)"
+                    />
+                    <x-kw.clear-button />
+                </span>
             </div>
             <div class="ask-scopes" role="group" aria-label="Search within">
                 <template x-for="item in scopes" x-bind:key="item.label">

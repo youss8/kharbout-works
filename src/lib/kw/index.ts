@@ -1,4 +1,5 @@
 import { initBrief } from './brief';
+import { initClearable } from './clearable';
 import { initFilm } from './film';
 import { initFooterCurtain, initFooterName } from './fit';
 import { initHome } from './home';
@@ -26,6 +27,7 @@ export function initKw(opts?: { email: string }): void {
         [
             ['shell', () => initShell(document)],
             ['ink well', () => initInkwell(document)],
+            ['clearable', () => initClearable(document)],
             ['motion', () => initMotion(document)],
             ['pop', () => initPop(document)],
             ['thesis', () => initThesis(document)],
