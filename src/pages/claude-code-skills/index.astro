@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import ClearButton from '../../components/kw/ClearButton.astro';
 import { evidenceLabels, skillGroups, skillGuides, skillPath } from '../../data/claude-skills';
 import '../../styles/kw/pages/catalogue.css';
 const agents = [
@@ -53,13 +54,16 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                 <div class="kw-filterbar__row" id="search-tools" hidden>
                     <div class="kw-field kw-filterbar__grow">
                         <label for="guide-query">Search guides</label>
-                        <input
-                            class="kw-input"
-                            id="guide-query"
-                            type="search"
-                            placeholder="Try PDF, React or brand voice"
-                            autocomplete="off"
-                        />
+                        <span class="kw-clearable" data-clearable>
+                            <input
+                                class="kw-input"
+                                id="guide-query"
+                                type="search"
+                                placeholder="Try PDF, React or brand voice"
+                                autocomplete="off"
+                            />
+                            <ClearButton />
+                        </span>
                     </div>
                     <div class="kw-field kw-filterbar__fixed">
                         <label for="agent-select">Agent for the original skill</label>
@@ -112,7 +116,13 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                     <label class="kw-check" id="compact-control" hidden>
                         <input type="checkbox" id="compact" /> Compact list
                     </label>
-                    <button class="kw-btn kw-btn--ghost kw-btn--sm" type="button" id="clear" hidden>
+                    <button
+                        class="kw-btn kw-btn--ghost kw-btn--sm"
+                        type="button"
+                        id="clear"
+                        data-clears="guide-query"
+                        hidden
+                    >
                         Clear filters
                     </button>
                 </div>
@@ -124,6 +134,7 @@ const tested = skillGuides.filter((guide) => guide.exampleRun).length;
                     class="kw-btn kw-btn--secondary kw-btn--sm"
                     type="button"
                     data-clear-filters
+                    data-clears="guide-query"
                 >
                     Clear filters
                 </button>

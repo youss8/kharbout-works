@@ -118,6 +118,17 @@
     color: var(--kw-ink);
     background: transparent;
 }
+/* The field's clear button (M34) fills the box's height and stands on its end edge. */
+.ask-input > .kw-clearable {
+    flex: 1;
+    display: flex;
+    align-self: stretch;
+    margin-block: calc(var(--kw-s2) * -1);
+    margin-inline-end: calc(var(--kw-s3) * -1);
+}
+.ask-input > .kw-clearable > input {
+    align-self: center;
+}
 .ask-input input::placeholder {
     color: var(--kw-ink-3);
 }

@@ -120,6 +120,8 @@
     /* M31 text swap: how long the new text takes to arrive, and the old text to leave. */
     --kw-swap: 300ms;
     --kw-swap-out: 200ms;
+    /* M34 clear dissolve: how long one letter of a cleared field takes to leave. */
+    --kw-dissolve: 280ms;
 
     --motion-duration: 220ms;
     --motion-ease: cubic-bezier(0.25, 0.8, 0.25, 1);
