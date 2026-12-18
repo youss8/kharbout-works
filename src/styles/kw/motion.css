@@ -76,7 +76,9 @@
     object-position: left top;
 }
 
-/* M3 · Headline rise. [data-split] words are wrapped by kw.js. */
+/* M3 · Headline rise. The page title's words are wrapped when the page is built (wrapPageTitle in
+   lib/kw/pure.ts), so the rise needs no script and starts with the first paint. kw/rise.ts takes
+   the wrappers out again once the last word has landed. i.kw-w is the mask, the i inside it the word. */
 .kw-w {
     display: inline-block;
     overflow: clip;
@@ -84,16 +86,62 @@
     vertical-align: top;
     padding-block-end: 0.06em;
     margin-block-end: -0.06em;
+    font-style: inherit;
 }
-.kw-w > span {
+.kw-w > span,
+.kw-w > i {
     display: inline-block;
+    font-style: inherit;
 }
-.kw-js .kw-split-ready .kw-w > span {
+.kw-js .kw-split-ready .kw-w > span,
+.kw-rise .kw-w > i {
     animation: kw-rise var(--kw-enter) var(--kw-ease-out) calc(var(--i, 0) * 55ms + 80ms) both;
 }
 @keyframes kw-rise {
     from {
         transform: translateY(110%) rotate(3deg);
+    }
+}
+/* A title that morphs from the card the reader pressed (M2) is not raised as well. */
+html[data-kw-morph] .kw-rise .kw-w > i {
+    animation: none;
+}
+/* The highlighter stroke in a rising title waits for the words (--n of them), so it is never drawn
+   on an empty line. .kw-risen is the same title after its wrappers are gone. */
+.kw-rise .kw-mark[data-draw],
+.kw-risen .kw-mark[data-draw] {
+    animation: kw-mark-in var(--kw-mark-dur) var(--kw-ease) calc(var(--n, 0) * 55ms + 700ms) both;
+}
+@keyframes kw-mark-in {
+    from {
+        background-size: 0% 78%;
+        color: inherit;
+    }
+    to {
+        background-size: 100% 78%;
+        color: var(--kw-marker-ink);
+    }
+}
+
+/* M19 · Heading rise on reading. A [data-rise] heading waits under its masks and rises line by
+   line (--l) when it is reached; words on one line leave 45ms apart (--i). */
+.kw-js [data-rise] .kw-w > i {
+    transform: translateY(112%) rotate(3deg);
+    transition: transform var(--kw-enter) var(--kw-ease-out);
+    transition-delay: calc(var(--l, 0) * var(--kw-line-step) + var(--i, 0) * 45ms);
+}
+.kw-js [data-rise].is-in .kw-w > i {
+    transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .kw-rise .kw-w > i,
+    .kw-rise .kw-mark[data-draw],
+    .kw-risen .kw-mark[data-draw] {
+        animation: none;
+    }
+    .kw-js [data-rise] .kw-w > i {
+        transform: none;
+        transition: none;
     }
 }
 .kw-js [data-enter] {
@@ -1058,8 +1106,12 @@ html[data-kw-wait] *::after {
     }
     /* Print shows the settled page: no mid-rise words, no unrevealed blocks. */
     .kw-js .kw-split-ready .kw-w > span,
+    .kw-rise .kw-w > i,
     .kw-js [data-enter] {
         animation: none;
+    }
+    .kw-js [data-rise] .kw-w > i {
+        transform: none;
     }
     .kw-js .kw-reveal {
         opacity: 1;

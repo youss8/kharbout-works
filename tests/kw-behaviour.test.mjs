@@ -13,6 +13,8 @@ import {
     sharedStart,
     shouldCaptureSelection,
     splitFigure,
+    wrapPageTitle,
+    wrapTitleWords,
 } from '../src/lib/kw/pure.ts';
 import { WAIT_ATTRIBUTE, whenShown } from '../src/lib/kw/shown.ts';
 
@@ -341,4 +343,144 @@ test('sharedStart never cuts a script whose letters join', () => {
     assert.ok(!hasJoinedScript('Copied to clipboard.'));
     assert.equal(sharedStart(copied, copied + ' 2'), 0);
     assert.equal(sharedStart('نسخ', 'نسخة'), 0);
+});
+
+/** One word as the headline rise (M3) wraps it at build: the mask, and the word that moves in it. */
+const risen = (i, word) => `<i class="kw-w"><i style="--i:${i}">${word}</i></i>`;
+const stripTags = (html) => html.replace(/<[^>]+>/g, '');
+const inMain = (h1) => `<!doctype html><html><body><main id="main">${h1}</main></body></html>`;
+
+test('wrapTitleWords wraps each word of a plain title and counts them', () => {
+    assert.deepEqual(wrapTitleWords('Ten projects'), {
+        html: `${risen(0, 'Ten')} ${risen(1, 'projects')}`,
+        words: 2,
+    });
+    assert.deepEqual(wrapTitleWords(''), { html: '', words: 0 });
+    assert.deepEqual(wrapTitleWords(' \n '), { html: ' \n ', words: 0 });
+});
+
+test('wrapTitleWords keeps the tags inside a title and numbers the words across them', () => {
+    const title = 'Ten projects and <span class="kw-mark" data-draw>the best work</span> in each';
+    const { html, words } = wrapTitleWords(title);
+    assert.equal(words, 8);
+    assert.equal(
+        html,
+        `${risen(0, 'Ten')} ${risen(1, 'projects')} ${risen(2, 'and')} ` +
+            `<span class="kw-mark" data-draw>${risen(3, 'the')} ${risen(4, 'best')} ${risen(5, 'work')}</span>` +
+            ` ${risen(6, 'in')} ${risen(7, 'each')}`,
+    );
+    assert.deepEqual(
+        [...html.matchAll(/--i:(\d+)/g)].map((m) => Number(m[1])),
+        [0, 1, 2, 3, 4, 5, 6, 7],
+    );
+});
+
+test('wrapTitleWords treats an entity as a word and leaves comments and line breaks alone', () => {
+    assert.deepEqual(wrapTitleWords('Search &amp; filter'), {
+        html: `${risen(0, 'Search')} ${risen(1, '&amp;')} ${risen(2, 'filter')}`,
+        words: 3,
+    });
+    assert.deepEqual(wrapTitleWords('One<br><!-- two words -->\n  two'), {
+        html: `${risen(0, 'One')}<br><!-- two words -->\n  ${risen(1, 'two')}`,
+        words: 2,
+    });
+});
+
+test('wrapTitleWords never changes the text of a title', () => {
+    for (const title of [
+        'Ten projects and <span class="kw-mark" data-draw>the best work</span> in each',
+        'Search &amp; filter',
+        '  Padded\n   over two lines  ',
+        'A <em>nested <strong>pair</strong></em>, with a comma.',
+        'Größe prüfen · 12 kits',
+    ]) {
+        assert.equal(stripTags(wrapTitleWords(title).html), stripTags(title));
+    }
+});
+
+test('wrapPageTitle wraps a plain title and gives it the class and its word count', () => {
+    assert.equal(
+        wrapPageTitle(inMain('<h1>Our work</h1>')),
+        inMain(`<h1 class="kw-rise" style="--n:2">${risen(0, 'Our')} ${risen(1, 'work')}</h1>`),
+    );
+});
+
+test('wrapPageTitle adds to the class and the style a title already has', () => {
+    const page = inMain(
+        '<h1 id="t" class="kw-title-xl wide" style="max-width:20ch" data-x>Search &amp; filter</h1>',
+    );
+    assert.equal(
+        wrapPageTitle(page),
+        inMain(
+            '<h1 id="t" class="kw-title-xl wide kw-rise" style="max-width:20ch;--n:3" data-x>' +
+                `${risen(0, 'Search')} ${risen(1, '&amp;')} ${risen(2, 'filter')}</h1>`,
+        ),
+    );
+    // A class without a style, and a style without a class.
+    assert.match(wrapPageTitle(inMain('<h1 class="a">One</h1>')), /<h1 class="a kw-rise" style="--n:1">/);
+    assert.match(
+        wrapPageTitle(inMain('<h1 style="color:red">One two</h1>')),
+        /<h1 style="color:red;--n:2" class="kw-rise">/,
+    );
+});
+
+test('wrapPageTitle keeps the markup inside the title and counts every word in --n', () => {
+    const inner = 'Ten projects and <span class="kw-mark" data-draw>the best work</span> in each';
+    const out = wrapPageTitle(inMain(`<h1 class="kw-display">${inner}</h1>`));
+    assert.ok(out.includes('<span class="kw-mark" data-draw>'));
+    assert.ok(out.includes('style="--n:8"'));
+    assert.equal(out.match(/class="kw-w"/g).length, 8);
+    assert.equal(stripTags(out), stripTags(inMain(`<h1>${inner}</h1>`)));
+});
+
+test('wrapPageTitle wraps only the first h1 inside main', () => {
+    const page =
+        '<body><header><h1 class="brand">Site name</h1></header>' +
+        '<main><p>Lead</p><h1>First title</h1><section><h1>Second title</h1></section></main>' +
+        '<footer><h1>Foot</h1></footer></body>';
+    const out = wrapPageTitle(page);
+    assert.ok(out.includes('<h1 class="brand">Site name</h1>'));
+    assert.ok(out.includes(`<h1 class="kw-rise" style="--n:2">${risen(0, 'First')} ${risen(1, 'title')}</h1>`));
+    assert.ok(out.includes('<h1>Second title</h1>'));
+    assert.ok(out.includes('<h1>Foot</h1>'));
+    assert.equal(out.match(/kw-rise/g).length, 1);
+});
+
+test('wrapPageTitle leaves alone a title that something else fills or splits', () => {
+    for (const h1 of [
+        '<h1 class="hm-name kw-split-ready">Youssef</h1>',
+        '<h1 x-text="title">Loading</h1>',
+        '<h1 class="a" x-html="title">Loading</h1>',
+        '<h1 wire:model="title">Live title</h1>',
+        '<h1 class="a" wire:key="t">Live title</h1>',
+        '<h1 data-no-rise>Still title</h1>',
+        '<h1 class="kw-rise" style="--n:1">Done</h1>',
+        '<h1></h1>',
+        '<h1>  \n </h1>',
+        '<h1><span class="icon"></span></h1>',
+    ]) {
+        assert.equal(wrapPageTitle(inMain(h1)), inMain(h1), h1);
+    }
+});
+
+test('wrapPageTitle returns a page without main or without an h1 as it came', () => {
+    for (const page of [
+        '',
+        '<html><body><h1>No main here</h1></body></html>',
+        inMain('<h2>No title here</h2><p>Only text.</p>'),
+        '<body><h1>Before</h1><main><p>Nothing after</p></main></body>',
+    ]) {
+        assert.equal(wrapPageTitle(page), page);
+    }
+});
+
+test('wrapPageTitle wraps a title once, however often it runs', () => {
+    for (const h1 of [
+        '<h1>Our work</h1>',
+        '<h1 id="t" class="kw-title-xl" style="max-width:20ch">Ten <span class="kw-mark" data-draw>best</span> kits</h1>',
+    ]) {
+        const once = wrapPageTitle(inMain(h1));
+        assert.notEqual(once, inMain(h1));
+        assert.equal(wrapPageTitle(once), once);
+    }
 });

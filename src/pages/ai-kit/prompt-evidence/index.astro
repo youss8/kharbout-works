@@ -135,7 +135,9 @@ const difference = (value: number) =>
             aria-labelledby="results-heading"
             style="--space: var(--kw-s4)"
         >
-            <h2 id="results-heading">Recorded results</h2>
+            <h2 id="results-heading" data-rise>
+                Recorded results
+            </h2>
             <div class="kw-scroll" tabindex="0" role="region" aria-label="Benchmark scores">
                 <table class="kw-table">
                     <thead>
@@ -232,7 +234,9 @@ const difference = (value: number) =>
             aria-labelledby="examples-heading"
             style="--space: var(--kw-s5)"
         >
-            <h2 id="examples-heading">Compare the prompts</h2>
+            <h2 id="examples-heading" data-rise>
+                Compare the prompts
+            </h2>
             {runs.map(({ assistant, model, locale, language, id, examples }) => (
                 <section class="kw-run" id={id} aria-labelledby={`${id}-heading`}>
                     <header class="kw-run__head">

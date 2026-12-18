@@ -4,7 +4,6 @@
  * Each part does nothing on pages that do not carry its markup.
  */
 
-import { isLivewireOwned } from './motion';
 import { fitFontSize } from './pure';
 
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
@@ -31,43 +30,6 @@ function initName(doc: Document): void {
     fit();
     void doc.fonts?.ready.then(fit);
     addEventListener('resize', fit, { passive: true });
-}
-
-/** Headings marked [data-rise] are split into words, which rise when the heading is reached. */
-function initRise(doc: Document, reduce: boolean): void {
-    const heads = [...doc.querySelectorAll<HTMLElement>('[data-rise]')].filter(
-        (el) => !isLivewireOwned(el),
-    );
-    for (const el of heads) {
-        const words = (el.textContent ?? '').trim().split(/\s+/);
-        el.setAttribute('aria-label', words.join(' '));
-        el.textContent = '';
-        words.forEach((text, i) => {
-            const word = doc.createElement('span');
-            word.className = 'kw-w';
-            word.setAttribute('aria-hidden', 'true');
-            const inner = doc.createElement('span');
-            inner.textContent = text;
-            inner.style.setProperty('--i', String(i));
-            word.append(inner);
-            el.append(word, i < words.length - 1 ? ' ' : '');
-        });
-    }
-    if (reduce || !('IntersectionObserver' in window)) {
-        heads.forEach((el) => el.classList.add('is-in'));
-        return;
-    }
-    const seen: IntersectionObserver = new IntersectionObserver(
-        (entries) => {
-            for (const entry of entries) {
-                if (!entry.isIntersecting) continue;
-                entry.target.classList.add('is-in');
-                seen.unobserve(entry.target);
-            }
-        },
-        { rootMargin: '0px 0px -12% 0px' },
-    );
-    heads.forEach((el) => seen.observe(el));
 }
 
 /** The compare slider: a range input moves the divider between the legacy and modern panes. */
@@ -256,7 +218,6 @@ function initTabs(doc: Document, reduce: boolean): void {
 export function initHome(doc: Document): void {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     initName(doc);
-    initRise(doc, reduce);
     initCompare(doc, reduce);
     initSequences(doc);
     initTabs(doc, reduce);

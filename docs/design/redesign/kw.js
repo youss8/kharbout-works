@@ -329,6 +329,61 @@
     });
   }
 
+  /* M19 · Heading rise on reading: a [data-rise] heading waits under its masks and rises line by line
+     when it is reached, then is plain text again. The site's helper (src/lib/kw/rise.ts) also leaves
+     alone a heading that is already being read, and starts the footer line as the page lifts off it. */
+  const riseMask = (el) => {
+    if (el.querySelector('.kw-w')) return false;
+    el.classList.remove('is-in');
+    const walk = (node) => [...node.childNodes].forEach((n) => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(part); return; }
+          const mask = document.createElement('i');
+          mask.className = 'kw-w';
+          const word = document.createElement('i');
+          word.textContent = part;
+          mask.append(word);
+          frag.append(mask);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && !n.matches('[data-pop], [data-swap], [data-count]')) walk(n);
+    });
+    walk(el);
+    return true;
+  };
+  const riseGo = (el) => {
+    let line = -1, top = NaN, place = 0;
+    el.querySelectorAll('.kw-w > i').forEach((word) => {
+      const box = word.parentElement.getBoundingClientRect();
+      if (!(Math.abs(box.top - top) <= box.height / 2)) { line++; top = box.top; place = 0; }
+      word.style.setProperty('--l', line);
+      word.style.setProperty('--i', place++);
+    });
+    el.classList.add('is-in');
+    Promise.allSettled(el.getAnimations({ subtree: true }).map((a) => a.finished)).then(() => {
+      el.querySelectorAll('.kw-w').forEach((mask) => mask.replaceWith(...mask.firstChild.childNodes));
+      el.normalize();
+    });
+  };
+  const rising = [...document.querySelectorAll('[data-rise]')];
+  if (reduce || !('IntersectionObserver' in window)) rising.forEach((el) => el.classList.add('is-in'));
+  else {
+    const rio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      rio.unobserve(en.target);
+      riseGo(en.target);
+    }), { rootMargin: '0px 0px -12% 0px' });
+    rising.forEach((el) => { if (riseMask(el)) rio.observe(el); });
+    document.querySelectorAll('[data-rise-play]').forEach((btn) => btn.addEventListener('click', () => rising.forEach((el) => {
+      if (!riseMask(el)) return;
+      void el.offsetWidth;
+      riseGo(el);
+    })));
+  }
+
   /* Page header details follow the headline in. */
   document.querySelectorAll('main .kw-pagehead > :not(h1)').forEach((el, i) => {
     if (el.hasAttribute('data-enter')) return;

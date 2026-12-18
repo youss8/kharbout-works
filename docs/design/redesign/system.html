@@ -447,6 +447,12 @@
             </div>
             <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-motion-play>Play the durations</button><span class="kw-small kw-mono">cubic-bezier(0.2, 0.8, 0.2, 1)</span></div>
           </div>
+          <h3>Heading rise on reading (M19)</h3>
+          <p class="kw-rule">A heading that opens a section waits under its masks and rises line by line when it is reached: each line starts 120ms after the line above, the words on one line 45ms apart, and each word travels its own height. The lines are measured as it starts, so it follows the wrap at any width, and when it lands it is plain text again. Use <code>data-rise</code> on a section heading set at 40px or more that nothing else moves. Never on a card title, a paragraph, a skill guide, the CV, or inside a tool, and never on a heading the reader can already see.</p>
+          <div class="kw-well">
+            <p data-rise style="max-inline-size: 11ch; font: 700 var(--kw-text-3xl) / 1 var(--kw-font-display); font-variation-settings: 'wdth' 88; letter-spacing: -0.03em; color: var(--kw-ink)">Two reviewers. One approval.</p>
+            <div class="kw-cluster"><button class="kw-btn kw-btn--secondary kw-btn--sm" type="button" data-rise-play>Raise the heading again</button><span class="kw-small kw-mono">data-rise, --kw-line-step, --kw-enter</span></div>
+          </div>
           <h3>Number pop-in (M30)</h3>
           <p class="kw-rule">A counted figure is set down digit by digit: each digit grows from its foot, passes full size once and settles, 80ms after the one before. The number shown is the true one from its first digit. Use <code>data-pop</code> for a figure, <code>data-pop="lg"</code> at poster size. Ink only, and never in a table, a tool or running text.</p>
           <div class="kw-well">

@@ -119,7 +119,9 @@ const contribution: [string, string[]][] = [
                 <slot name="workflows" />
 
                 <section id="scope" class="kw-stack" aria-labelledby="contribution-heading">
-                    <h2 id="contribution-heading">What I designed and built</h2>
+                    <h2 id="contribution-heading" data-rise>
+                        What I designed and built
+                    </h2>
                     <div class="cs-made">
                         {contribution.map(([heading, items], index) => (
                             <section
@@ -148,7 +150,9 @@ const contribution: [string, string[]][] = [
                     style="--space: var(--kw-s5)"
                     aria-labelledby="decisions-heading"
                 >
-                    <h2 id="decisions-heading">Design decisions</h2>
+                    <h2 id="decisions-heading" data-rise>
+                        Design decisions
+                    </h2>
                     <div class="kw-cards" style="--min: 15rem">
                         {presentation.decisions.map((decision) => (
                             <section class="kw-card decision">
@@ -190,7 +194,9 @@ const contribution: [string, string[]][] = [
                     >
                         <div class="kw-stack" style="--space: var(--kw-s2)">
                             <p class="kw-eyebrow">Team maintenance</p>
-                            <h2 id="maintenance-heading">{maintenance.title}</h2>
+                            <h2 id="maintenance-heading" data-rise>
+                                {maintenance.title}
+                            </h2>
                         </div>
                         <dl class="kw-case__facts">
                             <div>
@@ -225,7 +231,9 @@ const contribution: [string, string[]][] = [
                     style="--space: var(--kw-s5)"
                     aria-labelledby="outcomes-heading"
                 >
-                    <h2 id="outcomes-heading">Outcomes</h2>
+                    <h2 id="outcomes-heading" data-rise>
+                        Outcomes
+                    </h2>
                     <p class="kw-outcome">{data.realWorldScale}</p>
                     <ul role="list" class="kw-cards kw-case__results" style="--min: 15rem">
                         {presentation.decisions.map((decision) => (
@@ -251,7 +259,9 @@ const contribution: [string, string[]][] = [
                     class="kw-stack"
                     aria-labelledby="technical-heading"
                 >
-                    <h2 id="technical-heading">Technical reference</h2>
+                    <h2 id="technical-heading" data-rise>
+                        Technical reference
+                    </h2>
                     <p class="kw-small">
                         <strong>Contribution scope</strong> {data.ownershipPercent} ·{' '}
                         {data.teamSize}

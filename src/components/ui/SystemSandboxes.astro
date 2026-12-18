@@ -32,13 +32,17 @@ const demoCodes = [
 >
     {featured ? (
         <div class="kw-stack" style="--space: var(--kw-s2)">
-            <h2 id="sandboxes-h">Try the workflows</h2>
+            <h2 id="sandboxes-h" data-rise>
+                Try the workflows
+            </h2>
             <p class="kw-muted">
                 These demos use sample data. <Evidence kind="synthetic">Synthetic data</Evidence>
             </p>
         </div>
     ) : (
-        <h2 id="sandboxes-h">Live sandboxes</h2>
+        <h2 id="sandboxes-h" data-rise>
+            Live sandboxes
+        </h2>
     )}
     {demoIds.map((id, i) => {
         const next = demoIds[i + 1];

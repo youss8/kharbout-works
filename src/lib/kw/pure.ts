@@ -156,3 +156,44 @@ export function sharedStart(from: string, to: string): number {
     // Counted in UTF-16 units, so the caller can slice both labels with it.
     return a.slice(0, n).join('').length;
 }
+
+/** An h1 that something else fills or splits is left as the page wrote it. */
+const TITLE_LEFT_ALONE =
+    /\bkw-split-ready\b|\bkw-rise\b|\bdata-no-rise\b|\sx-(?:text|html)=|\swire:/;
+
+/**
+ * M3 at build time: wrap each word of the page title in a mask (`i.kw-w > i`, numbered by --i), so
+ * the headline rise is plain CSS and starts with the first paint. Tags inside the title, such as
+ * the highlighter mark, are kept. Returns the wrapped markup and the number of words.
+ */
+export function wrapTitleWords(inner: string): { html: string; words: number } {
+    let words = 0;
+    const html = inner.replace(
+        /(<!--[\s\S]*?-->|<[^>]+>)|([^<\s]+)/g,
+        (all, tag: string, word: string) =>
+            tag ? tag : `<i class="kw-w"><i style="--i:${words++}">${word}</i></i>`,
+    );
+    return { html, words };
+}
+
+/**
+ * Wrap the first h1 inside <main> of a rendered page (see wrapTitleWords). The h1 gains the class
+ * `kw-rise` and `--n`, its number of words, which times the highlighter stroke after them.
+ */
+export function wrapPageTitle(page: string): string {
+    return page.replace(
+        /(<main\b[\s\S]*?<h1\b)([^>]*)>([\s\S]*?)<\/h1>/,
+        (all, before: string, attrs: string, inner: string) => {
+            if (TITLE_LEFT_ALONE.test(attrs)) return all;
+            const { html, words } = wrapTitleWords(inner);
+            if (!words) return all;
+            let next = /\sclass="/.test(attrs)
+                ? attrs.replace(/\sclass="([^"]*)"/, ' class="$1 kw-rise"')
+                : attrs + ' class="kw-rise"';
+            next = /\sstyle="/.test(next)
+                ? next.replace(/\sstyle="([^"]*)"/, ` style="$1;--n:${words}"`)
+                : next + ` style="--n:${words}"`;
+            return `${before}${next}>${html}</h1>`;
+        },
+    );
+}
