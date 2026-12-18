@@ -274,9 +274,12 @@ test('a prerendered page holds its headline rise until it is shown', async ({ ba
     const before = await tab.evaluateWaiting(STATE);
     expect(before.prerendering).toBe(true);
     expect(before.waitMark).toBe(true);
-    // No script has started: nothing is split, observed or timed while the page is out of sight.
+    // No script has started: nothing is observed or timed while the page is out of sight.
     expect(before.started).toBe(false);
-    expect(before.splitWords).toBe(0);
+    // The title's words are wrapped when the page is built (M3), so its rise already exists as a
+    // CSS animation. It must be one of the animations held below, not one that has moved.
+    expect(before.splitWords).toBeGreaterThan(0);
+    expect(before.rise.length).toBe(before.splitWords);
     // Every CSS animation that already exists is held on its first frame.
     expect(before.running).toBe(0);
     expect(before.moved).toBe(0);

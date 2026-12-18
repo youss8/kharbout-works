@@ -679,16 +679,6 @@ html:not(.kw-js) .kw-thesis--band .kw-thesis__w.is-key {
     color: color-mix(in srgb, var(--kw-on-action) 78%, var(--kw-action));
 }
 
-/* ---------- Headings that rise word by word as they are reached ---------- */
-.kw-js [data-rise] .kw-w > span {
-    transform: translateY(112%) rotate(3deg);
-    transition: transform var(--kw-enter) var(--kw-ease-out);
-    transition-delay: calc(var(--i, 0) * 55ms);
-}
-.kw-js [data-rise].is-in .kw-w > span {
-    transform: none;
-}
-
 /* ---------- Playbook: six practices as rows that open one at a time ---------- */
 .kw-playbook {
     border-block-start: 1px solid var(--kw-line-strong);
@@ -1030,14 +1020,10 @@ html.kw-theming::view-transition-new(root) {
     .kw-js .kw-stage__panel .kw-fig__row > * {
         animation: none;
     }
-    .kw-js [data-rise] .kw-w > span,
     .kw-js .kw-play__body,
     .kw-js .kw-play__inner,
     .kw-pick,
     .kw-pick > * {
         transition: none;
-    }
-    .kw-js [data-rise] .kw-w > span {
-        transform: none;
     }
 }

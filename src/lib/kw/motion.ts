@@ -1,4 +1,5 @@
 import { parseLineRanges } from './pure';
+import { initRise, initTitleRise } from './rise';
 
 /**
  * True when Livewire renders this element and nothing between it and the component root opts out.
@@ -64,54 +65,14 @@ function initTitleMorph(doc: Document, main: Element | null) {
     return { title, morphing };
 }
 
-/** M3: wrap words so the headline can rise, keeping inline elements such as .kw-mark. */
-function splitHeadlines(doc: Document, title: HTMLElement | null, morphing: boolean): void {
-    const candidates = new Set<HTMLElement>(doc.querySelectorAll<HTMLElement>('[data-split]'));
-    if (title) candidates.add(title);
-    for (const el of candidates) {
-        // A headline that arrives already split (the home name) keeps its own word spans.
-        if (el.classList.contains('kw-split-ready')) continue;
-        if ((morphing && el === title) || isLivewireOwned(el)) continue;
-        let i = 0;
-        const walk = (node: Node) => {
-            for (const child of [...node.childNodes]) {
-                if (child.nodeType === Node.TEXT_NODE) {
-                    const frag = doc.createDocumentFragment();
-                    for (const part of (child.textContent ?? '').split(/(\s+)/)) {
-                        if (!part) continue;
-                        if (/^\s+$/.test(part)) {
-                            frag.append(part);
-                            continue;
-                        }
-                        const word = doc.createElement('span');
-                        word.className = 'kw-w';
-                        const inner = doc.createElement('span');
-                        inner.textContent = part;
-                        inner.style.setProperty('--i', String(i++));
-                        word.append(inner);
-                        frag.append(word);
-                    }
-                    child.parentNode?.replaceChild(frag, child);
-                } else if (child.nodeType === Node.ELEMENT_NODE) {
-                    walk(child);
-                }
-            }
-        };
-        walk(el);
-        el.classList.add('kw-split-ready');
-        el.querySelectorAll<HTMLElement>('.kw-mark[data-draw]').forEach((m) => {
-            m.dataset.delay = String(i * 55 + 700);
-        });
-    }
-}
-
 /**
  * The highlighter draws a `.kw-mark[data-draw]` once it is in view. components.css holds the mark
- * undrawn under html.kw-js until `data-draw="on"`; a split headline sets `data-delay` so the mark
- * waits for its words to rise.
+ * undrawn under html.kw-js until `data-draw="on"`.
  */
 function initMarks(doc: Document, reduce: boolean): void {
-    const marks = [...doc.querySelectorAll<HTMLElement>('.kw-mark[data-draw]')];
+    const all = [...doc.querySelectorAll<HTMLElement>('.kw-mark[data-draw]')];
+    // A mark in a rising title is drawn by CSS after its words (kw-mark-in), with or without scripts.
+    const marks = reduce ? all : all.filter((mark) => !mark.closest('.kw-rise, .kw-risen'));
     if (reduce || !('IntersectionObserver' in window)) {
         marks.forEach((mark) => (mark.dataset.draw = 'on'));
         return;
@@ -149,11 +110,30 @@ function countUp(el: HTMLElement, reduce: boolean): void {
 
 /** M4 reveal on reading and M10 count-up. */
 function initReveal(doc: Document, reduce: boolean): void {
-    const targets = [...doc.querySelectorAll<HTMLElement>(REVEAL)].filter(
+    const blocks = [...doc.querySelectorAll<HTMLElement>(REVEAL)].filter(
         (el) => !el.closest(REVEAL_EXCLUDE) && !el.parentElement?.closest('.kw-reveal'),
     );
+    // A section head whose heading rises (M19) is not faded as one block: the heading arrives at
+    // full ink through its masks, and everything beside it keeps the fade.
+    const beside = new Map<HTMLElement, number>();
+    const targets = blocks.flatMap((el) => {
+        const head = el.matches('.kw-sechead')
+            ? el.querySelector<HTMLElement>('[data-rise]')
+            : null;
+        if (!head || reduce) return [el];
+        const parts: HTMLElement[] = [];
+        for (let node: Element = head; node !== el && node.parentElement; node = node.parentElement)
+            for (const sibling of node.parentElement.children)
+                if (sibling !== node) parts.push(sibling as HTMLElement);
+        parts.forEach((part, i) => beside.set(part, i + 1));
+        return parts;
+    });
     for (const el of targets) {
         el.classList.add('kw-reveal');
+        if (beside.has(el)) {
+            el.style.setProperty('--i', String(beside.get(el)));
+            continue;
+        }
         const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.matches(REVEAL));
         if (siblings.length > 1) el.style.setProperty('--i', String(siblings.indexOf(el) % 6));
     }
@@ -346,7 +326,7 @@ export function initMotion(doc: Document): void {
     doc.body.classList.add('kw-curtain');
 
     const { title, morphing } = initTitleMorph(doc, main);
-    if (!reduce) splitHeadlines(doc, title, morphing);
+    initTitleRise(doc, title, { reduce, morphing, owned: isLivewireOwned });
     initMarks(doc, reduce);
 
     // Page header details follow the headline in.
@@ -357,6 +337,7 @@ export function initMotion(doc: Document): void {
     });
 
     initReveal(doc, reduce);
+    initRise(doc, reduce, isLivewireOwned);
     initScroll(doc, reduce);
     initStories(doc, reduce);
 }

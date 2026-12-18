@@ -7,6 +7,11 @@
              through whenShown (src/lib/kw/shown.ts). It is lifted here too, so a page whose script fails
              to load is never left frozen. First in <head>: it must be set before anything is styled. --}}
         <script>
+            // A title that will morph from a card (M2) is not raised as well (kw/motion.css).
+            try {
+                if (sessionStorage.getItem('kw-morph') === '1')
+                    document.documentElement.setAttribute('data-kw-morph', '');
+            } catch {}
             if (document.prerendering) {
                 document.documentElement.setAttribute('data-kw-wait', '');
                 document.addEventListener(

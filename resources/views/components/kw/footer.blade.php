@@ -1,7 +1,7 @@
 {{--
     The Blueprint footer: a question and the email, two short link groups beside them, the brand
     line and the fitted name.
-    The question is a [data-rise] heading that src/lib/kw/home.ts splits into words; the footer sits
+    The question is a [data-rise] heading that src/lib/kw/rise.ts raises line by line; the footer sits
     in the layout, outside every Livewire component, so nothing morphs it.
     src/components/kw/Footer.astro renders the same markup for the static pages, and
     tests/Tall/application.spec.mjs compares the two. src/lib/kw/fit.ts sizes .kw-footer__name.

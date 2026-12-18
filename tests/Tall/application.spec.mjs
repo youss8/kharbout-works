@@ -57,8 +57,8 @@ test('the homepage is served by Livewire and the film builds on it', async ({
 
     // Nothing on the page is live any more.
     await expect(page.locator('main [wire\\:click]')).toHaveCount(0);
-    await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAttribute(
-        'aria-label',
+    // The footer line carries its own text: no aria-label stands in for it (M19).
+    await expect(page.locator('.kw-footer h2[data-rise]')).toHaveAccessibleName(
         'Have a system that needs a future?',
     );
     expect(errors).toEqual([]);

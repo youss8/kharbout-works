@@ -200,18 +200,20 @@ test('the header carries four links, the theme switch and Contact, and nothing e
 test('the footer asks its question, offers the email and two short link groups', async ({ page }) => {
     await page.goto('/');
     const footer = page.locator('.kw-footer');
-    // The question is split into rising words and keeps its accessible name.
+    // The question rises once the page has lifted off it (M19), and is plain text again after.
     const question = footer.getByRole('heading', { level: 2 });
     await expect(question).toHaveCount(1);
     await expect(question).toHaveAccessibleName('Have a system that needs a future?');
     await expect(question).toHaveAttribute('data-rise', '');
-    await expect(question.locator('.kw-w')).toHaveCount(7);
-    for (const word of await question.locator('.kw-w').all()) {
-        await expect(word).toHaveAttribute('aria-hidden', 'true');
-    }
-    await question.scrollIntoViewIfNeeded();
+    await page.evaluate(() =>
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }),
+    );
     await expect(question).toContainClass('is-in');
     await expect(question).toBeVisible();
+    await expect(question.locator('.kw-w')).toHaveCount(0, { timeout: 4000 });
+    await expect
+        .poll(() => question.evaluate((el) => el.textContent.trim()), { timeout: 4000 })
+        .toBe('Have a system that needs a future?');
     await expect(footer.locator('.kw-eyebrow')).toHaveCount(0);
 
     const email = footer.locator('.kw-footer__email');
