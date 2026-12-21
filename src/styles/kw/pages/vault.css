@@ -150,6 +150,7 @@ vault-code-tabs [data-source][data-loading]::before {
     color: var(--kw-ink-2);
 }
 .kw-preview__engine .kw-select {
+    --kw-select-h: 36px;
     inline-size: auto;
     min-block-size: 36px;
     padding-block: var(--kw-s1);

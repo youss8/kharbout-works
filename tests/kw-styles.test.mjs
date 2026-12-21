@@ -43,7 +43,7 @@ test('kw stylesheets define the shared component and motion selectors', () => {
         '.kw-btn--primary', '.kw-card', '.kw-casefile', '.kw-screen', '.kw-brief', '.kw-thesis__w',
         '.kw-story__step', '.kw-journey__track', '.kw-dock', '.kw-notes', '.kw-progress',
         '::view-transition-new(root)', '.kw-header__bar', '.kw-brand__mark', '.kw-nav', '.kw-themeswitch',
-        '.kw-menu-btn', '.kw-drawer', '.kw-mobile-nav', '.kw-footer__rows', '.kw-footer__base',
+        '.kw-menu-btn', '.kw-fold', '.kw-mobile-nav', '.kw-footer__rows', '.kw-footer__base',
         '.kw-intro', '.kw-compare', '.kw-stage__panel', '.kw-craft__body', '.kw-fig', '.kw-play__head', '.kw-pick',
     ]) {
         assert.ok(all.includes(selector), `missing ${selector}`);

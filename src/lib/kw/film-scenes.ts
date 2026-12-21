@@ -58,7 +58,7 @@ export async function playFilm(doc: Document, root: HTMLElement): Promise<void> 
 
     const lenis = new Lenis({
         lerp: 0.09,
-        // Dialogs (the command palette, the mobile drawer) keep their own native scrolling.
+        // Dialogs (the command palette) keep their own native scrolling.
         prevent: (node) => Boolean(node.closest('dialog, [data-lenis-prevent]')),
     });
     lenis.on('scroll', ScrollTrigger.update);

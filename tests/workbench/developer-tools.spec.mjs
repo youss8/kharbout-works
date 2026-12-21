@@ -112,7 +112,7 @@ test('SQL computes the original and corrected totals on a narrow page and export
 test('developer tools are discoverable from the directory and command search', async ({ page }) => {
     await page.setViewportSize({ width: 781, height: 820 });
     await page.goto('/developer/');
-    await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Navigation', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(781);
     await expect(page.locator('.kw-pagehead h1')).toHaveText('Developer tools');
     const tools = page.getByRole('navigation', { name: 'Open a developer tool' });
