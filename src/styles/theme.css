@@ -122,6 +122,8 @@
     --kw-swap-out: 200ms;
     /* M34 clear dissolve: how long one letter of a cleared field takes to leave. */
     --kw-dissolve: 280ms;
+    /* M35 fold-out: how long a menu's outline takes to open from its control. */
+    --kw-fold: 420ms;
     --kw-line-step: 120ms;
 
     --motion-duration: 220ms;

@@ -75,7 +75,7 @@
   --kw-pop: 720ms;
   --kw-spring: linear(0, 0.281, 0.709, 0.983, 1.079, 1.072, 1.036, 1.008, 0.995, 0.993, 1);
   --kw-spring-soft: linear(0, 0.257, 0.624, 0.863, 0.975, 1.011, 1.015, 1.009, 1.004, 1.001, 1);
-  --kw-swap: 300ms; --kw-swap-out: 200ms; --kw-dissolve: 280ms;
+  --kw-swap: 300ms; --kw-swap-out: 200ms; --kw-dissolve: 280ms; --kw-fold: 420ms;
 }
 
 [data-theme="dark"] {
@@ -267,17 +267,6 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
 .kw-search:hover { border-color: var(--kw-line-strong); color: var(--kw-ink); }
 .kw-search__label, .kw-search kbd { display: none; }
 .kw-menu-btn { display: inline-grid; }
-.kw-mobile-nav { border-block-start: 1px solid var(--kw-line); padding-block: var(--kw-s4) var(--kw-s5); }
-.kw-mobile-nav[hidden] { display: none; }
-.kw-mobile-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--kw-s1); }
-.kw-mobile-nav a { display: flex; justify-content: space-between; min-height: 52px; align-items: center; padding-inline: var(--kw-s3); text-decoration: none; font: 700 var(--kw-text-xl)/1 var(--kw-font-display); font-variation-settings: "wdth" 88; border-radius: var(--kw-r-md); }
-.kw-mobile-nav a[aria-current='page'] {
-    background: var(--kw-sunken);
-    box-shadow: inset 4px 0 0 var(--kw-signal-strong);
-}
-.kw-mobile-nav a[aria-current='page']:dir(rtl) {
-    box-shadow: inset -4px 0 0 var(--kw-signal-strong);
-}
 @media (min-width: 640px) {
   .kw-brand__name { display: inline; }
   .kw-search__label, .kw-search kbd { display: inline; }
@@ -285,7 +274,6 @@ kbd { border: 1px solid var(--kw-line-strong); border-bottom-width: 2px; border-
 @media (min-width: 1024px) {
   .kw-nav { display: block; }
   .kw-header .kw-menu-btn { display: none; }
-  .kw-mobile-nav { display: none !important; }
 }
 
 /* ---------- 7. Buttons ---------- */
@@ -727,6 +715,41 @@ i.kw-swap__in { font-style: normal; }
 .kw-iconswap + [data-label] { display: inline-block; text-align: start; }
 @media (prefers-reduced-motion: reduce) { .kw-iconswap > *, .kw-iconswap:not([data-icon='b']) > :last-child, .kw-iconswap[data-icon='b'] > :first-child { transition: none; } }
 
+/* M35 · Fold-out: a control that holds a short list opens into it. The panel stands at full size, clipped to the control's box, and the clip opens to its edges; it ends outside the panel so the shadow shows once it is open. Only clip-path, opacity and transform move. Production: src/styles/kw/shell.css (navigation) and components.css (select). */
+.kw-header__bar { --kw-bar-h: 64px; }
+.kw-header__bar:has(> .kw-fold) { position: relative; isolation: isolate; }
+.kw-header__bar:has(> .kw-fold) > :not(.kw-fold) { position: relative; z-index: 1; }
+.kw-fold { --kw-fold-t: calc((var(--kw-bar-h) - 44px) / 2); --kw-fold-near: calc(var(--kw-s3) + 1px); --kw-fold-far: calc(100% - var(--kw-s3) - 45px); position: absolute; z-index: 0; inset-block-start: -1px; inset-inline-end: -1px; inline-size: min(100% + 2px, 22rem); padding-block-start: calc(var(--kw-bar-h) - 1px); border: 1px solid var(--kw-line); border-radius: calc(var(--kw-bar-h) / 2); background: var(--kw-surface); box-shadow: var(--kw-shadow-2); clip-path: inset(var(--kw-fold-t) var(--kw-fold-near) calc(100% - var(--kw-fold-t) - 44px) var(--kw-fold-far) round 22px); visibility: hidden; transition: clip-path var(--kw-base) cubic-bezier(0.4, 0, 1, 1), visibility 0s var(--kw-base); }
+.kw-fold:dir(rtl) { clip-path: inset(var(--kw-fold-t) var(--kw-fold-far) calc(100% - var(--kw-fold-t) - 44px) var(--kw-fold-near) round 22px); }
+[data-nav-open] .kw-fold { clip-path: inset(-5rem round calc(var(--kw-bar-h) / 2)); visibility: visible; transition: clip-path var(--kw-fold) var(--kw-ease-out), visibility 0s; }
+[data-nav-open] .kw-menu-btn { background: var(--kw-sunken); }
+.kw-mobile-nav { padding: var(--kw-s2) var(--kw-s3) var(--kw-s4); border-block-start: 1px solid var(--kw-line); }
+.kw-mobile-nav ul { display: grid; gap: var(--kw-s1); margin: 0; padding: 0; list-style: none; }
+.kw-mobile-nav li:nth-child(2) { --i: 1; } .kw-mobile-nav li:nth-child(3) { --i: 2; } .kw-mobile-nav li:nth-child(4) { --i: 3; } .kw-mobile-nav li:nth-child(n + 5) { --i: 4; }
+.kw-mobile-nav a { display: flex; align-items: center; justify-content: space-between; gap: var(--kw-s3); min-block-size: 52px; padding-inline: var(--kw-s4); border-radius: var(--kw-r-pill); color: inherit; font: 700 var(--kw-text-xl)/1 var(--kw-font-display); font-variation-settings: "wdth" 88; text-decoration: none; opacity: 0; transform: translateY(var(--kw-s3)); transition: opacity var(--kw-fast) linear, transform var(--kw-fast) linear, background-color var(--kw-fast) var(--kw-ease); }
+[data-nav-open] .kw-mobile-nav a { opacity: 1; transform: none; transition: opacity 260ms linear calc(110ms + var(--i, 0) * 45ms), transform var(--kw-fold) var(--kw-ease-out) calc(110ms + var(--i, 0) * 45ms), background-color var(--kw-fast) var(--kw-ease); }
+.kw-mobile-nav a:hover { background: var(--kw-sunken); }
+.kw-mobile-nav a[aria-current='page'] { background: var(--kw-sunken); box-shadow: inset 4px 0 0 var(--kw-signal-strong); }
+.kw-mobile-nav a[aria-current='page']:dir(rtl) { box-shadow: inset -4px 0 0 var(--kw-signal-strong); }
+@media (prefers-reduced-motion: reduce) { .kw-fold, [data-nav-open] .kw-fold, .kw-mobile-nav a, [data-nav-open] .kw-mobile-nav a { transition: none; } }
+/* M35 on a select: where the browser can style a select's list and the pointer is fine, the field opens into its own list. Never inside a tool, a demo or a Lab prototype. */
+.kw-select { --kw-select-h: 44px; }
+@supports (appearance: base-select) { @media (hover: hover) and (pointer: fine) {
+  .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *), .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *)::picker(select) { appearance: base-select; }
+  .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *) { display: flex; align-items: center; justify-content: space-between; gap: var(--kw-s2); cursor: pointer; }
+  .kw-select::picker-icon { content: ""; flex: none; inline-size: 9px; block-size: 9px; border: solid var(--kw-ink-2); border-width: 0 1.75px 1.75px 0; transform: translateY(-2px) rotate(45deg); }
+  .kw-select::picker(select) { inset: auto; position-area: block-end span-inline-end; position-try-fallbacks: none; box-sizing: border-box; min-inline-size: calc(anchor-size(width) + 2px + 2 * var(--kw-s1)); min-block-size: calc(3 * var(--kw-select-h)); max-block-size: min(22rem, 100% + var(--kw-select-h) - var(--kw-s2)); margin: 0; margin-block-start: calc(-1 * var(--kw-select-h) - 1px - var(--kw-s1)); margin-inline-start: calc(-1px - var(--kw-s1)); padding: var(--kw-s1); overflow-y: auto; scrollbar-width: thin; border: 1px solid var(--kw-ink); border-radius: var(--kw-r-md); background: var(--kw-surface); color: var(--kw-ink); box-shadow: var(--kw-shadow-2); clip-path: inset(var(--kw-s1) var(--kw-s1) calc(100% - var(--kw-select-h) - 2px - var(--kw-s1)) round var(--kw-r-sm)); transition: clip-path var(--kw-fold) var(--kw-ease-out), overlay var(--kw-fold) allow-discrete, display var(--kw-fold) allow-discrete; }
+  .kw-select:open::picker(select) { clip-path: inset(-5rem round var(--kw-r-md)); }
+  @starting-style { .kw-select:open::picker(select) { clip-path: inset(var(--kw-s1) var(--kw-s1) calc(100% - var(--kw-select-h) - 2px - var(--kw-s1)) round var(--kw-r-sm)); } }
+  .kw-select option { display: flex; align-items: center; gap: var(--kw-s3); min-block-size: var(--kw-select-h); padding: 0 var(--kw-s3); border-radius: var(--kw-r-sm); color: var(--kw-ink); cursor: pointer; }
+  .kw-select option:hover { background: var(--kw-sunken); }
+  .kw-select option:focus-visible { outline: 2px solid var(--kw-ink); outline-offset: -2px; }
+  .kw-select option:checked { background: var(--kw-sunken); box-shadow: inset 3px 0 0 var(--kw-signal-strong); font-weight: 700; }
+  .kw-select option:checked:dir(rtl) { box-shadow: inset -3px 0 0 var(--kw-signal-strong); }
+  .kw-select option::checkmark { content: ""; order: 2; flex: none; inline-size: 6px; block-size: 11px; margin-inline-start: auto; border: solid var(--kw-ink); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+  @media (prefers-reduced-motion: reduce) { .kw-select::picker(select) { transition: none; } }
+} }
+@media (min-width: 1024px) { .kw-header .kw-fold { display: none; } }
 /* M34 · Clear dissolve: a field that holds one short query carries one clear button at its end. Pressed, the field is empty at once; a copy of its text stays on it and leaves letter by letter, the last one first, towards the button. */
 .kw-clearable { --kw-clear-w: 44px; position: relative; display: block; min-inline-size: 0; }
 .kw-clearable[data-ready] > input { padding-inline-end: var(--kw-clear-w); }

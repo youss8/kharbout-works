@@ -112,25 +112,33 @@ test('the theme sweep opens from the rim of the switch', async ({ page }) => {
 test.describe('on a phone', () => {
     test.use({ viewport: { width: 390, height: 844 } });
 
-    test('the close button stands on the menu button and takes over its mark', async ({ page }) => {
+    test('the menu button stays on its spot and shows the close mark while the navigation is open', async ({
+        page,
+    }) => {
         await page.goto('/approach/');
         const open = page.locator('[data-menu-open]');
-        const close = page.locator('[data-menu-close]');
+        const fold = page.locator('#mobile-nav');
         const spot = await box(open);
         expect(await shown(open.locator('.kw-iconswap'))).toEqual(['1', '0']);
 
         await open.click();
-        await expect(close).toBeVisible();
-        await expect(close.locator('.kw-iconswap')).toHaveAttribute('data-icon', 'b');
-        await page
-            .locator('dialog#mobile-nav')
-            .evaluate((el) => Promise.allSettled(el.getAnimations().map((a) => a.finished)));
-        expect(await box(close)).toEqual(spot);
-        expect(await shown(close.locator('.kw-iconswap'))).toEqual(['0', '1']);
+        await expect(open).toHaveAttribute('aria-expanded', 'true');
+        await expect(open.locator('.kw-iconswap')).toHaveAttribute('data-icon', 'b');
+        await page.evaluate(() =>
+            Promise.allSettled(document.getAnimations().map((a) => a.finished)),
+        );
+        expect(await box(open)).toEqual(spot);
+        expect(await shown(open.locator('.kw-iconswap'))).toEqual(['0', '1']);
+        // M35: the panel's top trailing corner is the bar's, and the bar's contents lie over it.
+        const [bar, panel] = await Promise.all([box(page.locator('.kw-header__bar')), box(fold)]);
+        expect(panel.y).toBe(bar.y);
+        expect(panel.x + panel.w).toBe(bar.x + bar.w);
+        await expect(page.locator('.kw-header .kw-brand')).toBeVisible();
 
-        await close.click();
+        await open.click();
         await expect(open).toHaveAttribute('aria-expanded', 'false');
         await expect(open.locator('.kw-iconswap')).not.toHaveAttribute('data-icon', 'b');
+        await expect(fold).toBeHidden();
         expect(await shown(open.locator('.kw-iconswap'))).toEqual(['1', '0']);
     });
 });

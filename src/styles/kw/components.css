@@ -859,6 +859,121 @@
 .kw-textarea:hover {
     border-color: var(--kw-ink-2);
 }
+/* M35 on a select: the field opens into its own list. A page-level .kw-select keeps being a real
+   select; where the browser can style its list (appearance: base-select) and the reader has a fine
+   pointer, the list is laid over the field and unfolds from the field's box, its first row standing
+   where the value stood. Elsewhere, on touch screens and inside tools, demos and Lab prototypes it
+   is the browser's own list. No script. */
+.kw-select {
+    --kw-select-h: 44px;
+}
+@supports (appearance: base-select) {
+    @media (hover: hover) and (pointer: fine) {
+        .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *),
+        .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *)::picker(select) {
+            appearance: base-select;
+        }
+        .kw-select:not(:where(.kw-frame__stage, .kw-pane, .kw-lab__demo) *) {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--kw-s2);
+            cursor: pointer;
+        }
+        .kw-select::picker-icon {
+            content: '';
+            flex: none;
+            inline-size: 9px;
+            block-size: 9px;
+            border: solid var(--kw-ink-2);
+            border-width: 0 1.75px 1.75px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+        .kw-select::picker(select) {
+            /* Always below the field's top edge, never flipped above it: the list is laid in the
+               space under the field and pulled up over it, so it unfolds from the field's box and
+               is only as tall as the screen allows. */
+            inset: auto;
+            position-area: block-end span-inline-end;
+            position-try-fallbacks: none;
+            box-sizing: border-box;
+            min-inline-size: calc(anchor-size(width) + 2px + 2 * var(--kw-s1));
+            min-block-size: calc(3 * var(--kw-select-h));
+            max-block-size: min(22rem, 100% + var(--kw-select-h) - var(--kw-s2));
+            margin: 0;
+            margin-block-start: calc(-1 * var(--kw-select-h) - 1px - var(--kw-s1));
+            margin-inline-start: calc(-1px - var(--kw-s1));
+            padding: var(--kw-s1);
+            overflow-y: auto;
+            scrollbar-width: thin;
+            border: 1px solid var(--kw-ink);
+            border-radius: var(--kw-r-md);
+            background: var(--kw-surface);
+            color: var(--kw-ink);
+            box-shadow: var(--kw-shadow-2);
+            clip-path: inset(
+                var(--kw-s1) var(--kw-s1) calc(100% - var(--kw-select-h) - 2px - var(--kw-s1)) round
+                    var(--kw-r-sm)
+            );
+            transition:
+                clip-path var(--kw-fold) var(--kw-ease-out),
+                overlay var(--kw-fold) allow-discrete,
+                display var(--kw-fold) allow-discrete;
+        }
+        .kw-select:open::picker(select) {
+            clip-path: inset(-5rem round var(--kw-r-md));
+        }
+        @starting-style {
+            .kw-select:open::picker(select) {
+                clip-path: inset(
+                    var(--kw-s1) var(--kw-s1) calc(100% - var(--kw-select-h) - 2px - var(--kw-s1))
+                        round var(--kw-r-sm)
+                );
+            }
+        }
+        .kw-select option {
+            display: flex;
+            align-items: center;
+            gap: var(--kw-s3);
+            min-block-size: var(--kw-select-h);
+            padding: 0 var(--kw-s3);
+            border-radius: var(--kw-r-sm);
+            color: var(--kw-ink);
+            cursor: pointer;
+        }
+        .kw-select option:hover {
+            background: var(--kw-sunken);
+        }
+        .kw-select option:focus-visible {
+            outline: 2px solid var(--kw-ink);
+            outline-offset: -2px;
+        }
+        .kw-select option:checked {
+            background: var(--kw-sunken);
+            box-shadow: inset 3px 0 0 var(--kw-signal-strong);
+            font-weight: 700;
+        }
+        .kw-select option:checked:dir(rtl) {
+            box-shadow: inset -3px 0 0 var(--kw-signal-strong);
+        }
+        .kw-select option::checkmark {
+            content: '';
+            order: 2;
+            flex: none;
+            inline-size: 6px;
+            block-size: 11px;
+            margin-inline-start: auto;
+            border: solid var(--kw-ink);
+            border-width: 0 2px 2px 0;
+            transform: translateY(-2px) rotate(45deg);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .kw-select::picker(select) {
+                transition: none;
+            }
+        }
+    }
+}
 .kw-input[aria-invalid='true'] {
     border-color: var(--kw-fail);
 }

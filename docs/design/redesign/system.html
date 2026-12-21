@@ -492,6 +492,25 @@
             </div>
             <div class="kw-cluster"><span class="kw-small kw-mono">.kw-clearable, --kw-dissolve</span></div>
           </div>
+          <h3>Fold-out (M35)</h3>
+          <p class="kw-rule">A control that holds a short list opens into it: one surface, not a button and a box. The panel is clipped to the control's own box and the clip opens to its edges in 420ms; the control stays where it is and closes it again. Use it for the navigation below 1024px, where the panel lies under the bar's contents, and for a page-level select, which opens into its own list where the browser can style it (try “Tone” under Form fields in Chrome or Edge). Never on a control with one action, on a dialog, inside a tool or a demo, and never add a dropdown so that it can fold out. Press the menu button.</p>
+          <div class="kw-well" style="min-block-size: 26rem; align-content: start" data-fold-specimen>
+            <div class="kw-header__bar" style="min-block-size: var(--kw-bar-h); padding-inline: var(--kw-s3); border: 1px solid var(--kw-line); border-radius: var(--kw-r-pill); background: var(--kw-surface); justify-content: space-between">
+              <strong style="padding-inline-start: var(--kw-s3)">Kharbout Works</strong>
+              <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" style="border-radius: var(--kw-r-pill)" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="sg-fold"><span class="kw-iconswap"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span></button>
+              <div class="kw-fold" id="sg-fold">
+                <nav class="kw-mobile-nav" aria-label="Fold-out specimen">
+                  <ul>
+                    <li><a href="#motion" aria-current="page"><span>Work</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a href="#motion"><span>Approach</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a href="#motion"><span>Toolbox</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a href="#motion"><span>CV</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            <div class="kw-cluster"><span class="kw-small kw-mono">.kw-fold, [data-nav-open], --kw-fold</span></div>
+          </div>
           <h3>Ink well (M32)</h3>
           <p class="kw-rule">A button marked with a plus holds three to five ways on. Pressed, they pour out of it as one liquid shape, pinch off and land as buttons of their own, and the plus turns into a close mark. The liquid is a blur cut to a hard edge on a layer of flat shapes; it runs only while the drops move, and no text ever sits under it. Use it for Contact, in the header and on the home film's last scene. Never on a button with one action, for a panel of text, or inside a tool. Without scripts the button is a plain link.</p>
           <div class="kw-well" style="min-block-size: 20rem; align-content: start; justify-items: end">
@@ -514,6 +533,20 @@
 <div data-kw-footer></div>
 <script src="kw.js"></script>
 <script>
+  // M35 specimen: one button opens and closes the fold-out; Escape and a press elsewhere close it.
+  document.querySelectorAll('[data-fold-specimen]').forEach((well) => {
+    const button = well.querySelector('.kw-menu-btn');
+    const set = (open) => {
+      well.toggleAttribute('data-nav-open', open);
+      button.setAttribute('aria-expanded', String(open));
+      const swap = button.querySelector('.kw-iconswap');
+      if (open) swap.dataset.icon = 'b'; else delete swap.dataset.icon;
+    };
+    button.addEventListener('click', () => set(!well.hasAttribute('data-nav-open')));
+    well.addEventListener('keydown', (event) => { if (event.key === 'Escape') { set(false); button.focus(); } });
+    document.addEventListener('click', (event) => { if (!event.target.closest('.kw-menu-btn') && (!event.target.closest('#sg-fold') || event.target.closest('a'))) set(false); });
+  });
+
 (() => {
   document.querySelectorAll('[data-toast]').forEach((b) => b.addEventListener('click', () => window.kwToast(b.dataset.toast)));
   let on = false;

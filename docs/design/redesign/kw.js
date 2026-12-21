@@ -68,6 +68,7 @@
       const open = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-expanded', String(!open));
       mobile.hidden = open;
+      head.toggleAttribute('data-nav-open', !open);
       menuBtn.innerHTML = (open ? icon.menu : icon.close) + '<span class="kw-sr">Menu</span>';
     });
   }

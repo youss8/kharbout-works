@@ -1,11 +1,14 @@
 /**
  * Shell behaviour shared by the Astro and Laravel pages: the theme switch, the Toolbox search
- * opener, copy buttons and the mobile navigation drawer.
+ * opener, copy buttons and the navigation fold-out (M35).
  *
  * Listeners sit on the document, so the header keeps working when Livewire swaps the page body.
  */
 
 import { copied, setIcon } from './iconswap';
+
+const MENU = '[data-menu-open]';
+const PANEL = '#mobile-nav';
 
 const THEME_KEY = 'yok-theme';
 const COMPACT = '(max-width: 1023px)';
@@ -73,8 +76,22 @@ function syncSearchKey(doc: Document): void {
 
 export function initShell(doc: Document): void {
     const compact = matchMedia(COMPACT);
-    const drawer = () => doc.querySelector<HTMLDialogElement>('dialog#mobile-nav');
-    const menuButton = () => doc.querySelector<HTMLButtonElement>('[data-menu-open]');
+    const header = () => doc.querySelector<HTMLElement>('[data-kw-head]');
+    const menuOpen = () => header()?.hasAttribute('data-nav-open') ?? false;
+    /**
+     * M35: the menu button opens the navigation out of itself and closes it again. The state is
+     * one attribute on the header, so a header that Livewire renders afresh starts closed.
+     */
+    const setMenu = (open: boolean, refocus = false) => {
+        const head = header();
+        const button = head?.querySelector<HTMLButtonElement>(MENU);
+        if (!head || !button || menuOpen() === open) return;
+        head.toggleAttribute('data-nav-open', open);
+        button.setAttribute('aria-expanded', String(open));
+        // M33: the three lines give way to the close mark on the same button, and back.
+        setIcon(button, open);
+        if (!open && refocus) button.focus({ preventScroll: true });
+    };
     const sync = () => {
         syncThemeButtons(doc);
         syncSearchKey(doc);
@@ -95,45 +112,34 @@ export function initShell(doc: Document): void {
         if (target.closest('[data-ask-open]'))
             window.dispatchEvent(new CustomEvent('yok-open-ask'));
 
-        const menu = drawer();
-        if (!menu) return;
-        const opener = target.closest<HTMLButtonElement>('[data-menu-open]');
-        if (opener && !menu.open) {
-            menu.showModal();
-            opener.setAttribute('aria-expanded', 'true');
-            // M33: the close button stands on the menu button's spot and opens showing its three
-            // lines, which give way to the close mark as the drawer arrives.
-            const close = menu.querySelector('[data-menu-close]');
-            close?.getBoundingClientRect();
-            setIcon(close, true);
-            setIcon(opener, true);
+        if (target.closest(MENU)) {
+            setMenu(!menuOpen());
             return;
         }
-        // A click on the backdrop targets the dialog itself; links and the close button also close it.
-        const closes =
-            target === menu ||
-            (menu.contains(target) && target.closest('[data-menu-close], a[href]'));
-        if (menu.open && closes) menu.close();
+        // A link in the panel or a press anywhere else closes it. The theme switch does not: the
+        // header stays usable while the navigation is open.
+        const inside = target.closest(PANEL);
+        if (
+            menuOpen() &&
+            !target.closest('[data-theme-toggle]') &&
+            (!inside || target.closest('a'))
+        )
+            setMenu(false);
     });
 
-    // Escape, a link or the close button: `close` does not bubble, so listen while it travels down.
-    doc.addEventListener(
-        'close',
-        (event) => {
-            if (event.target !== drawer()) return;
-            const button = menuButton();
-            button?.setAttribute('aria-expanded', 'false');
-            // The close mark turns back into the three lines on the button under it.
-            setIcon(button, false);
-            setIcon(drawer()?.querySelector('[data-menu-close]'), false);
-            if (compact.matches) button?.focus({ preventScroll: true });
-        },
-        true,
-    );
+    doc.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuOpen()) setMenu(false, true);
+    });
+
+    // Tabbing out of the open navigation closes it behind the reader.
+    doc.addEventListener('focusout', (event) => {
+        const to = event.relatedTarget instanceof Element ? event.relatedTarget : null;
+        if (menuOpen() && to && !to.closest(`${PANEL}, ${MENU}, [data-theme-toggle]`))
+            setMenu(false);
+    });
 
     const onCompactChange = (event: MediaQueryListEvent) => {
-        const menu = drawer();
-        if (!event.matches && menu?.open) menu.close();
+        if (!event.matches) setMenu(false);
     };
     // Safari before 14 has only the deprecated addListener.
     if (typeof compact.addEventListener === 'function')

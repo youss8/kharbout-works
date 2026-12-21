@@ -1,8 +1,9 @@
 {{--
     The Blueprint header: a floating bar with the brand, four links, the theme switch and Contact.
     src/components/kw/Header.astro renders the same markup for the static pages, and
-    tests/Tall/application.spec.mjs compares the two. Behaviour (theme switch, drawer) lives in
-    src/lib/kw/shell.ts. Contact is an ink well (M32, src/lib/kw/inkwell.ts): with scripts it opens the
+    tests/Tall/application.spec.mjs compares the two. Behaviour (theme switch, navigation) lives in
+    src/lib/kw/shell.ts. Below 1024px the menu button opens the navigation as a fold-out (M35), a panel
+    under the bar's contents. Contact is an ink well (M32, src/lib/kw/inkwell.ts): with scripts it opens the
     ways to reach Youssef in place, and without them it is the link to the CV's contact block.
 --}}
 @props(['current' => null])
@@ -41,9 +42,19 @@
                     <a class="kw-btn kw-btn--secondary kw-btn--sm kw-header__contact kw-inkwell__btn" href="{{ $contact['href'] }}"><span class="kw-inkwell__label">{{ $contact['label'] }}</span><i class="kw-inkwell__plus" aria-hidden="true"></i></a>
                     <x-kw.inkwell-drops />
                 </span>
-                <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" type="button" aria-label="Open navigation" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
+                <button class="kw-btn kw-btn--ghost kw-btn--icon kw-menu-btn" type="button" aria-label="Navigation" aria-expanded="false" aria-controls="mobile-nav" data-menu-open>
                     <span class="kw-iconswap"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
                 </button>
+            </div>
+            <div class="kw-fold" id="mobile-nav">
+                <nav class="kw-mobile-nav" aria-label="Mobile navigation">
+                    <ul>
+                        @foreach ($primary as $item)
+                            <li><a href="{{ $item['href'] }}"@if ($item['key'] === $current) aria-current="page"@endif><span>{{ $item['label'] }}</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                        @endforeach
+                        <li><a href="{{ $contact['href'] }}"><span>{{ $contact['label'] }}</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
+                    </ul>
+                </nav>
             </div>
         </div>
         <noscript>
@@ -65,20 +76,4 @@
             </details>
         </noscript>
     </div>
-    <dialog id="mobile-nav" class="kw-drawer" aria-labelledby="mobile-nav-title">
-        <div class="kw-drawer__head">
-            <h2 class="kw-drawer__title" id="mobile-nav-title">Navigation</h2>
-            <button class="kw-btn kw-btn--ghost kw-btn--icon" type="button" aria-label="Close navigation" data-menu-close>
-                <span class="kw-iconswap"><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg><svg class="kw-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></span>
-            </button>
-        </div>
-        <nav class="kw-mobile-nav" aria-label="Mobile navigation">
-            <ul>
-                @foreach ($primary as $item)
-                    <li><a href="{{ $item['href'] }}"@if ($item['key'] === $current) aria-current="page"@endif><span>{{ $item['label'] }}</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
-                @endforeach
-                <li><a href="{{ $contact['href'] }}"><span>{{ $contact['label'] }}</span><span class="kw-arrow" aria-hidden="true">→</span></a></li>
-            </ul>
-        </nav>
-    </dialog>
 </header>

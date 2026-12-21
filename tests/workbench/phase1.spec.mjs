@@ -91,7 +91,7 @@ test('at 320px the header keeps the theme switch and the menu, and Ctrl K still 
     await page.goto('/');
     const header = page.locator('.kw-header');
     await expect(header.getByRole('button', { name: 'Dark mode' })).toBeVisible();
-    await expect(header.getByRole('button', { name: 'Open navigation' })).toBeVisible();
+    await expect(header.getByRole('button', { name: 'Navigation', exact: true })).toBeVisible();
     await expect(header.locator('.kw-search, .kw-lang')).toHaveCount(0);
     await page.keyboard.press('Control+k');
     await expect(page.getByRole('combobox')).toBeFocused();
@@ -105,7 +105,7 @@ test('mobile navigation works with scripts turned off', async ({ browser }, info
     });
     try {
         await page.goto('/templates/');
-        await expect(page.getByRole('button', { name: 'Open navigation' })).toBeHidden();
+        await expect(page.getByRole('button', { name: 'Navigation', exact: true })).toBeHidden();
         await page.locator('noscript summary').filter({ hasText: 'Navigation' }).click();
         const links = page.getByRole('navigation', { name: 'Mobile navigation' });
         await expect(links.getByRole('link', { name: 'Work', exact: true })).toHaveAttribute(
@@ -130,11 +130,18 @@ test('mobile navigation can be used and dismissed at 375px', async ({ page }) =>
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
     await expectToFitViewport(page);
-    const open = page.getByRole('button', { name: 'Open navigation' });
+    const open = page.getByRole('button', { name: 'Navigation', exact: true });
     await open.click();
-    const menu = page.getByRole('dialog', { name: 'Navigation' });
+    // M35: the navigation folds out of the bar; the brand, the theme switch and the button stay.
+    const menu = page.getByRole('navigation', { name: 'Mobile navigation' });
+    const spot = await open.boundingBox();
     await expect(menu).toBeVisible();
     await expect(open).toHaveAttribute('aria-expanded', 'true');
+    expect(await open.boundingBox()).toEqual(spot);
+    await expect(page.locator('.kw-header .kw-brand')).toBeVisible();
+    await page.locator('.kw-header [data-theme-toggle]').click();
+    await expect(open).toHaveAttribute('aria-expanded', 'true');
+    await page.locator('.kw-header [data-theme-toggle]').click();
     await expect(menu.getByRole('link', { name: 'Work', exact: true })).toBeVisible();
     await expect(menu.getByRole('link', { name: 'Contact', exact: true })).toHaveAttribute(
         'href',
@@ -149,6 +156,14 @@ test('mobile navigation can be used and dismissed at 375px', async ({ page }) =>
     await expect(open).toHaveAttribute('aria-expanded', 'false');
     await expect(open).toBeFocused();
     await open.click();
+    // A press on the page closes it, and so does opening the Contact ink well.
+    await page.mouse.click(180, 700);
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await open.click();
+    await page.locator('.kw-header .kw-inkwell__btn').click();
+    await expect(open).toHaveAttribute('aria-expanded', 'false');
+    await open.click();
+    await expect(page.locator('.kw-header .kw-inkwell')).not.toHaveClass(/is-on/);
     await menu.getByRole('link', { name: 'CV', exact: true }).click();
     await expect(page).toHaveURL(/\/cv\/?$/);
     await expectToFitViewport(page);
